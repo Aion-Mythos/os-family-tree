@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# build_offline3.py also copies the offline page here
+/os-family-tree-wikipedia-offline.html

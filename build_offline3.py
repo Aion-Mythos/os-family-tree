@@ -1,5 +1,5 @@
 """Makes web3/os-family-tree-wikipedia-offline.html: index.html with the data and both fonts inside it,
-so the one file works with no internet. Run after build.py."""
+so the one file works with no internet. Run after build3.py."""
 import base64, pathlib, shutil
 HERE = pathlib.Path(__file__).parent
 W2 = HERE / "web3"

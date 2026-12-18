@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the interactive OS family tree page.
-Run: python3 build.py [file.dot]   (needs Graphviz `dot`; default: os-family-tree-extended.dot)
+Run: python3 build3.py [file.dot]   (needs Graphviz `dot`; default: os-family-tree-extended.dot)
 Writes web3/data.json (structure, drawing instructions, and facts from Wikidata with links
-to English Wikipedia, from the facts/ folder) next to web3/index.html, plus web2/tree.svg (the whole tree as a
+to English Wikipedia, from the facts/ folder) next to web3/index.html, plus web3/tree.svg (the whole tree as a
 picture). The page draws the tree with WebGL from these instructions."""
-import json, re, subprocess, pathlib, html, sys
+import json, re, subprocess, pathlib, html, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 DOT = HERE / (sys.argv[1] if len(sys.argv) > 1 else "os-family-tree-extended.dot")
@@ -28,7 +28,7 @@ assert _wb in _src; _src = _src.replace(_wb, "")
 assert '\\nBSD port: WernixBSD"' in _src; _src = _src.replace('\\nBSD port: WernixBSD"', '"')
 assert "wernixbsd" not in _src.lower()
 assert "wifos" not in _src.lower()
-_tmp = pathlib.Path("/tmp/os-tree-build3.dot"); _tmp.write_text(_src)
+_tmp = pathlib.Path(tempfile.gettempdir()) / "os-tree-build3.dot"; _tmp.write_text(_src)
 DOT = _tmp
 OUT = HERE / "web3"
 
