@@ -1,0 +1,453 @@
+Arch Linux|Q185576|2002||Linux distribution
+386BSD|Q228413|1992||operating system
+AROS Research Operating System|Q296818|1995||operating system
+Apple SOS|Q352106|||8-bit Apple III operating system
+AmigaOS|Q380526|1985||operating system of Amiga computers
+Amoeba (operating system)|Q473800|1981||distributed operation system for timesharing on a network, developed at the 'Vrije' University in Amsterdam
+Apple DOS|Q621234|1978||family of disk operating systems
+Apple ProDOS|Q621328|||operating system on Apple II and III series computers
+AtheOS|Q754972|||operating system
+Android-x86|Q877084|2010||Mobile device Linux distribution
+A2 (operating system)|Q885978|||Bluebottle OS, AOS
+ArchBang|Q926712|2010||Linux distribution
+A/UX|Q1140097|1988||operating system
+ALT Linux|Q1367557|2000||Linux distribution
+Asianux|Q1376040|||Linux distribution
+86-DOS|Q1550345|1980|1981|early version of Seattle Computer Products 86-DOS, which later evolved into MS-DOS
+Atari TOS|Q1574899|1985||operating system of the Atari ST range of computers
+AliOS|Q2119623|2011||Linux distribution designed for smartphones
+AmigaOS 4|Q3300674|2006||line of Amiga operating systems
+AntiX|Q3618804|2013||Linux distribution
+Alpine Linux|Q4033826|2006||Linux distribution
+Absolute Linux|Q9138512|2007||Linux distribution
+Antergos|Q13422835|2013||Linux distribution
+Android TV|Q17298682|2014||smart TV platform developed by Google
+Astra Linux|Q17320061|2009||Linux distribution for Russian army
+Armbian|Q25025335|2013||Linux OS for ARM development boards
+Apache Mynewt|Q25110481|||real-time operating system
+AsteroidOS|Q27976678|||Linux distribution for smartwatches
+ArcaOS|Q29342781|||computer operating system based on IBM's OS/2 Warp
+Anbox|Q29910091|||containerized Android application running environment software
+ArchLabs|Q41514172|2017||Linux distribution
+/e/ (operating system)|Q57265164|2018||free and open source operating system (OS) based on LineageOS
+Amazon Linux|Q68223191|2011||operating system from Amazon
+Artix Linux|Q85743223|2017||Linux distribution
+AlmaLinux|Q106601457|2021||Linux distribution
+Android (operating system)|Q94|2008||operating system created by Google for use on mobile devices
+Bedrock Linux|Q124632038|||Linux "meta"-distribution for mixing multiple ones
+CachyOS|Q116777127|||Linux distribution based on Arch Linux
+BlackArch|Q28402512|||Linux distribution
+Automotive Grade Linux|Q22669990|2012||open source project developing a building an open operating system and framework for automotive applications
+Bitrig|Q19867217|2014||operating system
+Bhyve|Q12780099|||The BSD Hypervisor
+Atlas Supervisor|Q5710907|||first operating system
+Caldera OpenLinux|Q5019035|||defunct Linux distribution
+CP/CMS|Q5013590|||IBM operating system specializing in virtualization
+Berkeley Timesharing System|Q4892120|1964||time-sharing computer operating system
+CDC Kronos|Q4035589|1970||Operating system
+CDC SCOPE|Q4035590|||operating system family for Control Data Corporation computers
+Bharat Operating System Solutions|Q3519867|||Linux distribution
+CP/M-86|Q2706791|1981||discontinued computer operating system for x86 processors
+BlackBerry Tablet OS|Q2160367|||operating system
+Burroughs MCP|Q1326534|1961||mainframe operating system
+BESYS|Q1152431|1957||1950s era IBM mainframe operating system developed by Bell Labs
+Cairo (operating system)|Q1148740|1991||codename for a Microsoft software project
+CRUX|Q1142124|||Linux distribution
+Calculate Linux|Q1084910|||Linux distribution
+BeleniX|Q973778|||operative system
+Bodhi Linux|Q832919|2011||Linux distribution
+BeIA|Q812801|||Embedded operating system
+Barrelfish (operating system)|Q808858|||experimental computer operating system
+Banyan VINES|Q731220|1984||Network operating system (obsoleted)
+Bada|Q419677|||Wikimedia disambiguation page
+Bazzite|Q412938|||beryllium scandium cyclosilicate mineral
+BS2000|Q338229|1975||operating system
+BSD/OS|Q336773|||proprietary version of the BSD operating system
+BackTrack|Q319307|2006||Linux distribution
+CP/M|Q219528|1974||operating system
+BeOS|Q62563|1995|2001|operating system designed for multimedia, personal desktop use, and multiprocessor computers
+BlackBerry OS|Q880016|1999|2022|operating system
+BlackBerry 10|Q879989|2013|2022|discontinued proprietary mobile operating system by BlackBerry
+Darwin (operating system)|Q14581|2000||core Unix-like operating system of macOS, iOS, etc.
+CentOS Stream|Q119845798|2019||Linux distribution by The CentOS Project
+Chimera Linux|Q118875186|2021||Linux distribution
+ChromeOS Flex|Q112299298|2015||operating system based on Chromium OS, installable on any device not officially supported by Chrome OS
+CalyxOS|Q105543963|2020||privacy and security focused mobile operating system
+Clear Linux OS|Q86726244|2015||Linux distribution
+CopperheadOS|Q26299700|2015||smartphone Linux distribution
+ColorOS|Q17352119|||mobile operating system based on Android
+Darling (software)|Q16989129|2012||macOS compatibility layer for GNU/Linux
+Classic Mac OS|Q13522376|1984||Apple Macintosh’s original operating system (1984–2002)
+Debian|Q7715973|1993||free operating system
+DOS Plus|Q5205892|1985||discontinued computer operating system for x86 processors
+DOS/360 and successors|Q3487917|1966||IBM mainframe operating system designed for use with smaller machines
+Chakra (operating system)|Q2457713|2008||Linux distribution
+Cosmos (operating system)|Q2354375|||open-source operating system building kit
+Debian GNU/Hurd|Q2086463|||Hurd-based GNU variant from the Debian project
+DYNIX|Q1973127|||operating system
+ChibiOS/RT|Q1603924|||operating system
+DG/UX|Q1172217|1985||operating system
+DD-WRT|Q1152232|2005||Linux-based firmware for wireless routers and wireless access points
+Corel Linux|Q1132520|1999||Linux distribution
+DesktopBSD|Q1052272|||operating system
+DR-DOS|Q1046873|||operating system
+CyanogenMod|Q855981|2009||mobile operating system based on Android
+ChorusOS|Q670316|||Microkernel real-time operating system
+Coherent (operating system)|Q380473|1983||operating system
+Damn Small Linux|Q192546|2003||Lightweight, desktop-oriented Linux distribution
+Deepin|Q129145|2004||Linux distribution
+Contiki|Q121088|||operating system
+ChromiumOS|Q79534|2009||Linux distribution
+ChromeOS|Q79531|2012||Linux distribution developed by Google
+Copland (operating system)|Q1131259|1994|1996|operating system
+Compatible Time-Sharing System|Q1121396|1961|1973|early and influential timesharing operating system developed at MIT in early 1960s for IBM 7090 mainframe
+Container Linux|Q15984850|2013|2020|(discontinued) Linux distribution; organization
+CentOS|Q207542|2002|2021|Linux distribution
+GNU Hurd|Q48464|||general-purpose kernel suitable for the GNU operating system
+Fedora Linux|Q48267|2002||Linux distribution
+Edubuntu|Q39208|2005||Educational Linux distribution
+FreeBSD|Q34236|1993||free Unix-like operating system
+DivestOS|Q112623395|2014||discontinued, open source, Android operating system
+Endless OS|Q105381051|||Linux operating system
+FydeOS|Q97311773|||Linux distribution
+EndeavourOS|Q67907497|2019||Arch Linux-based Linux distribution
+Fuchsia (operating system)|Q26267190|2016||capability-based, real-time operating system (RTOS) being developed by Google
+GNU Guix System|Q19597382|||Linux distribution
+Devuan|Q18601928|||Linux distribution based on Debian without systemd init system
+Fire OS|Q15089879|2011||Android-based mobile operating system produced by Amazon
+EmuTOS|Q5374842|||operating system for the Atari ST
+Domain/OS|Q5289795|1981||discontinued operating system
+EMUI|Q4040805|2012||Mobile operating system interface by Huawei
+GM-NAA I/O|Q3093244|1956||1956 operating system for IBM 704 computer
+Funtoo Linux|Q3090978|2008||Gentoo-based Linux distribution
+FlexOS|Q2560413|1986||discontinued modular real-time multiuser multitasking operating system
+Freespire|Q2109608|2006||Linux distribution
+GCOS|Q1497209|||Wikimedia disambiguation page
+Elementary OS|Q1321517|2011||Linux distribution
+FreeRTOS|Q1186761|2003||Real-time operating system
+Elive|Q930714|2005||Linux distribution
+GEM (desktop environment)|Q849246|1985||operating environment created by Digital Research, Inc.
+DragonFly BSD|Q751067|2003||operating system
+GEOS (8-bit operating system)|Q572117|1986||graphical operating system (8-bit)
+EComStation|Q307032|||proprietary operating system
+Frugalware Linux|Q305340|2004||Linux distribution
+ECos|Q285237|1998||operating system
+EPOC (operating system)|Q200647|1989||operating system
+Firefox OS|Q550303|2013|2016|Linux-based mobile operating system by Mozilla
+FreeDOS|Q473751|1998|2025|freely-licensed PC-compatible DOS clone
+IOS|Q48493|2007||mobile operating system by Apple Inc.
+Hyper-V|Q11278|||type 1 hypervisor produced by Microsoft, available either standalone or as a feature of certain Windows Server and Windows 8 versions
+GNU Project|Q7598|1983||free software project
+IodéOS|Q111915580|||mobile operating system based on LineageOS
+GrapheneOS|Q85764357|2014||security and privacy-focused, Android-based mobile operating system
+IPadOS|Q64350339|2019||mobile operating system of the iPad, developed by Apple Inc.
+HarmonyOS|Q63986220|2019||operating system developed by Huawei
+Hyperbola GNU/Linux-libre|Q59538357|2017||Linux distribution
+GeckoLinux|Q54148476|2016||Linux distribution, based on openSUSE
+IncludeOS|Q48989546|||operating system
+Genode|Q16527380|||free software
+IBM i|Q15637561|1988||Single-level store operating system that runs on IBM Power Systems
+Garuda Linux|Q12483555|2020||Linux distribution
+Junos OS|Q4041744|1998||real-time operating system (RTOS) software
+HelenOS|Q3243004|||multiserver, microkernel-based operating system from Charles University in Prague
+Integrity (operating system)|Q3152988|||real time operating system
+Illumos|Q2274332|||free software implementation of the Solaris kernel
+JavaOS|Q1684163|1996||operating system with a Java virtual machine as a fundamental component
+Incompatible Timesharing System|Q1660989|||time-sharing operating system developed by MIT
+Hatari (emulator)|Q1588824|||Free Atari ST/STE/TT/Falcon emulator
+GhostBSD|Q1190822|2009||Unix-like, desktop-oriented operating system
+Inferno (operating system)|Q908615|||distributed operating system based on ideas and technology from Plan 9
+HP-UX|Q847593|1984||proprietary Unix operating system
+GoboLinux|Q779967|2002||Linux distribution
+IRIX|Q627611|1988||operating system
+IBM LAN Server|Q490264|||operating system
+GNewSense|Q305901|2006||Linux distribution
+IBM AIX|Q269856|1986||Unix operating system from IBM
+Haiku (operating system)|Q215448|2002||free/libre/open source operating system inspired by BeOS and compatible with its version 5
+Gentoo Linux|Q170378|2002||Linux distribution
+IBM PC DOS|Q863568|1981|1998|discontinued computer operating system
+MS-DOS|Q47604|1981||Microsoft operating system
+Lubuntu|Q39238|2008||lightweight Linux operating system based on Ubuntu
+Linux kernel|Q14579|1991||Unix-like operating system kernel, basis for all Linux operating systems
+Kubuntu|Q11250|2005||Linux distribution
+Linux Mint|Q2027|2006||Ubuntu/Debian-based Linux distribution
+KDE neon|Q52056988|2016||Linux distribution with KDE Plasma, based on Ubuntu
+KaiOS|Q48774201|2017||mobile operating system
+LibreELEC|Q28449365|||operating system - lightweight Linux distribution forked from OpenELEC as Media center
+LineageOS|Q28059734|2016||mobile operating system based on Android
+KaOS|Q24038596|2013||Linux distribution
+Kubernetes|Q22661306|2014||software to manage containers on a server-cluster
+LuneOS|Q18350852|2014||mobile operating system
+Linux Lite|Q17620102|2012||Lightweight Linux distribution based on Ubuntu LTS
+LiteOS|Q17067554|||real-time operating system from Huawei
+Kali Linux|Q8364850|2013||Debian-derived Linux distribution
+KeyKOS|Q6398001|||operating system
+MP/M|Q3317219|1979||multi-user version of the CP/M operating system
+MCC Interim Linux|Q2040193|1992||early Linux distribution
+LynxOS|Q1878937|||Real-time operating system
+Libranet|Q1823128|||Linux distribution
+L4 microkernel family|Q1797819|||family of second-generation microkernels
+Lakka|Q1724992|||Wikimedia disambiguation page
+KallistiOS|Q1722492|2000||unofficial operating system for the Sega Dreamcast
+Kylin (operating system)|Q1438024|||Chinese computer operating system
+KolibriOS|Q1290448|2004||operating system written completely in assembly
+MIUI|Q1187721|2010||mobile Android distribution
+LAN Manager|Q888073|1987||discontinued Microsoft networking operating system
+MEPIS|Q823184|2003||Linux distribution
+MOSIX|Q658388|||distributed operating system
+Linspire|Q568234|2001||Linux distribution
+Kernel-based Virtual Machine|Q377539|||virtualization module in the Linux kernel
+M0n0wall|Q263666|||firewall distribution
+Knoppix|Q102410|2000||Linux distribution
+NetBSD|Q34225|1993||open-source Unix-like operating system
+Mach (kernel)|Q14643|1985||operating system kernel
+MacOS|Q14116|2001||operating system for Apple computers
+Nemo Mobile|Q130404191|||
+Mobian|Q99615161|2020||mobile Linux distribution
+Nintendo Switch system software|Q28869610|2017||proprietary operating system of the Nintendo Switch 1 and 2
+MX Linux|Q28127271|2014||Linux distribution
+Mbed|Q17144173|2009||hardware platform and operating system
+Multiuser DOS|Q3867065|||family of CP/M- and DOS-compatible multi-user multi-tasking operating systems
+Mer (software distribution)|Q3595671|||open-source system software that provides essential OS features, but not a kernel or GUI
+Manjaro|Q3285992|2011||Linux distribution based on Arch Linux with rolling releases
+Nintendo 3DS system software|Q3138061|2011||operating system for the Nintendo 3DS handheld game console
+MirOS BSD|Q2026337|||operating system
+MidnightBSD|Q1978306|2007||operating system
+MiNT|Q1926549|||alternative operating system kernel for the Atari ST system and its successors
+MagiC|Q1884068|||operating system
+Nexenta OS|Q1750938|||discontinued Linux distribution
+Mac OS 8|Q1343889|1997||operating system
+Newton OS|Q1185591|||operating system for apple newton PDA
+Mageia|Q1129541|2010||Linux distribution
+Midori (operating system)|Q1049148|||operating system
+Mac OS 9|Q904519|1999||operating system
+MVS|Q781443|1974||Operating system for IBM mainframes
+Multics|Q739186|1965||operating system
+NetWare|Q691990|1983||computer network operating system developed by Novell, Inc
+MorphOS|Q646795|2000||Amiga-compatible computer operating system
+MenuetOS|Q587135|2000||operating system
+MeeGo|Q241874|2010||mobile Linux distribution
+Maemo|Q239749|||mobile operating system
+Minix|Q187906|1987||Unix-like operating system
+Mandriva Linux|Q173005|1998||Linux distribution
+NeXTSTEP|Q831367|1989|1997|object-oriented, Unix-like operating system by NeXT, ancestor of Apple macOS
+OpenDarwin|Q840322|2002|2006|A free operating system based on Darwin
+Oracle Linux|Q46094|2006||Linux distribution
+OpenBSD|Q34215|1995||security-focused Unix-like operating system
+OpenSUSE|Q16691|2005||Linux distribution
+Oracle Solaris|Q14646|1991||Unix operating system originally developed by Sun Microsystems
+OpenHarmony|Q102553047|2020||open-source project launched by the OpenAtom Foundation
+OxygenOS|Q21041344|2015||mobile user interface by OnePlus
+OpenMandriva Lx|Q15980209|2013||Linux distribution
+OpenELEC|Q15952914|2009||operating system - Media center lightweight Linux distribution
+OpenSSI|Q7095879|||defunct single-system image extension for Linux
+PRIMOS|Q2109710|||operative System
+PTS-DOS|Q2044798|1993||computer operating system for x86 processors
+OpenIndiana|Q1970127|||Solaris-like operating system based on illumos
+OpenStep|Q1193981|||defunct object-oriented application programming interface specification for a legacy object-oriented operating system
+OpenWrt|Q1140401|2004||Linux distribution for wireless routers and embedded systems
+OpenVMS|Q479882|1977||computer operating system
+PCLinuxOS|Q324583|2003||Linux distribution
+OpenSolaris|Q237580|||open source operating system from Sun Microsystems based on Solaris
+NomadBSD|Q140774646|||open source Unix-like operating system
+NixOS|Q21998874|2003||Linux distribution
+OPNsense|Q19348696|2015||open-source firewall
+OS 2200|Q7073066|1967||operating system for the Unisys ClearPath Dorado family of mainframe systems
+NuttX|Q7070560|||operating system
+Not Another Completely Heuristic Operating System|Q7062048|||operative System
+Nucleus RTOS|Q1144225|||Real-time operating system
+One UI|Q60220726|2018||user interface developed by Samsung
+OSv|Q17141440|||operating system for virtual machines
+OSF/1|Q11237594|||variant of the Unix operating system developed by the Open Software Foundation
+OS/VS1|Q7072966|||1970s IBM mainframe operating system intended for smaller installations. Successor to the MFT option of OS/360
+Oberon (operating system)|Q1999119|1987||operating system
+OS/390|Q1726891|1995||31-bit operating system for IBM mainframes
+OS/360 and successors|Q1690495|1966||Operating system for IBM S/360 and later mainframes
+OS/2|Q189794|1987||operating system from IBM
+RED OS|Q109356494|2017||Linux distribution
+Plasma Mobile|Q107313525|||Plasma workspace variant for smartphones
+Proton (software)|Q60982120|2018||compatibility layer for running Windows games on Linux
+Q4OS|Q23679993|2013||Linux distribution
+Paranoid Android (operating system)|Q22907614|2012||mobile operating system based on Android
+RIOT (operating system)|Q16292393|||operating system
+PlayStation 4 system software|Q15205044|||system software
+PureOS|Q13183457|||Linux distribution
+Peppermint OS|Q12065614|2010||Linux distribution
+RC 4000 multiprogramming system|Q7276156|||technological System (Discontinued)
+Qubes OS|Q7269652|2010||Linux distribution
+Porteus|Q7231713|||family name
+ROSA Linux|Q4048537|2010||Russian Linux distribution
+RISC iX|Q4047860|1988||discontinued Unix operating system
+Pilot (operating system)|Q4046962|1981||operating system designed by Xerox PARC in early 1977
+Pick operating system|Q3382499|||business data processing operating system released in 1965
+PWB/UNIX|Q3359914|1977||early variant of Unix (1977) created by Bell Labs
+Parabola GNU/Linux-libre|Q3308694|2009||Free software-only Linux distribution
+Pentoo|Q3106495|2005||Linux distribution
+Pintos|Q2096042|||Wikimedia disambiguation page
+PikeOS|Q1570329|||Unix-like operating system
+PlayStation Portable system software|Q1366936|2004||system software for PlayStation Portable
+Pardus (operating system)|Q1325811|2005||Linux distribution
+RISC OS|Q1202514|1987||computer operating system
+PlayStation Vita system software|Q1103710|2011||system software for the PlayStation Vita and PlayStation TV video game consoles
+Progeny Linux Systems|Q1068028|||defunct company which provided Linux platform technology
+PlayStation 3 system software|Q925362|2006||system software for the PlayStation 3
+Plan 9 from Bell Labs|Q725779|1992||distributed operating system designed by Bell Labs as an UNIX's intended successor
+QNX|Q676052|1982||Unix-like, real-time, embedded operating system
+Proxmox Virtual Environment|Q344376|2008||Linux distribution for server virtualization
+PfSense|Q310946|||operating system and firewall
+Palm OS|Q274582|1996||mobile operating system
+Puppy Linux|Q240116|2003||lightweight Linux distribution
+Slackware|Q58436|1993||Linux distribution
+Rocky Linux|Q104102686|2021||Linux distribution based on Red Hat Enterprise Linux
+SerenityOS|Q65115406|2018||operating system
+RancherOS|Q28456278|||Linux distribution
+Redox (operating system)|Q23665359|2015||operating system written in Rust
+Remix OS|Q22049114|2014||Android operating system for Intel-based PCs
+Rump kernel|Q17012779|||software run in userspace that offers kernel functionality in NetBSD
+SUSE Linux|Q10513863|1992||operating system
+SHARE Operating System|Q7390171|1959||IBM operating system
+Replicant (operating system)|Q7314062|2010||free software version of Android
+RT-Thread|Q7277800|2006||real-time operating system
+SUPER-UX|Q2665351|||a supercomputer operating system
+RSTS/E|Q2366908|1970||timesharing operating system for DEC PDP-11 minicomputers
+SUSE Linux Enterprise|Q1759786|||Linux distribution
+RSX-11|Q1637948|||operating system
+RTEMS|Q1600588|||real-time operating system
+SINIX|Q1361960|1984||operating system
+Salix OS|Q972574|2009||Linux distribution
+Raspberry Pi OS|Q890474|2012||free operating system for Raspberry Pi
+Scientific Linux|Q839735|2004||Linux distribution
+SkyOS|Q726395|1996||proprietary operating system
+Singularity (operating system)|Q604792|||operating system
+Red Flag Linux|Q594397|1999||Chinese Linux distribution developed by Red Flag Software
+RT-11|Q305216|1970||single-user real-time operating system for DEC PDP-11 minicomputers
+Rhapsody (operating system)|Q264020|||Apple's developer transition operating system from Classic Mac OS to Mac OS X
+ReactOS|Q234025|1998||free software Windows NT-like operating system
+Red Hat Enterprise Linux|Q215273|2000||Linux distribution
+Sailfish OS|Q81229|||mobile phone Linux distribution
+Red Hat Linux|Q220182|1994|2004|discontinued Linux distribution
+TrueOS|Q34182|2006||Unix-like, desktop-oriented operating system
+ToaruOS|Q30645415|||independently-developed hobby operating system
+Solus (operating system)|Q22013701|2015||Linux distribution
+TvOS|Q20965967|2015||operating system of the Apple TV
+TempleOS|Q19961543|2005||operating system
+SteamOS|Q14944085|2013||gaming Linux distribution
+ThreadX|Q7797161|||real-time operating system
+TI-RTOS|Q7395272|1985||real-time operating system developed by Texas Instruments
+SparkyLinux|Q3896010|2012||Linux distribution
+UNIX/32V|Q3066702|1979||Unix operating system port for DEC VAX architecture
+TENEX (operating system)|Q2992529|1969||operating system
+Tails (operating system)|Q2801412|2009||Linux distribution for anonymity and privacy
+THE multiprogramming system|Q2629686|||Operating system
+SmartOS|Q2592995|||operating system
+TinyOS|Q1934217|2000||operating system
+Turbolinux|Q1892375|1998||Linux distribution
+Softlanding Linux System|Q1757001|1992||Linux distribution
+UNICOS|Q1752081|||Operating system for Cray supercomputers
+TOPS-10|Q1670222|||operating system for DEC PDP-10
+UNIX System III|Q1664482|||early commercial version of the Unix operating system by AT&T
+Trisquel|Q1588573|2004||Linux distribution
+TOPS-20|Q1481861|1973||operating system by Digital Equipment Corporation
+TrueNAS|Q1328132|||open-source operating system designed for file sharing
+SunOS|Q1208460|1982||version of the Unix operating system developed by Sun Microsystems for their workstation and server computer systems
+Source Mage|Q1196930|||Open Source Operating System
+Tiny Core Linux|Q1151758|2009||lightweight Linux distribution
+SymbOS|Q1077493|||operating system
+Sprite (operating system)|Q1054302|||experimental Unix-like distributed operating system
+UNIX System V|Q633192|1983||most-referenced Unix version and starting point for the first versions of POSIX and the Single UNIX Specification
+Tizen|Q609306|2012||Linux-based operating system for smart TVs and embedded devices.
+Symbian|Q483318|1998||mobile operating system
+Syllable Desktop|Q429168|2002||operating system
+Slax|Q337503|||Linux distribution
+Tomato (firmware)|Q250918|2008||Linux-based firmware for gateway routers
+SliTaz|Q208462|||Linux distribution
+Tru64 UNIX|Q204214|1992||operating system
+Taligent|Q2390313|1992|1998|defunct 1990s corporation
+VirtualBox|Q11393|2007||open-source x86 virtualization application
+Unix|Q11368|1969||family of computer operating systems that derive from the original AT&T Unix from 1969
+Ubuntu|Q381|2004||Linux distribution developed by Canonical
+Waydroid|Q126947787|||container-based approach to boot a full Android system on a regular GNU/Linux
+VisionOS|Q119105052|||operating system for Apple Vision Pro
+Windows 11|Q107269746|2021||personal computer operating system by Microsoft released in 2021
+Unity Operating System|Q80933428|2019||Linux distribution
+Windows 10X|Q53889171|2021||cancelled modular version of Windows 10
+Ubuntu Budgie|Q27964209|||Official flavor of Ubuntu
+Void Linux|Q19310966|2008||Linux distribution
+Ubuntu MATE|Q18915790|2014||Ubuntu flavor that comes with the MATE desktop
+WatchOS|Q18012472|2015||mobile operating system for Apple Watches
+Wear OS|Q15961745|2014||version of Google's Android operating system for wearable devices
+Wii U system software|Q15628543|2012||operating system for Nintendo's Wii U home video game console
+Ubuntu Kylin|Q12226408|2013||Chinese Linux distribution
+Whonix|Q10853309|2012||Security and privacy-focused Linux distribution
+WAITS|Q7946483|||operating system
+VM (operating system)|Q5013572|||family of IBM virtual machine operating systems
+Wii system software|Q3257946|2006||operating system (OS) for the Wii console, developed by Nintendo
+Version 7 Unix|Q2740168|||7th Edition of Research Unix alias UNIX Time-Sharing System
+Ubuntu Touch|Q2595413|2013||Linux-based mobile operating system based on Ubuntu, developed by the UBports community
+UnixWare|Q1148628|1992||proprietary Unix-like operating system
+VectorLinux|Q1074973|||Linux distribution
+ViewMAX|Q826785|||File manager
+VxWorks|Q757165|1987||operating system
+Visopsys|Q595656|||32-bit operating system for PC
+Ultrix|Q542726|||DEC operating system
+Windows 2000|Q483881|1999||personal computer operating system by Microsoft
+WebOS|Q305873|||Linux-based mobile operating system
+Ubuntu Studio|Q214390|2007||Ubuntu-based Linux distribution for multimedia creation
+Windows 1.0|Q58378|1985|2001|first version of Microsoft Windows desktop operating system by Microsoft released on November 20, 1985
+Windows 10|Q18168774|2015|2025|personal computer operating system by Microsoft that was released in 2015
+Windows 3.1|Q495432|1992|2001|series of 16-bit operating systems, produced by Microsoft for use on personal computers, that was released on April 6, 1992
+Windows 3.0|Q491546|1988|2001|third major release of Microsoft Windows
+Windows 2.0|Q485021|1987|2001|16-bit Microsoft Windows GUI-based operating environment
+Windows Mobile|Q21207|2000||discontinued family of mobile operating systems by Microsoft
+Windows Server 2003|Q11246|2003||version of the Windows Server line of server operating systems, based on Windows XP
+Windows Server 2008|Q11233|2008||version of the Windows Server line of server operating systems, based on Windows Vista and released in 2008
+Windows Server 2012|Q11222|2012||Windows 8-based member of the Windows Server server operating systems line
+Windows Server 2025|Q124368037|2024||11th major version of Windows Server, released in 2024
+Xiaomi HyperOS|Q123102639|2023||mobile personalization layer based on Android published by Xiaomi
+XCP-ng|Q110944501|||Xen based hypervisor
+Windows Server 2022|Q106039330|2021||2021 version of Windows Server OS by Microsoft
+Xbox system software|Q104841976|||system software for the Xbox
+Windows Subsystem for Linux|Q23894260|||compatibility layer for running Linux binary executables on Windows
+Windows Phone|Q4885200|2010||operating system for mobile devices created by Microsoft
+Xv6|Q4053414|||operating system
+XigmaNAS|Q2907838|||network-attached storage (NAS) server software
+Yggdrasil Linux/GNU/X|Q1420363|1992||Linux distribution
+Yellow Dog Linux|Q1136408|||Linux distribution
+Xbox 360 system software|Q1103226|||updatable software and operating system
+Xen|Q863957|2003||computer virtual machine software
+Windows Neptune|Q828318|||codename for a version of Microsoft Windows under development in 1999
+Windows NT 3.5|Q771202|1994||32-bit cross-platform operating system developed by Microsoft
+Windows NT 3.1|Q748319|1993||32-bit cross-platform operating system developed by Microsoft and the first member of the Windows NT family that was released on July 27, 1993
+Xinu|Q615787|||operating system
+Xandros|Q596710|2001||Linux distribution
+Xenix|Q589680|||discontinued Unix version published by Microsoft
+Windows NT 4.0|Q488978|1996||pre-emptive, graphical operating system by Microsoft
+Windows CE|Q488244|1996||operating system subfamily by Microsoft
+Wine (software)|Q188558|1993||compatibility layer for running Windows software on Unix-like systems
+Xubuntu|Q72688|2006||Linux distribution based on Ubuntu, utilizing the Xfce desktop environment
+Windows XP|Q11248|2001|2014|2001 Microsoft operating system version
+Windows Vista|Q11230|2007|2017|personal computer operating system by Microsoft that was released in 2007
+Windows 7|Q11215|2009|2020|personal computer operating system by Microsoft that was released in 2009
+Windows 8|Q5046|2012|2023|personal computer operating system by Microsoft that was released in 2012
+Windows Subsystem for Android|Q111012530||2025|compatibility layer for running Android applications on Windows
+Windows Server 2019|Q50911826|2019|2029|ninth version of Windows Server, released in 2018
+Windows Server 2016|Q19754851|2016|2027|eighth version of Windows Server, released in 2016
+Windows 8.1|Q3569290|2013|2023|personal computer operating system by Microsoft that was released in 2013
+Windows Me|Q484892|2000|2006|personal computer operating system by Microsoft released in 2000
+Windows 98|Q483132|1998|2006|personal computer operating system by Microsoft
+Windows 95|Q83370|1995|2001|personal computer operating system by Microsoft
+Windows IoT|Q1314632|1994|2023|embedded operating system by Microsoft
+Bazzite (operating system)|Q131105150|||Linux distribution based on Fedora and Universal Blue
+Lakka (operating system)|Q48837969|||Linux distribution aimed at retro-gaming
+Zephyr (operating system)|Q22909895|2016||free real-time operating system
+Pintos (operating system)|Q4819114|2004||computer software
+Zorin OS|Q2625341|2009||Ubuntu-based Linux distribution
+General Comprehensive Operating System|Q1501565|1962||mainframe operating system originally developed by General Electric in 1962; now owned by Groupe Bull
+Z/VM|Q1399696|||64-bit hypervisor and virtual machine-based operating system for IBM mainframes
+Porteus (operating system)|Q743909|2011||Linux distribution
+Z/OS|Q283705|2001||64-bit operating system for IBM mainframes
+Bada (operating system)|Q242157|2010||discontinued mobile operating system developed by Samsung Electronics for devices such as mid-end to high-end smartphones and tablet computers
+Zenwalk|Q191317|2005||Linux distribution
+ZETA (operating system)|Q136062|||operating system
+Linux Kodachi|Q96631869|2013||Linux distribution based on Xubuntu
+Linux From Scratch|Q830186|1999||book guiding users with building their own custom Linux system from source code

@@ -1,0 +1,405 @@
+Q319307||GNU General Public License|
+Q832919||GNU General Public License|
+Q1084910||GNU General Public License|
+Q1142124||GNU General Public License|
+Q116777127||GNU General Public License|
+Q13422835||GNU General Public License|
+Q9138512||GNU General Public License|
+Q3618804||GNU General Public License|
+Q926712||GNU General Public License|
+Q17320061|RusBITech|GNU General Public License|
+Q754972|Kurt Skauen|GNU General Public License|
+Q185576|Aaron Griffin;Anatol Pomozov;Allan F McRae;Felix Yan|GNU General Public License|
+Q3519867|Centre for Development of Advanced Computing|GNU General Public License|
+Q119845798|IBM;Red Hat|GNU General Public License|
+Q228413|Lynne Jolitz;William Jolitz|BSD licenses|
+Q26299700||Creative Commons|
+Q473800|Andrew S. Tanenbaum|MIT License|
+Q29342781|Arca Noae|end-user license agreement|
+Q1148740|Microsoft|end-user license agreement|
+Q14581|Apple Inc.|Apple Public Source License|
+Q2706791|Digital Research|proprietary license|
+Q1140097|Apple Inc.|proprietary license|
+Q17298682|Google|proprietary license|
+Q19867217||ISC license|
+Q877084||Apache License|
+Q57265164|Gaël Duval;e Foundation|Apache License 2.0;MIT License|
+Q22669990||GNU General Public License, version 2.0;MIT License|
+Q124632038||GNU General Public License, version 2.0|
+Q25025335||GNU General Public License, version 3.0|
+Q28402512||3-clause BSD License|
+Q4033826||2-clause BSD License;GNU General Public License, version 2.0;MIT License|
+Q973778||Common Development and Distribution License version 1.0|
+Q1367557|ALT Linux;ALT Linux Team|GNU General Public License, version 2.0 or later|
+Q106601457|Andrew Lukoshko||
+Q105543963|Calyx Institute||
+Q112299298|Neverware||
+Q731220|Banyan Systems||
+Q5019035|Caldera||
+Q5013590|Cambridge Scientific Center||
+Q4035590|Control Data Corporation||
+Q4035589|Control Data Corporation||
+Q2119623|Alibaba Group||
+Q2160367|BlackBerry||
+Q336773|Berkeley Software Design||
+Q25110481|Apache Software Foundation||
+Q1574899|Atari;Jack Tramiel||
+Q1152431|Bell Labs||
+Q4892120|University of California, Berkeley||
+Q338229|Fujitsu Technology Solutions||
+Q621328|Apple Inc.||
+Q352106|Apple Inc.||
+Q86726244|Intel||
+Q68223191|Amazon||
+Q219528|Gary Kildall;Digital Research|BSD licenses|PL/M
+Q1326534|Burroughs Corporation||Executive Systems Problem Oriented Language;NEWP
+Q885978|ETH Zurich;Niklaus Wirth|BSD licenses|Active Oberon
+Q3300674|Hyperion Entertainment|proprietary license|C
+Q879989|BlackBerry|proprietary license|C
+Q296818||AROS Public License|C
+Q808858||MIT License|assembly language;C
+Q380526|Commodore International;Hyperion Entertainment;Haage & Partner|end-user license agreement|assembly language;C;BCPL
+Q1550345|Tim Paterson;Seattle Computer Products||assembly language
+Q621234|Apple Inc.||assembly language
+Q29910091||GNU General Public License|C++;C
+Q62563|Be Inc.;Jean-Louis Gassée;Benoit Schillings;Dominic Giampaolo;Steve Sakoman;Cyril Meurillon;Jean-Baptiste Maurice Quéru|proprietary license|C++
+Q880016|BlackBerry|proprietary license|C++
+Q94|Google|GNU General Public License, version 2.0;Apache License 2.0|Java;C++;XML Schema;C;Rust;Kotlin
+Q207542||GNU General Public License|
+Q129145||GNU General Public License|
+Q1152232||GNU General Public License|
+Q2086463||GNU General Public License|
+Q2457713||GNU General Public License|
+Q18601928|dyne foundation|GNU General Public License|
+Q305340|Miklós Vajna|GNU General Public License|
+Q7715973|The Debian Project|GNU General Public License|
+Q192546|John Andrews|GNU General Public License|
+Q1132520|Corel|GNU General Public License|
+Q39208|Canonical Ltd.|GNU General Public License|
+Q1052272||BSD licenses|
+Q751067|Matthew Dillon|BSD licenses|
+Q48267|Fedora Project|MIT License|
+Q15984850||Apache License|
+Q307032|XL Software Europe|proprietary license|
+Q2109608|Linspire|proprietary license;GNU General Public License|
+Q79531|Google|proprietary license|
+Q670316|Sun Microsystems;Oracle Corporation;Institut National de Recherche en Informatique et en Automatique;Chorus Systèmes|Sun Public License;Mozilla Public License;GNU Lesser General Public License;BSD licenses|
+Q111915580||Apache License 2.0|
+Q121088|Adam Dunkels|3-clause BSD License|
+Q380473|Mark Williams Company|3-clause BSD License|
+Q1603924||GNU General Public License, version 3.0;Apache License 2.0|
+Q85764357|Daniel Micay|GNU General Public License, version 2.0;MIT License|
+Q34236||2-clause BSD License|
+Q105381051|Endless Computer||
+Q3152988|Green Hills Software||
+Q3090978|Daniel Robbins||
+Q200647|Psion||
+Q17352119|oppo||
+Q1172217|Data General||
+Q4041744|Juniper Networks||
+Q15637561|IBM||
+Q63986220|Huawei||
+Q1973127|IBM;Sequent Computer Systems||
+Q1121396|Massachusetts Institute of Technology||
+Q1131259|Apple Inc.||
+Q13522376|Apple Inc.||
+Q1321517||GNU Lesser General Public License;GNU General Public License|Vala
+Q19597382|GNU Project|free software license|GNU Guile
+Q572117||proprietary license|assembly language
+Q5289795|Apollo Computer||Pascal
+Q3093244|North American Aviation;General Motors Research Laboratories||assembly language
+Q1046873|Digital Research;DRDOS Inc||assembly language
+Q5205892|Digital Research||assembly language
+Q3487917|IBM||assembly language
+Q473751|Jim Hall|GNU General Public License|C
+Q1186761||MIT License|C
+Q15089879|Amazon|Apache License;GNU General Public License|C
+Q3243004||3-clause BSD License|C
+Q5374842||GNU General Public License, version 2.0|C;assembly language
+Q849246|Digital Research|GNU General Public License, version 2.0|C
+Q48464|GNU Project;Thomas Bushnell|GNU General Public License, version 2.0 or later|C;assembly language
+Q2560413|Digital Research||C
+Q2354375||BSD licenses|C#
+Q64350339|Apple Inc.|proprietary license|C++;C;Objective-C;Swift
+Q26267190|Google|3-clause BSD License;Apache License;MIT License|C++;C;Python;Go;Dart;Rust;shell script;TypeScript
+Q16989129||GNU General Public License, version 3.0|C++;C;assembly language;Objective-C
+Q285237||eCos-2.0|C++;C
+Q16527380|||C++
+Q550303|Mozilla Foundation;Mozilla Corporation|Apache License;Mozilla Public License;free license|JavaScript;HTML5;C++;Cascading Style Sheets
+Q79534|Google|BSD licenses|Java;C++
+Q4040805|Huawei|proprietary license|Java;C++;C
+Q48493|Apple Inc.|proprietary license|Java;C++;C;Objective-C;Swift
+Q855981|CYNGN Inc.|Android Open Source Project;Apache License;GNU General Public License|Java;C++;C
+Q930714||GNU General Public License|C
+Q1129541||GNU General Public License|
+Q28127271||GNU General Public License|
+Q24038596||GNU General Public License|
+Q2027||GNU General Public License|
+Q170378||GNU General Public License|
+Q305901||GNU General Public License|
+Q779967||GNU General Public License|
+Q8364850|OffSec|GNU General Public License|
+Q823184|Warren Woodford|GNU General Public License|
+Q1438024|National University of Defense Technology|GNU General Public License|
+Q102410|Klaus Knopper|GNU General Public License|
+Q11250|Canonical Ltd.|GNU General Public License|
+Q39238|Canonical Ltd.|GNU General Public License|
+Q52056988|KDE|GNU General Public License|
+Q3285992|Philip Müller|free software|
+Q2026337||BSD licenses|
+Q34225||BSD licenses|
+Q263666||BSD licenses|
+Q847593|Hewlett Packard Enterprise|proprietary license|
+Q3317219|Digital Research;Tom Rolander|proprietary license|
+Q781443|IBM|proprietary license|
+Q888073|Microsoft;3Com|proprietary license|
+Q1343889|Apple Inc.|proprietary license|
+Q904519|Apple Inc.|proprietary license|
+Q28449365||GNU General Public License, version 2.0|
+Q48774201|KaiOS Technologies, Inc.|GNU General Public License, version 2.0|
+Q1722492||3-clause BSD License|
+Q17067554||3-clause BSD License;GNU General Public License|
+Q1190822||2-clause BSD License;GNU General Public License|
+Q1750938|Nexenta Systems|Common Development and Distribution License version 1.0|
+Q17620102|Jerry Bezencon||
+Q627611|Silicon Graphics||
+Q691990|Novell||
+Q3867065|Digital Research||
+Q490264|IBM||
+Q1049148|Microsoft||
+Q3138061|Nintendo||
+Q22661306|Google;Cloud Native Computing Foundation|Apache License 2.0|Go
+Q739186|Massachusetts Institute of Technology;General Electric;Bell Labs|MIT License|assembly language;PL/I
+Q47604|Microsoft|proprietary license;MIT License|assembly language
+Q587135||GNU General Public License, version 2.0;proprietary license|assembly language
+Q1290448||GNU General Public License, version 2.0|assembly language
+Q1797819|||assembly language
+Q1660989|Massachusetts Institute of Technology||assembly language
+Q18350852||Apache License|C
+Q1588824||GNU General Public License|C
+Q1978306||BSD licenses|C
+Q377539|Avi Kivity|GNU Lesser General Public License;GNU General Public License|C
+Q908615|Bell Labs;Vita Nuova Holdings|MIT License;GNU Lesser General Public License;GNU General Public License|C;Limbo
+Q863568|IBM|proprietary license|C;assembly language
+Q269856|IBM|proprietary license|C
+Q14579|Linus Torvalds;Ingo Molnár;Andrew Morton;Greg Kroah-Hartman;Alan Cox;Mauro Carvalho Chehab;Larry W. Finger|GNU General Public License, version 2.0|C
+Q2274332||Common Development and Distribution License version 1.0|C
+Q646795|||C
+Q1926549|||C
+Q14643|||C;assembly language
+Q215448|Haiku Inc.;Michael Phipps|MIT License|C++
+Q17144173|Arm Holdings|Apache License|C++;C
+Q14116|Apple Inc.|proprietary license;Apple Public Source License;BSD licenses|C++;C;Objective-C;Swift
+Q28869610|Nintendo;HAL Laboratory|proprietary license|C++;HTML;C
+Q241874|Intel;Nokia;AMD;Novell;Linux Foundation|GNU General Public License, version 2.0 or later|C++
+Q1878937|Lynx Software Technologies||C++;C;Ada
+Q1185591|Apple Inc.||C++
+Q1684163|Sun Microsystems|proprietary license|Java
+Q28059734||GNU General Public License, version 2.0;Apache License|Java;C++;C
+Q1187721|Xiaomi|Apache License 2.0;GNU General Public License, version 3.0;proprietary license|Java;C++;C
+Q240116||GNU General Public License|
+Q3106495||GNU General Public License|
+Q3308694||GNU General Public License|
+Q12065614||GNU General Public License|
+Q23679993||GNU General Public License|
+Q7095879||GNU General Public License|
+Q15980209||GNU General Public License|
+Q16691|openSUSE Project|GNU General Public License|
+Q1325811|TÜBİTAK|GNU General Public License|
+Q173005|Mandriva|GNU General Public License|
+Q58436|Patrick Volkerding|GNU General Public License|
+Q46094|Oracle Corporation|GNU General Public License|
+Q7062048||BSD licenses|
+Q1999119|Niklaus Wirth|BSD licenses|
+Q1202514|Acorn Computers;RISC OS Open;Castle Technology;RISCOS Ltd|freeware|
+Q21998874|Eelco Dolstra;Peter Simons;Thomas Tuegel|MIT License|
+Q479882|Hewlett-Packard;Compaq;Digital Equipment Corporation;VMS Software Inc.|proprietary license|
+Q7269652||GNU General Public License, version 2.0|
+Q4048537|LLC "STC IT ROSA"|GNU General Public License, version 2.0|
+Q34215|Theo de Raadt;OpenBSD Project|ISC license|
+Q109356494||commercial software|
+Q310946||Apache License|
+Q28456278|Rancher Labs|Apache License 2.0|
+Q104102686|Rocky Enterprise Software Foundation|3-clause BSD License|
+Q13183457|Purism|Creative Commons Attribution-ShareAlike 4.0 International|
+Q21041344|OnePlus||
+Q1570329|SYSGO||
+Q2109710|Prime Computer||
+Q1144225|Mentor Graphics||
+Q11237594|Open Software Foundation||
+Q4046962|Palo Alto Research Center||
+Q676052|BlackBerry;QNX Software Systems||
+Q7073066|Unisys||
+Q3359914|Bell Labs||
+Q7072966|IBM||
+Q1726891|IBM||
+Q60220726|Samsung Electronics||
+Q925362|Sony Interactive Entertainment||
+Q1103710|Sony Interactive Entertainment||
+Q15205044|Sony Interactive Entertainment||
+Q239749|Nokia||
+Q23665359|Jeremy Soller|MIT License|Rust
+Q1193981|Sun Microsystems;NeXT||Objective-C
+Q2044798|Paragon Software Group|proprietary license|assembly language
+Q1690495|IBM|proprietary license|assembly language;IBM PL/S
+Q3382499|||assembly language
+Q344376|Proxmox Server Solutions GmbH||Perl;Rust
+Q17141440||BSD licenses|C++
+Q65115406||2-clause BSD License|C++
+Q107313525|KDE|GNU Library General Public License, version 2.0;GNU Lesser General Public License, version 2.1;GNU General Public License, version 2.0|C++;QML
+Q274582|Access;Palm, Inc.|proprietary license|C;C++
+Q831367|NeXT|proprietary license|C;Objective-C
+Q14646|Sun Microsystems;Oracle Corporation|proprietary license|C;C++
+Q189794|Microsoft;IBM|proprietary license|C
+Q1140401|Gábor Juhos;Florian Fainelli;Hauke Mehrtens;Jo-Philipp Wich|GNU General Public License, version 2.0|C;Lua
+Q725779|Bell Labs|GNU General Public License, version 2.0;Lucent Public License;MIT License|C
+Q7070560|Apache Software Foundation|Apache License 2.0;Apache License|C
+Q102553047|Huawei;OpenAtom Foundation|Apache License 2.0|C;JavaScript;C++
+Q19348696||2-clause BSD License|C;PHP
+Q16292393|Alexandre Abadie;Benjamin Valentin;Martin Lenders|GNU Lesser General Public License, version 2.1|C;C++
+Q187906|Andrew S. Tanenbaum|3-clause BSD License|C
+Q60982120|Valve Corporation;CodeWeavers|GNU Lesser General Public License, version 2.1 or later;3-clause BSD License;proprietary license;zlib License|C;C++;Python
+Q237580|Sun Microsystems|Common Development and Distribution License version 1.0|C
+Q22049114|||C
+Q1970127|||C
+Q4047860|Acorn Computers||C
+Q15952914||GNU General Public License|C
+Q890474|Raspberry Pi Holdings|GNU General Public License|
+Q1600588|Joel Sherrill;Sebastian Huber|GNU General Public License|
+Q1759786|SUSE|GNU General Public License|
+Q839735|Fermilab|GNU General Public License|
+Q10513863|Novell;SUSE|GNU General Public License|
+Q7277800||Apache License 2.0|
+Q972574||GNU General Public License, version 2.0;GNU General Public License, version 3.0;Creative Commons Attribution-ShareAlike 3.0 Unported;BSD licenses|
+Q7314062||GNU General Public License, version 2.0;Apache License 2.0|
+Q7390171|SHARE||
+Q726395|Robert Szeleney||
+Q1637948|Digital Equipment Corporation||
+Q1361960|Fujitsu Siemens Computers;Siemens Nixdorf Informationssysteme||
+Q2665351|NEC||
+Q264020|Apple Inc.||
+Q234025|Amine Khaldi;Timo Kreuzer;Eric Kohl;Hermès Bélusca-Maïto;Cameron Gutman|GNU Lesser General Public License;GNU General Public License|C
+Q305216|Digital Equipment Corporation|proprietary license|assembly language
+Q2366908|Digital Equipment Corporation||assembly language
+Q604792|Microsoft||assembly language
+Q3896010||GNU General Public License|
+Q22013701||GNU General Public License|
+Q220182|Red Hat|GNU General Public License|
+Q34182|Kris Moore;iXsystems|BSD licenses|
+Q7395272|Texas Instruments|BSD licenses|
+Q2592995|Joyent|Common Development and Distribution License version 1.0|
+Q3066702|Bell Labs|4-clause BSD License|
+Q2801412|The Tor Project, Inc||
+Q1892375|Turbolinux||
+Q2992529|BBN Technologies||
+Q215273|Red Hat||
+Q14944085|Valve Corporation||
+Q1934217||BSD licenses|nesC
+Q19961543|Terry A. Davis||HolyC
+Q7797161||MIT License|assembly language
+Q2629686|Eindhoven University of Technology||assembly language
+Q20965967|Apple Inc.|Apple Public Source License|C
+Q30645415|K Lange|University of Illinois/NCSA Open Source License|C
+Q81229|Jolla||C++;QML
+Q208462||GNU General Public License|
+Q337503||GNU General Public License|
+Q429168||GNU General Public License|
+Q1054302|University of California, Berkeley|MIT License|
+Q1151758||GNU General Public License|
+Q1328132|iXsystems|proprietary license;GNU General Public License, version 3.0;BSD licenses|
+Q1588573||GNU General Public License, version 3.0|
+Q1664482|AT&T Corporation||
+Q1752081|Cray||
+Q1757001|Peter MacDonald|GNU General Public License|
+Q250918||GNU General Public License|C++
+Q483318|Nokia;Symbian Software;Symbian Foundation|proprietary license|C++
+Q609306|Intel;Samsung Group;Linux Foundation;Tizen Association|Flora License;Apache License 2.0|C++;HTML;C
+Q633192|AT&T||C
+Q1077493|||assembly language
+Q1208460|Sun Microsystems|proprietary license|C
+Q1481861|Digital Equipment Corporation;Daniel Murphy;Leonard Bosack||MACRO-10
+Q1670222|Digital Equipment Corporation||BLISS;MACRO-10
+Q5013572|IBM||assembly language
+Q15961745|Google|Apache License|C;Java;C++
+Q18012472|Apple Inc.||C;C++;Objective-C;Swift
+Q126947787||GNU General Public License, version 3.0|Python
+Q381|Canonical Ltd.||C;C++;Python;shell script
+Q11368|Dennis M. Ritchie;Brian Kernighan;Bell Labs;Ken Thompson||C;assembly language
+Q11393||proprietary license;GNU General Public License, version 2.0|C;C++;Python;assembly language
+Q21207|Microsoft|proprietary license|C++
+Q204214|IBM;Hewlett-Packard;Digital Equipment Corporation;Compaq|proprietary license|
+Q214390|Canonical Ltd.;Ubuntu Foundation|GNU General Public License|
+Q305873|LG Electronics|GNU General Public License;Apache License|
+Q483881|Microsoft|proprietary license|
+Q485021|Microsoft|proprietary license|
+Q491546|Microsoft|proprietary license|
+Q495432|Microsoft||
+Q542726|Digital Equipment Corporation||
+Q595656||GNU General Public License, version 2.0|
+Q757165|Wind River Systems|end-user license agreement|
+Q1148628|Novell;SCO Group;Univel;Santa Cruz Operation;Caldera|proprietary license|
+Q2595413|UBports|GNU General Public License|
+Q2740168||4-clause BSD License|
+Q3257946|Nintendo||
+Q7946483|Stanford Artificial Intelligence Laboratory||
+Q10853309||GNU General Public License|
+Q12226408|National University of Defense Technology|GNU General Public License|
+Q15628543|Nintendo||
+Q18168774|Microsoft|shareware;Azure Dev Tools for Teaching;Microsoft Software Assurance|
+Q18915790||GNU General Public License|
+Q19310966||free software;BSD licenses;ISC license|
+Q27964209||GNU General Public License|
+Q53889171|Microsoft||
+Q107269746|Microsoft|end-user license agreement|
+Q119105052|Apple Inc.||
+Q11233|Microsoft|shareware;Client access license;Microsoft Software Assurance|
+Q11246|Microsoft|shareware;Client access license;Microsoft Software Assurance|
+Q58378|Microsoft;NEC|end-user license agreement|
+Q188558|Alexandre Julliard;Piotr Caban;Huw D. M. Davies;Jacek Caban;Nikolay Sivov;Rémi Bernon;François Gouget;Zebediah Figura|X11 license;GNU Lesser General Public License, version 2.1 or later|C;assembly language;Microsoft Interface Definition Language
+Q242157|Samsung Electronics|proprietary license|C++
+Q283705|IBM||PL/X
+Q488244|Microsoft|end-user license agreement|C
+Q615787|Douglas Comer||C
+Q863957|Jan Beulich|GNU General Public License, version 2.0|C
+Q2625341|Zorin Technology Group Ltd.|GNU General Public License|C;C++;Java;Python;D
+Q4819114||BSD licenses|C
+Q4885200|Microsoft|end-user license agreement|C;C++;C#
+Q22909895|Linux Foundation;Wind River Systems|Apache License 2.0|C
+Q23894260|Microsoft|proprietary license;GNU General Public License, version 2.0;Microsoft end-user license agreement|C++
+Q72688|Canonical Ltd.;Ubuntu Foundation||
+Q83370|Microsoft|proprietary license|
+Q136062|yellowTAB||
+Q191317||GNU General Public License|
+Q483132|Microsoft|proprietary license;Microsoft Software Assurance|
+Q484892|Microsoft|Microsoft end-user license agreement|
+Q488978|Microsoft||
+Q589680|Microsoft;Santa Cruz Operation;AT&T Corporation|proprietary license|
+Q596710||GNU General Public License|
+Q743909||GNU General Public License|
+Q748319|Microsoft|Microsoft end-user license agreement|
+Q771202|Microsoft|proprietary license;commercial software|
+Q828318|Microsoft|non-disclosure agreement|
+Q830186||GNU General Public License;MIT License;Creative Commons Attribution-NonCommercial-ShareAlike 2.0 Generic|
+Q1136408|Fixstars Solutions|GNU General Public License|
+Q1314632|Microsoft||
+Q1399696|IBM||
+Q1420363|Yggdrasil Computing||
+Q1501565|General Electric|proprietary license|
+Q2907838||BSD licenses|
+Q3569290|Microsoft|end-user license agreement|
+Q4053414|Massachusetts Institute of Technology|MIT License|
+Q19754851|Microsoft|end-user license agreement;Client access license;Microsoft Software Assurance|
+Q50911826|Microsoft||
+Q96631869||Apache License 2.0|
+Q104841976|Microsoft||
+Q106039330|Microsoft||
+Q110944501||GNU General Public License, version 2.0 or later|
+Q111012530|Microsoft|MIT License|
+Q123102639|Xiaomi||
+Q124368037|Microsoft|proprietary license|
+Q131105150||Apache License 2.0|
+Q5046|Microsoft|end-user license agreement|
+Q11215|Microsoft|end-user license agreement;volume licensing;Microsoft Software Assurance|
+Q11222|Microsoft|shareware;end-user license agreement;Client access license;Microsoft Software Assurance|
+Q11230|Microsoft|end-user license agreement|
+Q11248|Microsoft|shareware;volume licensing;Microsoft Software Assurance|
