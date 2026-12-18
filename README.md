@@ -1,29 +1,46 @@
 # OS family tree
 
-An interactive family tree of operating systems by Aion: 722 systems and 672 links, drawn with WebGL, with facts from Wikidata.
+An interactive family tree of operating systems by Aion: 828 systems and 878 links, drawn with WebGL. Every system and link was checked against published sources in a December 2026 audit, and the page shows Wikidata facts too.
 
 Open `web3/index.html` through a local web server (for example `python3 -m http.server` inside `web3/`), or open `web3/os-family-tree-wikipedia-offline.html` straight from disk. The offline file holds the whole page, its data and its fonts.
 
 ## What's in it
 
-- 4 layouts (family tree, by year, radial, groups), a timeline, filters and search
-- Cards with Wikidata facts and their sources, plus Wikipedia and Wikidata buttons
+- The Carbon theme (from the Leix design system) in dark and light, switched with ☀ / ☾ in the top bar or the ⋯ menu. The choice is remembered, and the page follows the system setting until you pick one.
+- 4 layouts (family tree, by year, radial, groups), a timeline, filters (status, audit confidence, licence, era, link kind, family, group) and search by name, alias, developer or year
+- Cards for each system: first year and how it's dated, status and end year, kernel type, audit result and confidence, developer, aliases, licence, language, the audit's notes and corrections, links the audit removed, and the sources it cited. Each link has its own evidence.
 - Guided tours, compare two systems, a family-only view and stats
-- Picture, CSV and JSON downloads, and an offline copy
+- A0 posters (841 × 1189 mm) in dark and light, as PDF for printing and SVG for editing, plus PNG, CSV and JSON downloads and an offline copy
+
+## Adding more systems
+
+Put another audited `.txt` file in `data/`, in the same layout as `data/os-family-tree-audited-expanded.txt`: a JSON block with `nodes`, `edges` and `removed_edges` after the `A-E.` line, ending at the next `=====` line. Files are read in name order, and a later file adds to an earlier one or overrides it: a system by its `id`, a link by its pair of ends. Then rebuild:
+
+```
+DOT=/path/to/graphviz-9-or-later/dot python3 build4.py   # data.json, tree.svg, the posters
+python3 build_offline3.py                                # the single-file offline page
+```
+
+`build4.py` needs Python 3 and Graphviz 9 or later. Graphviz 2.43, the one in many Linux distributions, fails on this tree with "trouble in init_rank". The posters' PDFs and thumbnails need `cairosvg` (`pip install cairosvg`) and the Arimo, Inter and Space Grotesk fonts installed for Cairo. Without `cairosvg` you still get the SVG posters.
 
 ## Files
 
 - `os-family-tree.dot`: the original tree
-- `os-family-tree-extended.dot`: the tree with more systems added
-- `build3.py`: builds `web3/data.json` and `web3/tree.svg` from the extended tree and the facts in `facts/`. Needs Python 3 and Graphviz (`dot`)
+- `os-family-tree-extended.dot`: the tree with more systems added, with groups, legend and layout hints
+- `data/`: the audited datasets
+- `build4.py`: builds `web3/data.json`, `web3/tree.svg` and `os-family-tree-carbon.dot` from the extended tree, the audited data and the facts in `facts/`
+- `poster.py`: the A0 posters, called by `build4.py`
 - `build_offline3.py`: builds the single-file offline page
+- `build3.py`: the previous build (before the audit), kept for reference
 - `facts/`: the Wikidata queries and their answers
 - `web3/`: the page
 
 ## Sources and credits
 
 - Tree, systems, links, families and groups: Aion.
-- Facts (years, status, developers, licences, languages): [Wikidata](https://www.wikidata.org/), read in December 2026, used under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Years, status, kernel types, confidence, notes and sources: the December 2026 audit of the tree (`data/`).
+- Developers, licences and languages: [Wikidata](https://www.wikidata.org/), read in December 2026, used under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Wikipedia buttons only link to Wikipedia. No Wikipedia text is copied.
 - Operating system names and trademarks belong to their owners and are used only to say which system each box is.
-- Fonts: Arimo and Overpass, under the SIL Open Font License 1.1. See `web3/fonts/OFL-Arimo.txt` and `web3/fonts/OFL-Overpass.txt`.
+- Theme: Carbon, from the Leix design system.
+- Fonts: Space Grotesk, Inter and Arimo, under the SIL Open Font License 1.1. See `web3/fonts/OFL-SpaceGrotesk.txt`, `web3/fonts/OFL-Inter.txt` and `web3/fonts/OFL-Arimo.txt`.

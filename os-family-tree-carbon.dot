@@ -1,0 +1,1162 @@
+// Unix Family Tree — Graphviz DOT source (extended Dec 2026: round 5 additions)
+// Render: dot -Tsvg unix-family-tree.dot -o unix-family-tree.svg
+// Edge styles:
+//   solid gray            = based on / inherits code
+//   dashed gray           = imitated or inspired (no code)
+//   dashed teal, diamond  = shared component (a piece of code reused, not the whole lineage)
+//   dotted yellow         = desktop stack only (not OS lineage)
+
+digraph UnixFamilyTree {
+  graph [rankdir=LR, newrank=true, ordering=out, splines=true, nodesep=0.22, ranksep=1.0, fontname="Helvetica",
+         bgcolor="#08090c", fontcolor="#e8e9eb", fontsize=39, labelloc=t,
+         label="Operating System Genealogy\nfrom the 1950s to today, with the Unix family in focus", pad=0.5];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=17,
+         color="#2a2c30", fillcolor="#141619", fontcolor="#e8e9eb", penwidth=1.2];
+  edge  [color="#8f9ca4", arrowsize=0.6, penwidth=1.1, fontname="Helvetica"];
+
+  // ---------- Legend ----------
+  subgraph cluster_legend {
+    label="Legend"; fontsize=20; color="#2a2c30"; style="rounded";
+    lgGenetic  [label="Genetic Unix\n(original AT&T code lineage)", fillcolor="#0b1b2a", color="#81a1c2"];
+    lgBsd      [label="BSD family", fillcolor="#0a2015", color="#80ae90"];
+    lgLinux    [label="Linux / Unix-like\n(rebuilt, no Unix code)", fillcolor="#24170c", color="#c09874"];
+    lgOther    [label="Other Unix-like", fillcolor="#1c1226", color="#a794c1"];
+    lgYours    [label="Aion products", fillcolor="#a9a6c9", color="#e4e3ee", fontcolor="#08090c", penwidth=3];
+    lgP0 [label="", shape=point, width=0.05]; lgQ0 [label="", shape=point, width=0.05];
+    lgP0 -> lgQ0 [color="#8f9ca4", label=" based on / forked from (code inherited)", fontcolor="#e8e9eb", fontsize=14];
+    lgP1 [label="", shape=point, width=0.05]; lgQ1 [label="", shape=point, width=0.05];
+    lgP1 -> lgQ1 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" same product: renamed, codename, merged", fontcolor="#e8e9eb", fontsize=14];
+    lgP2 [label="", shape=point, width=0.05]; lgQ2 [label="", shape=point, width=0.05];
+    lgP2 -> lgQ2 [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" clone / reimplementation (no shared code)", fontcolor="#e8e9eb", fontsize=14];
+    lgP3 [label="", shape=point, width=0.05]; lgQ3 [label="", shape=point, width=0.05];
+    lgP3 -> lgQ3 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" shared component (reused code)", fontcolor="#e8e9eb", fontsize=14];
+    lgP4 [label="", shape=point, width=0.05]; lgQ4 [label="", shape=point, width=0.05];
+    lgP4 -> lgQ4 [style=dashed, color="#8f9ca4", label=" inspired / same designers (no code)", fontcolor="#e8e9eb", fontsize=14];
+    lgP5 [label="", shape=point, width=0.05]; lgQ5 [label="", shape=point, width=0.05];
+    lgP6 [label="", shape=point, width=0.05]; lgQ6 [label="", shape=point, width=0.05];
+    lgP6 -> lgQ6 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded: next product, no code inheritance documented", fontcolor="#e8e9eb", fontsize=14];
+    lgP5 -> lgQ5 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" ecosystem: runs on, same company, feature of", fontcolor="#e8e9eb", fontsize=14];
+    lgIndep [label="Independent: no known parent\nor child in this map", style="rounded,filled,dashed", fillcolor="#141619", color="#b2b4b8"];
+  }
+
+
+  // ---------- Original Unix ----------
+  node [fillcolor="#0b1b2a", color="#81a1c2"];
+  unix     [label="Unix\nAT&T Bell Labs (1969)", fontsize=22, penwidth=2.5];
+  pdp11    [label="Research Unix V1-V6\nPDP-11 Unix (1971-75)"];
+  pwb      [label="PWB/UNIX (1977)"];
+  v7       [label="Research Unix V7 (1979)"];
+  v810     [label="Research Unix V8-V10\n(1985-89)"];
+  unix32v  [label="UNIX/32V (1979)\nV7 on the VAX"];
+  mach     [label="Mach kernel\nCarnegie Mellon (1985)", fillcolor="#1c1226", color="#a794c1"];
+  sys3     [label="System III (1981)"];
+  sysv     [label="System V (1983)"];
+  svr4     [label="System V Release 4 (1988)"];
+  xenix    [label="Xenix\nMicrosoft (1980)"];
+  scoOS    [label="SCO OpenServer"];
+  unixware [label="UnixWare (1992)"];
+  aix      [label="AIX\nIBM (1986)"];
+  hpux     [label="HP-UX\nHP (1984)\nsupport ended 2025"];
+  irix     [label="IRIX\nSGI (1988) - dead"];
+  sunos    [label="SunOS\nSun (1982)"];
+  solaris  [label="Solaris\nSun (1992)"];
+  oracleSol[label="Oracle Solaris 11 (2011)"];
+  openSol  [label="OpenSolaris (2005)\nkilled 2010"];
+  illumos  [label="illumos (2010)"];
+  openIndiana [label="OpenIndiana"];
+  omnios   [label="OmniOS"];
+  smartos  [label="SmartOS"];
+  tribblix [label="Tribblix"];
+
+  unix -> pdp11 [color="#8f9ca4"]; pdp11 -> v7 [color="#8f9ca4"]; pdp11 -> pwb [color="#8f9ca4"]; pwb -> sys3 [color="#8f9ca4"]; v7 -> sys3 [color="#8f9ca4"]; v7 -> v810 [color="#8f9ca4"];
+  sys3 -> sysv [color="#8f9ca4"]; sysv -> svr4 [color="#8f9ca4"];
+  v7 -> xenix [color="#8f9ca4"]; xenix -> scoOS [color="#8f9ca4"]; svr4 -> unixware [color="#8f9ca4"];
+  sysv -> aix [color="#8f9ca4"]; sysv -> hpux [color="#8f9ca4"]; sysv -> irix [color="#8f9ca4"];
+  svr4 -> solaris [color="#8f9ca4"]; sunos -> solaris [color="#8f9ca4", label=" merged into", fontsize=13, fontcolor="#b2b4b8"];
+  solaris -> oracleSol [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" continued as Oracle Solaris 11", fontsize=13, fontcolor="#b2b4b8"]; solaris -> openSol [color="#8f9ca4"]; openSol -> illumos [color="#8f9ca4"];
+  illumos -> openIndiana [color="#8f9ca4"]; illumos -> omnios [color="#8f9ca4"]; illumos -> smartos [color="#8f9ca4"]; illumos -> tribblix [color="#8f9ca4"];
+
+  // ---------- BSD ----------
+  node [fillcolor="#0a2015", color="#80ae90"];
+  bsd      [label="1BSD / 2BSD\nUC Berkeley (1977-78)\nadd-ons to V6", fontsize=21, penwidth=2];
+  bsd3     [label="3BSD (1979)"];
+  bsd4     [label="4BSD / 4.1BSD (1980-81)"];
+  bsd42    [label="4.2BSD (1983)"];
+  bsd43    [label="4.3BSD (1986)"];
+  bsd44    [label="4.4BSD (1993)"];
+  net2     [label="Net/2 (1991)\nmost AT&T code removed"];
+  lite     [label="4.4BSD-Lite (1994)\nfreely redistributable\nafter the lawsuit"];
+  bsd386   [label="386BSD (1992)"];
+  freebsd  [label="FreeBSD (1993)", fontsize=21, penwidth=2];
+  netbsd   [label="NetBSD (1993)"];
+  openbsd  [label="OpenBSD (1995)"];
+  dragonfly[label="DragonFly BSD (2003)"];
+  ghostbsd [label="GhostBSD"];
+  hyprbsd  [label="HyprBSD (2026)\nFreeBSD 15.2 base\n+ Hyprland desktop (from Linux)"];
+  nomadbsd [label="NomadBSD"];
+  hellosys [label="helloSystem"];
+  midnight [label="MidnightBSD"];
+  truenas  [label="TrueNAS CORE"];
+  pfsense  [label="pfSense (2004)"];
+  opnsense [label="OPNsense (2015)"];
+  junos    [label="Junos OS\nJuniper routers"];
+  playstation [label="Orbis OS\nPS4 / PS5 system software"];
+  nextstep [label="NeXTSTEP\nNeXT (1989)"];
+  openstep [label="OPENSTEP (1994)"];
+  rhapsody [label="Rhapsody (1997)"];
+  darwin   [label="Darwin / XNU (2000)\nMach + BSD parts"];
+  macos    [label="macOS\n(Mac OS X 2001)"];
+  ios      [label="iOS (2007)"];
+  ipados [label="iPadOS (2019)"]; watchos [label="watchOS (2015)"]; tvos [label="tvOS (2015)"]; visionos [label="visionOS (2024)"];
+  pureDarwin [label="PureDarwin (2007)"];
+  opendarwin [label="OpenDarwin (2002-2006)\ncommunity Darwin"];
+
+  pdp11 -> bsd [color="#8f9ca4", label=" add-ons to 6th Edition", fontsize=13, fontcolor="#b2b4b8"];
+  v7 -> unix32v [color="#8f9ca4"]; unix32v -> bsd3 [color="#8f9ca4", label=" built on 32V", fontsize=13, fontcolor="#b2b4b8"]; bsd -> bsd3 [color="#8f9ca4"];
+  bsd3 -> bsd4 [color="#8f9ca4"]; bsd4 -> bsd42 [color="#8f9ca4"]; bsd42 -> bsd43 [color="#8f9ca4"]; bsd43 -> bsd44 [color="#8f9ca4"];
+   bsd43 -> net2 [color="#8f9ca4", label=" via 4.3BSD-Tahoe, Net/1 and Reno", fontsize=13, fontcolor="#b2b4b8"]; net2 -> bsd386 [color="#8f9ca4"]; bsd44 -> lite [color="#8f9ca4"];
+  bsd386 -> freebsd [color="#8f9ca4"]; bsd386 -> netbsd [color="#8f9ca4"];
+  lite -> freebsd [color="#8f9ca4", label=" rebased: FreeBSD 2.0", fontsize=13, fontcolor="#b2b4b8"];
+  lite -> netbsd [color="#8f9ca4", label=" rebased: NetBSD 1.0", fontsize=13, fontcolor="#b2b4b8"];
+  netbsd -> openbsd [color="#8f9ca4", label=" 1995 split", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> dragonfly [color="#8f9ca4", label=" forked from FreeBSD 4.8 (2003)", fontsize=13, fontcolor="#b2b4b8"]; freebsd -> ghostbsd [color="#8f9ca4"]; freebsd -> hyprbsd [color="#8f9ca4"]; freebsd -> nomadbsd [color="#8f9ca4"];
+  freebsd -> hellosys [color="#8f9ca4"]; freebsd -> midnight [color="#8f9ca4"]; freebsd -> truenas [color="#8f9ca4"]; freebsd -> pfsense [color="#8f9ca4"];
+  pfsense -> opnsense [color="#8f9ca4", label=" forked January 2015", fontsize=13, fontcolor="#b2b4b8"]; freebsd -> junos [color="#8f9ca4"]; freebsd -> playstation [color="#8f9ca4"];
+  mach -> nextstep [color="#8f9ca4", label=" kernel", fontsize=13, fontcolor="#b2b4b8"];
+  bsd43 -> nextstep [color="#8f9ca4", label=" BSD layer (4.3BSD-Tahoe, later Reno)", fontsize=13, fontcolor="#b2b4b8"];
+  nextstep -> openstep [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed OPENSTEP with 4.0 (1996)", fontsize=13, fontcolor="#b2b4b8"]; openstep -> rhapsody [color="#8f9ca4"]; rhapsody -> darwin [color="#8f9ca4"];
+  freebsd -> darwin [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" userland and some kernel code", fontsize=13, fontcolor="#b2b4b8"];
+  darwin -> macos [color="#8f9ca4"]; darwin -> ios [color="#8f9ca4"]; ios -> ipados [color="#8f9ca4"]; ios -> watchos [color="#8f9ca4"]; ios -> tvos [color="#8f9ca4"]; ios -> visionos [color="#8f9ca4", label=" indirect: derived mainly from iPadOS", fontsize=13, fontcolor="#b2b4b8"]; darwin -> opendarwin [color="#8f9ca4"]; darwin -> pureDarwin [color="#8f9ca4"];
+  opendarwin -> pureDarwin [style=dashed, color="#8f9ca4", label=" informal successor after OpenDarwin closed (2006)", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- GNU, Minix and the Linux kernel ----------
+  node [fillcolor="#24170c", color="#c09874"];
+  gnu      [label="GNU Project (1983)\n\"GNU's Not Unix\""];
+  minix    [label="Minix (1987)\nAndrew Tanenbaum"];
+  linux    [label="Linux kernel (1991)\nLinus Torvalds", fontsize=22, penwidth=2.5];
+  hurd     [label="GNU Hurd kernel"];
+  debHurd  [label="Debian GNU/Hurd"];
+  guix     [label="GNU Guix System\nGNU/Linux distro;\nGuix can also target GNU/Hurd"];
+
+  unix -> gnu [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" imitated", fontsize=13, fontcolor="#b2b4b8"];
+  unix -> minix [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" imitated", fontsize=13, fontcolor="#b2b4b8"];
+  minix -> linux [style=dashed, color="#8f9ca4", label=" inspired", fontsize=13, fontcolor="#b2b4b8"];
+  gnu -> linux [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" GNU userland (coreutils, glibc, GCC)", fontsize=13, fontcolor="#b2b4b8"];
+  gnu -> hurd [color="#8f9ca4"]; hurd -> debHurd [color="#8f9ca4"]; gnu -> guix [color="#8f9ca4"]; linux -> guix [color="#8f9ca4", label=" kernel", fontsize=13, fontcolor="#b2b4b8"];
+  hurd -> guix [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" also runs on Hurd", fontsize=13, fontcolor="#bbae86"];
+
+  // 1. Slackware family
+  subgraph cluster_slack { label="Slackware family"; fontsize=18; color="#c09874"; style="rounded,dashed";
+    slax [label="Slax\n(now Debian-based)"];
+    slackware [label="Slackware (1993)\noldest living distro"];
+    salix [label="Salix"]; zenwalk [label="Zenwalk"]; porteus [label="Porteus"];
+  }
+  linux -> slackware [color="#8f9ca4"]; slackware -> salix [color="#8f9ca4"]; slackware -> zenwalk [color="#8f9ca4"]; slackware -> porteus [color="#8f9ca4"];
+
+  // 2. Debian family
+  subgraph cluster_debian { label="Debian family"; fontsize=18; color="#c09874"; style="rounded,dashed";
+  n_maemoLeste [label="Maemo Leste\n(Devuan-based Maemo revival)", fillcolor="#24170c", color="#c09874"];
+  n_incognito [label="Incognito LiveCD\n(Tor live, Gentoo-based)", fillcolor="#24170c", color="#c09874"];
+  n_ubuntuunity [label="Ubuntu Unity", fillcolor="#24170c", color="#c09874"];
+  n_ubuntucinnamon [label="Ubuntu Cinnamon", fillcolor="#24170c", color="#c09874"];
+  n_raspbmc [label="Raspbmc\n(XBMC for Raspberry Pi)", fillcolor="#24170c", color="#c09874"];
+  n_kanotix [label="Kanotix", fillcolor="#24170c", color="#c09874"];
+  n_steamos1 [label="SteamOS 1-2 (2013)\nValve, Debian-based", fillcolor="#24170c", color="#c09874"];
+    antix [label="antiX"]; peppermint [label="Peppermint OS"]; elive [label="Elive"]; q4os [label="Q4OS"]; sparky [label="SparkyLinux"]; nitrux [label="Nitrux"]; boss [label="BOSS Linux\nIndia"]; astra [label="Astra Linux\nRussia"]; maemo [label="Maemo\nNokia (2005)"]; lindows [label="Lindows (2001)"]; linspire [label="Linspire"]; freespire [label="Freespire"]; corel [label="Corel Linux (1999)"]; xandros [label="Xandros"]; libranet [label="Libranet"]; progeny [label="Progeny"]; stormix [label="Stormix"]; vanilla [label="Vanilla OS"]; bodhi [label="Bodhi Linux"]; feren [label="Feren OS"]; linuxlite [label="Linux Lite"]; ubuntukylin [label="Ubuntu Kylin"]; rhino [label="Rhino Linux"]; regolith [label="Regolith"]; cosmic [label="COSMIC desktop\nSystem76 (2025)"]; uos [label="UOS\n(commercial deepin)"];
+    debian [label="Debian (1993)", fontsize=20, penwidth=2];
+    ubuntu [label="Ubuntu (2004)", fontsize=18, penwidth=1.8];
+    mint [label="Linux Mint (2006)"]; popos [label="Pop!_OS"]; elementary [label="elementary OS"];
+    zorin [label="Zorin OS"]; kdeneon [label="KDE neon"]; trisquel [label="Trisquel"];
+    parrot [label="Parrot OS"]; dsl [label="Damn Small Linux\n(Knoppix-based; 2024 antiX-based)"]; mobian [label="Mobian\n(phones)"]; proxmox [label="Proxmox VE\nhypervisor"];
+    kali [label="Kali Linux (2013)"]; mx [label="MX Linux"]; rpios [label="Raspberry Pi OS"];
+    devuan [label="Devuan\n(no systemd)"]; pureos [label="PureOS"]; tails [label="Tails"]; deepin [label="deepin"];
+  }
+  linux -> debian [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" uses the Linux kernel", fontsize=13, fontcolor="#bbae86"]; debian -> ubuntu [color="#8f9ca4"]; debian -> kali [color="#8f9ca4"]; debian -> antix [color="#8f9ca4"]; antix -> mx [color="#8f9ca4"]; debian -> rpios [color="#8f9ca4"]; debian -> devuan [color="#8f9ca4", label=" fork without systemd (2014)", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> pureos [color="#8f9ca4"]; debian -> tails [color="#8f9ca4"]; debian -> deepin [color="#8f9ca4", label=" since deepin 15 (2015)", fontsize=13, fontcolor="#b2b4b8"]; debian -> debHurd [color="#8f9ca4"];
+  ubuntu -> mint [color="#8f9ca4"]; ubuntu -> popos [color="#8f9ca4"]; ubuntu -> elementary [color="#8f9ca4"]; ubuntu -> zorin [color="#8f9ca4"]; ubuntu -> kdeneon [color="#8f9ca4", label=" Ubuntu LTS base", fontsize=13, fontcolor="#b2b4b8"]; ubuntu -> trisquel [color="#8f9ca4", label=" Ubuntu LTS base from 2.0", fontsize=13, fontcolor="#b2b4b8"];
+
+  // 3. Red Hat family
+  subgraph cluster_redhat { label="Red Hat family"; fontsize=18; color="#c09874"; style="rounded,dashed";
+  n_goslinux [label="GosLinux\nRussia, CentOS 6 based", fillcolor="#24170c", color="#c09874"];
+    redos [label="RED OS\nRussia"]; alt [label="ALT Linux\nRussia"]; simply [label="Simply Linux"]; rosa [label="ROSA Linux"]; amzn12 [label="Amazon Linux /\nAmazon Linux 2"]; silverblue [label="Fedora Silverblue"]; kinoite [label="Fedora Kinoite"]; ublue [label="Universal Blue"]; bluefin [label="Bluefin"]; aurora_ub [label="Aurora\n(Universal Blue)"]; wayblue [label="Wayblue"]; fcos [label="Fedora CoreOS"];
+    redhat [label="Red Hat Linux (1995)", fontsize=20, penwidth=2];
+    fedora [label="Fedora (2003)"]; centosStream [label="CentOS Stream"];
+    rhel [label="RHEL (2002)"]; centos [label="CentOS (2004)\nended 2024"];
+    rocky [label="Rocky Linux (2021)"]; alma [label="AlmaLinux (2021)"]; oracleLinux [label="Oracle Linux"];
+    amazon [label="Amazon Linux 2023"]; nobara [label="Nobara"]; bazzite [label="Bazzite"];
+    mandrake [label="Mandrake (1998)\nlater Mandriva"]; mageia [label="Mageia"];
+    openmandriva [label="OpenMandriva"]; pclinuxos [label="PCLinuxOS"];
+  }
+  linux -> redhat [color="#8f9ca4"]; redhat -> fedora [color="#8f9ca4", label=" Red Hat Linux merged into Fedora Project (2003); Fedora Core continued it", fontsize=13, fontcolor="#b2b4b8"]; redhat -> rhel [color="#8f9ca4"]; fedora -> centosStream [color="#8f9ca4"]; centosStream -> rhel [color="#8f9ca4", label=" RHEL 9+ minor releases branch from CentOS Stream", fontsize=13, fontcolor="#b2b4b8"];
+  rhel -> centos [color="#8f9ca4"]; rhel -> rocky [color="#8f9ca4"]; rhel -> alma [color="#8f9ca4"]; rhel -> oracleLinux [color="#8f9ca4"];
+  fedora -> amazon [color="#8f9ca4", label=" built from Fedora 34-36 components", fontsize=13, fontcolor="#b2b4b8"]; fedora -> nobara [color="#8f9ca4"]; fedora -> silverblue [color="#8f9ca4"]; fedora -> kinoite [color="#8f9ca4"]; silverblue -> ublue [color="#8f9ca4"]; ublue -> bazzite [color="#8f9ca4"]; ublue -> bluefin [color="#8f9ca4"]; ublue -> aurora_ub [color="#8f9ca4"]; ublue -> wayblue [color="#8f9ca4"]; fedora -> fcos [color="#8f9ca4"];
+  redhat -> mandrake [color="#8f9ca4", label=" began as Red Hat Linux 5.1 + KDE (1998)", fontsize=13, fontcolor="#b2b4b8"]; mandrake -> mageia [color="#8f9ca4"]; mandrake -> openmandriva [color="#8f9ca4"]; mandrake -> pclinuxos [color="#8f9ca4", label=" fork of Mandrake 9.2 (2003); independent codebase since 2007", fontsize=13, fontcolor="#b2b4b8"];
+
+  // 4. SUSE family
+  subgraph cluster_suse { label="SUSE family"; fontsize=18; color="#c09874"; style="rounded,dashed";
+  n_jurix [label="Jurix (1993)\nFlorian La Roche; base of SuSE 4.2", fillcolor="#24170c", color="#c09874"];
+    microos [label="openSUSE MicroOS"]; slemicro [label="SLE Micro"]; harvester [label="Harvester HCI"];
+    suse [label="SUSE Linux (1994)", fontsize=20, penwidth=2];
+    opensuse [label="openSUSE (2005)"]; tumbleweed [label="openSUSE Tumbleweed"];
+    leap [label="openSUSE Leap"]; sles [label="SUSE Linux Enterprise"]; gecko [label="GeckoLinux"];
+  }
+  linux -> suse [color="#8f9ca4"]; slackware -> suse [color="#8f9ca4", label=" early SUSE was based on Slackware", fontsize=13, fontcolor="#b2b4b8"];
+  suse -> opensuse [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" opened to community and renamed (2005-2006)", fontsize=13, fontcolor="#b2b4b8"]; suse -> sles [color="#8f9ca4"]; opensuse -> tumbleweed [color="#8f9ca4"]; opensuse -> leap [color="#8f9ca4"]; opensuse -> gecko [color="#8f9ca4"];
+
+  // 5. Arch family
+  subgraph cluster_arch { label="Arch family"; fontsize=18; color="#c09874"; style="rounded,dashed";
+  n_archlinuxarm [label="Arch Linux ARM\n(was PlugApps, 2009)", fillcolor="#24170c", color="#c09874"];
+    arcolinux [label="ArcoLinux"]; blendos [label="blendOS"];
+    arch [label="Arch Linux (2002)", fontsize=20, penwidth=2];
+    manjaro [label="Manjaro (2011)"]; endeavour [label="EndeavourOS"]; garuda [label="Garuda Linux"];
+    cachy [label="CachyOS"]; steamos [label="SteamOS 3\nValve"]; artix [label="Artix\n(no systemd)"];
+    parabola [label="Parabola\n(fully libre)"];
+    wernix [label="Wernix OS\n(was dotsOS / VexilionOS)\nBSD port: WernixBSD", fillcolor="#a9a6c9", color="#e4e3ee", fontcolor="#08090c", penwidth=3, fontsize=18];
+  }
+  linux -> arch [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" uses the Linux kernel", fontsize=13, fontcolor="#b2b4b8"]; arch -> manjaro [color="#8f9ca4"]; arch -> endeavour [color="#8f9ca4"]; arch -> garuda [color="#8f9ca4"]; arch -> cachy [color="#8f9ca4"];
+  arch -> steamos [color="#8f9ca4"]; arch -> artix [color="#8f9ca4"]; arch -> parabola [color="#8f9ca4"]; arch -> wernix [color="#8f9ca4"];
+
+  // 6. Gentoo family
+  subgraph cluster_gentoo { label="Gentoo family"; fontsize=18; color="#c09874"; style="rounded,dashed";
+  n_enoch [label="Enoch Linux (1999)\nGentoo's predecessor", fillcolor="#24170c", color="#c09874"];
+    gentoo [label="Gentoo (2002)", fontsize=20, penwidth=2];
+    chromiumos [label="ChromiumOS\n(built with Portage)"]; chromeos [label="ChromeOS"];
+    funtoo [label="Funtoo"];
+    calculate [label="Calculate Linux"]; pentoo [label="Pentoo"];
+  }
+  linux -> gentoo [color="#8f9ca4"]; gentoo -> chromiumos [color="#8f9ca4"]; chromiumos -> chromeos [color="#8f9ca4"]; gentoo -> funtoo [color="#8f9ca4"]; gentoo -> calculate [color="#8f9ca4"]; gentoo -> pentoo [color="#8f9ca4"];
+
+  // 7. Android family
+  subgraph cluster_android { label="Android family (Linux kernel, not GNU)"; fontsize=18; color="#c09874"; style="rounded,dashed";
+  n_samsungexp [label="Samsung Experience (2016-2018)\nSamsung; ex-TouchWiz", fillcolor="#24170c", color="#c09874"];
+  n_googletvui [label="Google TV interface (2020)\nUI on Android TV OS", fillcolor="#24170c", color="#c09874"];
+  n_omnirom [label="OmniROM (2013)", fillcolor="#24170c", color="#c09874"];
+  n_slimroms [label="SlimRoms (2012-2018)", fillcolor="#24170c", color="#c09874"];
+  n_funtouch [label="Funtouch OS\nvivo", fillcolor="#24170c", color="#c09874"];
+  n_originos [label="OriginOS (2020)\nvivo", fillcolor="#24170c", color="#c09874"];
+  n_magicos [label="MagicOS (was Magic UI)\nHonor", fillcolor="#24170c", color="#c09874"];
+  n_realmeui [label="Realme UI (2020)\nbased on ColorOS", fillcolor="#24170c", color="#c09874"];
+    androidx86 [label="Android-x86"]; bliss [label="Bliss OS"]; primeos_a [label="PrimeOS (x86)"]; phoenixos [label="Phoenix OS"]; remixos [label="Remix OS"]; androidtv [label="Android TV"]; googletv [label="Google TV (2010-2014)\nname reused 2020 for Android TV UI"]; wearos [label="Wear OS"]; divestos [label="DivestOS"]; iode [label="iodéOS"]; replicant [label="Replicant"]; copperhead [label="CopperheadOS"];
+    android [label="Android / AOSP (2008)", fontsize=20, penwidth=2];
+    lineage [label="LineageOS"]; grapheneos [label="GrapheneOS"]; eos [label="/e/OS"]; fireos [label="Fire OS"];
+  }
+  linux -> android [color="#8f9ca4"]; android -> lineage [color="#8f9ca4"]; android -> grapheneos [color="#8f9ca4"]; lineage -> eos [color="#8f9ca4"]; android -> fireos [color="#8f9ca4"];
+
+  // Independent Linux
+  subgraph cluster_indie { label="Independent Linux"; fontsize=18; color="#c09874"; style="rounded,dashed";
+    slitaz [label="SliTaz"]; clearlinux [label="Clear Linux\nIntel, ended 2025"]; photon [label="Photon OS\nVMware"]; openkylin [label="openKylin"]; startos [label="StartOS\n(was Ylmf OS)"]; neokylin [label="NeoKylin"]; pearos [label="PearOS"];
+    puppy [label="Puppy Linux"]; pmos [label="postmarketOS\n(phones; renamed Nura 2026)"];
+    void [label="Void Linux"]; alpine [label="Alpine Linux\n(musl + busybox)"]; nixos [label="NixOS"];
+    solus [label="Solus"]; tinycore [label="Tiny Core"]; lfs [label="Linux From Scratch"];
+    chimera [label="Chimera Linux\nLinux kernel, musl, LLVM/Clang,\nFreeBSD-derived core userland"];
+  }
+  linux -> void [color="#8f9ca4"]; linux -> alpine [color="#8f9ca4"]; linux -> nixos [color="#8f9ca4"]; linux -> solus [color="#8f9ca4"]; linux -> tinycore [color="#8f9ca4"]; linux -> lfs [color="#8f9ca4"]; linux -> chimera [color="#8f9ca4"];
+
+  // ---------- Other Unix-like ----------
+  node [fillcolor="#1c1226", color="#a794c1"];
+  plan9   [label="Plan 9\nBell Labs (1992)\nUnix's successor design"];
+  nine    [label="9front"];
+  qnx     [label="QNX (1982)\nreal-time, Unix-like"];
+  minix3  [label="MINIX 3\n(NetBSD userland)"];
+  redox   [label="Redox OS\n(Rust)"];
+  serenity[label="SerenityOS"];
+
+  v810 -> plan9 [style=dashed, color="#8f9ca4", label=" same team, new design", fontsize=13, fontcolor="#b2b4b8"];
+  plan9 -> nine [color="#8f9ca4"]; unix -> qnx [style=dashed, color="#8f9ca4"]; minix -> minix3 [color="#8f9ca4"]; netbsd -> minix3 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" userland", fontsize=13, fontcolor="#b2b4b8", constraint=false];
+  unix -> redox [style=dashed, color="#8f9ca4"]; unix -> serenity [style=dashed, color="#8f9ca4"];
+
+
+  // ---------- Shared components (reused code, not lineage) ----------
+  edge [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, fontcolor="#86b6b0", fontsize=13, constraint=false];
+  openbsd -> freebsd [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" pf firewall", fontsize=13, fontcolor="#b2b4b8"];
+  solaris -> freebsd [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" ZFS, DTrace", fontsize=13, fontcolor="#b2b4b8"];
+  edge [style=solid, color="#8f9ca4", arrowhead=normal, penwidth=1.1, fontcolor="#b2b4b8", constraint=true];
+
+
+  // ---------- Desktop stack (not OS lineage) ----------
+
+
+  // =====================================================================
+  //  WIDER OPERATING-SYSTEM GENEALOGY (non-Unix families)
+  // =====================================================================
+  edge [style=solid, color="#8f9ca4", arrowhead=normal, penwidth=1.1, fontcolor="#b2b4b8", constraint=true];
+
+  // ---------- Early systems (1950s-60s) ----------
+  subgraph cluster_early { label="Early operating systems (1950s-60s)"; fontsize=18; color="#99a1a7"; style="rounded,dashed";
+    node [fillcolor="#13171a", color="#99a1a7"];
+  n_dtss [label="Dartmouth Time-Sharing\nSystem (1964)", style="rounded,filled,dashed"];
+    its [label="ITS\nMIT AI Lab (1967)"]; exec8 [label="EXEC 8\nUNIVAC (1967)"];
+    gmnaa [label="GM-NAA I/O (1956)\nfirst OS"]; sos [label="SHARE OS / SOS (1959)"]; ibsys [label="IBSYS (1960)"];
+    besys [label="BESYS\nBell Labs (1957)"]; atlas [label="Atlas Supervisor (1962)\nfirst virtual memory"];
+    ctss [label="CTSS\nMIT (1961)"]; multics [label="Multics (1969)\nMIT, GE, Bell Labs", fontsize=18, penwidth=2];
+    theos [label="THE Multiprogramming\nSystem (1968)"]; rc4000 [label="RC 4000\nMultiprogramming (1969)"];
+    sds940 [label="SDS 940 Monitor\n(Berkeley Timesharing)"]; exec2 [label="EXEC II\nUNIVAC 1107, by CSC (1962)"];
+    mcp [label="MCP\nBurroughs (1961)"];
+  }
+  gmnaa -> sos [color="#8f9ca4"]; sos -> ibsys [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" IBM replaced SOS with IBSYS (1962)", fontsize=13, fontcolor="#b2b4b8"];
+  ctss -> multics [style=dashed, color="#8f9ca4", label=" successor design", fontsize=13, fontcolor="#b2b4b8"];
+  besys -> multics [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Bell Labs (BESYS) was a Multics partner 1964-69", fontsize=13, fontcolor="#bbae86"];
+  multics -> unix [style=dashed, color="#8f9ca4", label=" inspired; name is a pun", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- IBM ----------
+  subgraph cluster_ibm { label="IBM"; fontsize=18; color="#c58b8a"; style="rounded,dashed";
+    node [fillcolor="#1e1011", color="#c58b8a"];
+  n_cp40 [label="CP-40/CMS (1967)\nresearch, IBM CSC"];
+  n_cpf [label="CPF (1978)\nIBM System/38"];
+  n_mts [label="Michigan Terminal System\nMTS (1967)", style="rounded,filled,dashed"];
+  n_acp [label="ACP (1968)\nIBM Airline Control Program"];
+  n_tpf [label="TPF / z/TPF (1979)\nIBM transaction OS"];
+  n_vsen [label="VSEn (2022)\n21CS, from z/VSE"];
+    os360 [label="OS/360 (1966)", fontsize=18, penwidth=2]; mft [label="MFT"]; mvt [label="MVT"];
+    osvs1 [label="OS/VS1 (1972)"]; osvs2 [label="OS/VS2 (1972)"]; mvs [label="MVS (1974)"];
+    os390 [label="OS/390 (1995)"]; zos [label="z/OS (2000)"];
+    dos360 [label="DOS/360 (1966)"]; vse [label="DOS/VS, VSE"]; zvse [label="z/VSE"];
+    tss360 [label="TSS/360 (1967)"]; cp67 [label="CP-67/CMS (1967)"];
+    vm370 [label="VM/370 (1972)"]; vmsp [label="VM/SP"]; vmxa [label="VM/XA"]; vmesa [label="VM/ESA"]; zvm [label="z/VM (2000)\nhypervisor"];
+    os400 [label="OS/400 (1988)\ni5/OS (2004)"]; ibmi [label="IBM i (2008)"];
+    os2 [label="OS/2 (1987)\nIBM + Microsoft"]; os2warp [label="OS/2 Warp (1994)"];
+  }
+  ibsys -> os360 [style=dashed, color="#8f9ca4"];
+  os360 -> mft [color="#8f9ca4"]; os360 -> mvt [color="#8f9ca4"]; mft -> osvs1 [color="#8f9ca4"]; mvt -> osvs2 [color="#8f9ca4"]; osvs2 -> mvs [color="#93a4d9", arrowhead=empty, penwidth=1.8]; mvs -> os390 [color="#93a4d9", arrowhead=empty, penwidth=1.8]; os390 -> zos [color="#93a4d9", arrowhead=empty, penwidth=1.8];
+  os360 -> dos360 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" smaller sibling", fontsize=13, fontcolor="#bbae86"]; dos360 -> vse [color="#93a4d9", arrowhead=empty, penwidth=1.8]; vse -> zvse [color="#93a4d9", arrowhead=empty, penwidth=1.8];
+  os360 -> tss360 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" separate IBM time-sharing OS for S/360-67", fontsize=13, fontcolor="#bbae86"]; tss360 -> cp67 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" alternative to", fontsize=13, fontcolor="#bbae86"];
+  cp67 -> vm370 [color="#8f9ca4"]; vm370 -> vmsp [color="#8f9ca4"]; vmsp -> vmxa [color="#8f9ca4"]; vmxa -> vmesa [color="#8f9ca4"]; vmesa -> zvm [color="#93a4d9", arrowhead=empty, penwidth=1.8];
+  os400 -> ibmi [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed i5/OS (2004), IBM i (2008)", fontsize=13, fontcolor="#b2b4b8"]; os2 -> os2warp [color="#93a4d9", arrowhead=empty, penwidth=1.8];
+
+  // ---------- DEC ----------
+  subgraph cluster_dec { label="DEC"; fontsize=18; color="#b0a373"; style="rounded,dashed";
+    node [fillcolor="#1a170b", color="#b0a373"];
+  n_pdp6monitor [label="PDP-6 Monitor\nDEC (1964)"];
+  n_rsx15 [label="RSX-15\nDEC PDP-15 (1971)"];
+  n_ias [label="IAS\nRSX-11D timesharing"];
+  n_pos [label="P/OS\nDEC Professional"];
+  n_mica [label="MICA\nDEC (cancelled 1988)"];
+    waits [label="WAITS\nStanford"];
+    tops10 [label="TOPS-10 (1967)"]; tenex [label="TENEX\nBBN (1969)"]; tops20 [label="TOPS-20 (1976)"];
+    rt11 [label="RT-11 (1973)"]; rsts [label="RSTS/E (1970s)"]; rsx11 [label="RSX-11 (1972)"];
+    vms [label="VMS (1977)", fontsize=18, penwidth=2]; openvms [label="OpenVMS (1992)"];
+    ultrix [label="Ultrix (1984)\nBSD-based"]; osf1 [label="OSF/1 (1990)\nMach + BSD"]; tru64 [label="Digital UNIX,\nTru64 UNIX"];
+  }
+  sds940 -> tenex [style=dashed, color="#8f9ca4"]; tenex -> tops20 [color="#8f9ca4"];
+  rsx11 -> vms [style=dashed, color="#8f9ca4", label=" Cutler; VMS ran RSX-11M programs in compatibility mode", fontsize=13, fontcolor="#b2b4b8"]; vms -> openvms [color="#93a4d9", arrowhead=empty, penwidth=1.8];
+  bsd42 -> ultrix [color="#8f9ca4"]; mach -> osf1 [color="#8f9ca4"]; bsd43 -> osf1 [color="#8f9ca4"]; osf1 -> tru64 [color="#8f9ca4"];
+
+  // ---------- Microsoft ----------
+  subgraph cluster_ms { label="Microsoft"; fontsize=18; color="#73b2c4"; style="rounded,dashed";
+    node [fillcolor="#09181f", color="#73b2c4"];
+  n_win386 [label="Windows/386 (1987)"];
+  n_mtdos [label="Multitasking MS-DOS 4.0\n(1986, European OEMs)"];
+  n_nt351 [label="Windows NT 3.51 (1995)"];
+  n_winrt [label="Windows RT (2012)\nARM edition of Windows 8"];
+  n_win10mobile [label="Windows 10 Mobile\n(2016-2020)"];
+  n_whs [label="Windows Home Server (2007)"];
+  n_srv2008r2 [label="Server 2008 R2 (2009)"];
+  n_srv2012r2 [label="Server 2012 R2 (2013)"];
+    dos86 [label="86-DOS (1980)\nSeattle Computer"]; msdos [label="MS-DOS (1981)", fontsize=18, penwidth=2]; pcdos [label="PC DOS\nIBM-branded MS-DOS"];
+    win1 [label="Windows 1.0 (1985)"]; win2 [label="Windows 2.0 (1987)"]; win3 [label="Windows 3.0 (1990)"]; win31 [label="Windows 3.1 (1992)"];
+    wfw [label="Windows for\nWorkgroups 3.11"]; win95 [label="Windows 95"]; win98 [label="Windows 98"]; winme [label="Windows ME (2000)\nlast DOS-based"];
+    nt31 [label="Windows NT 3.1 (1993)", fontsize=18, penwidth=2]; nt35 [label="Windows NT 3.5"]; nt4 [label="Windows NT 4.0"];
+    win2000 [label="Windows 2000"]; winxp [label="Windows XP (2001)"]; vista [label="Windows Vista"]; win7 [label="Windows 7"];
+    win8 [label="Windows 8"]; win81 [label="Windows 8.1"]; win10 [label="Windows 10 (2015)"]; win11 [label="Windows 11 (2021)"];
+    srv2003 [label="Server 2003"]; srv2008 [label="Server 2008"]; srv2012 [label="Server 2012"]; srv2016 [label="Server 2016"];
+    srv2019 [label="Server 2019"]; srv2022 [label="Server 2022"]; srv2025 [label="Server 2025"];
+    wince [label="Windows CE (1996)"]; winmobile [label="Windows Mobile (2000)"]; winphone [label="Windows Phone\n(2010-2017)"];
+    winemb [label="Windows Embedded"]; winiot [label="Windows IoT"];
+    lanman [label="LAN Manager (1987)\nran on OS/2"];
+  }
+  dos86 -> msdos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" bought and renamed", fontsize=13, fontcolor="#b2b4b8"]; msdos -> pcdos [color="#8f9ca4", label=" IBM OEM version; separate IBM development from PC DOS 6.1 (1993)", fontsize=13, fontcolor="#b2b4b8"];
+  msdos -> win1 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" ran on top of DOS", fontsize=13, fontcolor="#bbae86"];
+  win1 -> win2 [color="#8f9ca4"]; win2 -> win3 [color="#8f9ca4"]; win3 -> win31 [color="#8f9ca4"]; win31 -> wfw [color="#8f9ca4"]; wfw -> win95 [color="#8f9ca4"]; win95 -> win98 [color="#8f9ca4"]; win98 -> winme [color="#8f9ca4"];
+  nt31 -> nt35 [color="#8f9ca4"]; nt35 -> nt4 [color="#8f9ca4"]; nt4 -> win2000 [color="#8f9ca4"]; win2000 -> winxp [color="#8f9ca4"]; winxp -> vista [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" consumer successor; code came via Server 2003 SP1", fontsize=13, fontcolor="#b2b4b8"]; vista -> win7 [color="#8f9ca4"]; win7 -> win8 [color="#8f9ca4"]; win8 -> win81 [color="#8f9ca4"]; win81 -> win10 [color="#8f9ca4"]; win10 -> win11 [color="#8f9ca4"];
+  winme -> winxp [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" XP replaced the 9x line for home users", fontsize=13, fontcolor="#b2b4b8"];
+  win2000 -> srv2003 [color="#8f9ca4"]; vista -> srv2008 [color="#8f9ca4"]; win8 -> srv2012 [color="#8f9ca4"]; win10 -> srv2016 [color="#8f9ca4"]; srv2016 -> srv2019 [color="#8f9ca4"]; srv2019 -> srv2022 [color="#8f9ca4"]; win11 -> srv2025 [color="#8f9ca4"];
+  vms -> nt31 [style=dashed, color="#8f9ca4", label=" same architect (Cutler)", fontsize=13, fontcolor="#b2b4b8"];
+  os2 -> nt31 [style=dashed, color="#8f9ca4", label=" NT began as OS/2 3.0", fontsize=13, fontcolor="#b2b4b8"];
+  wince -> winmobile [color="#8f9ca4"]; winmobile -> winphone [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" replaced Windows Mobile; no app compatibility", fontsize=13, fontcolor="#b2b4b8"];
+  win8 -> winphone [color="#8f9ca4", label=" WP8 moved to NT", fontsize=13, fontcolor="#b2b4b8"];
+  wince -> winemb [color="#8f9ca4"]; winemb -> winiot [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" brand renamed Windows IoT", fontsize=13, fontcolor="#b2b4b8"]; win10 -> winiot [color="#8f9ca4"];
+  os2 -> lanman [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5];
+
+  // ---------- Apple (before Mac OS X) ----------
+  subgraph cluster_apple { label="Apple, before Mac OS X"; fontsize=18; color="#aaaaaa"; style="rounded,dashed";
+    node [fillcolor="#17191a", color="#aaaaaa"];
+  n_prodos16 [label="ProDOS 16 (1986)\nApple IIGS"];
+    newton [label="Newton OS (1993)"]; ipodos [label="iPod OS"];
+    appledos [label="Apple DOS (1978)"]; prodos [label="ProDOS (1983)"]; gsos [label="GS/OS (1988)"];
+    macsys [label="Classic Mac OS\nSystem 1-7 (1984-97)", fontsize=18, penwidth=2]; macos8 [label="Mac OS 8 (1997)"]; macos9 [label="Mac OS 9 (1999)"];
+    aux [label="A/UX (1988)\nApple's Unix"];
+  }
+  appledos -> prodos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" replaced DOS 3.3", fontsize=13, fontcolor="#b2b4b8"]; prodos -> gsos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor (via ProDOS 16)", fontsize=13, fontcolor="#b2b4b8"]; macsys -> macos8 [color="#8f9ca4"]; macos8 -> macos9 [color="#8f9ca4"];
+  macos9 -> macos [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Classic mode, Carbon", fontsize=13, fontcolor="#bbae86"];
+  sysv -> aux [color="#8f9ca4"];
+
+  // ---------- Other personal-computer systems ----------
+  subgraph cluster_pc { label="Other personal-computer systems"; fontsize=18; color="#c189b8"; style="rounded,dashed";
+    node [fillcolor="#1d0f1b", color="#c189b8"];
+  n_cpm86plus [label="CP/M-86 Plus\nOEM-only (1983)"];
+  n_ibm4690os [label="IBM 4690 OS\npoint-of-sale (1993)"];
+  n_ccimdos [label="CCI Multiuser DOS\n7.x (1996-2005)"];
+  n_sdos [label="S/DOS\nParagon (1995)"];
+  n_freegeos [label="FreeGEOS\nopen-source PC/GEOS"];
+  n_tripos [label="TRIPOS\nCambridge (1978)"];
+  n_powerupkernel [label="PowerUP kernel\nPhase5 PPC (1997)"];
+  n_panos [label="Panos\nAcorn 32016 (1985)"];
+  n_newos [label="NewOS (2001)\nTravis Geiselbrecht"];
+    cpm68k [label="CP/M-68K"]; mpm [label="MP/M"]; ccpm [label="Concurrent CP/M"]; cdos [label="Concurrent DOS"]; mdos [label="Multiuser DOS"]; real32 [label="REAL/32"]; flexos [label="FlexOS"]; dosplus [label="DOS Plus"]; novelldos [label="Novell DOS 7"]; edrdos [label="Enhanced DR-DOS"]; ptsdos [label="PTS-DOS"]; rxdos [label="RxDOS"]; gem [label="GEM desktop\nDigital Research (1985)"]; viewmax [label="ViewMAX"]; freegem [label="FreeGEM"]; opengem [label="OpenGEM"]; geos64 [label="GEOS\nCommodore 64 (1986)"]; pcgeos [label="PC/GEOS\nGeoWorks Ensemble"]; newdeal [label="NewDeal Office"]; breadbox [label="Breadbox Ensemble"]; symbos [label="SymbOS"]; amigaos3 [label="AmigaOS 3.x"]; amigaos4 [label="AmigaOS 4"]; warpos [label="WarpOS"]; icaros [label="Icaros Desktop"]; arosone [label="AROS One"]; classicwb [label="ClassicWB"]; magic [label="MagiC"]; afros [label="AFROS"]; emutos [label="EmuTOS"]; arthur [label="Arthur (1987)"]; riscix [label="RISC iX\nAcorn Unix"]; electronos [label="Acorn Electron MOS"]; atomos [label="Acorn Atom OS (1980)"]; beia [label="BeIA"]; zeta [label="Zeta"]; dano [label="BeOS Dano (R5.1)"]; ecomstation [label="eComStation (2001)"]; arcaos [label="ArcaOS (2017)"]; visopsys [label="Visopsys"]; dexos [label="DexOS"]; mikeos [label="MikeOS"]; toaruos [label="ToaruOS"]; sortix [label="Sortix"]; ghostos [label="Ghost OS"];
+    cpm [label="CP/M (1974)\nDigital Research", fontsize=18, penwidth=2]; cpm86 [label="CP/M-86"]; drdos [label="DR-DOS (1988)"]; opendos [label="OpenDOS (1997)"];
+    freedos [label="FreeDOS (1994)"];
+    amigaos [label="AmigaOS (1985)"]; aros [label="AROS"]; morphos [label="MorphOS"];
+    gemdos [label="GEMDOS"]; tos [label="Atari TOS (1985)"]; freemint [label="MiNT / FreeMiNT"];
+    beos [label="BeOS (1995)"]; haiku [label="Haiku"];
+    acornmos [label="Acorn MOS (1981)"]; riscos [label="RISC OS (1987)"];
+    reactos [label="ReactOS"]; skyos [label="SkyOS"]; syllable [label="Syllable"];
+    menuetos [label="MenuetOS (2000)"]; kolibri [label="KolibriOS (2004)"];
+  }
+  cpm -> cpm86 [color="#8f9ca4"]; cpm86 -> drdos [color="#8f9ca4", label=" indirect: via Concurrent CP/M-86 / Concurrent DOS", fontsize=13, fontcolor="#b2b4b8"]; drdos -> novelldos [color="#8f9ca4"]; novelldos -> opendos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed (Novell DOS 7 update 10)", fontsize=13, fontcolor="#b2b4b8"]; opendos -> edrdos [color="#8f9ca4"];
+  cpm -> dos86 [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" copied its API", fontsize=13, fontcolor="#b2b4b8"];
+  msdos -> freedos [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" free clone", fontsize=13, fontcolor="#b2b4b8"];
+  amigaos -> aros [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" reimplementation", fontsize=13, fontcolor="#b2b4b8"]; amigaos -> morphos [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4];
+  cpm -> cpm68k [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" DR's 68000 reimplementation (Pascal, then C)", fontsize=13, fontcolor="#b2b4b8"]; cpm68k -> gemdos [color="#8f9ca4", label=" BDOS based on", fontsize=13, fontcolor="#b2b4b8"]; gemdos -> tos [color="#8f9ca4"]; tos -> freemint [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" replacement kernel", fontsize=13, fontcolor="#bbae86"];
+  beos -> haiku [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" reimplementation", fontsize=13, fontcolor="#b2b4b8"];
+  acornmos -> arthur [style=dashed, color="#8f9ca4", label=" CLI/API modelled on BBC MOS", fontsize=13, fontcolor="#b2b4b8"]; arthur -> riscos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" Arthur 2 renamed RISC OS 2", fontsize=13, fontcolor="#b2b4b8"];
+  srv2003 -> reactos [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" reimplements", fontsize=13, fontcolor="#b2b4b8"];
+  menuetos -> kolibri [color="#8f9ca4"];
+
+  // ---------- Research and experimental ----------
+  subgraph cluster_research { label="Research and experimental"; fontsize=18; color="#a794c1"; style="rounded,dashed";
+    node [fillcolor="#1c1226", color="#a794c1"];
+  n_gnosis [label="GNOSIS\nTymshare (1977)"];
+  n_littlekernel [label="LK (Little Kernel)\nTravis Geiselbrecht"];
+  n_oberonv4 [label="Oberon V4 / Linz Oberon"];
+  n_projectoberon2013 [label="Project Oberon 2013\nWirth and Reed, FPGA"];
+  n_jaluna [label="Jaluna-1 / VirtualLogix\nChorusOS successor (2002)"];
+  n_lmilambda [label="LMI Lambda system\nLisp Machines Inc (1983)"];
+  n_accent [label="Accent\nCMU (c.1981)"];
+  n_spring [label="Spring\nSun Microsystems (1993)"];
+  n_k42 [label="K42\nIBM Research"];
+  n_exokernel [label="MIT Exokernel\nAegis / XOK (1995)", style="rounded,filled,dashed"];
+  n_arrakis [label="Arrakis\nU. Washington (2014)"];
+  n_viewpoint [label="Xerox ViewPoint / GlobalView\n(1985-1996)"];
+    genera [label="Symbolics Genera"]; lispm [label="MIT Lisp Machine OS"]; smalltalk [label="Smalltalk-80"]; oberon3 [label="Oberon System 3"]; a2 [label="Bluebottle / A2"]; harvey [label="Harvey OS"]; jehanne [label="Jehanne"]; theseus [label="Theseus"]; tock [label="Tock"]; hubris [label="Hubris"]; asterinas [label="Asterinas"]; zircon [label="Zircon kernel\n(was Magenta)"];
+    alto [label="Xerox Alto OS (1973)"]; star [label="Xerox Star (1981)"];
+    oberon [label="Oberon (1987)"]; ethoberon [label="ETH Oberon"];
+    amoeba [label="Amoeba"]; sprite [label="Sprite"]; chorus [label="ChorusOS"];
+    keykos [label="KeyKOS"]; eros [label="EROS"]; sel4 [label="seL4"];
+    helenos [label="HelenOS"]; fuchsia [label="Fuchsia\nGoogle"]; singularity [label="Singularity\nMicrosoft"]; midori [label="Midori"];
+    barrelfish [label="Barrelfish"]; pikeos [label="PikeOS"]; genode [label="Genode"];
+    inferno [label="Inferno (1996)"];
+  }
+  alto -> star [style=dashed, color="#8f9ca4"];
+  star -> macsys [style=dashed, color="#8f9ca4", label=" GUI ideas", fontsize=13, fontcolor="#b2b4b8"];
+  star -> win1 [style=dashed, color="#8f9ca4", label=" GUI ideas", fontsize=13, fontcolor="#b2b4b8"];
+   oberon3 -> ethoberon [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" System 3 renamed ETH Oberon (2000)", fontsize=13, fontcolor="#b2b4b8"]; oberon3 -> a2 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" AOS (2002) succeeded ETH/Native Oberon", fontsize=13, fontcolor="#b2b4b8"]; keykos -> eros [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" clean-room reimplementation of KeyKOS", fontsize=13, fontcolor="#b2b4b8"];
+  singularity -> midori [color="#8f9ca4", label=" Singularity codebase evolved into Midori", fontsize=13, fontcolor="#b2b4b8"];
+  plan9 -> inferno [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" shares Plan 9 kernel code and 9P (Styx); same Bell Labs group", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Mobile ----------
+  subgraph cluster_mobile { label="Mobile"; fontsize=18; color="#99b276"; style="rounded,dashed";
+    node [fillcolor="#121b0a", color="#99b276"];
+  n_moblin [label="Moblin\nIntel mobile Linux"];
+  n_openmoko [label="Openmoko Linux\nNeo 1973 / FreeRunner"];
+  n_alp [label="Access Linux Platform\nnext-gen Palm OS"];
+  n_magiccap [label="Magic Cap\nGeneral Magic"];
+  n_penpoint [label="PenPoint OS\nGO Corporation", style="rounded,filled,dashed"];
+    openharmony [label="OpenHarmony"]; alios [label="AliOS"]; bada [label="Bada\nSamsung"]; plasmamobile [label="Plasma Mobile"]; meego [label="MeeGo (2010)"]; mer [label="Mer"]; nemo [label="Nemo Mobile"]; luneos [label="LuneOS"]; asteroid [label="AsteroidOS\nsmartwatch"]; aurora_ru [label="Aurora OS\nRussian Sailfish fork"]; danger [label="Danger OS\nHiptop / Sidekick"]; webtv [label="WebTV / MSN TV"]; bbtablet [label="BlackBerry Tablet OS"]; kindleos [label="Kindle OS\nLab126"]; webostv [label="LG webOS TV"]; tizentv [label="Tizen TV"]; orsay [label="Orsay\nSamsung TV"];
+    palmos [label="Palm OS (1996)"]; webos [label="webOS (2009)\nnow on LG TVs"];
+    epoc [label="EPOC\nPsion"]; symbian [label="Symbian (1998)"];
+    bbos [label="BlackBerry OS"]; bb10 [label="BlackBerry 10\nQNX-based"];
+    firefoxos [label="Firefox OS (2013)"]; kaios [label="KaiOS"];
+    sailfish [label="Sailfish OS"]; tizen [label="Tizen"]; ubtouch [label="Ubuntu Touch"];
+    harmony [label="HarmonyOS\nHuawei"]; calyx [label="CalyxOS"];
+  }
+  palmos -> webos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Palm replaced Palm OS with webOS (2009)", fontsize=13, fontcolor="#b2b4b8"];
+  epoc -> symbian [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" EPOC32 renamed Symbian OS (1998)", fontsize=13, fontcolor="#b2b4b8"]; bbos -> bb10 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" BB10 replaced BlackBerry OS (2013)", fontsize=13, fontcolor="#b2b4b8"]; neutrino -> bbtablet [color="#8f9ca4"]; bbtablet -> bb10 [color="#8f9ca4"];
+  linux -> firefoxos [color="#8f9ca4"]; firefoxos -> kaios [color="#8f9ca4"]; linux -> sailfish [color="#8f9ca4"]; linux -> tizen [color="#8f9ca4"]; linux -> webos [color="#8f9ca4"]; ubuntu -> ubtouch [color="#8f9ca4"];
+  android -> harmony [color="#8f9ca4", label=" early versions used AOSP", fontsize=13, fontcolor="#b2b4b8"];
+  android -> calyx [color="#8f9ca4"];
+
+  // ---------- Mainframe and enterprise ----------
+  subgraph cluster_mainframe { label="Mainframe and enterprise (non-IBM)"; fontsize=18; color="#c69474"; style="rounded,dashed";
+    node [fillcolor="#1e130b", color="#c69474"];
+  n_nosbe [label="NOS/BE\nCDC (SCOPE renamed)"];
+  n_nosve [label="NOS/VE\nCDC Cyber 180"];
+  n_gcos7 [label="GCOS 7\nBull DPS 7"];
+    gecos3 [label="GECOS III"]; gcos8 [label="GCOS 8"]; scope [label="SCOPE\nCDC (1964)"]; kronos [label="KRONOS\nCDC (1971)"]; nos [label="NOS\nCDC (1975)"]; guardian [label="Guardian\nTandem (1976)"]; nsk [label="NonStop Kernel"]; pick [label="Pick OS"]; primeos_m [label="PRIMOS\nPrime Computer"]; domain [label="Apollo Aegis /\nDomain/OS"]; aosvs [label="AOS/VS\nData General"];
+    gecos [label="GECOS\nGeneral Electric (1962)"]; gcos [label="GCOS\nHoneywell / Bull"];
+    unisysmcp [label="Unisys MCP"]; os2200 [label="OS 2200\n(from EXEC 8)"]; clearpath [label="ClearPath OS 2200"];
+    bs2000 [label="BS2000\nSiemens"]; sinix [label="SINIX\nSiemens Unix"];
+  }
+  gecos -> gecos3 [color="#8f9ca4"]; gecos3 -> gcos [color="#93a4d9", arrowhead=empty, penwidth=1.8]; gcos -> gcos8 [color="#8f9ca4"]; mcp -> unisysmcp [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" same OS under Unisys after 1986 merger", fontsize=13, fontcolor="#b2b4b8"]; exec2 -> exec8 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" EXEC 8 combined EXEC I/EXEC II features", fontsize=13, fontcolor="#b2b4b8"]; exec8 -> os2200 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed: Exec 8 -> OS 1100 (1972) -> OS 2200", fontsize=13, fontcolor="#b2b4b8"]; os2200 -> clearpath [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" ClearPath OS 2200 = OS 2200 release suites", fontsize=13, fontcolor="#b2b4b8"];
+  xenix -> sinix [color="#8f9ca4"];
+
+  // ---------- Network and distributed ----------
+  subgraph cluster_net { label="Network and distributed"; fontsize=18; color="#989ad0"; style="rounded,dashed";
+    node [fillcolor="#111226", color="#989ad0"];
+  n_openmosix [label="openMosix (2002-2008)\nfork of MOSIX"];
+  n_nonstopclusters [label="UnixWare NonStop Clusters\nTandem / Locus / SCO"];
+  n_oes [label="Open Enterprise Server (2005)\nNovell; NetWare services on SUSE"];
+    netware [label="Novell NetWare (1983)"]; lanserver [label="IBM LAN Server"];
+    locus [label="LOCUS\nUCLA"]; mosix [label="MOSIX"]; openssi [label="OpenSSI"];
+  }
+  lanman -> lanserver [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" close cousin of LAN Manager; shared code until LAN Server 3.0 (1993)", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> mosix [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5]; linux -> openssi [color="#8f9ca4", label=" Linux kernel with ported NonStop Clusters code", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Real-time and embedded ----------
+  subgraph cluster_rtos { label="Real-time and embedded"; fontsize=18; color="#a3a3a3"; style="rounded,dashed";
+    node [fillcolor="#141414", color="#a3a3a3"];
+  n_psos [label="pSOS (1982)\nSoftware Components Group / ISI\nended after Wind River buyout (2000)"];
+  n_velosity [label="velOSity\n(INTEGRITY kernel, sold separately 2004)"];
+  n_ucos [label="uC/OS\n(Jean Labrosse)"];
+  n_vrtx [label="VRTX\n(Hunter & Ready / Ready Systems)"];
+  n_osek [label="OSEK/VDX OS\n(automotive RTOS standard)"];
+  n_openerika [label="OpenERIKA\n(AUTOSAR)"];
+  n_virtuoso [label="Virtuoso (Eonic Systems)\nrenamed Wind River Rocket (2015)"];
+  n_spox [label="SPOX\n(Spectron Microsystems)"];
+  n_ose [label="OSE\n(Enea)"];
+    qnx4 [label="QNX 4"]; qnxcar [label="QNX CAR"]; integrity178 [label="INTEGRITY-178"]; velosity [label="Green Hills µ-velOSity"]; vx653 [label="VxWorks 653"]; vxcert [label="VxWorks Cert"]; lynxos [label="LynxOS"]; lynx178 [label="LynxOS-178"]; lynxsecure [label="LynxSecure"]; deos [label="Deos"]; safertos [label="SafeRTOS"]; amazonfreertos [label="Amazon FreeRTOS"]; contiking [label="Contiki-NG"]; tinyos [label="TinyOS"]; mantis [label="Mantis OS"]; rtthread [label="RT-Thread"]; liteos [label="Huawei LiteOS"]; alithings [label="AliOS Things"]; tencentos [label="TencentOS tiny"]; mynewt [label="Apache Mynewt"]; mbed [label="Mbed OS"]; ecospro [label="eCosPro"]; ucos2 [label="uC/OS-II"]; ucos3 [label="uC/OS-III"]; embos [label="embOS"]; sciopta [label="SCIOPTA"]; erika [label="Erika Enterprise"]; trampoline [label="Trampoline RTOS"]; dspbios [label="DSP/BIOS"]; sysbios [label="SYS/BIOS"]; tirtos [label="TI-RTOS"];
+    vxworks [label="VxWorks"]; neutrino [label="QNX Neutrino\n(1996; QNX 6 from 2001)"]; freertos [label="FreeRTOS"]; zephyr [label="Zephyr"];
+    threadx [label="ThreadX / Azure RTOS"]; nucleus [label="Nucleus RTOS"]; integrity [label="INTEGRITY"]; rtems [label="RTEMS"];
+    ecos [label="eCos"]; nuttx [label="NuttX"]; contiki [label="Contiki"]; riot [label="RIOT OS"]; chibios [label="ChibiOS"]; micrium [label="Micrium OS"];
+  }
+  qnx -> qnx4 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" next generation (major overhaul)", fontsize=13, fontcolor="#b2b4b8"]; qnx4 -> neutrino [color="#8f9ca4"]; neutrino -> qnxcar [color="#8f9ca4", label=" platform built on Neutrino", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Hypervisors ----------
+  subgraph cluster_hv { label="Hypervisors and virtualization"; fontsize=18; color="#d088a2"; style="rounded,dashed";
+    node [fillcolor="#200e16", color="#d088a2"];
+  n_vmwareesx [label="VMware ESX Server (2001)\nclassic ESX, Linux-based service console"];
+  n_xenserver [label="Citrix XenServer\n(Citrix Hypervisor 2019-23)"];
+  n_qemu [label="QEMU (2003)\nemulator / VMM, Fabrice Bellard"];
+    esxi [label="VMware ESXi"]; xen [label="Xen (2003)"]; xcpng [label="XCP-ng"]; hyperv [label="Microsoft Hyper-V"];
+    kvm [label="KVM\n(in the Linux kernel)"]; bhyve [label="bhyve\n(in FreeBSD)"]; vbox [label="VirtualBox"];
+  }
+  xen -> xcpng [color="#8f9ca4"]; srv2008 -> hyperv [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" role of Windows Server 2008 (first release, 2008)", fontsize=13, fontcolor="#bbae86"]; linux -> kvm [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Linux kernel subsystem (since 2.6.20, 2007)", fontsize=13, fontcolor="#bbae86"]; freebsd -> bhyve [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" part of FreeBSD base (since 10.0)", fontsize=13, fontcolor="#bbae86"];
+  debian -> proxmox [color="#8f9ca4"]; kvm -> proxmox [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" uses", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- New Linux distros ----------
+  debian -> parrot [color="#8f9ca4"];  debian -> mobian [color="#8f9ca4"]; linux -> puppy [color="#8f9ca4"]; alpine -> pmos [color="#8f9ca4"];
+
+  // invisible links that lay out the standalone systems in short rows
+  vxworks -> freertos [style=invis];
+  freertos -> zephyr [style=invis];
+  zephyr -> threadx [style=invis];
+  nucleus -> integrity [style=invis];
+  integrity -> rtems [style=invis];
+  rtems -> ecos [style=invis];
+  nuttx -> contiki [style=invis];
+  contiki -> riot [style=invis];
+  riot -> chibios [style=invis];
+  amoeba -> sprite [style=invis];
+  sprite -> chorus [style=invis];
+  chorus -> sel4 [style=invis];
+  helenos -> fuchsia [style=invis];
+  fuchsia -> barrelfish [style=invis];
+  barrelfish -> pikeos [style=invis];
+  esxi -> vbox [style=invis];
+  netware -> locus [style=invis];
+  skyos -> syllable [style=invis];
+  atlas -> theos [style=invis];
+  theos -> rc4000 [style=invis];
+  kylin [label="Kylin (2001)\nChina", fillcolor="#24170c", color="#c09874"]; audioos [label="audioOS\nHomePod", fillcolor="#0a2015", color="#80ae90"];
+
+  // ===== Round 3 additions =====
+  subgraph cluster_unixlike { label="More Unix systems (commercial)"; fontsize=18; color="#81a1c2"; style="rounded,dashed";
+    node [fillcolor="#0b1b2a", color="#81a1c2"];
+  n_dynixptx [label="DYNIX/ptx\nSequent (System V based)"];
+  n_cxos [label="CX-OS (1984)\nCray UNICOS prototype"];
+    dgux [label="DG/UX\nData General"]; dynix [label="DYNIX\nSequent"]; convexos [label="ConvexOS"]; unicos [label="UNICOS\nCray"];
+    unicosmp [label="UNICOS/mp"]; superux [label="SUPER-UX\nNEC"];
+  }
+  subgraph cluster_micro { label="Microkernels and separation kernels"; fontsize=18; color="#bc9bc2"; style="rounded,dashed";
+    node [fillcolor="#1a0e20", color="#bc9bc2"];
+  n_l3 [label="L3\nJochen Liedtke (1988)"];
+  n_nictaL4embedded [label="NICTA::L4-embedded\n(Pistachio fork)"];
+    l4 [label="L4\nJochen Liedtke (1993)"]; pistachio [label="L4Ka::Pistachio"]; fiasco [label="Fiasco / Fiasco.OC"]; okl4 [label="OKL4 /\nOKL4 Microvisor"];
+    l4linux [label="L4Linux"]; codezero [label="Codezero"]; nova [label="NOVA microhypervisor"]; muen [label="Muen"];
+    m3 [label="M3"]; sculpt [label="Sculpt OS"];
+  }
+  subgraph cluster_unikernel { label="Unikernels and library OSes"; fontsize=18; color="#86b5b4"; style="rounded,dashed";
+    node [fillcolor="#091919", color="#86b5b4"];
+    osv [label="OSv"]; mirage [label="MirageOS"]; includeos [label="IncludeOS"]; clickos [label="ClickOS"];
+    unikraft [label="Unikraft"]; rump [label="Rump kernels\n(from NetBSD)"]; haven [label="Haven\nMicrosoft Research"]; graphene [label="Graphene / Gramine"];
+    occlum [label="Occlum"]; sgxlkl [label="SGX-LKL"]; scone [label="SCONE"]; enarx [label="Enarx"];
+  }
+  subgraph cluster_teach { label="Teaching operating systems"; fontsize=18; color="#bdaa7c"; style="rounded,dashed";
+    node [fillcolor="#1c1609", color="#bdaa7c"];
+    xinu [label="Xinu (1979)"]; xv6 [label="xv6\nV6 rewritten for teaching"]; pintos [label="Pintos"]; nachos [label="Nachos"];
+    os161 [label="OS/161"];
+  }
+  subgraph cluster_console { label="Game consoles"; fontsize=18; color="#da927e"; style="rounded,dashed";
+    node [fillcolor="#200e0b", color="#da927e"];
+  n_dsisw [label="Nintendo DSi system software\n(2008-2012)"];
+  n_ps2linux [label="Linux for PlayStation 2\nSony (2002)"];
+    n64os [label="Nintendo 64 OS"]; gcnos [label="GameCube OS"]; wiiios [label="Wii System Menu / IOS"]; wiiuos [label="Wii U OS (Cafe OS)"];
+    dsfw [label="Nintendo DS firmware"]; n3dsos [label="3DS OS (Horizon)"]; switchos [label="Switch OS (Horizon)"]; saturnos [label="Sega Saturn OS"];
+    dcwince [label="Dreamcast\nWindows CE"]; kallisti [label="KallistiOS\nDreamcast homebrew"]; xboxos [label="Xbox OS (2001)\nNT-based"]; x360os [label="Xbox 360 OS\n+ hypervisor"];
+    xboxoneos [label="Xbox One OS\nWindows core + Hyper-V"]; pspos [label="PSP OS"]; vitaos [label="PS Vita OS"]; cellos [label="PS3 CellOS / GameOS"];
+  }
+  subgraph cluster_wincode { label="Windows codenames and cancelled projects"; fontsize=18; color="#73b2c4"; style="rounded,dashed";
+    node [fillcolor="#08151a", color="#73b2c4"];
+  n_polaris [label="Polaris\nWCOS desktop, cancelled"];
+    cairo [label="Cairo\ncancelled"]; chicago [label="Chicago"]; memphis [label="Memphis"]; neptune [label="Neptune\ncancelled"];
+    odyssey [label="Odyssey\ncancelled"]; longhorn [label="Longhorn"]; blackcomb [label="Blackcomb"]; vienna [label="Vienna"];
+    threshold [label="Threshold"]; redstone [label="Redstone"]; wcos [label="Windows Core OS\ncancelled"]; andromeda [label="Andromeda\ncancelled"];
+    win10x [label="Windows 10X (Santorini)\ncancelled"];
+  }
+  subgraph cluster_embedlinux { label="Embedded and automotive Linux"; fontsize=18; color="#c09874"; style="rounded,dashed";
+    node [fillcolor="#24170c", color="#c09874"];
+    windriverlinux [label="Wind River Linux"]; montavista [label="MontaVista Linux"]; timesys [label="TimeSys Linux"]; agl [label="Automotive Grade Linux"];
+  }
+  subgraph cluster_container { label="Container and immutable Linux"; fontsize=18; color="#c09874"; style="rounded,dashed";
+    node [fillcolor="#24170c", color="#c09874"];
+    coreos [label="CoreOS Container Linux (2013)"]; flatcar [label="Flatcar Container Linux"]; bottlerocket [label="Bottlerocket\nAWS"]; talos [label="Talos Linux"];
+    rancheros [label="RancherOS"];
+  }
+  subgraph cluster_notos { label="Not operating systems: compatibility layers, emulators, runtimes, Kubernetes"; fontsize=18; color="#9c9c9c"; style="rounded,dashed";
+    node [fillcolor="#121212", color="#9c9c9c"];
+  n_sfu [label="Windows Services for UNIX\n(Interix, 1999)"];
+  n_crossover [label="CrossOver\nCodeWeavers"];
+  n_fex [label="FEX-Emu\nx86 on Arm64 Linux"];
+    wine [label="Wine"]; proton [label="Proton\nValve"]; longene [label="Longene\nLinux Unified Kernel"]; darling [label="Darling\nmacOS layer"];
+    wsl [label="WSL\nLinux on Windows"]; wsa [label="WSA\nAndroid on Windows"]; anbox [label="Anbox"]; waydroid [label="Waydroid"];
+    box86 [label="Box86 / Box64"]; cosmo [label="Cosmopolitan Libc"]; blink [label="Blink emulator"]; wasi [label="WASI runtimes"];
+    hatari [label="Hatari\nAtari emulator"]; aranym [label="ARAnyM\nAtari VM"]; k3s [label="k3s"]; k0s [label="k0s"];
+    microk8s [label="MicroK8s"]; rancher [label="Rancher"];
+  }
+
+  // ---------- Round 3 edges ----------
+  sysv -> dgux [color="#8f9ca4"]; bsd42 -> dynix [color="#8f9ca4"]; bsd43 -> convexos [color="#8f9ca4"]; sysv -> unicos [color="#8f9ca4"]; unicos -> unicosmp [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5]; irix -> unicosmp [color="#8f9ca4", label=" based on IRIX", fontsize=13, fontcolor="#b2b4b8"];
+  sysv -> superux [color="#8f9ca4"]; bsd43 -> riscix [color="#8f9ca4"];
+  tops10 -> waits [color="#8f9ca4"]; ctss -> its [style=dashed, color="#8f9ca4"];
+  kronos -> nos [color="#93a4d9", arrowhead=empty, penwidth=1.8]; scope -> nos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" CDC's later primary OS; SCOPE itself continued as NOS/BE", fontsize=13, fontcolor="#b2b4b8"]; guardian -> nsk [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed", fontsize=13, fontcolor="#b2b4b8"];
+  lispm -> genera [color="#8f9ca4"]; alto -> smalltalk [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" early Smalltalk ran on the Alto (loaded by Alto OS)", fontsize=13, fontcolor="#bbae86"];
+  plan9 -> harvey [color="#8f9ca4"]; plan9 -> jehanne [color="#8f9ca4"];
+  l4 -> pistachio [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" new implementation of L4 X.2 API (Karlsruhe)", fontsize=13, fontcolor="#b2b4b8"]; l4 -> fiasco [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" independent implementation of L4 v2 API (TU Dresden)", fontsize=13, fontcolor="#b2b4b8"]; pistachio -> okl4 [color="#8f9ca4", label=" via NICTA::L4-embedded fork", fontsize=13, fontcolor="#b2b4b8"]; l4 -> sel4 [style=dashed, color="#8f9ca4", label=" L4 family (new verified kernel)", fontsize=13, fontcolor="#b2b4b8"]; fiasco -> l4linux [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on (L4Re/Fiasco)", fontsize=13, fontcolor="#bbae86"]; linux -> l4linux [color="#8f9ca4"];
+  l4 -> codezero [style=dashed, color="#8f9ca4"]; l4 -> pikeos [style=dashed, color="#8f9ca4", label=" via SYSGO's L4-API kernel P4; PikeOS rewritten with own API", fontsize=13, fontcolor="#b2b4b8"]; genode -> sculpt [color="#8f9ca4"];
+  netbsd -> rump [color="#8f9ca4"]; xen -> clickos [color="#8f9ca4"]; linux -> sgxlkl [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6]; haven -> graphene [style=dashed, color="#8f9ca4"];
+  pdp11 -> xv6 [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" rewrite of V6", fontsize=13, fontcolor="#b2b4b8"];
+  zircon -> fuchsia [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Fuchsia's kernel (component)", fontsize=13, fontcolor="#bbae86"];
+  linux -> asterinas [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" Linux-compatible ABI", fontsize=13, fontcolor="#b2b4b8"];
+  openharmony -> harmony [color="#8f9ca4", label=" HarmonyOS NEXT built on", fontsize=13, fontcolor="#b2b4b8"]; liteos -> openharmony [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" small-device kernel", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> alios [color="#8f9ca4"]; bada -> tizen [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Bada folded into Tizen (2013)", fontsize=13, fontcolor="#b2b4b8"]; linux -> plasmamobile [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5];
+  debian -> maemo [color="#8f9ca4"]; maemo -> meego [color="#8f9ca4"]; meego -> mer [color="#8f9ca4"]; mer -> sailfish [color="#8f9ca4"]; mer -> nemo [color="#8f9ca4"]; meego -> tizen [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Tizen replaced MeeGo (2011)", fontsize=13, fontcolor="#b2b4b8"];
+  sailfish -> aurora_ru [color="#8f9ca4"]; webos -> luneos [color="#8f9ca4"]; linux -> asteroid [color="#8f9ca4"]; android -> wearos [color="#8f9ca4"];
+  lineage -> divestos [color="#8f9ca4"]; lineage -> iode [color="#8f9ca4"]; lineage -> replicant [color="#8f9ca4", label=" based on LineageOS from 2017 (earlier CyanogenMod, then AOSP)", fontsize=13, fontcolor="#b2b4b8"]; android -> copperhead [color="#8f9ca4"]; copperhead -> grapheneos [color="#8f9ca4", label=" split from", fontsize=13, fontcolor="#b2b4b8"];
+  wince -> webtv [color="#8f9ca4", label=" MSN TV 2", fontsize=13, fontcolor="#b2b4b8"]; linux -> kindleos [color="#8f9ca4"]; webos -> webostv [color="#8f9ca4"]; tizen -> tizentv [color="#8f9ca4"]; linux -> orsay [color="#8f9ca4"]; orsay -> tizentv [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Tizen replaced Orsay on Samsung TVs (2015)", fontsize=13, fontcolor="#b2b4b8"];
+  android -> androidx86 [color="#8f9ca4"]; androidx86 -> bliss [color="#8f9ca4"]; androidx86 -> primeos_a [color="#8f9ca4"]; androidx86 -> phoenixos [color="#8f9ca4"]; androidx86 -> remixos [color="#8f9ca4"];
+  android -> androidtv [color="#8f9ca4"]; googletv -> androidtv [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded by Android TV (2014)", fontsize=13, fontcolor="#b2b4b8"];
+  ios -> audioos [color="#8f9ca4", label=" iOS-based until 2020", fontsize=13, fontcolor="#b2b4b8"];
+  cpm -> mpm [color="#8f9ca4"]; mpm -> ccpm [color="#8f9ca4"]; ccpm -> cdos [color="#8f9ca4"]; cdos -> mdos [color="#8f9ca4"]; mdos -> real32 [color="#8f9ca4"]; cdos -> flexos [color="#8f9ca4", label=" Concurrent DOS 286/68K renamed FlexOS (1986)", fontsize=13, fontcolor="#b2b4b8"];  cdos -> drdos [color="#8f9ca4", label=" derived from Concurrent PC DOS 6.0", fontsize=13, fontcolor="#b2b4b8"];
+  gem -> tos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" GEM AES/VDI is a component of TOS", fontsize=13, fontcolor="#b2b4b8"]; gem -> viewmax [color="#8f9ca4"]; gem -> freegem [color="#8f9ca4"]; freegem -> opengem [color="#8f9ca4"];
+  geos64 -> pcgeos [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company; separate, incompatible product", fontsize=13, fontcolor="#bbae86"]; pcgeos -> newdeal [color="#8f9ca4"]; newdeal -> breadbox [color="#8f9ca4"];
+  amigaos -> amigaos3 [color="#8f9ca4"]; amigaos3 -> amigaos4 [color="#8f9ca4"]; amigaos3 -> warpos [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5]; amigaos3 -> classicwb [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5]; aros -> icaros [color="#8f9ca4"]; aros -> arosone [color="#8f9ca4"];
+  tos -> magic [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" replacement", fontsize=13, fontcolor="#b2b4b8"]; tos -> emutos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" free TOS replacement built from DRI's GPL GEM/GEMDOS sources", fontsize=13, fontcolor="#b2b4b8"]; freemint -> afros [color="#8f9ca4"];
+  acornmos -> electronos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" Electron version of Acorn MOS (1.00)", fontsize=13, fontcolor="#b2b4b8"]; atomos -> acornmos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor Acorn 8-bit ROM OS (BBC Micro)", fontsize=13, fontcolor="#b2b4b8"];
+  beos -> beia [color="#8f9ca4"]; beos -> zeta [color="#8f9ca4"]; beos -> dano [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" codename of unreleased BeOS 5.1", fontsize=13, fontcolor="#b2b4b8"];
+  os2warp -> ecomstation [color="#8f9ca4"]; ecomstation -> arcaos [style=dashed, color="#8f9ca4", label=" took over eCS's role; built on IBM Warp 4.52, not eCS", fontsize=13, fontcolor="#b2b4b8"];
+  integrity -> integrity178 [color="#8f9ca4"]; vxworks -> vx653 [color="#8f9ca4"]; vxworks -> vxcert [color="#8f9ca4"]; lynxos -> lynx178 [color="#8f9ca4"];
+  freertos -> safertos [style=dashed, color="#8f9ca4", label=" FreeRTOS functional model, re-engineered for safety", fontsize=13, fontcolor="#b2b4b8"]; freertos -> amazonfreertos [color="#8f9ca4"]; contiki -> contiking [color="#8f9ca4"]; ecos -> ecospro [color="#8f9ca4"];
+  ucos2 -> ucos3 [color="#8f9ca4"]; ucos3 -> micrium [color="#8f9ca4"]; dspbios -> sysbios [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed at v6.30 (2010)", fontsize=13, fontcolor="#b2b4b8"]; sysbios -> tirtos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" became TI-RTOS Kernel (v6.40, 2014)", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> windriverlinux [color="#8f9ca4"]; linux -> montavista [color="#8f9ca4"]; linux -> timesys [color="#8f9ca4"]; linux -> agl [color="#8f9ca4"];
+  chromiumos -> coreos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" common Gentoo-based SDK/build system with ChromiumOS", fontsize=13, fontcolor="#b2b4b8"]; coreos -> flatcar [color="#8f9ca4"]; coreos -> fcos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor (with Fedora Atomic Host); no in-place migration", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> bottlerocket [color="#8f9ca4"]; linux -> talos [color="#8f9ca4"]; linux -> rancheros [color="#8f9ca4"];
+  opensuse -> microos [color="#8f9ca4"]; sles -> slemicro [color="#8f9ca4"]; slemicro -> harvester [color="#8f9ca4"];
+  arch -> arcolinux [color="#8f9ca4"]; arch -> blendos [color="#8f9ca4"];
+  slackware -> slax [color="#8f9ca4"]; debian -> slax [color="#8f9ca4"]; debian -> peppermint [color="#8f9ca4"]; debian -> elive [color="#8f9ca4"]; debian -> q4os [color="#8f9ca4"]; debian -> sparky [color="#8f9ca4"]; debian -> nitrux [color="#8f9ca4"];
+  debian -> boss [color="#8f9ca4"]; debian -> astra [color="#8f9ca4"]; debian -> lindows [color="#8f9ca4"]; lindows -> linspire [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed", fontsize=13, fontcolor="#b2b4b8"]; linspire -> freespire [color="#8f9ca4"];
+  debian -> corel [color="#8f9ca4"]; corel -> xandros [color="#8f9ca4"]; debian -> libranet [color="#8f9ca4"]; debian -> progeny [color="#8f9ca4"]; debian -> stormix [color="#8f9ca4"]; debian -> vanilla [color="#8f9ca4"];
+  ubuntu -> bodhi [color="#8f9ca4"]; ubuntu -> feren [color="#8f9ca4"]; ubuntu -> linuxlite [color="#8f9ca4"]; ubuntu -> ubuntukylin [color="#8f9ca4"]; ubuntu -> rhino [color="#8f9ca4"]; ubuntu -> regolith [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" desktop for Ubuntu/Debian", fontsize=13, fontcolor="#bbae86"]; popos -> cosmic [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" System76 desktop, default in Pop!_OS 24.04", fontsize=13, fontcolor="#bbae86"];
+   deepin -> uos [color="#8f9ca4"];
+  rhel -> redos [color="#8f9ca4"]; mandrake -> alt [color="#8f9ca4", label=" began as Linux-Mandrake Russian Edition (IPLabs)", fontsize=13, fontcolor="#b2b4b8"]; alt -> simply [color="#8f9ca4"]; mandrake -> rosa [color="#8f9ca4"]; rhel -> amzn12 [color="#8f9ca4"]; amzn12 -> amazon [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor product (AL2023 rebuilt from Fedora, not from AL2 code)", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> slitaz [color="#8f9ca4"]; linux -> clearlinux [color="#8f9ca4"]; linux -> photon [color="#8f9ca4"]; linux -> openkylin [color="#8f9ca4"]; linux -> startos [color="#8f9ca4"]; linux -> neokylin [color="#8f9ca4"]; 
+  kylin -> neokylin [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" NUDT partnership (2010); vendors merged into Kylin Software (2020)", fontsize=13, fontcolor="#bbae86"]; freebsd -> kylin [color="#8f9ca4", label=" early Kylin was FreeBSD-based", fontsize=13, fontcolor="#b2b4b8"];
+  win2000 -> xboxos [color="#8f9ca4"]; nt31 -> x360os [style=dashed, color="#8f9ca4"]; win8 -> xboxoneos [color="#8f9ca4"]; wince -> dcwince [color="#8f9ca4"]; n3dsos -> switchos [color="#8f9ca4", label=" Horizon kernel", fontsize=13, fontcolor="#b2b4b8"]; wiiios -> wiiuos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor; Wii U runs Wii software in vWii mode", fontsize=13, fontcolor="#b2b4b8"];
+  pspos -> vitaos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor handheld OS", fontsize=13, fontcolor="#b2b4b8"];
+  cairo -> nt4 [style=dashed, color="#8f9ca4", label=" ideas reused", fontsize=13, fontcolor="#b2b4b8"]; chicago -> win95 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" shipped as", fontsize=13, fontcolor="#b2b4b8"]; memphis -> win98 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" shipped as", fontsize=13, fontcolor="#b2b4b8"];
+  neptune -> winxp [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" merged into XP", fontsize=13, fontcolor="#b2b4b8"]; odyssey -> winxp [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" merged into XP", fontsize=13, fontcolor="#b2b4b8"];
+  longhorn -> vista [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" shipped as", fontsize=13, fontcolor="#b2b4b8"]; blackcomb -> vienna [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed", fontsize=13, fontcolor="#b2b4b8"]; vienna -> win7 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Vienna cancelled 2007; replaced by the Windows 7 project", fontsize=13, fontcolor="#b2b4b8"];
+  threshold -> win10 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" shipped as", fontsize=13, fontcolor="#b2b4b8"]; redstone -> win10 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" feature updates", fontsize=13, fontcolor="#b2b4b8"];
+  wcos -> win10x [color="#8f9ca4", label=" built on Windows Core OS", fontsize=13, fontcolor="#b2b4b8"]; wcos -> andromeda [color="#8f9ca4", label=" WCOS-based (t=wcos, h=andromeda)", fontsize=13, fontcolor="#b2b4b8"];
+  wine -> proton [color="#8f9ca4"]; anbox -> waydroid [color="#8f9ca4", label=" rebuilt from Anbox (formerly Anbox-Halium)", fontsize=13, fontcolor="#b2b4b8"]; cosmo -> blink [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same author", fontsize=13, fontcolor="#bbae86"]; win10 -> wsl [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5]; win11 -> wsa [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5];
+  linux -> longene [color="#8f9ca4"]; wine -> longene [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6];
+
+  // ===== Round 4: missing systems, links for isolated systems =====
+  coherent [label="Coherent (1980)\nMark Williams, Unix clone", fillcolor="#1c1226", color="#a794c1"];
+  trueos   [label="PC-BSD / TrueOS\n(2005-2020)", fillcolor="#0a2015", color="#80ae90"];
+  atheos   [label="AtheOS", fillcolor="#1d0f1b", color="#c189b8"];
+  kubernetes [label="Kubernetes (2014)\ncontainer orchestrator", fillcolor="#121212", color="#9c9c9c"];
+  unix -> coherent [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" Unix clone, no AT&T code", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> trueos [color="#8f9ca4"];
+  atheos -> syllable [color="#8f9ca4", label=" fork", fontsize=13, fontcolor="#b2b4b8"];
+  kubernetes -> k3s [color="#8f9ca4"];
+  kubernetes -> k0s [color="#8f9ca4"];
+  kubernetes -> microk8s [color="#8f9ca4"];
+  rancher -> k3s [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" created by Rancher Labs", fontsize=13, fontcolor="#bbae86"];
+  rancher -> rancheros [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company", fontsize=13, fontcolor="#bbae86"];
+  rancher -> harvester [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company", fontsize=13, fontcolor="#bbae86"];
+  kubernetes -> rancher [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" manages", fontsize=13, fontcolor="#bbae86"];
+  macos -> darling [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" reimplements macOS APIs", fontsize=13, fontcolor="#b2b4b8"];
+  win31 -> wine [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" reimplements Windows API", fontsize=13, fontcolor="#b2b4b8"];
+  msdos -> ptsdos [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" MS-DOS compatible", fontsize=13, fontcolor="#b2b4b8"];
+  msdos -> rxdos [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" MS-DOS compatible", fontsize=13, fontcolor="#b2b4b8"];
+  tos -> hatari [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" emulates", fontsize=13, fontcolor="#bbae86"];
+  aranym -> afros [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  linux -> box86 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  integrity -> velosity [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company; API-compatible INTEGRITY family", fontsize=13, fontcolor="#bbae86"];
+  lynxos -> lynxsecure [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company", fontsize=13, fontcolor="#bbae86"];
+  vxworks -> zephyr [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same vendor (Wind River); Zephyr came from Rocket/Virtuoso, not VxWorks code", fontsize=13, fontcolor="#bbae86"];
+  netware -> novelldos [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company", fontsize=13, fontcolor="#bbae86"];
+  minix -> amoeba [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Unix-emulation utilities ported from MINIX; same designer (Tanenbaum)", fontsize=13, fontcolor="#b2b4b8"];
+  alios -> alithings [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company", fontsize=13, fontcolor="#bbae86"];
+  aosvs -> dgux [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company", fontsize=13, fontcolor="#bbae86"];
+  xen -> mirage [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  sel4 -> genode [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  nova -> genode [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  fiasco -> genode [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  nachos -> pintos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Nachos-derived code (synch.c); replaced Nachos at Stanford", fontsize=13, fontcolor="#b2b4b8"];
+  // independent systems: no known parent or child in this map
+  atlas [style="rounded,filled,dashed"]; barrelfish [style="rounded,filled,dashed"]; bs2000 [style="rounded,filled,dashed"]; cellos [style="rounded,filled,dashed"]; chibios [style="rounded,filled,dashed"]; chorus [style="rounded,filled,dashed"]; danger [style="rounded,filled,dashed"]; deos [style="rounded,filled,dashed"]; dexos [style="rounded,filled,dashed"]; domain [style="rounded,filled,dashed"]; dsfw [style="rounded,filled,dashed"]; embos [style="rounded,filled,dashed"]; enarx [style="rounded,filled,dashed"]; erika [style="rounded,filled,dashed"]; esxi [style="rounded,filled,dashed"]; gcnos [style="rounded,filled,dashed"]; ghostos [style="rounded,filled,dashed"]; helenos [style="rounded,filled,dashed"]; hubris [style="rounded,filled,dashed"]; includeos [style="rounded,filled,dashed"]; ipodos [style="rounded,filled,dashed"]; kallisti [style="rounded,filled,dashed"]; locus [style="rounded,filled,dashed"]; m3 [style="rounded,filled,dashed"]; mantis [style="rounded,filled,dashed"]; mbed [style="rounded,filled,dashed"]; mikeos [style="rounded,filled,dashed"]; muen [style="rounded,filled,dashed"]; mynewt [style="rounded,filled,dashed"]; n64os [style="rounded,filled,dashed"]; newton [style="rounded,filled,dashed"]; nucleus [style="rounded,filled,dashed"]; nuttx [style="rounded,filled,dashed"]; occlum [style="rounded,filled,dashed"]; os161 [style="rounded,filled,dashed"]; osv [style="rounded,filled,dashed"]; pick [style="rounded,filled,dashed"]; primeos_m [style="rounded,filled,dashed"]; rc4000 [style="rounded,filled,dashed"]; riot [style="rounded,filled,dashed"]; rsts [style="rounded,filled,dashed"]; rt11 [style="rounded,filled,dashed"]; rtems [style="rounded,filled,dashed"]; rtthread [style="rounded,filled,dashed"]; saturnos [style="rounded,filled,dashed"]; sciopta [style="rounded,filled,dashed"]; scone [style="rounded,filled,dashed"]; skyos [style="rounded,filled,dashed"]; sortix [style="rounded,filled,dashed"]; sprite [style="rounded,filled,dashed"]; symbos [style="rounded,filled,dashed"]; tencentos [style="rounded,filled,dashed"]; theos [style="rounded,filled,dashed"]; theseus [style="rounded,filled,dashed"]; threadx [style="rounded,filled,dashed"]; tinyos [style="rounded,filled,dashed"]; toaruos [style="rounded,filled,dashed"]; tock [style="rounded,filled,dashed"]; trampoline [style="rounded,filled,dashed"]; unikraft [style="rounded,filled,dashed"]; vbox [style="rounded,filled,dashed"]; visopsys [style="rounded,filled,dashed"]; wasi [style="rounded,filled,dashed"]; xinu [style="rounded,filled,dashed"];
+
+  // =====================================================================
+  //  Round 5 additions (Dec 2026)
+  // =====================================================================
+  edge [style=solid, color="#8f9ca4", arrowhead=normal, penwidth=1.1, fontcolor="#b2b4b8", fontsize=13, constraint=true];
+
+  // ---------- BSD ----------
+  node [fillcolor="#0a2015", color="#80ae90", style="rounded,filled"];
+  nextbsd   [label="NextBSD (2015)\nFreeBSD + Darwin parts\nrevived 2026"];
+  ravynos   [label="ravynOS\n(formerly airyxOS)"];
+  furybsd   [label="FuryBSD (2019-2020)"];
+  desktopbsd[label="DesktopBSD (2005)"];
+  mirbsd    [label="MirOS BSD (2002)"];
+  bitrig    [label="Bitrig (2012-2016)"];
+  hardenedbsd [label="HardenedBSD (2014)"];
+  bsdi      [label="BSD/OS (BSD/386)\nBSDi (1991)"];
+  m0n0wall  [label="m0n0wall (2003)\nfirewall"];
+  freenas   [label="FreeNAS (2005)"];
+  nas4free  [label="NAS4Free (2011)"];
+  xigmanas  [label="XigmaNAS (2018)"];
+  clonos    [label="ClonOS\nvirtualization platform"];
+
+  freebsd -> nextbsd [color="#8f9ca4"]; darwin -> nextbsd [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" launchd, Mach IPC, libdispatch, notifyd, ASL; 2026 revival adds Darwin userland/IOKit parts", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> ravynos [color="#8f9ca4"]; macos -> ravynos [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" reimplements macOS APIs", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> furybsd [color="#8f9ca4"]; freebsd -> desktopbsd [color="#8f9ca4"]; freebsd -> hardenedbsd [color="#8f9ca4"]; freebsd -> clonos [color="#8f9ca4"];
+  openbsd -> mirbsd [color="#8f9ca4"]; openbsd -> bitrig [color="#8f9ca4"];
+  net2 -> bsdi [color="#8f9ca4", label=" built from Net/2", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> m0n0wall [color="#8f9ca4"]; m0n0wall -> pfsense [color="#8f9ca4", label=" pfSense forked from m0n0wall", fontsize=13, fontcolor="#b2b4b8"];
+  m0n0wall -> freenas [color="#8f9ca4", label=" first built on m0n0wall", fontsize=13, fontcolor="#b2b4b8"];
+  freenas -> nas4free [color="#8f9ca4", label=" fork of FreeNAS 0.7", fontsize=13, fontcolor="#b2b4b8"]; nas4free -> xigmanas [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed", fontsize=13, fontcolor="#b2b4b8"];
+  freenas -> truenas [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed (2020)", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Apple, before Mac OS X ----------
+  subgraph cluster_apple {
+    node [fillcolor="#17191a", color="#aaaaaa", style="rounded,filled"];
+    lisaos   [label="Lisa OS (1983)"];
+    applesos [label="Apple SOS (1980)\nApple III"];
+    copland  [label="Copland (1994-96)\ncancelled"];
+    pink     [label="Pink (1988)\nApple"];
+    taligent [label="Taligent (1992)\nApple + IBM, cancelled"];
+  }
+  star -> lisaos [style=dashed, color="#8f9ca4", label=" GUI ideas", fontsize=13, fontcolor="#b2b4b8"];
+  lisaos -> macsys [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" QuickDraw", fontsize=13, fontcolor="#b2b4b8"];
+  applesos -> prodos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" SOS file system", fontsize=13, fontcolor="#b2b4b8"];
+  macsys -> copland [color="#8f9ca4"]; copland -> macos8 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" parts shipped in Mac OS 8", fontsize=13, fontcolor="#b2b4b8"];
+  macsys -> pink [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" planned successor", fontsize=13, fontcolor="#bbae86"];
+  pink -> taligent [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" became", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Solaris / illumos ----------
+  node [fillcolor="#0b1b2a", color="#81a1c2", style="rounded,filled"];
+  nexenta  [label="Nexenta OS (2005)\nOpenSolaris kernel,\nUbuntu userland"];
+  dilos    [label="DilOS\nillumos + Debian packaging"];
+  belenix  [label="BeleniX\nIndia"];
+  milax    [label="MilaX"];
+  schillix [label="SchilliX (2005)\nfirst OpenSolaris distro"];
+  openSol -> nexenta [color="#8f9ca4"]; ubuntu -> nexenta [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" userland, apt", fontsize=13, fontcolor="#b2b4b8"];
+  illumos -> dilos [color="#8f9ca4"]; debian -> dilos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" dpkg / apt", fontsize=13, fontcolor="#b2b4b8"];
+  openSol -> belenix [color="#8f9ca4"]; openSol -> milax [color="#8f9ca4"]; openSol -> schillix [color="#8f9ca4"];
+
+  // ---------- Old commercial Unix ----------
+  subgraph cluster_unixlike {
+    node [fillcolor="#0b1b2a", color="#81a1c2", style="rounded,filled"];
+    reliant [label="Reliant UNIX\nSiemens"];
+    uts     [label="Amdahl UTS (1981)"];
+  }
+  sinix -> reliant [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed", fontsize=13, fontcolor="#b2b4b8"];
+  v7 -> uts [color="#8f9ca4", label=" first releases", fontsize=13, fontcolor="#b2b4b8"]; sysv -> uts [color="#8f9ca4", label=" later releases", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Early Linux distributions ----------
+  subgraph cluster_earlylinux { label="Early Linux distributions (1992-93)"; fontsize=18; color="#c09874"; style="rounded,dashed";
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+  n_tamu [label="TAMU Linux (1992)\nTexas A&M University"];
+    mcc       [label="MCC Interim Linux (1992)"];
+    sls       [label="SLS (1992)\nSoftlanding Linux System"];
+    yggdrasil [label="Yggdrasil (1992)"];
+  }
+  linux -> mcc [color="#8f9ca4"]; linux -> sls [color="#8f9ca4"]; linux -> yggdrasil [color="#8f9ca4"];
+  sls -> slackware [color="#8f9ca4", label=" Slackware began from SLS", fontsize=13, fontcolor="#b2b4b8"];
+  sls -> debian [style=dashed, color="#8f9ca4", label=" Debian founded in reaction to SLS", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Slackware family ----------
+  subgraph cluster_slack {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    vector [label="Vector Linux (1999)"]; absolute [label="Absolute Linux"]; kwort [label="Kwort Linux"];
+    backtrack [label="BackTrack (2006-2013)"];
+  }
+  slackware -> vector [color="#8f9ca4"]; slackware -> absolute [color="#8f9ca4"]; slackware -> kwort [color="#8f9ca4", label=" early versions", fontsize=13, fontcolor="#b2b4b8"];
+  slax -> backtrack [color="#8f9ca4", label=" early versions", fontsize=13, fontcolor="#b2b4b8"]; ubuntu -> backtrack [color="#8f9ca4", label=" BackTrack 5", fontsize=13, fontcolor="#b2b4b8"];
+  backtrack -> kali [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor, rebuilt from scratch on Debian (2013)", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Debian family ----------
+  subgraph cluster_debian {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    kubuntu [label="Kubuntu"]; xubuntu [label="Xubuntu"]; lubuntu [label="Lubuntu"]; ubuntumate [label="Ubuntu MATE"];
+    ubuntubudgie [label="Ubuntu Budgie"]; ubuntustudio [label="Ubuntu Studio"]; edubuntu [label="Edubuntu"];
+    lmde [label="LMDE\nLinux Mint Debian Edition"]; raspbian [label="Raspbian (2012)"]; armbian [label="Armbian"]; dietpi [label="DietPi"]; endless [label="Endless OS"];
+    knoppix [label="Knoppix (2000)"]; mepis [label="MEPIS (2003)"]; gnewsense [label="gNewSense (2006)"]; pardus [label="Pardus\nTurkey"];
+    whonix [label="Whonix"]; kodachi [label="Linux Kodachi"]; osmc [label="OSMC"];
+  }
+  ubuntu -> kubuntu [color="#8f9ca4"]; ubuntu -> xubuntu [color="#8f9ca4"]; ubuntu -> lubuntu [color="#8f9ca4"]; ubuntu -> ubuntumate [color="#8f9ca4"]; ubuntu -> ubuntubudgie [color="#8f9ca4"]; ubuntu -> ubuntustudio [color="#8f9ca4"]; ubuntu -> edubuntu [color="#8f9ca4"];
+  debian -> lmde [color="#8f9ca4"]; mint -> lmde [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same project", fontsize=13, fontcolor="#bbae86"];
+  debian -> raspbian [color="#8f9ca4", label=" armhf rebuild for ARMv6", fontsize=13, fontcolor="#b2b4b8"]; raspbian -> rpios [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" official images renamed (2020); 32-bit still Raspbian-based", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> armbian [color="#8f9ca4"]; debian -> dietpi [color="#8f9ca4"]; debian -> endless [color="#8f9ca4"];
+  debian -> knoppix [color="#8f9ca4"]; debian -> mepis [color="#8f9ca4", label=" Ubuntu base for 6.0 (2006)", fontsize=13, fontcolor="#b2b4b8"]; mepis -> mx [color="#8f9ca4", label=" MX = antiX + MEPIS community", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> gnewsense [color="#8f9ca4", label=" v1-2 (Ubuntu 6.06, 8.04)", fontsize=13, fontcolor="#b2b4b8"]; debian -> gnewsense [color="#8f9ca4", label=" v3 rebased on Debian", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> pardus [color="#8f9ca4", label=" independent PiSi base 2005-2012", fontsize=13, fontcolor="#b2b4b8"]; debian -> pardus [color="#8f9ca4", label=" Debian-based since 2013", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> whonix [color="#8f9ca4"]; ubuntu -> kodachi [color="#8f9ca4", label=" some versions (Ubuntu/Xubuntu)", fontsize=13, fontcolor="#b2b4b8"]; debian -> osmc [color="#8f9ca4"];
+
+  // ---------- Red Hat family ----------
+  subgraph cluster_redhat {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    caldera [label="Caldera (1994)\nlater OpenLinux"]; conectiva [label="Conectiva (1995)\nBrazil"]; turbolinux [label="Turbolinux\nJapan"];
+    yellowdog [label="Yellow Dog Linux\n(PowerPC)"]; scientific [label="Scientific Linux (2004)\nFermilab / CERN"];
+    redflag [label="Red Flag Linux\nChina"]; asianux [label="Asianux (2004)"]; qubes [label="Qubes OS\nFedora dom0 on Xen"];
+  }
+  redhat -> caldera [color="#8f9ca4", label=" Caldera Network Desktop based on Red Hat Commercial Linux; OpenLinux (1997) rebased on LST Power Linux", fontsize=13, fontcolor="#b2b4b8"]; redhat -> conectiva [color="#8f9ca4"]; conectiva -> mandrake [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" acquired by MandrakeSoft; company and distro merged into Mandriva (2005)", fontsize=13, fontcolor="#b2b4b8"];
+  redhat -> turbolinux [color="#8f9ca4", label=" began as rebranded Red Hat distribution", fontsize=13, fontcolor="#b2b4b8"]; redhat -> yellowdog [color="#8f9ca4"]; rhel -> scientific [color="#8f9ca4"]; redhat -> redflag [color="#8f9ca4"]; rhel -> asianux [color="#8f9ca4"];
+  redflag -> asianux [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" co-founder", fontsize=13, fontcolor="#bbae86"];
+  fedora -> qubes [color="#8f9ca4", label=" dom0 is Fedora", fontsize=13, fontcolor="#b2b4b8"]; xen -> qubes [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+
+  // ---------- Arch family ----------
+  subgraph cluster_arch {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    antergos [label="Antergos (2012-2019)"]; chakra [label="Chakra (2010)"]; archbang [label="ArchBang"]; archlabs [label="ArchLabs"];
+    hyperbola [label="Hyperbola\n(fully libre)"]; manjaroarm [label="Manjaro ARM"]; chimeraos [label="ChimeraOS\ngaming"]; holoiso [label="HoloISO\nunofficial SteamOS 3"];
+    blackarch [label="BlackArch"];
+  }
+  arch -> antergos [color="#8f9ca4"]; antergos -> endeavour [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" community successor of Antergos", fontsize=13, fontcolor="#b2b4b8"];
+  arch -> chakra [color="#8f9ca4"]; arch -> archbang [color="#8f9ca4"]; arch -> archlabs [color="#8f9ca4"]; arch -> hyperbola [color="#8f9ca4"]; manjaro -> manjaroarm [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Manjaro project's ARM edition", fontsize=13, fontcolor="#bbae86"];
+  arch -> chimeraos [color="#8f9ca4"]; arch -> holoiso [color="#8f9ca4"]; steamos -> holoiso [color="#8f9ca4", label=" repackaged SteamOS 3 (Holo)", fontsize=13, fontcolor="#b2b4b8"];
+  arch -> blackarch [color="#8f9ca4"];
+
+  // ---------- Gentoo family ----------
+  subgraph cluster_gentoo {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    sabayon [label="Sabayon (2005)"]; mocaccino [label="MocaccinoOS"]; redcore [label="Redcore Linux"]; exherbo [label="Exherbo"];
+    cloudready [label="ChromeOS Flex\n(was CloudReady)"]; fydeos [label="FydeOS"];
+  }
+  gentoo -> sabayon [color="#8f9ca4"]; sabayon -> mocaccino [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" succeeded by", fontsize=13, fontcolor="#b2b4b8"];
+  gentoo -> redcore [color="#8f9ca4"]; gentoo -> exherbo [style=dashed, color="#8f9ca4", label=" made by ex-Gentoo developers", fontsize=13, fontcolor="#b2b4b8"];
+  chromiumos -> cloudready [color="#8f9ca4", label=" CloudReady, Neverware", fontsize=13, fontcolor="#b2b4b8"]; chromeos -> cloudready [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Google bought it (2020)", fontsize=13, fontcolor="#bbae86"];
+  chromiumos -> fydeos [color="#8f9ca4"];
+
+  // ---------- Independent Linux ----------
+  subgraph cluster_indie {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    crux [label="CRUX (2001)"]; frugalware [label="Frugalware (2004)"]; gobolinux [label="GoboLinux"]; bedrock [label="Bedrock Linux\nmeta-distro"];
+    sorcerer [label="Sorcerer (2001)"]; sourcemage [label="Source Mage"]; lunar [label="Lunar Linux"]; kaos [label="KaOS"];
+  }
+  linux -> crux [color="#8f9ca4"]; crux -> arch [style=dashed, color="#8f9ca4", label=" Arch was inspired by CRUX", fontsize=13, fontcolor="#b2b4b8"]; crux -> kwort [color="#8f9ca4", label=" later versions", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> frugalware [color="#8f9ca4"]; slackware -> frugalware [style=dashed, color="#8f9ca4", label=" inspired", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> gobolinux [color="#8f9ca4"]; linux -> bedrock [color="#8f9ca4"];
+  linux -> sorcerer [color="#8f9ca4"]; sorcerer -> sourcemage [color="#8f9ca4"]; sorcerer -> lunar [color="#8f9ca4"];
+  linux -> kaos [color="#8f9ca4"]; arch -> kaos [style=dashed, color="#8f9ca4", label=" pacman, built from scratch", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Routers, media centres and retro gaming ----------
+  subgraph cluster_routers { label="Routers, media centres and retro gaming"; fontsize=18; color="#c09874"; style="rounded,dashed";
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    openwrt [label="OpenWrt (2004)"]; lede [label="LEDE (2016-2018)"]; ddwrt [label="DD-WRT"]; tomato [label="Tomato"];
+    openelec [label="OpenELEC"]; libreelec [label="LibreELEC (2016)"]; lakka [label="Lakka"];
+    recalbox [label="Recalbox"]; batocera [label="Batocera"]; retropie [label="RetroPie"];
+  }
+  linux -> openwrt [color="#8f9ca4"]; openwrt -> lede [color="#8f9ca4", label=" fork", fontsize=13, fontcolor="#b2b4b8"]; lede -> openwrt [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" merged back (2018)", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> ddwrt [color="#8f9ca4"]; linux -> tomato [color="#8f9ca4"];
+  linux -> openelec [color="#8f9ca4"]; openelec -> libreelec [color="#8f9ca4", label=" fork", fontsize=13, fontcolor="#b2b4b8"]; libreelec -> lakka [color="#8f9ca4"];
+  linux -> recalbox [color="#8f9ca4"]; recalbox -> batocera [color="#8f9ca4", label=" fork", fontsize=13, fontcolor="#b2b4b8"]; raspbian -> retropie [color="#8f9ca4"];
+
+  // ---------- Android ROMs and skins ----------
+  subgraph cluster_android {
+    node [fillcolor="#24170c", color="#c09874", style="rounded,filled"];
+    cyanogenmod [label="CyanogenMod (2009-2016)"]; paranoid [label="Paranoid Android"]; aokp [label="AOKP"];
+    rr [label="Resurrection Remix"]; crdroid [label="crDroid"]; pixelexp [label="Pixel Experience"]; evox [label="Evolution X"];
+    miui [label="MIUI\nXiaomi"]; hyperos [label="HyperOS (2023)\nXiaomi"]; oneui [label="One UI\nSamsung"];
+    coloros [label="ColorOS\nOPPO"]; oxygenos [label="OxygenOS\nOnePlus"]; emui [label="EMUI\nHuawei"];
+  }
+  android -> cyanogenmod [color="#8f9ca4"]; cyanogenmod -> lineage [color="#8f9ca4", label=" forked when Cyanogen Inc. shut down", fontsize=13, fontcolor="#b2b4b8"];
+  android -> paranoid [color="#8f9ca4"]; android -> aokp [color="#8f9ca4"]; lineage -> rr [color="#8f9ca4", label=" later versions based on LineageOS (project began 2012, before LineageOS)", fontsize=13, fontcolor="#b2b4b8"]; lineage -> crdroid [color="#8f9ca4", label=" based on LineageOS (project began 2014, before LineageOS)", fontsize=13, fontcolor="#b2b4b8"]; android -> pixelexp [color="#8f9ca4"]; android -> evox [color="#8f9ca4"];
+  android -> miui [color="#8f9ca4"]; miui -> hyperos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded by Xiaomi HyperOS (2023)", fontsize=13, fontcolor="#b2b4b8"];
+  android -> oneui [color="#8f9ca4"]; android -> coloros [color="#8f9ca4"]; android -> oxygenos [color="#8f9ca4"];
+  coloros -> oxygenos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" shared codebase (2021)", fontsize=13, fontcolor="#b2b4b8"];
+  android -> emui [color="#8f9ca4"]; emui -> harmony [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company, followed it on phones", fontsize=13, fontcolor="#bbae86"];
+
+  // ---------- Wearables ----------
+  subgraph cluster_mobile {
+    node [fillcolor="#121b0a", color="#99b276", style="rounded,filled"];
+    pebbleos [label="PebbleOS (2013)"]; fitbitos [label="Fitbit OS (2017)"];
+    zeppos [label="Zepp OS (2021)\nAmazfit", style="rounded,filled,dashed"]; garminos [label="Garmin watch OS\n(Connect IQ)", style="rounded,filled,dashed"];
+  }
+  freertos -> pebbleos [color="#8f9ca4", label=" kernel", fontsize=13, fontcolor="#b2b4b8"];
+  pebbleos -> fitbitos [style=dashed, color="#8f9ca4", label=" Fitbit bought Pebble's software team", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- Research and hobby ----------
+  subgraph cluster_research {
+    node [fillcolor="#1c1226", color="#a794c1", style="rounded,filled,dashed"];
+    templeos [label="TempleOS (2005)\n(J OS / LoseThos; named 2013)"]; cosmos [label="Cosmos\nC# operating system kit"]; sharpos [label="SharpOS\nC#"]; mosa [label="MOSA\nC#"];
+    jnode [label="JNode\nJava"]; javaos [label="JavaOS (1996)\nSun"]; mezzano [label="Mezzano\nCommon Lisp"]; movitz [label="Movitz\nCommon Lisp"];
+    house [label="House\nHaskell (2005)"];
+    node [style="rounded,filled"];
+    halvm [label="HaLVM\nHaskell on Xen"]; akaros [label="Akaros\nBerkeley"]; capros [label="CapROS"]; coyotos [label="Coyotos"];
+    pilot [label="Xerox Pilot (1981)"]; cedar [label="Xerox Cedar"];
+  }
+  xen -> halvm [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  plan9 -> akaros [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Plan 9 kernel code", fontsize=13, fontcolor="#b2b4b8"];
+  eros -> capros [color="#8f9ca4", label=" continued EROS", fontsize=13, fontcolor="#b2b4b8"]; eros -> coyotos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor to EROS, same designer (Shapiro)", fontsize=13, fontcolor="#b2b4b8"];
+  alto -> pilot [style=dashed, color="#8f9ca4", label=" same lab", fontsize=13, fontcolor="#b2b4b8"]; pilot -> star [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Star ran on Pilot", fontsize=13, fontcolor="#bbae86"];
+  alto -> cedar [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same lab (PARC)", fontsize=13, fontcolor="#bbae86"];
+
+  // ---------- Unikernels ----------
+  subgraph cluster_unikernel {
+    node [fillcolor="#091919", color="#86b5b4", style="rounded,filled,dashed"];
+    hermit [label="RustyHermit / Hermit OS"]; nanos [label="Nanos\nNanoVMs"];
+  }
+
+  // ---------- Network ----------
+  subgraph cluster_net {
+    node [fillcolor="#111226", color="#989ad0", style="rounded,filled"];
+    vines [label="Banyan VINES (1984)"];
+  }
+  sysv -> vines [color="#8f9ca4", label=" built on licensed UNIX System V (SVR3.2)", fontsize=13, fontcolor="#b2b4b8"];
+
+  // ---------- added by the audit ----------
+  n_bsd43tahoe [label="4.3BSD-Tahoe (1988)\nmachine-dependent split", fillcolor="#0a2015", color="#80ae90"];
+  n_net1 [label="Networking Release 1 (1989)\nfirst freely redistributable\nBSD code", fillcolor="#0a2015", color="#80ae90"];
+  n_bsd43reno [label="4.3BSD-Reno (1990)\nMach-derived VM, NFS", fillcolor="#0a2015", color="#80ae90"];
+  n_bsd211 [label="2.11BSD (1991)\nPDP-11 BSD line\nstill patched", fillcolor="#0a2015", color="#80ae90"];
+  n_lite2 [label="4.4BSD-Lite Release 2 (1995)\nfinal Berkeley release", fillcolor="#0a2015", color="#80ae90"];
+  n_projectTrident [label="Project Trident (2018-2022)\nTrueOS desktop spin-off,\nVoid Linux base from 2019", fillcolor="#0a2015", color="#80ae90"];
+  n_smallwall [label="SmallWall (2015)\nm0n0wall fork", fillcolor="#0a2015", color="#80ae90"];
+  n_pcix [label="PC/IX (1984)\nISC: System III on IBM PC", fillcolor="#0b1b2a", color="#81a1c2"];
+  n_vmix [label="VM/IX (1984)\nISC Unix for IBM S/370", fillcolor="#0b1b2a", color="#81a1c2"];
+  n_trustedXenix [label="Trusted Xenix (1991)\nB2-evaluated Xenix", fillcolor="#0b1b2a", color="#81a1c2"];
+  n_martux [label="MartUX / OpenSXCE (2006)\nfirst SPARC OpenSolaris distro", fillcolor="#0b1b2a", color="#81a1c2"];
+  bsd43 -> n_bsd43tahoe [color="#8f9ca4"];
+  n_bsd43tahoe -> n_net1 [color="#8f9ca4", label=" networking code extracted", fontsize=13, fontcolor="#b2b4b8"];
+  n_bsd43tahoe -> n_bsd43reno [color="#8f9ca4"];
+  n_bsd43reno -> net2 [color="#8f9ca4"];
+  bsd -> n_bsd211 [color="#8f9ca4", label=" 2BSD line for the PDP-11", fontsize=13, fontcolor="#b2b4b8"];
+  n_bsd43tahoe -> n_bsd211 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" 4.3BSD-Tahoe code backported", fontsize=13, fontcolor="#b2b4b8"];
+  lite -> n_lite2 [color="#8f9ca4"];
+  n_lite2 -> freebsd [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Lite2 merged (FreeBSD 3.0 line)", fontsize=13, fontcolor="#b2b4b8"];
+  n_lite2 -> netbsd [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Lite2 merged (NetBSD 1.3)", fontsize=13, fontcolor="#b2b4b8"];
+  n_lite2 -> openbsd [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Lite2 merged (OpenBSD 2.3)", fontsize=13, fontcolor="#b2b4b8"];
+  n_lite2 -> rhapsody [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Lite2 code in Rhapsody", fontsize=13, fontcolor="#b2b4b8"];
+  n_lite2 -> bsdi [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" BSD/OS 3.0 Lite2-based", fontsize=13, fontcolor="#b2b4b8"];
+  ipados -> visionos [color="#8f9ca4", label=" derived mainly from iPadOS", fontsize=13, fontcolor="#b2b4b8"];
+  tvos -> audioos [color="#8f9ca4", label=" HomePod software tvOS-based since 13.4 (2020)", fontsize=13, fontcolor="#b2b4b8"];
+  trueos -> n_projectTrident [color="#8f9ca4", label=" desktop edition spun off (2018)", fontsize=13, fontcolor="#b2b4b8"];
+  void -> n_projectTrident [color="#8f9ca4", label=" rebased on Void Linux (2019)", fontsize=13, fontcolor="#b2b4b8"];
+  m0n0wall -> n_smallwall [color="#8f9ca4", label=" fork after m0n0wall ended", fontsize=13, fontcolor="#b2b4b8"];
+  devuan -> n_maemoLeste [color="#8f9ca4"];
+  maemo -> n_maemoLeste [style=dashed, color="#8f9ca4", label=" community continuation", fontsize=13, fontcolor="#b2b4b8"];
+  mepis -> antix [color="#8f9ca4", label=" began as MEPIS spinoff", fontsize=13, fontcolor="#b2b4b8"];
+  lubuntu -> peppermint [color="#8f9ca4", label=" 2010-2020", fontsize=13, fontcolor="#b2b4b8"];
+  devuan -> peppermint [color="#8f9ca4", label=" Devuan edition", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> nitrux [color="#8f9ca4", label=" 2017-2021", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> vanilla [color="#8f9ca4", label=" 22.10 (2022-23)", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> freespire [color="#8f9ca4", label=" from 2.0 (2007)", fontsize=13, fontcolor="#b2b4b8"];
+  xandros -> linspire [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" Xandros acquired Linspire 2008", fontsize=13, fontcolor="#bbae86"];
+  knoppix -> dsl [color="#8f9ca4", label=" original series (Model-K / Knoppix remaster)", fontsize=13, fontcolor="#b2b4b8"];
+  antix -> dsl [color="#8f9ca4", label=" DSL 2024 revival", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> deepin [color="#8f9ca4", label=" c.2008-2015", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> trisquel [color="#8f9ca4", label=" 1.0 (2007) on Debian Etch", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> armbian [color="#8f9ca4", label=" Ubuntu-based images", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> kodachi [color="#8f9ca4", label=" current base (Debian 13)", fontsize=13, fontcolor="#b2b4b8"];
+  mint -> kodachi [color="#8f9ca4", label=" early versions", fontsize=13, fontcolor="#b2b4b8"];
+  gentoo -> pardus [color="#8f9ca4", label=" 2005 Live CD was a Gentoo fork", fontsize=13, fontcolor="#b2b4b8"];
+  gentoo -> n_incognito [color="#8f9ca4"];
+  n_incognito -> tails [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" amnesia named successor; merged as T(A)ILS (2010)", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> n_ubuntuunity [color="#8f9ca4", label=" official flavour since 22.10", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> n_ubuntucinnamon [color="#8f9ca4", label=" official flavour since 23.04", fontsize=13, fontcolor="#b2b4b8"];
+  n_raspbmc -> osmc [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" OSMC replaced Raspbmc", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> n_kanotix [color="#8f9ca4", label=" sid, stable from 2007", fontsize=13, fontcolor="#b2b4b8"];
+  knoppix -> n_kanotix [style=dashed, color="#8f9ca4", label=" began as Knoppix script page", fontsize=13, fontcolor="#b2b4b8"];
+  cpm86 -> n_cpm86plus [color="#8f9ca4", label=" CP/M-86 + DESPOOL etc.", fontsize=13, fontcolor="#b2b4b8"];
+  n_cpm86plus -> dosplus [color="#8f9ca4", label=" DOS Plus 1.0 core", fontsize=13, fontcolor="#b2b4b8"];
+  cdos -> dosplus [color="#8f9ca4", label=" PCMODE from Concurrent PC DOS 4.11/5.0", fontsize=13, fontcolor="#b2b4b8"];
+  flexos -> n_ibm4690os [color="#8f9ca4", label=" 4690 OS based on FlexOS 2.32", fontsize=13, fontcolor="#b2b4b8"];
+  mdos -> n_ccimdos [color="#8f9ca4", label=" licensed Multiuser DOS source", fontsize=13, fontcolor="#b2b4b8"];
+  ptsdos -> n_sdos [color="#8f9ca4", label=" 1995 fork", fontsize=13, fontcolor="#b2b4b8"];
+  breadbox -> n_freegeos [color="#8f9ca4", label=" PC/GEOS source opened", fontsize=13, fontcolor="#b2b4b8"];
+  n_tripos -> amigaos [color="#8f9ca4", label=" AmigaDOS 1.x is ported TRIPOS", fontsize=13, fontcolor="#b2b4b8"];
+  n_powerupkernel -> warpos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" WarpOS up to V7 wrapped PowerUP kernel", fontsize=13, fontcolor="#b2b4b8"];
+  amigaos3 -> n_powerupkernel [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" PPC kernel alongside AmigaOS 3.x", fontsize=13, fontcolor="#bbae86"];
+  gem -> emutos [color="#8f9ca4", label=" EmuTOS re-ports DRI GEM sources", fontsize=13, fontcolor="#b2b4b8"];
+  acornmos -> n_panos [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" OS for BBC Micro 32016 second processor", fontsize=13, fontcolor="#bbae86"];
+  os2warp -> arcaos [color="#8f9ca4", label=" built on OS/2 Warp 4.52 (MCP2)", fontsize=13, fontcolor="#b2b4b8"];
+  n_newos -> haiku [color="#8f9ca4", label=" kernel forked from NewOS (2002)", fontsize=13, fontcolor="#b2b4b8"];
+  aros -> morphos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" ABox partly based on AROS code", fontsize=13, fontcolor="#b2b4b8"];
+  dano -> zeta [color="#8f9ca4", label=" reportedly built from R5.1 (Dano) code", fontsize=13, fontcolor="#b2b4b8"];
+  wine -> reactos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" reuses Wine user-mode code", fontsize=13, fontcolor="#b2b4b8"];
+  n_gnosis -> keykos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed KeyKOS by Key Logic (1985)", fontsize=13, fontcolor="#b2b4b8"];
+  n_littlekernel -> zircon [color="#8f9ca4", label=" Zircon began as a branch of LK", fontsize=13, fontcolor="#b2b4b8"];
+  oberon -> oberon3 [color="#8f9ca4", label=" System 3 forked from Oberon V2", fontsize=13, fontcolor="#b2b4b8"];
+  oberon -> n_oberonv4 [color="#8f9ca4", label=" V4 forked from Oberon V2", fontsize=13, fontcolor="#b2b4b8"];
+  oberon -> n_projectoberon2013 [color="#8f9ca4", label=" re-implementation of original system on FPGA", fontsize=13, fontcolor="#b2b4b8"];
+  chorus -> n_jaluna [color="#8f9ca4", label=" ChorusOS sources completed by Jaluna", fontsize=13, fontcolor="#b2b4b8"];
+  lispm -> n_lmilambda [color="#8f9ca4", label=" CADR-compatible commercial Lisp machine", fontsize=13, fontcolor="#b2b4b8"];
+  harvey -> jehanne [color="#8f9ca4", label=" fork of Harvey (some code)", fontsize=13, fontcolor="#b2b4b8"];
+  nine -> jehanne [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" most userland from 9front", fontsize=13, fontcolor="#b2b4b8"];
+  n_accent -> mach [style=dashed, color="#8f9ca4", label=" ports concept; Mach succeeded Accent (no code)", fontsize=13, fontcolor="#b2b4b8"];
+  n_spring -> solaris [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Doors IPC from Spring", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> n_k42 [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" Linux ABI compatibility", fontsize=13, fontcolor="#b2b4b8"];
+  barrelfish -> n_arrakis [color="#8f9ca4", label=" built on Barrelfish; merged back 2015", fontsize=13, fontcolor="#b2b4b8"];
+  star -> n_viewpoint [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" rewritten Star software (Daybreak, 1985)", fontsize=13, fontcolor="#b2b4b8"];
+  pilot -> n_viewpoint [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on Pilot/Mesa", fontsize=13, fontcolor="#bbae86"];
+  integrity -> n_velosity [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" INTEGRITY's own kernel, sold separately", fontsize=13, fontcolor="#b2b4b8"];
+  n_velosity -> velosity [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same family; upward-compatible API", fontsize=13, fontcolor="#bbae86"];
+  n_psos -> vxworks [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same company after 2000 (Wind River bought ISI)", fontsize=13, fontcolor="#bbae86"];
+  n_ucos -> ucos2 [color="#8f9ca4"];
+  n_vrtx -> vxworks [style=dashed, color="#8f9ca4", label=" VxWorks began as add-ons to VRTX; own VRTX-like kernel from 1987", fontsize=13, fontcolor="#b2b4b8"];
+  n_vrtx -> nucleus [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Mentor replaced VRTX with Nucleus", fontsize=13, fontcolor="#b2b4b8"];
+  n_osek -> erika [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" implements OSEK/VDX OS API", fontsize=13, fontcolor="#b2b4b8"];
+  n_osek -> trampoline [style=dashed, color="#c59e76", arrowhead=vee, penwidth=1.4, label=" implements OSEK/VDX OS API", fontsize=13, fontcolor="#b2b4b8"];
+  erika -> n_openerika [color="#8f9ca4", label=" ERIKA3 kernel contributed to AUTOSAR (2023)", fontsize=13, fontcolor="#b2b4b8"];
+  n_virtuoso -> zephyr [color="#8f9ca4", label=" Rocket kernel contributed as Zephyr (2016)", fontsize=13, fontcolor="#b2b4b8"];
+  n_spox -> dspbios [color="#8f9ca4", label=" SPOX and BIOSuite merged into DSP/BIOS", fontsize=13, fontcolor="#b2b4b8"];
+  n_ose -> sciopta [style=dashed, color="#8f9ca4", label=" same engineers (Litronic built OSE kernels)", fontsize=13, fontcolor="#b2b4b8"];
+  centos -> n_goslinux [color="#8f9ca4", label=" built on CentOS 6", fontsize=13, fontcolor="#b2b4b8"];
+  n_goslinux -> redos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Red Soft successor product", fontsize=13, fontcolor="#b2b4b8"];
+  bluefin -> aurora_ub [color="#8f9ca4", label=" fork of Bluefin with KDE Plasma", fontsize=13, fontcolor="#b2b4b8"];
+  rosa -> openmandriva [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Mandriva 2011 (OpenMandriva base) combined ROSA work", fontsize=13, fontcolor="#b2b4b8"];
+  win1 -> n_win386 [color="#8f9ca4", label=" 386 variant of Windows 2.x", fontsize=13, fontcolor="#b2b4b8"];
+  n_win386 -> win3 [color="#8f9ca4", label=" became 386 Enhanced mode", fontsize=13, fontcolor="#b2b4b8"];
+  msdos -> n_mtdos [color="#8f9ca4", label=" built on MS-DOS 2.0", fontsize=13, fontcolor="#b2b4b8"];
+  nt35 -> n_nt351 [color="#8f9ca4"];
+  n_nt351 -> nt4 [color="#8f9ca4"];
+  win8 -> n_winrt [color="#8f9ca4", label=" ARM edition", fontsize=13, fontcolor="#b2b4b8"];
+  winphone -> n_win10mobile [color="#8f9ca4", label=" continued the platform", fontsize=13, fontcolor="#b2b4b8"];
+  win10 -> n_win10mobile [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Windows 10 edition", fontsize=13, fontcolor="#b2b4b8"];
+  srv2003 -> n_whs [color="#8f9ca4", label=" built on Server 2003 R2", fontsize=13, fontcolor="#b2b4b8"];
+  srv2008 -> n_srv2008r2 [color="#8f9ca4", label=" R2 release", fontsize=13, fontcolor="#b2b4b8"];
+  srv2012 -> n_srv2012r2 [color="#8f9ca4", label=" R2 release", fontsize=13, fontcolor="#b2b4b8"];
+  winxp -> srv2003 [color="#8f9ca4", label=" built on the XP (Whistler) codebase", fontsize=13, fontcolor="#b2b4b8"];
+  srv2003 -> vista [color="#8f9ca4", label=" 2004 Longhorn reset on Server 2003 SP1 code", fontsize=13, fontcolor="#b2b4b8"];
+  wince -> winphone [color="#8f9ca4", label=" WP7 on Windows CE 6.0 kernel", fontsize=13, fontcolor="#b2b4b8"];
+  cairo -> win95 [style=dashed, color="#8f9ca4", label=" UI from early Cairo design work", fontsize=13, fontcolor="#b2b4b8"];
+  lanman -> nt31 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" NT Advanced Server replaced LAN Manager", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> n_moblin [color="#8f9ca4"];
+  n_moblin -> meego [color="#8f9ca4", label=" merged with Maemo to form MeeGo", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> n_openmoko [color="#8f9ca4", label=" Angstrom-based", fontsize=13, fontcolor="#b2b4b8"];
+  palmos -> n_alp [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" ACCESS successor to Garnet OS", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> n_alp [color="#8f9ca4"];
+  n_magiccap -> palmos [style=dashed, color="#8f9ca4", label=" influenced", fontsize=13, fontcolor="#b2b4b8"];
+  android -> googletv [color="#8f9ca4", label=" integrated Android 3.x", fontsize=13, fontcolor="#b2b4b8"];
+  androidtv -> n_googletvui [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" UI layer on Android TV OS (2020)", fontsize=13, fontcolor="#bbae86"];
+  lineage -> evox [color="#8f9ca4", label=" based on LineageOS", fontsize=13, fontcolor="#b2b4b8"];
+  cyanogenmod -> replicant [color="#8f9ca4", label=" Replicant 2.2-4.x based on CyanogenMod (2011-2016)", fontsize=13, fontcolor="#b2b4b8"];
+  android -> replicant [color="#8f9ca4", label=" early versions from AOSP (2010)", fontsize=13, fontcolor="#b2b4b8"];
+  v7 -> mosix [color="#8f9ca4", label=" first version MOS (1981-83) based on Seventh Edition Unix", fontsize=13, fontcolor="#b2b4b8"];
+  mosix -> n_openmosix [color="#8f9ca4", label=" fork of last free MOSIX (2002)", fontsize=13, fontcolor="#b2b4b8"];
+  locus -> n_nonstopclusters [color="#8f9ca4", label=" Locus Computing TNC technology from LOCUS", fontsize=13, fontcolor="#b2b4b8"];
+  unixware -> n_nonstopclusters [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" add-on for UnixWare", fontsize=13, fontcolor="#bbae86"];
+  n_nonstopclusters -> openssi [color="#8f9ca4", label=" Compaq GPL release ported to Linux (2001)", fontsize=13, fontcolor="#b2b4b8"];
+  netware -> n_oes [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" NetWare services moved to SUSE Linux (2005)", fontsize=13, fontcolor="#b2b4b8"];
+  sles -> n_oes [color="#8f9ca4", label=" runs on SUSE Linux Enterprise Server", fontsize=13, fontcolor="#b2b4b8"];
+  android -> n_samsungexp [color="#8f9ca4"];
+  n_samsungexp -> oneui [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded by One UI (2018)", fontsize=13, fontcolor="#b2b4b8"];
+  android -> n_omnirom [color="#8f9ca4"];
+  android -> n_slimroms [color="#8f9ca4"];
+  android -> n_funtouch [color="#8f9ca4"];
+  n_funtouch -> n_originos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded by OriginOS", fontsize=13, fontcolor="#b2b4b8"];
+  emui -> n_magicos [color="#8f9ca4", label=" Magic UI was the EMUI variant for Honor; independent after 2020", fontsize=13, fontcolor="#b2b4b8"];
+  coloros -> n_realmeui [color="#8f9ca4", label=" based on ColorOS", fontsize=13, fontcolor="#b2b4b8"];
+  bsd42 -> sunos [color="#8f9ca4", label=" SunOS 1.0 derived from 4.2BSD", fontsize=13, fontcolor="#b2b4b8"];
+  sys3 -> hpux [color="#8f9ca4", label=" HP-UX 1.0 System III based", fontsize=13, fontcolor="#b2b4b8"];
+  sysv -> scoOS [color="#8f9ca4", label=" SCO UNIX = SVR3.2 base", fontsize=13, fontcolor="#b2b4b8"];
+  unixware -> scoOS [color="#8f9ca4", label=" OpenServer 6 uses UnixWare 7 SVR5 kernel", fontsize=13, fontcolor="#b2b4b8"];
+  sysv -> xenix [color="#8f9ca4", label=" later Xenix System V releases", fontsize=13, fontcolor="#b2b4b8"];
+  xenix -> svr4 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" Xenix merged into SVR4", fontsize=13, fontcolor="#b2b4b8"];
+  sunos -> svr4 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" SunOS features merged into SVR4", fontsize=13, fontcolor="#b2b4b8"];
+  bsd43 -> svr4 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" 4.3BSD features merged into SVR4", fontsize=13, fontcolor="#b2b4b8"];
+  openSol -> oracleSol [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" same Nevada/ON code base", fontsize=13, fontcolor="#b2b4b8"];
+  openSol -> openIndiana [color="#8f9ca4", label=" first release on OpenSolaris OS/Net", fontsize=13, fontcolor="#b2b4b8"];
+  sys3 -> n_pcix [color="#8f9ca4"];
+  n_pcix -> aix [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same developer (ISC)", fontsize=13, fontcolor="#bbae86"];
+  sys3 -> n_vmix [color="#8f9ca4"];
+  xenix -> n_trustedXenix [color="#8f9ca4", label=" rewritten, security-enhanced Xenix", fontsize=13, fontcolor="#b2b4b8"];
+  openSol -> n_martux [color="#8f9ca4"];
+  illumos -> n_martux [color="#8f9ca4", label=" later (OpenSXCE)", fontsize=13, fontcolor="#b2b4b8"];
+  dilos -> n_martux [color="#8f9ca4", label=" final OpenSXCE source", fontsize=13, fontcolor="#b2b4b8"];
+  ubuntu -> pearos [color="#8f9ca4", label=" Ubuntu remix", fontsize=13, fontcolor="#b2b4b8"];
+  arch -> frugalware [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" pacman forked as pacman-g2", fontsize=13, fontcolor="#b2b4b8"];
+  dsl -> tinycore [style=dashed, color="#8f9ca4", label=" same lead developer (Shingledecker)", fontsize=13, fontcolor="#b2b4b8"];
+  n_enoch -> gentoo [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed Gentoo", fontsize=13, fontcolor="#b2b4b8"];
+  n_cp40 -> cp67 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" reimplemented for S/360-67", fontsize=13, fontcolor="#b2b4b8"];
+  n_cpf -> os400 [color="#8f9ca4", label=" CPF evolved into OS/400", fontsize=13, fontcolor="#b2b4b8"];
+  n_acp -> n_tpf [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed TPF (1979)", fontsize=13, fontcolor="#b2b4b8"];
+  zvse -> n_vsen [color="#8f9ca4", label=" source licensed to 21CS, renamed", fontsize=13, fontcolor="#b2b4b8"];
+  besys -> ibsys [style=dashed, color="#8f9ca4", label=" likely basis of IBSYS", fontsize=13, fontcolor="#b2b4b8"];
+  debian -> n_steamos1 [color="#8f9ca4", label=" Debian 7 / Debian 8 base", fontsize=13, fontcolor="#b2b4b8"];
+  n_steamos1 -> steamos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Valve replaced the Debian base with Arch for SteamOS 3", fontsize=13, fontcolor="#b2b4b8"];
+  arch -> n_archlinuxarm [color="#8f9ca4", label=" ARM port of Arch", fontsize=13, fontcolor="#b2b4b8"];
+  n_archlinuxarm -> manjaroarm [color="#8f9ca4", label=" built on Arch Linux ARM", fontsize=13, fontcolor="#b2b4b8"];
+  n_archlinuxarm -> parabola [color="#8f9ca4", label=" Parabola ARM builds use Arch Linux ARM", fontsize=13, fontcolor="#b2b4b8"];
+  dsfw -> n_dsisw [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" DSi system software followed DS firmware", fontsize=13, fontcolor="#b2b4b8"];
+  n_dsisw -> n3dsos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" 3DS system software followed DSi", fontsize=13, fontcolor="#b2b4b8"];
+  xboxos -> x360os [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Xbox 360 system software followed original Xbox", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> cellos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" some code derived from FreeBSD", fontsize=13, fontcolor="#b2b4b8"];
+  netbsd -> cellos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" some code derived from NetBSD", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> vitaos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" components derived from FreeBSD", fontsize=13, fontcolor="#b2b4b8"];
+  netbsd -> vitaos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" components derived from NetBSD", fontsize=13, fontcolor="#b2b4b8"];
+  freebsd -> switchos [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" components based on FreeBSD (e.g. networking)", fontsize=13, fontcolor="#b2b4b8"];
+  wiiuos -> switchos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Switch followed Wii U as home console", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> n_ps2linux [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" uses the Linux kernel", fontsize=13, fontcolor="#b2b4b8"];
+  scope -> n_nosbe [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed NOS/BE (early 1970s)", fontsize=13, fontcolor="#b2b4b8"];
+  nos -> n_nosve [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" replaced on Cyber 180 (mid-1980s)", fontsize=13, fontcolor="#b2b4b8"];
+  n_nosbe -> n_nosve [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" replaced on Cyber 180", fontsize=13, fontcolor="#b2b4b8"];
+  gcos -> n_gcos7 [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" same GCOS brand/vendor; separate code branch", fontsize=13, fontcolor="#bbae86"];
+  n_sfu -> wsl [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" replaced by WSL", fontsize=13, fontcolor="#b2b4b8"];
+  nt4 -> n_sfu [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on Windows NT", fontsize=13, fontcolor="#bbae86"];
+  wine -> n_crossover [color="#8f9ca4", label=" commercial Wine distribution", fontsize=13, fontcolor="#b2b4b8"];
+  linux -> n_fex [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" runs on", fontsize=13, fontcolor="#bbae86"];
+  lineage -> waydroid [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" runs a customized LineageOS image", fontsize=13, fontcolor="#b2b4b8"];
+  multics -> primeos_m [style=dashed, color="#8f9ca4", label=" Multics-like design", fontsize=13, fontcolor="#b2b4b8"];
+  prodos -> n_prodos16 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" 16-bit successor on IIGS", fontsize=13, fontcolor="#b2b4b8"];
+  n_prodos16 -> gsos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" replaced by GS/OS (System 4.0)", fontsize=13, fontcolor="#b2b4b8"];
+  n_exokernel -> mirage [style=dashed, color="#8f9ca4", label=" library OS concept", fontsize=13, fontcolor="#b2b4b8"];
+  n_pdp6monitor -> tops10 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed TOPS-10 (1970)", fontsize=13, fontcolor="#b2b4b8"];
+  n_rsx15 -> rsx11 [color="#8f9ca4", label=" ported to PDP-11", fontsize=13, fontcolor="#b2b4b8"];
+  rsx11 -> n_ias [color="#8f9ca4", label=" RSX-11D timesharing variant", fontsize=13, fontcolor="#b2b4b8"];
+  rsx11 -> n_pos [color="#8f9ca4", label=" RSX-11M-PLUS for DEC Professional", fontsize=13, fontcolor="#b2b4b8"];
+  n_l3 -> l4 [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" Liedtke's successor kernel", fontsize=13, fontcolor="#b2b4b8"];
+  pistachio -> n_nictaL4embedded [color="#8f9ca4", label=" forked for embedded use", fontsize=13, fontcolor="#b2b4b8"];
+  n_nictaL4embedded -> okl4 [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" continued as OKL4 by OK Labs", fontsize=13, fontcolor="#b2b4b8"];
+  vms -> n_mica [style=dashed, color="#8f9ca4", label=" planned VMS successor (Cutler)", fontsize=13, fontcolor="#b2b4b8"];
+  n_mica -> nt31 [style=dashed, color="#8f9ca4", label=" NT architecture heavily inspired by MICA", fontsize=13, fontcolor="#b2b4b8"];
+  wcos -> n_polaris [color="#8f9ca4", label=" WCOS desktop edition", fontsize=13, fontcolor="#b2b4b8"];
+  slax -> porteus [color="#8f9ca4", label=" began as 'Slax Remix' (2010)", fontsize=13, fontcolor="#b2b4b8"];
+  tumbleweed -> microos [color="#8f9ca4", label=" built from Tumbleweed", fontsize=13, fontcolor="#b2b4b8"];
+  sles -> leap [color="#8f9ca4", label=" Leap sourced from SLE", fontsize=13, fontcolor="#b2b4b8"];
+  n_jurix -> suse [color="#8f9ca4", label=" SuSE 4.2 (1996) rebuilt from Jurix", fontsize=13, fontcolor="#b2b4b8"];
+  slackware -> n_jurix [color="#8f9ca4"];
+  dynix -> n_dynixptx [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded by (by 1992)", fontsize=13, fontcolor="#b2b4b8"];
+  sysv -> n_dynixptx [color="#8f9ca4"];
+  n_cxos -> unicos [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed (prototype name)", fontsize=13, fontcolor="#b2b4b8"];
+  n_vmwareesx -> esxi [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" ESXi replaced classic ESX (last ESX 4.1, 2010)", fontsize=13, fontcolor="#b2b4b8"];
+  xen -> n_xenserver [color="#8f9ca4", label=" commercial Xen distribution (XenSource/Citrix)", fontsize=13, fontcolor="#b2b4b8"];
+  n_xenserver -> xcpng [color="#8f9ca4", label=" fork of XenServer 7.4 (2018)", fontsize=13, fontcolor="#b2b4b8"];
+  n_qemu -> vbox [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" QEMU-derived devices and recompiler", fontsize=13, fontcolor="#b2b4b8"];
+  n_qemu -> kvm [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" QEMU is KVM's usual userspace VMM", fontsize=13, fontcolor="#bbae86"];
+  linux -> n_tamu [color="#8f9ca4"];
+  plan9 -> xv6 [style=dashed, color="#78afa8", arrowhead=odiamond, penwidth=1.6, label=" multiprocessor code (mp.c, lapic.c) from Plan 9", fontsize=13, fontcolor="#b2b4b8"];
+  amigaos -> atheos [style=dashed, color="#8f9ca4", label=" began as an Amiga clone for x86", fontsize=13, fontcolor="#b2b4b8"];
+  beos -> atheos [style=dashed, color="#8f9ca4", label=" file system inspired by BeOS", fontsize=13, fontcolor="#b2b4b8"];
+}
