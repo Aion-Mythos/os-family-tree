@@ -1809,7 +1809,7 @@ function updateCounts() {
   const y = Math.floor(year + 1e-6);
   let alive = 0, ever = 0;
   for (let i = 0; i < nodes.length; i++) {
-    const n = nodes[i]; if (n.legend || !n.lines.length || isOff(i) || n.y > y) continue;
+    const n = nodes[i]; if (n.legend || !n.lines.length || isOff(i) || !n.y || n.y > y) continue;   // no year on record: not counted in any year
     ever++; if (!(n.e > 0 && n.e < y)) alive++;
   }
   $('ybCount').textContent = `${alive} systems in use · ${ever} so far`;
