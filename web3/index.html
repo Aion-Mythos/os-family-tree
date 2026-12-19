@@ -99,6 +99,21 @@ body.panel-open .zoom{display:none}
   left:0;right:0;bottom:0;max-height:62vh;border-radius:22px 22px 0 0;padding:18px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:var(--shadow)}
 @media(min-width:900px){.sheet{left:auto;top:calc(var(--bar) + env(safe-area-inset-top));width:402px;max-height:none;border-radius:0;border-width:0 0 0 1px;box-shadow:none}}
 .sheet[hidden]{display:none}
+#menu button[hidden]{display:none}
+#overview{position:fixed;z-index:26;left:0;right:0;bottom:0;top:calc(var(--bar) + env(safe-area-inset-top));background:var(--bg);overflow:auto;overscroll-behavior:contain}
+#overview[hidden]{display:none}
+#overview .ovin{padding:16px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#overview h2{margin:0 0 4px;font:600 24px/1.1 var(--hd)}
+#overview .ovsub{margin:0 0 12px;color:var(--mute);font-size:14px}
+#overview .ovall{width:100%;min-height:48px;border-radius:14px;background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600;font-size:16px}
+#overview h3{margin:20px 0 8px;font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#overview h3 .sw{width:14px;height:14px;border-radius:4px}
+#overview .ovg{margin:0 0 10px}
+#overview .ovg>button{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;text-align:left;border-radius:12px;padding:0 14px;font-weight:600}
+#overview .ovg>button b{color:var(--mute);font-weight:400;font-size:13px}
+#overview .ovsubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:10px}
+#overview .ovsubs button{min-height:40px;border-radius:999px;font-size:14px;padding:0 12px}
+#overview .ovvirt{margin:2px 0 4px;color:var(--mute);font-size:13px}
 .sheet h2{margin:0;font-size:28px;line-height:1.08;padding-right:52px}
 .sheet h3{margin:22px 0 8px;font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
 .sheet .close{position:absolute;z-index:3;top:10px;right:10px;font-size:22px;padding:0;border-radius:50%;background:transparent;border-color:transparent}
@@ -292,7 +307,7 @@ body.panel-open #tour{display:none}
 <header class="bar">
   <h1><span class="mk" aria-hidden="true">◆</span><span>OS family tree<small>Audited links · Wikipedia · Wikidata</small></span></h1>
   <div class="search">
-    <input id="q" type="search" placeholder="Search 800+ systems, aliases or a year" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-label="Search for an operating system or a year">
+    <input id="q" type="search" placeholder="Search systems, aliases or a year" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-label="Search for an operating system or a year">
     <ul id="sugg" role="listbox" hidden></ul>
   </div>
   <button id="filtersBtn" aria-controls="filters" aria-expanded="false">Filters</button>
@@ -319,6 +334,7 @@ body.panel-open #tour{display:none}
   <button role="menuitem" id="mData"><span class="ic">⇩</span><span><span class="t">Download the data</span><span class="l">Every system and link as CSV or JSON</span></span></button>
   <button role="menuitem" id="mOffline"><span class="ic">✈</span><span><span class="t">Use offline</span><span class="l">Keep a copy that works without internet</span></span></button>
   <hr>
+  <button role="menuitem" id="mOverview" hidden><span class="ic">☰</span><span><span class="t">Families overview</span><span class="l">Pick one family to look at</span></span></button>
   <button role="menuitem" id="mAbout"><span class="ic">ⓘ</span><span><span class="t">About and sources</span><span class="l">Who made the tree, where the facts come from, credits</span></span></button>
 </div>
 
@@ -333,6 +349,14 @@ body.panel-open #tour{display:none}
 </div>
 
 <div id="yearBadge" hidden><b id="ybYear">2026</b><span id="ybCount"></span></div>
+<aside id="overview" hidden aria-labelledby="ovTitle">
+  <div class="ovin">
+    <h2 id="ovTitle">Operating system family tree</h2>
+    <p class="ovsub" id="ovSub"></p>
+    <button class="ovall" id="ovAll">See the whole tree</button>
+    <div id="ovList"></div>
+  </div>
+</aside>
 <div id="famBar" hidden role="status"><p id="famText"></p><button id="famAll">Show all</button></div>
 <div id="tour" hidden role="region" aria-label="Guided tour" aria-live="polite"></div>
 
@@ -370,6 +394,7 @@ body.panel-open #tour{display:none}
   <div class="chipset" id="eraList"></div>
   <h3>Links</h3>
   <div class="toggles" id="kindList"></div>
+  <div class="toggles" style="margin-top:6px"><button id="crossBtn" aria-pressed="false"><span><span class="t">Hide links between families</span><span class="l">Links whose two ends sit in different group boxes are drawn faint and dashed; this hides them. The links of the selected system stay.</span></span><span class="n" id="crossN"></span></button></div>
   <h3>Families</h3>
   <div class="toggles" id="famList"></div>
   <h3>Groups in the tree</h3>
@@ -388,6 +413,7 @@ body.panel-open #tour{display:none}
 <script>
 {
 const $ = id => document.getElementById(id);
+const REPO = 'https://github.com/Aion-Mythos/os-family-tree';   // where the "Suggest a correction" links open an issue; change it here
 const KINDS = [
   {k:'based', name:'Based on / forked from', sub:'code inherited', color:'#8f9ca4', dash:'', w:1.6},
   {k:'same', name:'Same product', sub:'renamed, codename, merged', color:'#93a4d9', dash:'', w:2.2},
@@ -444,7 +470,8 @@ let nodes = [], edges = [], byId = new Map(), ix = new Map(), inE = new Map(), o
 let vx = 0, vy = 0, k = 1, cw = 1, ch = 1;
 let sel = null, mode = 'both', relate = null, path = null;
 const hiddenKinds = new Set(), off = {fam: new Set(), group: new Set(), sub: new Set(), status: new Set(), lic: new Set(), era: new Set(), conf: new Set()};
-let hintGone = false;
+let hintGone = false, hideCross = false;
+const FAINT = 0.38;   // strength of a link between two families when nothing is selected
 // layouts: t = 0 family tree (Graphviz), t = 1 by year
 let lt = 0, ltTarget = 0;
 let nbA = [], cA = null, cB = null, bA = [0, 0, 1, 1], bB = [0, 0, 1, 1];
@@ -482,6 +509,9 @@ const confOf = n => n.cf || 'none';
 const licOf = n => n.lt || 'n';
 const eraOf = n => n.y ? Math.max(1950, Math.min(2020, Math.floor(n.y / 10) * 10)) : 0;
 const name = n => n.lines[0] || n.id;
+// is the full name only the title again (ignoring a trailing "(year)", case and punctuation)?
+const plain = s => norm(String(s).replace(/\s*\(\s*(?:c\.?\s*)?\d{4}[^)]*\)\s*$/i, '')).replace(/[^a-z0-9]+/g, '');
+const sameName = (full, titles) => titles.some(t => plain(t) === plain(full));
 const SUBP = new Map();
 const subParent = l => SUBP.get(l) || '';
 
@@ -742,7 +772,7 @@ function makeGL(canvas) {
     let w = 1, dash = 0, stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const shape = (pts, closed, filled, main) => {
       if (filled && fill && !clear(fill)) { const s0 = nV; fan(pts); addRec(0, fill, 0, main, o, i, s0); }
-      if (stroke && !clear(stroke)) { const s0 = nV; line(pts, closed, dash); addRec(1, stroke, w / 2, main, o, i, s0); }
+      if (stroke && !clear(stroke)) { const s0 = nV; line(pts, closed, isEdge && main && o === 2 && edges[i].x && !dash ? 1 : dash); addRec(1, stroke, w / 2, main, o, i, s0); }   // a link between families is dashed
     };
     for (const op of d.s) {
       switch (op[0]) {
@@ -782,7 +812,7 @@ function makeGL(canvas) {
   function edgeB(e, i) {
     // the other layouts draw their own simple curves between the moved boxes
     const g = moveEdge(e); if (!g) return;
-    const kd = KIND[e.k], dash = kd.dash === '5,2' ? 1 : kd.dash ? 2 : 0, {bx, by, ux, uy} = g;
+    const kd = KIND[e.k], dash = kd.dash === '5,2' ? 1 : kd.dash ? 2 : e.x ? 1 : 0, {bx, by, ux, uy} = g;
     const pts = bez(g.ctrl);
     let s0 = nV; line(pts, false, dash); addRec(1, kd.color, kd.w / 2, true, 3, i, s0);
     s0 = nV; fan([bx, by, bx - ux * 9 - uy * 4, by - uy * 9 + ux * 4, bx - ux * 9 + uy * 4, by - uy * 9 - ux * 4]); addRec(0, kd.color, 0, false, 3, i, s0);
@@ -954,11 +984,11 @@ function makeCanvas2D(canvas) {
   if (!ctx) return null;
   const FONT = 'Arimo, Helvetica, Arial, sans-serif', DASH = {dashed: [5, 2], dotted: [1, 5]}, KC = 0.12;
   let GI = null, CL = [], NI = [], EI = [], cache = null, mips = [], cacheOK = false;
-  function compile(d, box, edge) {
+  function compile(d, box, edge, cross) {
     const shapes = [], texts = [];
     let w = 1, dash = '', stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const clear = c => !c || cssColor(c)[3] === 0;
-    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? fill : null, stroke: clear(stroke) ? null : stroke, w, dash, main});
+    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? fill : null, stroke: clear(stroke) ? null : stroke, w, dash: edge && main && cross && !dash ? 'dashed' : dash, main});
     for (const op of d.s) {
       switch (op[0]) {
         case 'w': w = op[1]; break;
@@ -1030,7 +1060,7 @@ function makeCanvas2D(canvas) {
         const kd = KIND[e.k], col = eCol[i] ? PATHC : TC(kd.color);
         c.globalAlpha = al; c.strokeStyle = col; c.fillStyle = col;
         c.lineWidth = Math.max(eOn[i] ? ON.w : kd.w * 0.8, 0.7 / s);
-        const da = kd.dash === '5,2' ? [5, 2] : kd.dash ? [1, 5] : []; c.setLineDash(da);
+        const da = kd.dash === '5,2' ? [5, 2] : kd.dash ? [1, 5] : e.x ? [5, 2] : []; c.setLineDash(da);
         c.beginPath(); c.moveTo(cx[0], cx[1]); c.bezierCurveTo(cx[2], cx[3], cx[4], cx[5], cx[6], cx[7]); c.stroke(); c.setLineDash([]);
         c.beginPath(); c.moveTo(g.bx, g.by); c.lineTo(g.bx - g.ux * 9 - g.uy * 4, g.by - g.uy * 9 + g.ux * 4); c.lineTo(g.bx - g.ux * 9 + g.uy * 4, g.by - g.uy * 9 - g.ux * 4); c.closePath(); c.fill();
       }
@@ -1048,7 +1078,7 @@ function makeCanvas2D(canvas) {
     GI = compile(data.graph, [0, 0, W, H]);
     CL = data.clusters.map(c => compile(c, c.b));
     NI = nodes.map((n, i) => { const it = compile(n.draw, nbA[i]); it.y = n.legend ? 0 : n.y || 0; it.e = n.e > 0 ? n.e : 0; return it; });
-    EI = edges.map(e => { const it = compile(e.draw, e.bb, true); it.y = edgeYear(e); return it; });
+    EI = edges.map(e => { const it = compile(e.draw, e.bb, true, e.x); it.y = edgeYear(e); return it; });
   }
   function ensureCache() {
     if (cacheOK) return;
@@ -1334,10 +1364,11 @@ function paint() {
     nA[i] = a; nH[i] = h;
   }
   edges.forEach((e, i) => {
-    eHide[i] = (hiddenKinds.has(e.k) && !e.lg) || (!!vs && !e.lg && !(vs.has(e.t) && vs.has(e.h)));
     eOn[i] = (!!t && t.on.has(i)) || (!!pe && pe.has(i));
     eCol[i] = !!pe && pe.has(i);
-    eA[i] = t || pe ? (eOn[i] ? 1 : .1) : (isOff(ix.get(e.t)) || isOff(ix.get(e.h)) ? .1 : 1);
+    // links of the selected system or the path keep full strength; other links between families are faint (or hidden by the filter)
+    eHide[i] = (hiddenKinds.has(e.k) && !e.lg) || (!!vs && !e.lg && !(vs.has(e.t) && vs.has(e.h))) || (hideCross && !!e.x && !eOn[i] && !(sel && (e.t === sel || e.h === sel)));
+    eA[i] = t || pe ? (eOn[i] ? 1 : .1) : (isOff(ix.get(e.t)) || isOff(ix.get(e.h)) ? .1 : e.x ? FAINT : 1);
   });
   clA = t || pe || vs ? .12 : 1;
   R.apply();
@@ -1369,6 +1400,15 @@ const wikiURL = n => n.wk ? 'https://en.wikipedia.org/wiki/' + encodeURIComponen
 const wdURL = n => n.q ? 'https://www.wikidata.org/wiki/' + n.q : '';
 const listText = a => (a || []).join(', ');
 const safeURL = u => /^https?:\/\//i.test(u || '') ? u : '';
+const cfNote = n => {
+  if (n.cfw && n.cfw.length) return 'Lowered from high: ' + n.cfw.join(' · ');
+  if (n.cf === 'high' || !n.cf) return '';
+  const w = [];
+  if (n.un && n.un.length) w.push(n.un.length + (n.un.length === 1 ? ' open question' : ' open questions'));
+  if (!n.kt || n.kt === 'unknown') w.push('kernel type unknown');
+  if (!(n.src && n.src.length)) w.push('no source');
+  return w.join(' · ');
+};
 const meter = c => { const n = (CF[c] || CF.none).n; return `<div class="meter" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`; };
 function lifeBar(n) {
   if (!n.y) return '';
@@ -1454,6 +1494,16 @@ function auditTrail(n, parents, kids, removed) {
       nOpen ? `<ul class="rel">${open.map(([q, ev]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
   </section>`;
 }
+function suggestURL(n, parents, kids) {
+  const nm = e => name(byId.get(e)) ;
+  const body = ['System id: ' + n.id, 'Name: ' + name(n) + (n.nm && n.nm !== name(n) ? ' (' + n.nm + ')' : ''),
+    'First year: ' + (n.y || 'not on record'), 'Status: ' + statusText(n), n.kt ? 'Kernel: ' + pretty(KT, n.kt) : '',
+    n.cf ? 'Audit confidence: ' + CF[n.cf].name + (n.cfw ? ' (' + cfNote(n) + ')' : '') : '',
+    (n.dv || listText(n.dev)) ? 'Developer: ' + (n.dv || listText(n.dev)) : '',
+    'Came from: ' + (parents.map(i => nm(edges[i].t)).join(', ') || 'none'), 'Led to: ' + (kids.map(i => nm(edges[i].h)).join(', ') || 'none'),
+    '', 'What is wrong, and what should it say? A source (link, title or page) helps:', '', ''].filter((x, i) => x !== '' || i > 8).join('\n');
+  return REPO + '/issues/new?title=' + encodeURIComponent('Correction: ' + name(n)) + '&body=' + encodeURIComponent(body);
+}
 function renderPanel(t) {
   const n = byId.get(sel), f = FAM[n.fam];
   const parents = inE.get(sel) || [], kids = outE.get(sel) || [];
@@ -1472,7 +1522,7 @@ function renderPanel(t) {
       <div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span>${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
       <h2>${esc(name(n))}</h2>
       ${n.lines.length > 1 ? `<p class="sub">${n.lines.slice(1).map(esc).join(' · ')}</p>` : ''}
-      ${n.nm && norm(n.nm) !== norm(name(n)) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
+      ${n.nm && !sameName(n.nm, [name(n), n.lines.join(' ')]) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
     </div>
     ${n.d ? `<p class="desc">${esc(cap(n.d))}<small>Wikidata description</small></p>` : ''}
     ${wl || dl ? `<div class="row">${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}</div>` : ''}
@@ -1480,7 +1530,7 @@ function renderPanel(t) {
       <div class="card acc"><span>First year</span><b class="big">${esc(n.y || '–')}</b><small>${esc(yearSrc(n) || 'Year not on record')}</small></div>
       <div class="card"><span>Status</span><b>${esc(statusText(n))}</b><small>${esc(statusSrc(n))}</small></div>
       ${n.kt ? `<div class="card"><span>Kernel</span><b>${esc(pretty(KT, n.kt))}</b></div>` : ''}
-      ${n.cf ? `<div class="card"><span>Audit confidence</span><b>${esc(CF[n.cf].name)}</b>${meter(n.cf)}</div>` : ''}
+      ${n.cf ? `<div class="card"><span>Audit confidence</span><b>${esc(CF[n.cf].name)}</b>${meter(n.cf)}${cfNote(n) ? `<small class="cfnote">${esc(cfNote(n))}</small>` : ''}</div>` : ''}
       ${dev ? `<div class="card wide"><span>Developer</span><b>${esc(dev)}</b>${n.dv && n.dev ? `<small>Wikidata: ${esc(listText(n.dev))}</small>` : ''}</div>` : ''}
       ${n.al && n.al.length ? `<div class="card wide"><span>Also known as</span><b>${esc(n.al.join(' · '))}</b></div>` : ''}
       ${n.lic ? `<div class="card wide"><span>Licence</span><b>${esc(listText(n.lic))}</b><small>Grouped as: ${esc(LT[licOf(n)].name)}</small></div>` : ''}
@@ -1511,6 +1561,7 @@ function renderPanel(t) {
     <ul class="links">${linkList(parents, 't')}</ul>
     <h3>Led to (${kids.length})</h3>
     <ul class="links">${linkList(kids, 'h')}</ul>
+    <div class="row"><a class="btn" href="${esc(suggestURL(n, parents, kids))}" target="_blank" rel="noopener" id="suggestBtn">Suggest a correction ↗</a></div>
     <p class="note">${esc(sourceNote(n))} Systems, links and families come from this database, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
   panel.hidden = false;
   document.body.classList.add('panel-open');
@@ -1523,6 +1574,7 @@ function select(id, fly, keepView) {
   const n = byId.get(id);
   if (!n || n.legend) return;
   if (tour) endTour(true);
+  if (!$('overview').hidden) showOverview(false);
   if (visSet() && !visSet().has(id)) leaveFocus();
   path = null; sel = id;
   closeFilters();
@@ -1698,7 +1750,8 @@ function renderFilters() {
   $('subList').innerHTML = (DATA.subs || []).filter(x => subc.get(x[0])).sort((a, b) => a[1].localeCompare(b[1]) || subc.get(b[0]) - subc.get(a[0]))
     .map(([l, par]) => `<button data-sub="${esc(l)}" title="${esc(par)}" aria-pressed="${!off.sub.has(l) && (!only || (only.kind === 'sub' ? only.v === l : par === only.v))}">${esc(l)} · ${subc.get(l)}</button>`).join('');
   $('compactBtn').setAttribute('aria-pressed', String(compactOn));
-  const nOff = hiddenKinds.size + Object.values(off).reduce((s, x) => s + x.size, 0) + (only ? 1 : 0);
+  $('crossBtn').setAttribute('aria-pressed', String(hideCross)); $('crossN').textContent = edges.filter(e => e.x).length;
+  const nOff = hideCross + hiddenKinds.size + Object.values(off).reduce((s, x) => s + x.size, 0) + (only ? 1 : 0);
   $('filtersBtn').textContent = nOff ? `Filters · ${nOff}` : 'Filters';
 }
 let lastChip = {k: '', t: 0};
@@ -1715,11 +1768,12 @@ filters.addEventListener('click', e => {
   else if (b.dataset.group) flip(off.group, b.dataset.group);
   else if (b.dataset.sub) flip(off.sub, b.dataset.sub);
   else if (b.id === 'compactBtn') compactOn = !compactOn;
+  else if (b.id === 'crossBtn') hideCross = !hideCross;
   else if (b.dataset.status) flip(off.status, b.dataset.status);
   else if (b.dataset.lic) flip(off.lic, b.dataset.lic);
   else if (b.dataset.era) flip(off.era, +b.dataset.era);
   else if (b.dataset.conf) flip(off.conf, b.dataset.conf);
-  else if (b.id === 'showAll') { hiddenKinds.clear(); Object.values(off).forEach(s => s.clear()); only = null; if (famOnly) { famOnly = null; $('famBar').hidden = true; document.body.classList.remove('fam-on'); } }
+  else if (b.id === 'showAll') { hideCross = false; hiddenKinds.clear(); Object.values(off).forEach(s => s.clear()); only = null; if (famOnly) { famOnly = null; $('famBar').hidden = true; document.body.classList.remove('fam-on'); } }
   else if (b.id === 'filtersClose') { closeFilters(); return; }
   else return;
   renderFilters();
@@ -2273,6 +2327,7 @@ function openAbout() {
       <div><b>The audit</b><span>In December 2026 every system and link was checked against published sources. The audit corrected ${real.filter(n => n.au === 'corrected').length} systems, added ${real.filter(n => n.new).length} systems and ${edges.filter(e => !e.lg && e.vd === 'new').length || 'many'} links, and removed ${(DATA.removed || []).length} links it found wrong. Each card shows the audit's result, its confidence, its notes and the sources it used. To add more systems, drop another audited .txt file into the data folder and rebuild.</span></div>
       <div><b>The facts</b><span>Developers, licences and languages also come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read in December 2026. Wikidata's data is free to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Years and status come from the audit; ${noYear} systems have no year on record.</span></div>
       <div><b>Look</b><span>The Carbon theme from the Leix design system: near-black ash grey with one soft lilac light, and a paper-white light twin. Switch with ☀ / ☾ in the top bar.</span></div>
+      <div><b>Colours</b><span>Colours are chosen in OKLCH, a colour space where equal steps look equal, and used in the Carbon theme from the Leix design system. Families and groups keep the same lightness and chroma and differ only in hue, so none looks brighter or louder than another. The light theme is generated from the dark colours by the same method, not picked by hand. Two groups were moved to a new hue to stay apart from their neighbours: Mainframe and enterprise (teal, away from Linux brown) and Real-time and embedded (rose-grey, away from Apple grey).</span></div>
       <div><b>Wikipedia</b><span>The Wikipedia buttons link to each system's article, or to a Wikipedia search where no article matched. No Wikipedia text is copied onto this page.</span></div>
       <div><b>Names</b><span>Operating system names and trademarks belong to their owners. They're used here only to say which system each box is.</span></div>
       <div><b>Fonts</b><span>Space Grotesk for headings, Inter for text and Arimo inside the tree, all under the SIL Open Font License 1.1.</span>
@@ -2400,9 +2455,50 @@ async function openOffline() {
   });
 }
 
+/* ================= phone: open on a family overview ================= */
+const PHONE = matchMedia('(max-width: 699px)');
+function buildOverview() {
+  const real = nodes.filter(n => !n.legend && n.lines.length), tree = new Map();
+  const fam = f => tree.get(f) || tree.set(f, new Map()).get(f);
+  for (const n of real) {
+    const g = n.group || (n.sub ? subParent(n.sub) : '');
+    if (!g) continue;
+    const G = fam(n.fam).get(g) || fam(n.fam).set(g, {name: g, real: !!n.group, n: 0, subs: new Map()}).get(g);
+    if (n.group) G.n++;
+    if (n.sub) G.subs.set(n.sub, (G.subs.get(n.sub) || 0) + 1);
+    if (!n.group) G.n++;
+  }
+  $('ovSub').textContent = `${real.length.toLocaleString('en-US')} systems in ${tree.size ? [...tree.values()].reduce((t, m) => t + m.size, 0) : 0} groups. Pick one to see only that family, or open the whole tree.`;
+  $('ovList').innerHTML = FAMS.filter(f => tree.has(f.f)).map(f => {
+    const groups = [...tree.get(f.f).values()].sort((a, b) => b.n - a.n);
+    return `<h3>${swatch(f.fill, f.stroke)}${esc(f.name)}</h3>` + groups.map(g => {
+      const subs = [...g.subs].sort((a, b) => b[1] - a[1]).map(([l, c]) => `<button data-ovsub="${esc(l)}">${esc(l)} · ${c}</button>`).join('');
+      return `<div class="ovg">${g.real ? `<button data-ovgroup="${esc(g.name)}"><span>${esc(g.name)}</span><b>${g.n} ${g.n === 1 ? "system" : "systems"}</b></button>` : `<div class="ovvirt"><b>${esc(g.name)}</b> · ${g.n} ${g.n === 1 ? "system" : "systems"}</div>`}${subs ? `<div class="ovsubs">${subs}</div>` : ''}</div>`;
+    }).join('');
+  }).join('');
+}
+function showOverview(on) {
+  if (on && !$('ovList').children.length) buildOverview();
+  $('overview').hidden = !on;
+  if (on) { hideHint(); $('overview').scrollTop = 0; }
+}
+$('ovAll').addEventListener('click', () => { showOverview(false); if (only || famOnly) clearNarrow(); fit(); });
+$('ovList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  showOverview(false);
+  if (only) only = null;
+  if (b.dataset.ovgroup) setOnly({kind: 'group', v: b.dataset.ovgroup});
+  else if (b.dataset.ovsub) setOnly({kind: 'sub', v: b.dataset.ovsub});
+});
+$('mOverview').hidden = !PHONE.matches;
+PHONE.addEventListener?.('change', () => { $('mOverview').hidden = !PHONE.matches; });
+$('mOverview').addEventListener('click', () => { closeMenu(); showOverview(true); });
+
 /* ================= hint, buttons, keys ================= */
 function hideHint() { if (!hintGone) { hintGone = true; $('hint').hidden = true; } }
-$('hintClose').addEventListener('click', hideHint);
+const HINT_KEY = 'osft.hintClosed';
+try { if (localStorage.getItem(HINT_KEY)) { hintGone = true; $('hint').hidden = true; } } catch {}
+$('hintClose').addEventListener('click', () => { hideHint(); try { localStorage.setItem(HINT_KEY, '1'); } catch {} });
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.go, true); });
 $('zin').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1.6));
 $('zout').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1 / 1.6));
@@ -2448,7 +2544,7 @@ matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', e => { 
 
 /* ================= keep state across a refresh ================= */
 function snap() {
-  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, only, compact: compactOn, path: !tour && path && [path.a, path.b]}));
+  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, only, compact: compactOn, hc: hideCross, path: !tour && path && [path.a, path.b]}));
 }
 
 /* ================= export ================= */
@@ -2496,6 +2592,9 @@ async function boot(saved) {
   themeConsts(); BG = TC(data.bg || '#08090c'); syncThemeUI();
   nodes = data.nodes; edges = data.edges;
   nodes.forEach((n, i) => { byId.set(n.id, n); ix.set(n.id, i); fromHash.set(toHash(n.id), n.id); });
+  const boxOf = n => n.group || (n.sub && SUBP.get(n.sub)) || n.fam;      // the group box a system sits in
+  for (const e of data.edges) if (!e.lg) e.x = boxOf(byId.get(e.t)) !== boxOf(byId.get(e.h));
+  $('q').placeholder = `Search ${nodes.filter(n => !n.legend && n.lines.length).length.toLocaleString('en-US')} systems, aliases or a year`;
   edges.forEach((e, i) => { (outE.get(e.t) || outE.set(e.t, []).get(e.t)).push(i); (inE.get(e.h) || inE.set(e.h, []).get(e.h)).push(i); e.bb = itemBox(e.draw); });
   nA = new Float32Array(nodes.length).fill(1); nH = new Array(nodes.length).fill('');
   eA = new Float32Array(edges.length).fill(1); eOn = new Array(edges.length).fill(false); eHide = new Array(edges.length).fill(false); eCol = new Array(edges.length).fill(false);
@@ -2566,10 +2665,12 @@ async function boot(saved) {
     else paint();
   }
   if (saved.compact === false) compactOn = false;
+  if (saved.hc) { hideCross = true; renderFilters(); paint(); }
   if (saved.fam && byId.has(saved.fam)) setFamOnly(saved.fam, true), paint(), sel && renderPanel(trace(sel));
   else if (saved.only) { only = saved.only; applyOnlyUI(); paint(); renderFilters(); }
   focusSync(true);
   buildTours();
+  if (PHONE.matches && !hashId && !saved.sel && !saved.fam && !saved.only && !saved.path) showOverview(true);   // a phone opens on the families, not on 1,100 tiny boxes
   window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
 }
 const hot = window.claude?.hot;

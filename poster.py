@@ -71,6 +71,7 @@ def make(tree_svg, dark2light, out, n_systems, n_links, stats=()):
 <text x="{margin + 8}" y="{margin + 96}" font-family="Space Grotesk, Inter, sans-serif" font-weight="500" font-size="104" fill="{t['ink']}">Operating System Genealogy</text>
 <text x="{margin + 10}" y="{margin + 158}" font-family="Inter, sans-serif" font-size="34" fill="{t['muted']}">From the 1950s to today, with the Unix family in focus. {n_systems} systems and {n_links} links.</text>
 <text x="{W - margin - 8}" y="{margin + 96}" text-anchor="end" font-family="Space Grotesk, Inter, sans-serif" font-weight="600" font-size="30" fill="{t['accent']}" letter-spacing="3">CARBON · {name.upper()}</text>
+<text x="{W - margin - 8}" y="{margin + 158}" text-anchor="end" font-family="Inter, sans-serif" font-size="34" fill="{t['muted']}">{n_systems:,} systems · audited Dec 2026</text>
 <line x1="{margin + 8}" y1="{head - 40}" x2="{W - margin - 8}" y2="{head - 40}" stroke="{t['edge']}" stroke-width="2"/>
 <g transform="translate({gx:.2f} {gy:.2f}) scale({s:.6f})">{b}</g>
 {legend}

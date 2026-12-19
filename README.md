@@ -1,22 +1,39 @@
 # OS family tree
 
-An interactive family tree of operating systems by Aion: 1,129 systems and 1,140 links, drawn with WebGL. The first 828 systems and their links were checked against published sources in a December 2026 audit. The later additions in `data/os-family-tree-linux-more.txt`, `data/os-family-tree-bsd-other-more.txt` and `data/os-family-tree-win-mac-versions.txt` were mostly written without fetching their sources, so most carry low or medium confidence and open questions until they are checked. The page shows Wikidata facts too.
+An interactive family tree of operating systems by Aion: 1,129 systems and 1,141 links, drawn with WebGL. The first 828 systems and their links were checked against published sources in a December 2026 audit. The later additions in `data/os-family-tree-linux-more.txt`, `data/os-family-tree-bsd-other-more.txt` and `data/os-family-tree-win-mac-versions.txt` were mostly written without fetching their sources, so most carry low or medium confidence and open questions until they are checked. The page shows Wikidata facts too.
 
 Open `web3/index.html` through a local web server (for example `python3 -m http.server` inside `web3/`), or open `web3/os-family-tree-wikipedia-offline.html` straight from disk. The offline file holds the whole page, its data and its fonts.
 
 ## What's in it
 
 - The Carbon theme (from the Leix design system) in dark and light, switched with ☀ / ☾ in the top bar or the ⋯ menu. The choice is remembered, and the page follows the system setting until you pick one.
-- 4 layouts (family tree, by year, radial, groups), a timeline, filters (status, audit confidence, licence, era, link kind, family, group, sub-family) and search by name, alias, developer or year
-- Cards for each system: first year and how it's dated, status and end year, kernel type, audit result and confidence, developer, aliases, licence, language, the audit's notes and corrections, links the audit removed, and the sources it cited. Each link has its own evidence.
+- Links between two different group boxes are drawn faint and dashed (a filter hides them; the selected system's links stay strong)
+- 4 layouts (family tree, by year, radial, groups), a timeline, filters (status, audit confidence, licence, era, link kind, family, group, sub-family, hide links between families) and search by name, alias, developer or year
+- Cards for each system (each with a "Suggest a correction" link, see below): first year and how it's dated, status and end year, kernel type, audit result and confidence, developer, aliases, licence, language, the audit's notes and corrections, links the audit removed, and the sources it cited. Each link has its own evidence.
 - Sub-families inside each group box (for example the Ubuntu, Knoppix and Devuan families inside Debian, Windows NT inside Microsoft, FreeBSD and OpenBSD as their own boxes), drawn as nested boxes, shown on the card, searchable, filterable (double-tap a chip to show only it) and in the CSV and JSON exports. The rules live in `SUBFAMILIES` in `build4.py`, not in `data/`: a system joins the sub-family whose root it descends from through based/same links, nearest root first.
 - Narrowed views: when one family, sub-family or lineage is shown on its own, its systems glide together into a compact map (layers left to right, one box per family and sub-family) and glide back when cleared; it jumps instead under reduced motion, and works in both the WebGL and canvas drawing
 - Guided tours, compare two systems, a family-only view and stats
 - A0 posters (841 × 1189 mm) in dark and light, as PDF for printing and SVG for editing, plus PNG, CSV and JSON downloads and an offline copy
 
+## Confidence rule
+
+The audit's confidence is shown as "High" only with 2 or more sources and no open questions. `build4.py` enforces this when it builds `web3/data.json`: a system or link the audit rated high but that has fewer than 2 sources, or (for systems) any open question, is shown as medium. For links an open question counts when it names both ends. The audit's own value is kept (`cf0`) with the reasons (`cfw`), and the card says "Lowered from high: only 1 source · 2 open questions" under the confidence meter. The current build lowers 226 systems and 371 links. Fixing the data (a second source, closing a question) raises them again on the next build.
+
+## Colours
+
+Colours are chosen in OKLCH in the Carbon theme (from the Leix design system). Families and groups keep the same lightness and chroma and differ only in hue; the light theme is generated from the dark colours by the same method in `build4.py` (`retheme`). Two groups were moved to a new hue to stay apart from their neighbours: Mainframe and enterprise is now `#69b0a2` (oklch(70.7% 0.075 180), was `#c69474`, too close to Linux) and Real-time and embedded is `#b59c9f` (oklch(71.5% 0.03 10), was `#a3a3a3`, too close to Apple). Both are set in `HUEFIX` and `EXACT_DARK` in `build4.py`. The About sheet in the page explains this too.
+
+## Suggest a correction
+
+Every system card ends with a "Suggest a correction" link. It opens a new GitHub issue prefilled with the system id, name and current facts. The repository is the `REPO` constant at the top of the script in `web3/index.html`. The repository is private for now, so the link only works for people who have access to it until the repository is made public.
+
+## Phone
+
+On screens narrower than 700 px the page opens on a families overview (groups and sub-families with counts). Tapping one shows only that family in the compact view; "See the whole tree" opens everything. A `#system` link skips the overview. The ⋯ menu has "Families overview" to come back to it.
+
 ## Adding more systems
 
-Put another audited `.txt` file in `data/`, in the same layout as `data/os-family-tree-audited-expanded.txt`: a JSON block with `nodes`, `edges` and `removed_edges` after the `A-E.` line, ending at the next `=====` line. Files are read in name order, and a later file adds to an earlier one or overrides it: a system by its `id`, a link by its pair of ends. Then rebuild:
+Put another audited `.txt` file in `data/`, in the same layout as `data/os-family-tree-audited-expanded.txt`: a JSON block with `nodes`, `edges` and `removed_edges` after the `A-E.` line, ending at the next `=====` line. Files are read in name order, and a later file adds to an earlier one or overrides it: a system by its `id`, a link by its pair of ends. A file may also carry a `resolved_questions` list, `[{"ids": ["a", "b"], "prefix": "Question text starts with"}]`, which drops matching open questions (section G of an earlier file) for those systems; `data/os-family-tree-owner-fixes.txt` uses it. Then rebuild:
 
 ```
 DOT=/path/to/graphviz-9-or-later/dot python3 build4.py   # data.json, tree.svg, the posters
@@ -29,7 +46,7 @@ python3 build_offline3.py                                # the single-file offli
 
 - `os-family-tree.dot`: the hand-made layout (groups, legend and layout hints)
 - `os-family-tree-extended.dot`: the tree with more systems added, with groups, legend and layout hints
-- `data/`: the audited datasets
+- `data/`: the audited datasets, and `os-family-tree-owner-fixes.txt` with the owner's corrections (Feren OS: based on Linux Mint 2015 to 2019.12, rebased onto Ubuntu since 2020.11)
 - `build4.py`: builds `web3/data.json`, `web3/tree.svg` and `os-family-tree-carbon.dot` from the extended tree, the audited data and the facts in `facts/`
 - `poster.py`: the A0 posters, called by `build4.py`
 - `build_offline3.py`: builds the single-file offline page

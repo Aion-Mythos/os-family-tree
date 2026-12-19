@@ -646,8 +646,8 @@ digraph UnixFamilyTree {
   android -> calyx [color="#8f9ca4"];
 
   // ---------- Mainframe and enterprise ----------
-  subgraph cluster_mainframe { label="Mainframe and enterprise (non-IBM)"; fontsize=18; color="#c69474"; style="rounded,dashed";
-    node [fillcolor="#1e130b", color="#c69474"];
+  subgraph cluster_mainframe { label="Mainframe and enterprise (non-IBM)"; fontsize=18; color="#69b0a2"; style="rounded,dashed";
+    node [fillcolor="#091916", color="#69b0a2"];
   n_nosbe [label="NOS/BE\nCDC (SCOPE renamed)"];
   n_nosve [label="NOS/VE\nCDC Cyber 180"];
   n_gcos7 [label="GCOS 7\nBull DPS 7"];
@@ -692,8 +692,8 @@ digraph UnixFamilyTree {
   linux -> mosix [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5]; linux -> openssi [color="#8f9ca4", label=" Linux kernel with ported NonStop Clusters code", fontsize=13, fontcolor="#b2b4b8"];
 
   // ---------- Real-time and embedded ----------
-  subgraph cluster_rtos { label="Real-time and embedded"; fontsize=18; color="#a3a3a3"; style="rounded,dashed";
-    node [fillcolor="#141414", color="#a3a3a3"];
+  subgraph cluster_rtos { label="Real-time and embedded"; fontsize=18; color="#b59c9f"; style="rounded,dashed";
+    node [fillcolor="#200e11", color="#b59c9f"];
   n_psos [label="pSOS (1982)\nSoftware Components Group / ISI\nended after Wind River buyout (2000)"];
   n_velosity [label="velOSity\n(INTEGRITY kernel, sold separately 2004)"];
   n_ucos [label="uC/OS\n(Jean Labrosse)"];
@@ -889,7 +889,7 @@ digraph UnixFamilyTree {
   slackware -> slax [color="#8f9ca4"]; debian -> slax [color="#8f9ca4"]; debian -> peppermint [color="#8f9ca4"]; debian -> elive [color="#8f9ca4"]; debian -> q4os [color="#8f9ca4"]; debian -> sparky [color="#8f9ca4"]; debian -> nitrux [color="#8f9ca4"];
   debian -> boss [color="#8f9ca4"]; debian -> astra [color="#8f9ca4"]; debian -> lindows [color="#8f9ca4"]; lindows -> linspire [color="#93a4d9", arrowhead=empty, penwidth=1.8, label=" renamed", fontsize=13, fontcolor="#b2b4b8"]; linspire -> freespire [color="#8f9ca4"];
   debian -> corel [color="#8f9ca4"]; corel -> xandros [color="#8f9ca4"]; debian -> libranet [color="#8f9ca4"]; debian -> progeny [color="#8f9ca4"]; debian -> stormix [color="#8f9ca4"]; debian -> vanilla [color="#8f9ca4"];
-  ubuntu -> bodhi [color="#8f9ca4"]; ubuntu -> feren [color="#8f9ca4"]; ubuntu -> linuxlite [color="#8f9ca4"]; ubuntu -> ubuntukylin [color="#8f9ca4"]; ubuntu -> rhino [color="#8f9ca4"]; ubuntu -> regolith [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" desktop for Ubuntu/Debian", fontsize=13, fontcolor="#bbae86"]; popos -> cosmic [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" System76 desktop, default in Pop!_OS 24.04", fontsize=13, fontcolor="#bbae86"];
+  ubuntu -> bodhi [color="#8f9ca4"]; ubuntu -> feren [color="#8f9ca4", label=" rebased onto, since 2020.11", fontsize=13, fontcolor="#b2b4b8"]; ubuntu -> linuxlite [color="#8f9ca4"]; ubuntu -> ubuntukylin [color="#8f9ca4"]; ubuntu -> rhino [color="#8f9ca4"]; ubuntu -> regolith [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" desktop for Ubuntu/Debian", fontsize=13, fontcolor="#bbae86"]; popos -> cosmic [style=dotted, color="#bba874", arrowhead=dot, penwidth=1.5, label=" System76 desktop, default in Pop!_OS 24.04", fontsize=13, fontcolor="#bbae86"];
    deepin -> uos [color="#8f9ca4"];
   rhel -> redos [color="#8f9ca4"]; mandrake -> alt [color="#8f9ca4", label=" began as Linux-Mandrake Russian Edition (IPLabs)", fontsize=13, fontcolor="#b2b4b8"]; alt -> simply [color="#8f9ca4"]; mandrake -> rosa [color="#8f9ca4"]; rhel -> amzn12 [color="#8f9ca4"]; amzn12 -> amazon [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" successor product (AL2023 rebuilt from Fedora, not from AL2 code)", fontsize=13, fontcolor="#b2b4b8"];
   linux -> slitaz [color="#8f9ca4"]; linux -> clearlinux [color="#8f9ca4"]; linux -> photon [color="#8f9ca4"]; linux -> openkylin [color="#8f9ca4"]; linux -> startos [color="#8f9ca4"]; linux -> neokylin [color="#8f9ca4"]; 
@@ -1681,6 +1681,7 @@ digraph UnixFamilyTree {
   n_coreelec -> n_emuelec [color="#8f9ca4", label=" CoreELEC base", fontsize=13, fontcolor="#b2b4b8"];
   libreelec -> n_jelos [color="#8f9ca4", label=" LibreELEC derived", fontsize=13, fontcolor="#b2b4b8"];
   n_jelos -> n_rocknix [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" JELOS fork", fontsize=13, fontcolor="#b2b4b8"];
+  mint -> feren [color="#8f9ca4", label=" based on, 2015 to 2019.12", fontsize=13, fontcolor="#b2b4b8"];
   win2 -> n_vWin286 [color="#8f9ca4", label=" Windows 2.1 real-mode build", fontsize=13, fontcolor="#b2b4b8"];
   n_vWin286 -> win3 [color="#8f9ca4", label=" became Standard mode", fontsize=13, fontcolor="#b2b4b8"];
   nt31 -> n_vNTRisc [color="#8f9ca4", label=" ports to MIPS / Alpha / PowerPC", fontsize=13, fontcolor="#b2b4b8"];
@@ -1785,13 +1786,13 @@ digraph UnixFamilyTree {
     bb10; bbos; bbtablet; } }
   subgraph cluster_mobile { subgraph cluster_sub_meego_sailfish_and_tizen { label="MeeGo, Sailfish and Tizen"; fontsize=15; color="#99b276"; style="rounded,dotted"; penwidth=1.5; margin=10;
     aurora_ru; meego; mer; n_moblin; nemo; sailfish; tizen; tizentv; } }
-  subgraph cluster_rtos { subgraph cluster_sub_qnx { label="QNX"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_rtos { subgraph cluster_sub_qnx { label="QNX"; fontsize=15; color="#b59c9f"; style="rounded,dotted"; penwidth=1.5; margin=10;
     neutrino; qnx4; qnxcar; } }
-  subgraph cluster_rtos { subgraph cluster_sub_vxworks { label="VxWorks"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_rtos { subgraph cluster_sub_vxworks { label="VxWorks"; fontsize=15; color="#b59c9f"; style="rounded,dotted"; penwidth=1.5; margin=10;
     vx653; vxcert; vxworks; } }
-  subgraph cluster_rtos { subgraph cluster_sub_uc_os_and_micrium { label="uC/OS and Micrium"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_rtos { subgraph cluster_sub_uc_os_and_micrium { label="uC/OS and Micrium"; fontsize=15; color="#b59c9f"; style="rounded,dotted"; penwidth=1.5; margin=10;
     micrium; n_ucos; ucos2; ucos3; } }
-  subgraph cluster_rtos { subgraph cluster_sub_ti_dsp_bios_and_ti_rtos { label="TI DSP/BIOS and TI-RTOS"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_rtos { subgraph cluster_sub_ti_dsp_bios_and_ti_rtos { label="TI DSP/BIOS and TI-RTOS"; fontsize=15; color="#b59c9f"; style="rounded,dotted"; penwidth=1.5; margin=10;
     dspbios; n_spox; sysbios; tirtos; } }
   subgraph cluster_pc { subgraph cluster_sub_cp_m_and_concurrent_dos { label="CP/M and Concurrent DOS"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
     ccpm; cdos; cpm; cpm86; dosplus; flexos; mdos; mpm; n_ccimdos; n_cpm86plus; n_ibm4690os; real32; } }
@@ -1821,11 +1822,11 @@ digraph UnixFamilyTree {
     a2; ethoberon; n_oberonv4; n_projectoberon2013; oberon; oberon3; } }
   subgraph cluster_research { subgraph cluster_sub_capability_systems { label="Capability systems"; fontsize=15; color="#a794c1"; style="rounded,dotted"; penwidth=1.5; margin=10;
     capros; coyotos; eros; keykos; n_gnosis; } }
-  subgraph cluster_mainframe { subgraph cluster_sub_control_data_scope_kronos_nos { label="Control Data: SCOPE, KRONOS, NOS"; fontsize=15; color="#c69474"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_mainframe { subgraph cluster_sub_control_data_scope_kronos_nos { label="Control Data: SCOPE, KRONOS, NOS"; fontsize=15; color="#69b0a2"; style="rounded,dotted"; penwidth=1.5; margin=10;
     kronos; n_nosbe; n_nosve; nos; scope; } }
-  subgraph cluster_mainframe { subgraph cluster_sub_gecos_and_gcos { label="GECOS and GCOS"; fontsize=15; color="#c69474"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_mainframe { subgraph cluster_sub_gecos_and_gcos { label="GECOS and GCOS"; fontsize=15; color="#69b0a2"; style="rounded,dotted"; penwidth=1.5; margin=10;
     gcos; gcos8; gecos; gecos3; n_gcos7; } }
-  subgraph cluster_mainframe { subgraph cluster_sub_unisys_os_2200_and_mcp { label="Unisys OS 2200 and MCP"; fontsize=15; color="#c69474"; style="rounded,dotted"; penwidth=1.5; margin=10;
+  subgraph cluster_mainframe { subgraph cluster_sub_unisys_os_2200_and_mcp { label="Unisys OS 2200 and MCP"; fontsize=15; color="#69b0a2"; style="rounded,dotted"; penwidth=1.5; margin=10;
     clearpath; os2200; unisysmcp; } }
   subgraph cluster_unixlike { subgraph cluster_sub_cray_unicos { label="Cray UNICOS"; fontsize=15; color="#81a1c2"; style="rounded,dotted"; penwidth=1.5; margin=10;
     n_cxos; unicos; unicosmp; } }

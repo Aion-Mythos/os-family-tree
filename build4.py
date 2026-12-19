@@ -55,7 +55,7 @@ def load_open(path):
 
 files = sorted(glob.glob(str(HERE / "data" / "*.txt")))
 assert files, "no audited dataset in data/"
-AN, AE, REMOVED, OPENQ = {}, {}, [], {}
+AN, AE, REMOVED, OPENQ, RESOLVED = {}, {}, [], {}, []
 for f in files:
     d = load_audited(f)
     for n in d["nodes"]:
@@ -63,7 +63,12 @@ for f in files:
     for e in d["edges"]:
         AE[(e["t"], e["h"])] = e
     REMOVED += d.get("removed_edges", [])
+    RESOLVED += d.get("resolved_questions", [])
     for k, v in load_open(f).items(): OPENQ.setdefault(k, []).extend(v)
+# "resolved_questions": [{"ids": [...], "prefix": "..."}] drops open questions (section G) that a later file answers
+for r in RESOLVED:
+    for i in r["ids"]:
+        OPENQ[i] = [q for q in OPENQ.get(i, []) if not q[0].startswith(r["prefix"])]
 for x in DROP: AN.pop(x, None)
 AE = {key: e for key, e in AE.items() if e["t"] in AN and e["h"] in AN}
 print("audited", len(files), "file(s):", len(AN), "systems,", len(AE), "links")
@@ -102,18 +107,25 @@ CARBON = {  # fixed Carbon roles (from the Carbon theme study)
     "#9eb9cb": ("#a9a6c9", "#5c5979"),   # Aion products: the lilac accent
     "#ffffff": ("#e4e3ee", "#323142"),
 }
+# Owner's colour fix: two groups were too close to others (Mainframe to Linux, Embedded to Apple). Keep OKLCH lightness and chroma
+# and change only the hue: source colour -> (new hue, minimum chroma for greys). The usual mapping below then gives dark and light.
+HUEFIX = {"#d0804a": (180, 0), "#3d2a1c": (180, 0),     # Mainframe and enterprise: Linux-brown -> teal  (dark #69b0a2)
+          "#a0a0a0": (10, 0.05), "#2a2a2a": (10, 0.05)}
+EXACT_DARK = {"#d0804a": "#69b0a2", "#a0a0a0": "#b59c9f"}   # the owner's hex values, oklch(70.7% 0.075 180) and oklch(71.5% 0.03 10)  # Real-time and embedded: grey -> rose-grey   (dark #b59c9f)
 def retheme(h):
     """Original colour -> (Carbon dark, Carbon light). Grounds go near-black/near-white; lines keep their hue at low chroma."""
     h = h.lower()
     if h in CARBON: return CARBON[h]
     L, C, H = hex2oklch(h)
+    if h in HUEFIX: H, cmin = HUEFIX[h]; C = max(C, cmin)
+    exact = EXACT_DARK.get(h)
     if L < 0.5:      # a ground: box or group fill
         dl, dc = 0.155 + max(0, L - 0.2) * 0.42, min(C, 0.075) * 0.62
         ll, lc = 0.968 - max(0, L - 0.2) * 0.22, min(C, 0.075) * 0.5
     else:            # a line, outline or label
         dl, dc = 0.70 + (L - 0.65) * 0.25, min(C, 0.15) * 0.62
         ll, lc = 0.47 - (L - 0.65) * 0.15, min(C, 0.15) * 0.78
-    return oklch2hex(max(0, min(1, dl)), dc, H), oklch2hex(max(0, min(1, ll)), lc, H)
+    return exact or oklch2hex(max(0, min(1, dl)), dc, H), oklch2hex(max(0, min(1, ll)), lc, H)
 
 # ---------------------------------------------------------------- the tree file
 src = (HERE / "os-family-tree-extended.dot").read_text()
@@ -388,6 +400,7 @@ for o in objs[nsub:]:
         "url": o.get("URL", ""), "legend": cl == "cluster_legend",
         "draw": draw_item(o, "node"),
     })
+LOWERED = {"nodes": 0, "edges": 0}
 edges = []
 for e in g["edges"]:
     sty = e.get("style") or "solid"
@@ -405,6 +418,12 @@ for e in g["edges"]:
     if clusters.get(e["tail"]) == "cluster_legend": ed["lg"] = 1
     if a:
         ed["cf"] = a.get("confidence", "")
+        if ed["cf"] == "high":      # same rule as for systems: 2+ sources, and no open question naming both ends
+            why = []
+            if len(a.get("sources") or []) < 2: why.append("only 1 source" if a.get("sources") else "no sources")
+            both = {q[0] for q in OPENQ.get(t, [])} & {q[0] for q in OPENQ.get(h, [])}
+            if both: why.append(f"{len(both)} open question" + ("s" if len(both) != 1 else "") + " on both ends")
+            if why: ed["cf0"], ed["cf"], ed["cfw"] = "high", "medium", why; LOWERED["edges"] += 1
         ed["vd"] = a.get("verdict", "")
         if a.get("notes"): ed["no"] = a["notes"]
         if a.get("sources"): ed["src"] = [[s.get("title", ""), s.get("url", ""), s.get("publisher", ""), s.get("date", ""), s.get("supports", "")] for s in a["sources"]]
@@ -488,6 +507,13 @@ for n in nodes:
         n["cor"] = [[c.get("field", ""), c.get("old"), c.get("new"), c.get("why", "")] for c in a["corrections"]]
     if n["id"].startswith("n_"): n["new"] = 1
     if OPENQ.get(n["id"]): n["un"] = OPENQ[n["id"]]
+    # owner's rule: "high" only with 2+ sources agreeing and no open questions
+    if n["cf"] == "high":
+        why = []
+        if len(n.get("src") or []) < 2: why.append("only 1 source" if n.get("src") else "no sources")
+        if n.get("un"): why.append(f'{len(n["un"])} open question' + ("s" if len(n["un"]) != 1 else ""))
+        if why: n["cf0"], n["cf"], n["cfw"] = "high", "medium", why; LOWERED["nodes"] += 1
+print("confidence rule: high lowered to medium on", LOWERED["nodes"], "systems (nodes) and", LOWERED["edges"], "links")
 print("facts", stats, "systems with open questions", sum(1 for n in nodes if n.get("un")))
 
 OUT.mkdir(exist_ok=True)

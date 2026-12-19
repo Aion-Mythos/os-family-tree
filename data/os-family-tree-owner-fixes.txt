@@ -1,0 +1,85 @@
+OPERATING SYSTEM GENEALOGY - OWNER FIXES (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-19. Corrections from the owner's fix list: Feren OS was based on Linux Mint (2015 to 2019.12), then rebased onto Ubuntu (2020.11).
+"resolved_questions" lists open questions (section G of an earlier file) that these fixes answer; build4.py drops them by system id and text prefix.
+Source URLs are empty where the page could not be looked up; the publisher and date are given instead.
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [
+  {
+   "t": "mint",
+   "h": "feren",
+   "k": "based",
+   "l": "based on, 2015 to 2019.12",
+   "origin": "owner-fix",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "",
+     "title": "Feren OS blog",
+     "publisher": "Feren OS blog (Medium)",
+     "date": "",
+     "supports": "Feren OS was based on Linux Mint before its move to Ubuntu (URL not yet recorded)"
+    },
+    {
+     "url": "",
+     "title": "Feren OS moves its base from Linux Mint to Ubuntu",
+     "publisher": "computerbase.de",
+     "date": "2020-11",
+     "supports": "Feren OS drops its Linux Mint base for Ubuntu (URL not yet recorded)"
+    },
+    {
+     "url": "",
+     "title": "Feren OS rebased on Linux Mint 18.2",
+     "publisher": "linuxtoday.com",
+     "date": "2017",
+     "supports": "2017 rebase of Feren OS on Linux Mint 18.2 (URL not yet recorded)"
+    }
+   ],
+   "notes": "Mint based from the first releases until 2019.12, then rebased onto Ubuntu (2020.11). The 2015 start is medium confidence: the 2017 article shows a Mint base by Mint 18.2, but the very first 2015 editions are not independently sourced.",
+   "confidence": "medium"
+  },
+  {
+   "t": "ubuntu",
+   "h": "feren",
+   "k": "based",
+   "l": "rebased onto, since 2020.11",
+   "origin": "baseline",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://ferenos.weebly.com/",
+     "title": "Feren OS",
+     "publisher": "Feren OS official site",
+     "date": "fetched 2026-12",
+     "supports": "British Ubuntu-based distro; latest 2025.03 (Ubuntu 22.04 base); site says Feren OS turned 10 on 29 July 2025 (so first release July 2015); lists Linux Mint and Debian among base projects"
+    },
+    {
+     "url": "",
+     "title": "Feren OS moves its base from Linux Mint to Ubuntu",
+     "publisher": "computerbase.de",
+     "date": "2020-11",
+     "supports": "Feren OS rebased onto Ubuntu from November 2020 (cited from the owner's notes; URL not yet recorded)"
+    }
+   ],
+   "notes": "Ubuntu base since 2020.11 (rebased from Linux Mint). Earlier editions were Mint based: see the mint -> feren link.",
+   "confidence": "medium"
+  }
+ ],
+ "removed_edges": [],
+ "resolved_questions": [
+  {
+   "ids": [
+    "feren",
+    "mint"
+   ],
+   "prefix": "Should a mint->feren edge exist",
+   "why": "Answered by the owner: Mint was the base from 2015 to 2019.12; the link is now drawn."
+  }
+ ]
+}
+=====
