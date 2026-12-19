@@ -533,6 +533,18 @@ txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 real = [n for n in nodes if not n["legend"] and n["lines"]]
 print("systems", len(real), "links", sum(1 for e in edges if not e.get("lg")), "clusters", len(clusters_draw), "data.json KB", len(txt.encode()) // 1024)
 
+# ---------------------------------------------------------------- stats.json and the landing page's figures
+n_links0 = sum(1 for e in edges if not e.get("lg"))
+STATS = {"systems": len(real), "links": n_links0, "groups": len({n["group"] for n in real if n.get("group")}),
+         "subfamilies": len(SUBCOUNT), "sources": sum(len(n.get("src") or []) for n in real),
+         "active": sum(1 for n in real if n.get("st") in ("active_development", "maintained")),
+         "earliest": min((n["y"] for n in real if n.get("y")), default=0), "audit": "Dec 2026"}
+(OUT / "stats.json").write_text(json.dumps(STATS, separators=(",", ":")))
+_land = (OUT / "index.html").read_text()
+for _k, _v in STATS.items():   # the no-JS fallback: write the numbers into the landing page's data-stat spans
+    _land = re.sub(r'(data-stat="%s">)[^<]*' % _k, lambda m: m.group(1) + (f"{_v:,}" if isinstance(_v, int) and _k != "earliest" else str(_v)), _land)
+(OUT / "index.html").write_text(_land)
+
 # ---------------------------------------------------------------- pictures and posters
 svg = gv("svg")
 (OUT / "tree.svg").write_text(svg)

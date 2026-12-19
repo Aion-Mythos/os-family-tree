@@ -2,7 +2,7 @@
 """Build the interactive OS family tree page.
 Run: python3 build3.py [file.dot]   (needs Graphviz `dot`; default: os-family-tree-extended.dot)
 Writes web3/data.json (structure, drawing instructions, and facts from Wikidata with links
-to English Wikipedia, from the facts/ folder) next to web3/index.html, plus web3/tree.svg (the whole tree as a
+to English Wikipedia, from the facts/ folder) next to web3/app.html, plus web3/tree.svg (the whole tree as a
 picture). The page draws the tree with WebGL from these instructions."""
 import json, re, subprocess, pathlib, html, sys, tempfile
 

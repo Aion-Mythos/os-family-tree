@@ -2,7 +2,7 @@
 
 An interactive family tree of operating systems by Aion: 1,129 systems and 1,141 links, drawn with WebGL. The first 828 systems and their links were checked against published sources in a December 2026 audit. The later additions in `data/os-family-tree-linux-more.txt`, `data/os-family-tree-bsd-other-more.txt` and `data/os-family-tree-win-mac-versions.txt` were mostly written without fetching their sources, so most carry low or medium confidence and open questions until they are checked. A second pass on 19 December 2026 read Wikipedia article abstracts for about 90 of their records (most of `os-family-tree-win-mac-versions.txt`, about 50 of `os-family-tree-linux-more.txt`) and fixed several end years; `os-family-tree-bsd-other-more.txt` (about 160 Unix-like, retro and hobby systems) and the DistroWatch-sourced Linux records are still unchecked because the lookup credits ran out. 13 systems that had no source now cite their project README. The page shows Wikidata facts too.
 
-Open `web3/index.html` through a local web server (for example `python3 -m http.server` inside `web3/`), or open `web3/os-family-tree-wikipedia-offline.html` straight from disk. The offline file holds the whole page, its data and its fonts.
+`web3/index.html` is the landing page and `web3/app.html` is the tree. Open `web3/app.html` through a local web server (for example `python3 -m http.server` inside `web3/`), or open `web3/os-family-tree-wikipedia-offline.html` straight from disk. The offline file holds the whole page, its data and its fonts.
 
 ## What's in it
 
@@ -25,7 +25,7 @@ Colours are chosen in OKLCH in the Carbon theme (from the Leix design system). F
 
 ## Suggest a correction
 
-Every system card ends with a "Suggest a correction" link. It opens a new GitHub issue prefilled with the system id, name and current facts. The repository is the `REPO` constant at the top of the script in `web3/index.html`. The repository is private for now, so the link only works for people who have access to it until the repository is made public.
+Every system card ends with a "Suggest a correction" link. It opens a new GitHub issue prefilled with the system id, name and current facts. The repository is the `REPO` constant at the top of the script in `web3/app.html`. The repository is private for now, so the link only works for people who have access to it until the repository is made public.
 
 ## Phone
 
@@ -52,7 +52,7 @@ python3 build_offline3.py                                # the single-file offli
 - `build_offline3.py`: builds the single-file offline page
 - `build3.py`: the previous build (before the audit), kept for reference
 - `facts/`: the Wikidata queries and their answers
-- `web3/`: the page
+- `web3/`: the site: `index.html` (landing page, its figures are rewritten from `stats.json` by `build4.py`), `app.html` (the tree), `stats.json`, `data.json`
 
 ## Hosting on GitHub Pages
 
@@ -61,7 +61,7 @@ python3 build_offline3.py                                # the single-file offli
 ## Licence
 
 - **Data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).** This covers the datasets in `data/`, `web3/data.json`, the CSV and JSON downloads, and the drawings made from the data: `web3/tree.svg`, the posters and their thumbnails. Credit it as "OS family tree by Aion", link to the licence, and share changed versions under the same licence. Full text: `data/LICENSE`.
-- **Code: [GNU AGPL 3.0 or later](https://www.gnu.org/licenses/agpl-3.0.html).** This covers the page and its scripts (`web3/index.html`, `web3/sw.js`, `web3/manifest.webmanifest`) and the build scripts (`build4.py`, `build_offline3.py`, `poster.py`). If you run a changed version as a website, you must offer its source to its users. Full text: `LICENSE`.
+- **Code: [GNU AGPL 3.0 or later](https://www.gnu.org/licenses/agpl-3.0.html).** This covers the page and its scripts (`web3/app.html`, `web3/sw.js`, `web3/manifest.webmanifest`) and the build scripts (`build4.py`, `build_offline3.py`, `poster.py`). If you run a changed version as a website, you must offer its source to its users. Full text: `LICENSE`.
 - **Not covered by either:**
   - The fonts keep the SIL Open Font License 1.1.
   - Facts from Wikidata are CC0.
