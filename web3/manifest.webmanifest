@@ -1,7 +1,7 @@
 {
   "name": "OS family tree",
   "short_name": "OS tree",
-  "start_url": "./",
+  "start_url": "app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#08090c",

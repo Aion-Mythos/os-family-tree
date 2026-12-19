@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Makes web3/os-family-tree-wikipedia-offline.html: index.html with the data and the three fonts inside it,
+"""Makes web3/os-family-tree-wikipedia-offline.html: app.html with the data and the three fonts inside it,
 so the one file works with no internet. Run after build4.py. The posters and tree.svg stay online only."""
 import base64, pathlib, shutil
 HERE = pathlib.Path(__file__).parent
 W2 = HERE / "web3"
-html = (W2 / "index.html").read_text()
+html = (W2 / "app.html").read_text()
 for f in ("arimo", "inter", "space-grotesk"):
     b64 = base64.b64encode((W2 / "fonts" / f"{f}.woff2").read_bytes()).decode()
     html = html.replace(f"url(fonts/{f}.woff2)", f"url(data:font/woff2;base64,{b64})")
