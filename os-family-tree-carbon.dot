@@ -1722,4 +1722,137 @@ digraph UnixFamilyTree {
   n_vHighSierra -> n_vCatalina [color="#8f9ca4", label=" 10.14 not shown", fontsize=13, fontcolor="#b2b4b8"];
   n_vCatalina -> n_vBigSur [color="#8f9ca4", label=" last Intel-only generation to Apple silicon", fontsize=13, fontcolor="#b2b4b8"];
   n_vBigSur -> n_vTahoe [color="#8f9ca4", label=" 12-15 not shown", fontsize=13, fontcolor="#b2b4b8"];
+  // ---------- sub-families ----------
+  subgraph cluster_debian { subgraph cluster_sub_ubuntu_family { label="Ubuntu family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    armbian; bodhi; deepin; edubuntu; elementary; feren; freespire; gnewsense; kdeneon; kodachi; kubuntu; linuxlite; lubuntu; mint; n_backbox; n_caine; n_deft; n_easypeasy; n_gobuntu; n_gos; n_guadalinex; n_hannahMontana; n_jolicloud; n_lliurex; n_lxle; n_mythbuntu; n_netrunner; n_nova; n_qimo; n_remnux; n_sabily; n_securityonion; n_tuquito; n_tuxedoos; n_ubuntuChristian; n_ubuntuSatanic; n_ubuntucinnamon; n_ubuntuunity; n_ultimateEdition; n_uwuntu; n_vinux; n_voyager; n_wubuntu; n_zentyal; nitrux; pearos; popos; rhino; trisquel; ubuntu; ubuntubudgie; ubuntukylin; ubuntumate; ubuntustudio; uos; vanilla; xubuntu; zorin; } }
+  subgraph cluster_debian { subgraph cluster_sub_knoppix_family { label="Knoppix family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dsl; knoppix; n_adriane; n_auditor; n_feather; n_gnoppix; n_helix; n_kurumin; n_morphix; } }
+  subgraph cluster_debian { subgraph cluster_sub_devuan_family { label="Devuan family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    devuan; n_maemoLeste; peppermint; } }
+  subgraph cluster_redhat { subgraph cluster_sub_fedora_family { label="Fedora family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    amazon; aurora_ub; bazzite; bluefin; centosStream; fcos; fedora; kinoite; n_blag; n_fedoraasahi; n_fuduntu; n_korora; n_linpus; n_nst; n_redstar; n_ultramarine; nobara; qubes; silverblue; ublue; wayblue; } }
+  subgraph cluster_redhat { subgraph cluster_sub_rhel_rebuilds_and_clones { label="RHEL rebuilds and clones"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    alma; amzn12; asianux; centos; n_clearos; n_goslinux; n_rocks; oracleLinux; redos; rhel; rocky; scientific; } }
+  subgraph cluster_arch { subgraph cluster_sub_arch_derivatives { label="Arch derivatives"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    antergos; archbang; archlabs; arcolinux; artix; blackarch; blendos; cachy; chakra; chimeraos; endeavour; garuda; holoiso; hyperbola; manjaroarm; n_archcraft; n_archhurd; n_archlinuxarm; n_athenaos; n_nyarch; n_omarchy; n_rebornos; n_systemrescue; parabola; steamos; wernix; } }
+  subgraph cluster_slack { subgraph cluster_sub_slax_family { label="Slax family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    backtrack; porteus; slax; } }
+  subgraph cluster_suse { subgraph cluster_sub_opensuse_family { label="openSUSE family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    gecko; leap; microos; opensuse; tumbleweed; } }
+  subgraph cluster_suse { subgraph cluster_sub_suse_linux_enterprise_family { label="SUSE Linux Enterprise family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    harvester; n_nld; slemicro; sles; } }
+  subgraph cluster_gentoo { subgraph cluster_sub_chromiumos_family { label="ChromiumOS family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    chromeos; chromiumos; cloudready; fydeos; } }
+  subgraph cluster_indie { subgraph cluster_sub_sorcerer_and_source_based { label="Sorcerer and source-based"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    lunar; sorcerer; sourcemage; } }
+  subgraph cluster_android { subgraph cluster_sub_lineageos_and_cyanogenmod_family { label="LineageOS and CyanogenMod family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    crdroid; cyanogenmod; divestos; eos; evox; iode; lineage; replicant; rr; } }
+  subgraph cluster_android { subgraph cluster_sub_android_x86_family { label="Android-x86 family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    androidx86; bliss; phoenixos; primeos_a; remixos; } }
+  subgraph cluster_android { subgraph cluster_sub_vendor_android_skins { label="Vendor Android skins"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    coloros; emui; hyperos; miui; n_funtouch; n_magicos; n_realmeui; oneui; oxygenos; } }
+  subgraph cluster_routers { subgraph cluster_sub_openwrt_family { label="OpenWrt family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    lede; n_immortalwrt; n_librecmc; n_turrisos; openwrt; } }
+  subgraph cluster_routers { subgraph cluster_sub_openelec_and_libreelec_family { label="OpenELEC and LibreELEC family"; fontsize=15; color="#c09874"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    lakka; libreelec; n_coreelec; n_emuelec; n_jelos; openelec; } }
+  subgraph cluster_ms { subgraph cluster_sub_ms_dos_and_dos_based_windows { label="MS-DOS and DOS-based Windows"; fontsize=15; color="#73b2c4"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dos86; msdos; n_mtdos; n_vWin286; n_vWin95OSR2; n_win386; pcdos; wfw; win1; win2; win3; win31; win95; win98; winme; } }
+  subgraph cluster_ms { subgraph cluster_sub_windows_nt_line { label="Windows NT line"; fontsize=15; color="#73b2c4"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_nt351; n_srv2008r2; n_srv2012r2; n_vNTRisc; n_vNano; n_vServerCore; n_vWin10ARM; n_vWin1124H2; n_vXPIA64; n_vXPx64; n_whs; n_winrt; n_xWinPE; nt31; nt35; nt4; srv2003; srv2008; srv2012; srv2016; srv2019; srv2022; srv2025; vista; win10; win11; win2000; win7; win8; win81; winxp; } }
+  subgraph cluster_ms { subgraph cluster_sub_windows_ce_embedded_and_phone { label="Windows CE, embedded and phone"; fontsize=15; color="#73b2c4"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_vCE6; n_win10mobile; wince; winemb; winiot; winmobile; winphone; } }
+  subgraph cluster_wincode { subgraph cluster_sub_windows_core_os_and_10x { label="Windows Core OS and 10X"; fontsize=15; color="#73b2c4"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    andromeda; n_polaris; wcos; win10x; } }
+  subgraph cluster_apple { subgraph cluster_sub_apple_ii_line { label="Apple II line"; fontsize=15; color="#aaaaaa"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    appledos; applesos; gsos; n_prodos16; prodos; } }
+  subgraph cluster_apple { subgraph cluster_sub_classic_mac_os { label="Classic Mac OS"; fontsize=15; color="#aaaaaa"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    copland; macos8; macos9; macsys; n_vMacOS81; n_vMacOS85; n_vSys7; n_vSys7PPC; n_xStarTrek; } }
+  subgraph cluster_ibm { subgraph cluster_sub_os_360_mvs_and_z_os { label="OS/360, MVS and z/OS"; fontsize=15; color="#c58b8a"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    mft; mvs; mvt; os360; os390; osvs1; osvs2; zos; } }
+  subgraph cluster_ibm { subgraph cluster_sub_dos_360_and_vse { label="DOS/360 and VSE"; fontsize=15; color="#c58b8a"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dos360; n_vsen; vse; zvse; } }
+  subgraph cluster_ibm { subgraph cluster_sub_cp_cms_and_vm { label="CP/CMS and VM"; fontsize=15; color="#c58b8a"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    cp67; n_cp40; vm370; vmesa; vmsp; vmxa; zvm; } }
+  subgraph cluster_ibm { subgraph cluster_sub_os_400_and_ibm_i { label="OS/400 and IBM i"; fontsize=15; color="#c58b8a"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    ibmi; n_cpf; os400; } }
+  subgraph cluster_dec { subgraph cluster_sub_pdp_10_tops_10_tops_20_tenex { label="PDP-10: TOPS-10, TOPS-20, TENEX"; fontsize=15; color="#b0a373"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_pdp6monitor; tenex; tops10; tops20; waits; } }
+  subgraph cluster_dec { subgraph cluster_sub_pdp_11_rsx_rt_11_rsts { label="PDP-11: RSX, RT-11, RSTS"; fontsize=15; color="#b0a373"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_ias; n_pos; n_rsx15; rsts; rsx11; rt11; } }
+  subgraph cluster_mobile { subgraph cluster_sub_palm_os_and_webos { label="Palm OS and webOS"; fontsize=15; color="#99b276"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    luneos; palmos; webos; webostv; } }
+  subgraph cluster_mobile { subgraph cluster_sub_blackberry { label="BlackBerry"; fontsize=15; color="#99b276"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    bb10; bbos; bbtablet; } }
+  subgraph cluster_mobile { subgraph cluster_sub_meego_sailfish_and_tizen { label="MeeGo, Sailfish and Tizen"; fontsize=15; color="#99b276"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    aurora_ru; meego; mer; n_moblin; nemo; sailfish; tizen; tizentv; } }
+  subgraph cluster_rtos { subgraph cluster_sub_qnx { label="QNX"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    neutrino; qnx4; qnxcar; } }
+  subgraph cluster_rtos { subgraph cluster_sub_vxworks { label="VxWorks"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    vx653; vxcert; vxworks; } }
+  subgraph cluster_rtos { subgraph cluster_sub_uc_os_and_micrium { label="uC/OS and Micrium"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    micrium; n_ucos; ucos2; ucos3; } }
+  subgraph cluster_rtos { subgraph cluster_sub_ti_dsp_bios_and_ti_rtos { label="TI DSP/BIOS and TI-RTOS"; fontsize=15; color="#a3a3a3"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dspbios; n_spox; sysbios; tirtos; } }
+  subgraph cluster_pc { subgraph cluster_sub_cp_m_and_concurrent_dos { label="CP/M and Concurrent DOS"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    ccpm; cdos; cpm; cpm86; dosplus; flexos; mdos; mpm; n_ccimdos; n_cpm86plus; n_ibm4690os; real32; } }
+  subgraph cluster_pc { subgraph cluster_sub_dr_dos_and_dos_clones { label="DR-DOS and DOS clones"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    drdos; edrdos; freedos; n_sdos; novelldos; opendos; ptsdos; rxdos; } }
+  subgraph cluster_pc { subgraph cluster_sub_atari_gem_tos_and_mint { label="Atari: GEM, TOS and MiNT"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    afros; cpm68k; emutos; freegem; freemint; gem; gemdos; opengem; tos; viewmax; } }
+  subgraph cluster_pc { subgraph cluster_sub_amiga_line { label="Amiga line"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    amigaos; amigaos3; amigaos4; aros; arosone; classicwb; icaros; morphos; n_tripos; warpos; } }
+  subgraph cluster_pc { subgraph cluster_sub_beos_and_haiku { label="BeOS and Haiku"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    beia; beos; dano; haiku; n_newos; zeta; } }
+  subgraph cluster_pc { subgraph cluster_sub_geos { label="GEOS"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    breadbox; geos64; n_freegeos; newdeal; pcgeos; } }
+  subgraph cluster_pc { subgraph cluster_sub_acorn_systems { label="Acorn systems"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    acornmos; arthur; atomos; electronos; riscix; riscos; } }
+  subgraph cluster_pc { subgraph cluster_sub_8_bit_disk_operating_systems { label="8-bit disk operating systems"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_xAmsDOS; n_xAtariDOS; n_xFLEX; n_xHDOS; n_xLDOS; n_xMSXDOS; n_xQDOS; n_xSpartaDOS; n_xTRDOS; n_xTRSDOS; } }
+  subgraph cluster_pc { subgraph cluster_sub_dos_era_shells_and_multitaskers { label="DOS-era shells and multitaskers"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_xDESQview; n_xDeskMate; n_xPCMOS; n_xROMDOS; n_xTopView; n_xVisiOn; } }
+  subgraph cluster_pc { subgraph cluster_sub_hobby_and_from_scratch_systems { label="Hobby and from-scratch systems"; fontsize=15; color="#c189b8"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dexos; ghostos; mikeos; n_xCollapseOS; n_xDuskOS; n_xEssence; n_xLemonOS; n_xShrine; n_xSkiftOS; n_xTinkerOS; n_xUnununium; n_xWindows93; n_xZealOS; sortix; symbos; toaruos; visopsys; } }
+  subgraph cluster_research { subgraph cluster_sub_xerox_parc_systems { label="Xerox PARC systems"; fontsize=15; color="#a794c1"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    alto; cedar; n_viewpoint; n_xInterlispD; pilot; star; } }
+  subgraph cluster_research { subgraph cluster_sub_lisp_machines { label="Lisp machines"; fontsize=15; color="#a794c1"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    genera; lispm; n_lmilambda; } }
+  subgraph cluster_research { subgraph cluster_sub_oberon_family { label="Oberon family"; fontsize=15; color="#a794c1"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    a2; ethoberon; n_oberonv4; n_projectoberon2013; oberon; oberon3; } }
+  subgraph cluster_research { subgraph cluster_sub_capability_systems { label="Capability systems"; fontsize=15; color="#a794c1"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    capros; coyotos; eros; keykos; n_gnosis; } }
+  subgraph cluster_mainframe { subgraph cluster_sub_control_data_scope_kronos_nos { label="Control Data: SCOPE, KRONOS, NOS"; fontsize=15; color="#c69474"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    kronos; n_nosbe; n_nosve; nos; scope; } }
+  subgraph cluster_mainframe { subgraph cluster_sub_gecos_and_gcos { label="GECOS and GCOS"; fontsize=15; color="#c69474"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    gcos; gcos8; gecos; gecos3; n_gcos7; } }
+  subgraph cluster_mainframe { subgraph cluster_sub_unisys_os_2200_and_mcp { label="Unisys OS 2200 and MCP"; fontsize=15; color="#c69474"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    clearpath; os2200; unisysmcp; } }
+  subgraph cluster_unixlike { subgraph cluster_sub_cray_unicos { label="Cray UNICOS"; fontsize=15; color="#81a1c2"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_cxos; unicos; unicosmp; } }
+  subgraph cluster_console { subgraph cluster_sub_nintendo_consoles { label="Nintendo consoles"; fontsize=15; color="#da927e"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dsfw; gcnos; n3dsos; n64os; n_dsisw; switchos; wiiios; wiiuos; } }
+  subgraph cluster_console { subgraph cluster_sub_xbox { label="Xbox"; fontsize=15; color="#da927e"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    x360os; xboxoneos; xboxos; } }
+  subgraph cluster_console { subgraph cluster_sub_playstation { label="PlayStation"; fontsize=15; color="#da927e"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    cellos; n_ps2linux; n_xPS1OS; n_xPS2OS; pspos; vitaos; } }
+  subgraph cluster_console { subgraph cluster_sub_sega_consoles { label="Sega consoles"; fontsize=15; color="#da927e"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    dcwince; kallisti; saturnos; } }
+  subgraph cluster_micro { subgraph cluster_sub_l4_family { label="L4 family"; fontsize=15; color="#bc9bc2"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    fiasco; l4; l4linux; n_nictaL4embedded; okl4; pistachio; } }
+  subgraph cluster_hv { subgraph cluster_sub_xen_family { label="Xen family"; fontsize=15; color="#d088a2"; style="rounded,dotted"; penwidth=1.5; margin=10;
+    n_xenserver; xcpng; xen; } }
+  subgraph cluster_sub_freebsd_family { label="FreeBSD family"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    clonos; desktopbsd; dragonfly; freebsd; freenas; furybsd; ghostbsd; hardenedbsd; hellosys; hyprbsd; junos; m0n0wall; midnight; n_projectTrident; n_smallwall; n_xAsyncOS; n_xBSDRP; n_xCheriBSD; n_xFreeSBIE; n_xIPSO; n_xKFreeBSD; n_xNetScaler; n_xONTAP; n_xOneFS; n_xPacBSD; n_xPicoBSD; n_xSidewinder; n_xXinuos10; n_xZFSguru; nas4free; nextbsd; nomadbsd; opnsense; pfsense; playstation; ravynos; truenas; trueos; xigmanas; }
+  subgraph cluster_sub_openbsd_family { label="OpenBSD family"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    bitrig; mirbsd; n_xAnonymOS; n_xBSDanywhere; n_xEspressoBSD; n_xFuguIta; n_xHyperbolaBSD; n_xLibertyBSD; n_xMicroBSD; n_xadJ; n_xekkoBSD; openbsd; }
+  subgraph cluster_sub_historical_bsd_berkeley { label="Historical BSD (Berkeley)"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    bsd; bsd3; bsd386; bsd4; bsd42; bsd43; bsd44; bsdi; lite; n_bsd211; n_bsd43reno; n_bsd43tahoe; n_lite2; n_net1; n_x28BSD; n_xAOS; n_xLites; n_xNEWSOS; n_xOSx; n_xRetroBSD; n_xUTek; net2; }
+  subgraph cluster_sub_darwin_family_next_to_macos { label="Darwin family (NeXT to macOS)"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    audioos; darwin; ios; ipados; macos; n_vBigSur; n_vCatalina; n_vCheetah; n_vElCapitan; n_vHighSierra; n_vJaguar; n_vLeopard; n_vLion; n_vMacOSXServer1; n_vOSXPB; n_vSnowLeopard; n_vTahoe; n_vTiger; n_xGNUDarwin; n_xbridgeOS; nextstep; opendarwin; openstep; pureDarwin; rhapsody; tvos; visionos; watchos; }
+  subgraph cluster_sub_research_unix_bell_labs { label="Research Unix (Bell Labs)"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    n_pcix; n_vmix; pdp11; pwb; sys3; unix; unix32v; v7; v810; }
+  subgraph cluster_sub_system_v_and_vendor_unix { label="System V and vendor Unix"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    aix; hpux; irix; n_trustedXenix; scoOS; svr4; sysv; unixware; xenix; }
+  subgraph cluster_sub_solaris_and_illumos_family { label="Solaris and illumos family"; fontsize=18; color="#80ae90"; style="rounded,dashed"; margin=14;
+    belenix; dilos; illumos; milax; n_martux; nexenta; omnios; openIndiana; openSol; oracleSol; schillix; smartos; solaris; sunos; tribblix; }
 }

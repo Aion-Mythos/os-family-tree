@@ -213,9 +213,93 @@ for i, n in AN.items():
         tail.append(stmt + f', fillcolor="{f}", color="{c}"];')
 for pos in sorted(ins, reverse=True):
     src = src[:pos] + "\n".join(ins[pos]) + "\n" + src[pos:]
+# 3b) sub-families: rule-based, from the data. A system joins a sub-family when it sits in the parent group (group "" = BSD,
+#     same family) and descends from the sub-family's root through based/same links; the nearest root wins.
+#     Entry: (label, roots[, ids kept out]); a root list may also be a plain id list for groups whose members have no links.
+#     Parent "" is the BSD family: its sub-families are top-level boxes.
+SUBFAMILIES = {
+    "Debian family": [("Ubuntu family", ["ubuntu"]), ("Knoppix family", ["knoppix"]), ("Devuan family", ["devuan"]), ("antiX and MX family", ["antix"])],
+    "Red Hat family": [("Fedora family", ["fedora"]), ("RHEL rebuilds and clones", ["rhel"])],
+    "Arch family": [("Manjaro family", ["manjaro"]), ("Arch derivatives", ["arch"], ["arch"])],
+    "Slackware family": [("Slax family", ["slax"])],
+    "SUSE family": [("openSUSE family", ["opensuse"]), ("SUSE Linux Enterprise family", ["sles"])],
+    "Gentoo family": [("ChromiumOS family", ["chromiumos", "chromeos"]), ("Sabayon family", ["sabayon"])],
+    "Independent Linux": [("Sorcerer and source-based", ["sorcerer"]), ("SmoothWall and IPCop", ["n_smoothwall"])],
+    "Android family (Linux kernel, not GNU)": [("LineageOS and CyanogenMod family", ["cyanogenmod"]), ("Android-x86 family", ["androidx86"]),
+        ("GrapheneOS family", ["copperhead"]), ("Vendor Android skins", ["miui", "oneui", "coloros", "oxygenos", "emui", "n_funtouch", "hyperos"])],
+    "Routers, media centres and retro gaming": [("OpenWrt family", ["openwrt"]), ("Tomato family", ["tomato"]), ("OpenELEC and LibreELEC family", ["openelec"]), ("Recalbox and Batocera", ["recalbox"])],
+    "Microsoft": [("MS-DOS and DOS-based Windows", ["dos86", "win1"]), ("Windows NT line", ["nt31"]), ("Windows CE, embedded and phone", ["wince"])],
+    "Windows codenames and cancelled projects": [("Windows Core OS and 10X", ["wcos"]), ("Blackcomb and Vienna", ["blackcomb"])],
+    "Apple, before Mac OS X": [("Apple II line", ["appledos", "applesos", "prodos", "gsos", "n_prodos16"]), ("Classic Mac OS", ["macsys"])],
+    "IBM": [("OS/360, MVS and z/OS", ["os360"]), ("DOS/360 and VSE", ["dos360"]), ("CP/CMS and VM", ["cp67", "n_cp40"]), ("OS/400 and IBM i", ["n_cpf"]), ("OS/2", ["os2"])],
+    "DEC": [("PDP-10: TOPS-10, TOPS-20, TENEX", ["n_pdp6monitor", "tenex"]), ("PDP-11: RSX, RT-11, RSTS", ["n_rsx15", "rt11", "rsts"]), ("VMS and OpenVMS", ["vms"]), ("OSF/1 and Tru64", ["osf1"])],
+    "Mobile": [("Symbian and EPOC", ["epoc"]), ("Palm OS and webOS", ["palmos", "webos"]), ("BlackBerry", ["bbos", "bbtablet"]),
+        ("MeeGo, Sailfish and Tizen", ["n_moblin", "tizen"]), ("OpenHarmony and HarmonyOS", ["openharmony"]), ("Firefox OS and KaiOS", ["firefoxos"])],
+    "Real-time and embedded": [("QNX", ["qnx4"]), ("VxWorks", ["vxworks"]), ("uC/OS and Micrium", ["n_ucos"]), ("TI DSP/BIOS and TI-RTOS", ["n_spox"]), ("FreeRTOS family", ["freertos"]),
+        ("INTEGRITY", ["integrity"]), ("LynxOS", ["lynxos"]), ("Contiki family", ["contiki"]), ("TRON line", ["n_xITRON", "n_xTKernel"])],
+    "Other personal-computer systems": [("CP/M and Concurrent DOS", ["cpm"]), ("DR-DOS and DOS clones", ["drdos", "ptsdos", "rxdos", "freedos"]),
+        ("Atari: GEM, TOS and MiNT", ["cpm68k", "gem", "freemint"]), ("Amiga line", ["n_tripos", "aros", "morphos", "warpos", "classicwb"]), ("BeOS and Haiku", ["beos", "haiku", "n_newos"]),
+        ("GEOS", ["geos64", "pcgeos"]), ("Acorn systems", ["acornmos", "arthur", "atomos", "riscix"]), ("OS/2 successors", ["ecomstation", "arcaos"]), ("MenuetOS and KolibriOS", ["menuetos"]),
+        ("8-bit disk operating systems", ["n_xTRSDOS", "n_xLDOS", "n_xFLEX", "n_xHDOS", "n_xSpartaDOS", "n_xAtariDOS", "n_xMSXDOS", "n_xQDOS", "n_xTRDOS", "n_xAmsDOS"]),
+        ("DOS-era shells and multitaskers", ["n_xDESQview", "n_xTopView", "n_xVisiOn", "n_xDeskMate", "n_xPCMOS", "n_xROMDOS"]),
+        ("Hobby and from-scratch systems", ["visopsys", "mikeos", "toaruos", "sortix", "ghostos", "dexos", "symbos", "n_xEssence", "n_xSkiftOS", "n_xLemonOS", "n_xUnununium", "n_xZealOS", "n_xTinkerOS", "n_xShrine", "n_xCollapseOS", "n_xDuskOS", "n_xWindows93"])],
+    "Research and experimental": [("Xerox PARC systems", ["alto", "star", "pilot", "cedar", "n_viewpoint", "n_xInterlispD"]), ("Lisp machines", ["lispm", "n_lmilambda"]),
+        ("Oberon family", ["oberon", "a2"]), ("Capability systems", ["n_gnosis", "eros", "coyotos"]), ("Harvey and Jehanne", ["harvey"]), ("Singularity and Midori", ["singularity"])],
+    "Mainframe and enterprise (non-IBM)": [("Control Data: SCOPE, KRONOS, NOS", ["scope", "kronos", "n_nosve"]), ("GECOS and GCOS", ["gecos", "n_gcos7"]),
+        ("Tandem Guardian and NonStop", ["guardian"]), ("Unisys OS 2200 and MCP", ["os2200", "unisysmcp"])],
+    "More Unix systems (commercial)": [("Cray UNICOS", ["n_cxos", "unicosmp"]), ("SINIX and Reliant UNIX", ["sinix"]), ("Sequent DYNIX", ["dynix"])],
+    "Game consoles": [("Nintendo consoles", ["n64os", "gcnos", "wiiios", "wiiuos", "dsfw", "n3dsos", "n_dsisw"]), ("Xbox", ["xboxos", "x360os", "xboxoneos"]),
+        ("PlayStation", ["pspos", "vitaos", "cellos", "n_xPS2OS", "n_xPS1OS", "n_ps2linux"]), ("Sega consoles", ["saturnos", "dcwince", "kallisti"])],
+    "Microkernels and separation kernels": [("L4 family", ["l4", "pistachio", "fiasco", "n_nictaL4embedded", "l4linux", "okl4"])],
+    "Hypervisors and virtualization": [("Xen family", ["xen"])],
+    "": [("FreeBSD family", ["freebsd"]), ("NetBSD family", ["netbsd"]), ("OpenBSD family", ["openbsd"]),
+         ("Historical BSD (Berkeley)", ["bsd"]), ("Darwin family (NeXT to macOS)", ["nextstep"]),
+         ("Research Unix (Bell Labs)", ["unix"]), ("System V and vendor Unix", ["sysv"]), ("Solaris and illumos family", ["sunos"]), ("MINIX family", ["minix", "minix3"])],
+}
+_kids = {}
+for (t_, h_), e_ in AE.items():
+    if e_["k"] in ("based", "same") and t_ in AN and h_ in AN: _kids.setdefault(t_, []).append(h_)
+SUB, SUBINFO = {}, {}          # system id -> sub-family label; label -> parent group
+def _same_domain(a, b): return AN[a]["group"] == AN[b]["group"] and (AN[a]["group"] != "" or AN[a]["fam"] == AN[b]["fam"])
+for parent, defs in SUBFAMILIES.items():
+    best = {}
+    for rank, d in enumerate(defs):
+        label, roots, skip = d[0], d[1], set(d[2]) if len(d) > 2 else set()
+        roots = [r for r in roots if r in AN]
+        for r in roots: assert AN[r]["group"] == parent, (label, r)
+        if not roots: continue
+        seen = {r: 0 for r in roots}; q = list(roots)
+        while q:
+            x = q.pop(0)
+            for c in _kids.get(x, []):
+                if c not in seen and _same_domain(c, roots[0]): seen[c] = seen[x] + 1; q.append(c)
+        for i, dist in seen.items():
+            if i in skip: continue
+            if i not in best or (dist, rank) < best[i][:2]: best[i] = (dist, rank, label)
+    for i, (_, _, label) in best.items(): SUB[i] = label
+    for d in defs:
+        r0 = next((r for r in d[1] if r in AN), None)
+        SUBINFO[d[0]] = parent or ("BSD family" if r0 and AN[r0]["fam"] == "bsd" else "Unix family")   # group-less sub-families: virtual parent
+CLNAME = {m.group(2): (m.group(1), re.search(r'color="(#\w+)"', m.group(0)).group(1)) for m in re.finditer(r'subgraph (cluster_\w+) \{ label="([^"]*)"[^\n]*', src)}
+sub_dot = []
+for parent, defs in SUBFAMILIES.items():
+    for d in defs:
+        mem = sorted(i for i, l in SUB.items() if l == d[0])
+        if len(mem) < 3:
+            for i in mem: SUB.pop(i)
+            continue
+        slug = "cluster_sub_" + re.sub(r"\W+", "_", d[0]).strip("_").lower()
+        body = "; ".join(mem) + ";"
+        if parent:
+            sub_dot.append(f'  subgraph {CLNAME[parent][0]} {{ subgraph {slug} {{ label={dq(d[0])}; fontsize=15; color="{CLNAME[parent][1]}"; style="rounded,dotted"; penwidth=1.5; margin=10;\n    {body} }} }}')
+        else:
+            sub_dot.append(f'  subgraph {slug} {{ label={dq(d[0])}; fontsize=18; color="#5fae7f"; style="rounded,dashed"; margin=14;\n    {body} }}')
+SUBCOUNT = {l: sum(1 for v in SUB.values() if v == l) for l in dict.fromkeys(SUB.values())}
+print("sub-families", len(SUBCOUNT), SUBCOUNT)
+
 end = src.rstrip().rfind("}")
 src = src[:end] + "  // ---------- added by the audit ----------\n" + "\n".join(tail) + "\n" + \
-      "\n".join("  " + edge_stmt(e) for e in new_edges) + "\n" + src[end:]
+      "\n".join("  " + edge_stmt(e) for e in new_edges) + "\n  // ---------- sub-families ----------\n" + "\n".join(sub_dot) + "\n" + src[end:]
 
 # Graphviz's classic ranking fails on this many links ("trouble in init_rank"); the newer ranking handles it and keeps the groups
 assert "graph [rankdir=LR," in src
@@ -300,7 +384,7 @@ for o in objs[nsub:]:
         "id": name,
         "lines": lines(o.get("label"), name) if o.get("shape") != "point" else [],
         "fill": (o.get("fillcolor") or "#141619").lower(), "stroke": (o.get("color") or "#2a2c30").lower(),
-        "fam": a.get("fam", "other"), "group": a.get("group", ""), "indep": bool(a.get("indep")),
+        "fam": a.get("fam", "other"), "group": a.get("group", ""), **({"sub": SUB[name]} if name in SUB else {}), "indep": bool(a.get("indep")),
         "url": o.get("URL", ""), "legend": cl == "cluster_legend",
         "draw": draw_item(o, "node"),
     })
@@ -408,7 +492,7 @@ print("facts", stats, "systems with open questions", sum(1 for n in nodes if n.g
 
 OUT.mkdir(exist_ok=True)
 data = {"W": r1(W), "H": r1(H), "bg": retheme("#0f1418")[0], "light": DARK2LIGHT,
-        "graph": graph_draw, "clusters": clusters_draw, "nodes": nodes, "edges": edges,
+        "subs": [[l, SUBINFO[l], c] for l, c in SUBCOUNT.items()], "graph": graph_draw, "clusters": clusters_draw, "nodes": nodes, "edges": edges,
         "removed": [[e["t"], e["h"], e["k"], e.get("removal_reason") or e.get("notes", "")] for e in REMOVED]}
 txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 (OUT / "data.json").write_text(txt)

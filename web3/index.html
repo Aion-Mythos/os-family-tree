@@ -374,6 +374,11 @@ body.panel-open #tour{display:none}
   <div class="toggles" id="famList"></div>
   <h3>Groups in the tree</h3>
   <div class="chipset" id="groupList"></div>
+  <h3>Sub-families</h3>
+  <p class="note" style="margin:0 0 8px">Lines inside a group, such as the Ubuntu family inside Debian. Double-tap one to show only it.</p>
+  <div class="chipset" id="subList"></div>
+  <h3>Narrowed views</h3>
+  <div class="toggles"><button id="compactBtn" aria-pressed="true"><span><span class="t">Bring the shown systems together</span><span class="l">When a family, sub-family or lineage is shown on its own, the systems glide into one compact map and back.</span></span></button></div>
   <div class="row"><button id="showAll">Show everything</button></div>
   <p class="note">Years, status and confidence come from the December 2026 audit of this tree, which checked each system and link against sources. Developers, licences and languages come from Wikidata (CC0). The licence groups are a sorting of Wikidata's licence names.</p>
 </aside>
@@ -438,14 +443,14 @@ const CV = v => getComputedStyle(document.documentElement).getPropertyValue(v).t
 let nodes = [], edges = [], byId = new Map(), ix = new Map(), inE = new Map(), outE = new Map();
 let vx = 0, vy = 0, k = 1, cw = 1, ch = 1;
 let sel = null, mode = 'both', relate = null, path = null;
-const hiddenKinds = new Set(), off = {fam: new Set(), group: new Set(), status: new Set(), lic: new Set(), era: new Set(), conf: new Set()};
+const hiddenKinds = new Set(), off = {fam: new Set(), group: new Set(), sub: new Set(), status: new Set(), lic: new Set(), era: new Set(), conf: new Set()};
 let hintGone = false;
 // layouts: t = 0 family tree (Graphviz), t = 1 by year
 let lt = 0, ltTarget = 0;
 let nbA = [], cA = null, cB = null, bA = [0, 0, 1, 1], bB = [0, 0, 1, 1];
 // timeline
 let tlOn = false, year = Y1, playing = false;
-let lay = 1, layouts = {}, DATA = null, famOnly = null, tour = null, TOURS = [];
+let lay = 1, layouts = {}, DATA = null, famOnly = null, only = null, focusSet = null, focusKey = '', compactOn = true, tour = null, TOURS = [];
 // per-node and per-edge look, filled by paint()
 let nA, nH, eA, eOn, eHide, eCol, clA = 1;
 let R = null; // the renderer in use (WebGL, or the canvas fallback)
@@ -477,6 +482,8 @@ const confOf = n => n.cf || 'none';
 const licOf = n => n.lt || 'n';
 const eraOf = n => n.y ? Math.max(1950, Math.min(2020, Math.floor(n.y / 10) * 10)) : 0;
 const name = n => n.lines[0] || n.id;
+const SUBP = new Map();
+const subParent = l => SUBP.get(l) || '';
 
 /* ================= background worker: search, path finding, by-year layout ================= */
 function searchIn(S, qs) {
@@ -488,7 +495,7 @@ function searchIn(S, qs) {
     const r = S[i];
     if (yr && r.y === yr) { out.push([-1, i]); continue; }
     const at = r.n.indexOf(s);
-    if (at < 0) continue;
+    if (at < 0) { if (r.x && r.x.indexOf(s) >= 0) out.push([3000 + r.first.length, i]); continue; }
     const score = (r.first.startsWith(s) ? 0 : r.words.some(w => w.startsWith(s)) ? 1 : 2) * 1000 + r.first.length;
     out.push([score, i]);
   }
@@ -565,6 +572,32 @@ const work = (() => {
   };
 })();
 let workerKind = 'page';
+
+/* ================= moved links: a simple curve between the moved boxes (both renderers) ================= */
+function moveEdge(e) {
+  const a = ix.get(e.t), b = ix.get(e.h);
+  let bx, by, ux, uy, ctrl;
+  if (lay === 1 || lay === 4) {
+    const ax = cB[2 * a] + (nbA[a][2] - nbA[a][0]) / 2, ay = cB[2 * a + 1];
+    bx = cB[2 * b] - (nbA[b][2] - nbA[b][0]) / 2 - 1; by = cB[2 * b + 1];
+    const dx = Math.max(50, Math.abs(bx - ax) / 2);
+    ctrl = [ax, ay, ax + dx, ay, bx - dx - 8, by, bx - 8, by]; ux = 1; uy = 0;
+  } else {
+    const ax = cB[2 * a], ay = cB[2 * a + 1], cx = cB[2 * b], cy = cB[2 * b + 1];
+    const dx = cx - ax, dy = cy - ay, L = Math.hypot(dx, dy);
+    if (L < 4) return null;
+    const nx = dx / L, ny = dy / L;
+    const out = bb => Math.min((bb[2] - bb[0]) / 2 / Math.max(Math.abs(nx), 1e-6), (bb[3] - bb[1]) / 2 / Math.max(Math.abs(ny), 1e-6));
+    const ta = out(nbA[a]), tb = out(nbA[b]) + 2;
+    if (ta + tb + 12 > L) return null;   // the boxes touch: no room for a line
+    const sx = ax + nx * ta, sy = ay + ny * ta; bx = cx - nx * tb; by = cy - ny * tb;
+    const bend = Math.min(160, (L - ta - tb) * 0.12), px = -ny * bend, py = nx * bend;
+    const c2x = sx + (bx - sx) * 0.68 + px, c2y = sy + (by - sy) * 0.68 + py;
+    const ex = bx - c2x, ey = by - c2y, el = Math.hypot(ex, ey) || 1; ux = ex / el; uy = ey / el;
+    ctrl = [sx, sy, sx + (bx - sx) * 0.32 + px, sy + (by - sy) * 0.32 + py, c2x, c2y, bx - ux * 8, by - uy * 8];
+  }
+  return {ctrl, bx, by, ux, uy};
+}
 
 /* ================= WebGL renderer ================= */
 function makeGL(canvas) {
@@ -748,28 +781,9 @@ function makeGL(canvas) {
   }
   function edgeB(e, i) {
     // the other layouts draw their own simple curves between the moved boxes
-    const a = ix.get(e.t), b = ix.get(e.h), kd = KIND[e.k];
-    const dash = kd.dash === '5,2' ? 1 : kd.dash ? 2 : 0;
-    let pts, bx, by, ux, uy;
-    if (lay === 1) {
-      const ax = cB[2 * a] + (nbA[a][2] - nbA[a][0]) / 2, ay = cB[2 * a + 1];
-      bx = cB[2 * b] - (nbA[b][2] - nbA[b][0]) / 2 - 1; by = cB[2 * b + 1];
-      const dx = Math.max(50, Math.abs(bx - ax) / 2);
-      pts = bez([ax, ay, ax + dx, ay, bx - dx - 8, by, bx - 8, by]); ux = 1; uy = 0;
-    } else {
-      const ax = cB[2 * a], ay = cB[2 * a + 1], cx = cB[2 * b], cy = cB[2 * b + 1];
-      const dx = cx - ax, dy = cy - ay, L = Math.hypot(dx, dy);
-      if (L < 4) return;
-      const nx = dx / L, ny = dy / L;
-      const out = (bb, x, y) => Math.min((bb[2] - bb[0]) / 2 / Math.max(Math.abs(nx), 1e-6), (bb[3] - bb[1]) / 2 / Math.max(Math.abs(ny), 1e-6));
-      const ta = out(nbA[a]), tb = out(nbA[b]) + 2;
-      if (ta + tb + 12 > L) return;   // the boxes touch: no room for a line
-      const sx = ax + nx * ta, sy = ay + ny * ta; bx = cx - nx * tb; by = cy - ny * tb;
-      const bend = Math.min(160, (L - ta - tb) * 0.12), px = -ny * bend, py = nx * bend;
-      const c2x = sx + (bx - sx) * 0.68 + px, c2y = sy + (by - sy) * 0.68 + py;
-      const ex = bx - c2x, ey = by - c2y, el = Math.hypot(ex, ey) || 1; ux = ex / el; uy = ey / el;
-      pts = bez([sx, sy, sx + (bx - sx) * 0.32 + px, sy + (by - sy) * 0.32 + py, c2x, c2y, bx - ux * 8, by - uy * 8]);
-    }
+    const g = moveEdge(e); if (!g) return;
+    const kd = KIND[e.k], dash = kd.dash === '5,2' ? 1 : kd.dash ? 2 : 0, {bx, by, ux, uy} = g;
+    const pts = bez(g.ctrl);
     let s0 = nV; line(pts, false, dash); addRec(1, kd.color, kd.w / 2, true, 3, i, s0);
     s0 = nV; fan([bx, by, bx - ux * 9 - uy * 4, by - uy * 9 + ux * 4, bx - ux * 9 + uy * 4, by - uy * 9 - ux * 4]); addRec(0, kd.color, 0, false, 3, i, s0);
   }
@@ -931,7 +945,7 @@ function makeGL(canvas) {
   });
   try { setup(); } catch (err) { console.warn('WebGL setup failed', err); return null; }
   function retheme() { for (const r of recs) r.col = cssColor(TC(r.hex)); apply(); }
-  return {kind: 'webgl', canvas, build, apply, retheme, draw, stats: () => ({vertices: nV, shapeVertices: nShape, indices: nI, glyphs: glyphs.size, webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext}), supportsLayout: true};
+  return {kind: 'webgl', supportsFocus: true, canvas, build, apply, retheme, draw, stats: () => ({vertices: nV, shapeVertices: nShape, indices: nI, glyphs: glyphs.size, webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext}), supportsLayout: true};
 }
 
 /* ================= canvas fallback (used only when WebGL isn't available) ================= */
@@ -999,13 +1013,35 @@ function makeCanvas2D(canvas) {
     }
   }
   const tAlpha = (y, e) => !tlOn ? 1 : y > year + 0.5 ? 0 : e > 0 && year > e + 1 ? 0.32 : 1;
-  function scene(c, s, x0, y0, vw, vh) {
+  function scene(c, s, x0, y0, vw, vh, T = 0) {
     const x1 = x0 + vw, y1 = y0 + vh, vis = b => b[2] >= x0 && b[0] <= x1 && b[3] >= y0 && b[1] <= y1;
     c.setTransform(s, 0, 0, s, -x0 * s, -y0 * s); c.textBaseline = 'alphabetic';
     drawItem(c, GI, s, 1, null);
-    CL.forEach((it, i) => { if (vis(it.bb)) drawItem(c, it, s, clA * tAlpha(clY[i], 0), null); });
-    for (let i = 0; i < EI.length; i++) if (!eHide[i] && vis(EI[i].bb)) drawItem(c, EI[i], s, eA[i] * tAlpha(EI[i].y, 0), eOn[i] ? ON : null, eCol[i] ? PATHC : null);
-    for (let i = 0; i < NI.length; i++) if (vis(NI[i].bb)) drawItem(c, NI[i], s, nA[i] * tAlpha(NI[i].y, NI[i].e), HI[nH[i]]);
+    CL.forEach((it, i) => { if (vis(it.bb)) drawItem(c, it, s, clA * (1 - T) * tAlpha(clY[i], 0), null); });
+    for (let i = 0; i < EI.length; i++) if (!eHide[i] && vis(EI[i].bb)) drawItem(c, EI[i], s, eA[i] * (1 - T) * tAlpha(EI[i].y, 0), eOn[i] ? ON : null, eCol[i] ? PATHC : null);
+    if (T > 0.01 && cB) {      // links redrawn as simple curves between the moved boxes
+      c.lineCap = 'round';
+      for (let i = 0; i < edges.length; i++) {
+        const e = edges[i]; if (e.lg || eHide[i]) continue;
+        const al = eA[i] * T * tAlpha(EI[i].y, 0); if (al <= 0.003) continue;
+        const g = moveEdge(e); if (!g) continue;
+        const cx = g.ctrl, xs = [cx[0], cx[2], cx[4], cx[6]], ys = [cx[1], cx[3], cx[5], cx[7]];
+        if (Math.max(...xs) < x0 || Math.min(...xs) > x1 || Math.max(...ys) < y0 || Math.min(...ys) > y1) continue;
+        const kd = KIND[e.k], col = eCol[i] ? PATHC : TC(kd.color);
+        c.globalAlpha = al; c.strokeStyle = col; c.fillStyle = col;
+        c.lineWidth = Math.max(eOn[i] ? ON.w : kd.w * 0.8, 0.7 / s);
+        const da = kd.dash === '5,2' ? [5, 2] : kd.dash ? [1, 5] : []; c.setLineDash(da);
+        c.beginPath(); c.moveTo(cx[0], cx[1]); c.bezierCurveTo(cx[2], cx[3], cx[4], cx[5], cx[6], cx[7]); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.moveTo(g.bx, g.by); c.lineTo(g.bx - g.ux * 9 - g.uy * 4, g.by - g.uy * 9 + g.ux * 4); c.lineTo(g.bx - g.ux * 9 + g.uy * 4, g.by - g.uy * 9 - g.ux * 4); c.closePath(); c.fill();
+      }
+    }
+    for (let i = 0; i < NI.length; i++) {
+      const dx = T > 0.01 && cB ? (cB[2 * i] - cA[2 * i]) * T : 0, dy = T > 0.01 && cB ? (cB[2 * i + 1] - cA[2 * i + 1]) * T : 0, b = NI[i].bb;
+      if (!vis([b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy])) continue;
+      if (dx || dy) c.setTransform(s, 0, 0, s, (dx - x0) * s, (dy - y0) * s);
+      drawItem(c, NI[i], s, nA[i] * tAlpha(NI[i].y, NI[i].e), HI[nH[i]]);
+      if (dx || dy) c.setTransform(s, 0, 0, s, -x0 * s, -y0 * s);
+    }
     c.globalAlpha = 1; c.setLineDash([]);
   }
   function build(data) {
@@ -1032,14 +1068,14 @@ function makeCanvas2D(canvas) {
   function draw(view) {
     const s = view.s;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    if (s <= KC * 1.05 || (view.busy && s <= KC * 3)) {
+    if ((view.t || 0) <= 0.01 && (s <= KC * 1.05 || (view.busy && s <= KC * 3))) {
       ensureCache();
       let m = mips[0]; for (const x of mips) if (x.s >= s * 0.95) m = x;
       const f = s / m.s;
       ctx.setTransform(f, 0, 0, f, -view.vx * s, -view.vy * s); ctx.imageSmoothingQuality = 'low'; ctx.drawImage(m.img, 0, 0);
-    } else scene(ctx, s, view.vx, view.vy, canvas.width / s, canvas.height / s);
+    } else scene(ctx, s, view.vx, view.vy, canvas.width / s, canvas.height / s, view.t || 0);
   }
-  return {kind: 'canvas', canvas, build, apply: () => { cacheOK = false; }, retheme: () => { cacheOK = false; }, draw, stats: () => ({}), supportsLayout: false};
+  return {kind: 'canvas', canvas, build, apply: () => { cacheOK = false; }, retheme: () => { cacheOK = false; }, draw, stats: () => ({}), supportsLayout: false, supportsFocus: true};
 }
 
 /* ================= view ================= */
@@ -1119,6 +1155,23 @@ function drawOverlay() {
       c.globalAlpha = 1;
     }
   }
+  if (lt > 0.01 && lay === 4 && layouts[4] && layouts[4].frames) {   // boxes around the families and sub-families that came together
+    c.globalAlpha = lt; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    for (const f of layouts[4].frames) {
+      const x = (f.x - vx) * s, y = (f.y - vy) * s, w = f.w * s, h = f.h * s;
+      if (x > ov.width || y > ov.height || x + w < 0 || y + h < 0) continue;
+      const col = TC(f.col), r = Math.min(26 * s, w / 4, h / 4);
+      c.beginPath(); c.roundRect(x, y, w, h, r);
+      c.lineWidth = Math.max(1.2 * dpr, (f.lv ? 1.6 : 2.2) * s); c.strokeStyle = col; c.globalAlpha = lt * (f.lv ? .55 : .8);
+      c.setLineDash(f.lv ? [2 * dpr, 6 * dpr] : [10 * dpr, 6 * dpr]); c.stroke(); c.setLineDash([]);
+      const fs = f.lv ? 15 * s : Math.max(8 * dpr, 19 * s);
+      if (fs < (f.lv ? 9 : 5) * dpr) continue;
+      c.globalAlpha = lt; c.fillStyle = col;
+      c.font = `${f.lv ? 600 : 700} ${fs}px Inter, system-ui, sans-serif`;
+      c.fillText(f.t, x + 14 * s + 2 * dpr, y + fs + 10 * s);
+    }
+    c.globalAlpha = 1;
+  }
   if (flash) {
     const el = performance.now() - flash.t0, b = box(flash.i);
     if (el > 2400 || !b) flash = null;
@@ -1184,7 +1237,7 @@ function hit(p) {
   const gx = vx + p.x / k, gy = vy + p.y / k, pad = 10 / k;
   let best = -1, bd = Infinity;
   for (let i = 0; i < nodes.length; i++) {
-    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (famOnly && !famOnly.set.has(n.id))) continue;
+    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (visSet() && !visSet().has(n.id))) continue;
     const b = box(i);
     const d = Math.hypot(Math.max(b[0] - gx, 0, gx - b[2]), Math.max(b[1] - gy, 0, gy - b[3]));
     if (d <= pad && d < bd) { bd = d; best = i; }
@@ -1247,7 +1300,7 @@ function tap(p) {
 /* ================= state → looks ================= */
 const isOff = i => {
   const n = nodes[i]; if (!n || n.legend || !n.lines.length) return false;
-  return off.fam.has(n.fam) || off.group.has(n.group) || off.status.has(statusOf(n)) || off.lic.has(licOf(n)) || off.era.has(eraOf(n)) || off.conf.has(confOf(n));
+  return off.fam.has(n.fam) || off.group.has(n.group) || (!!n.sub && off.sub.has(n.sub)) || (!!only && !(only.kind === 'sub' ? n.sub === only.v : n.group === only.v)) || off.status.has(statusOf(n)) || off.lic.has(licOf(n)) || off.era.has(eraOf(n)) || off.conf.has(confOf(n));
 };
 function trace(id) {
   const anc = new Set(), des = new Set(), on = new Set();
@@ -1266,7 +1319,9 @@ function trace(id) {
   if (mode !== 'anc') walk(outE, 'h', des);
   return {anc, des, on};
 }
+const visSet = () => focusSet || (famOnly && famOnly.set) || null;
 function paint() {
+  const vs = visSet();
   const t = sel && !path ? trace(sel) : null;
   const pe = path ? new Set(path.steps) : null, pn = path ? new Set(path.ids) : null;
   for (let i = 0; i < nodes.length; i++) {
@@ -1275,16 +1330,16 @@ function paint() {
     if (t) { if (n.id === sel) h = 'sel'; else if (t.anc.has(n.id)) h = 'anc'; else if (t.des.has(n.id)) h = 'des'; a = h ? 1 : .12; }
     if (pn) { h = n.id === path.a || n.id === path.b ? 'sel' : pn.has(n.id) ? 'path' : ''; a = h ? 1 : .1; }
     if (tour && n.id === tour.ids[tour.i]) h = 'sel';
-    if (famOnly && !n.legend && n.lines.length && !famOnly.set.has(n.id)) { a = 0; h = ''; }
+    if (vs && !n.legend && n.lines.length && !vs.has(n.id)) { a = 0; h = ''; }
     nA[i] = a; nH[i] = h;
   }
   edges.forEach((e, i) => {
-    eHide[i] = (hiddenKinds.has(e.k) && !e.lg) || (!!famOnly && !e.lg && !(famOnly.set.has(e.t) && famOnly.set.has(e.h)));
+    eHide[i] = (hiddenKinds.has(e.k) && !e.lg) || (!!vs && !e.lg && !(vs.has(e.t) && vs.has(e.h)));
     eOn[i] = (!!t && t.on.has(i)) || (!!pe && pe.has(i));
     eCol[i] = !!pe && pe.has(i);
     eA[i] = t || pe ? (eOn[i] ? 1 : .1) : (isOff(ix.get(e.t)) || isOff(ix.get(e.h)) ? .1 : 1);
   });
-  clA = t || pe || famOnly ? .12 : 1;
+  clA = t || pe || vs ? .12 : 1;
   R.apply();
   requestDraw();
   updateCounts();
@@ -1405,7 +1460,7 @@ function renderPanel(t) {
   const au = AUDIT[n.au], st = ST[statusOf(n)];
   const tags = [
     `<span class="tag">${swatch(n.fill, n.stroke)}${esc(f.name)}</span>`,
-    n.group ? `<span class="tag">${esc(n.group)}</span>` : '',
+    n.group || n.sub ? `<span class="tag">${esc([n.group || subParent(n.sub), n.sub].filter(Boolean).join(' › '))}</span>` : '',
     n.indep ? `<span class="tag">Independent: no known parent or child in this map</span>` : ''
   ].join('');
   const removed = (DATA.removed || []).filter(r => r[0] === sel || r[1] === sel);
@@ -1447,6 +1502,8 @@ function renderPanel(t) {
     </div>
     <div class="row">
       <button id="famBtn">${famOnly && famOnly.id === sel ? 'Show everything' : 'Show only its family'}</button>
+      ${n.sub ? `<button id="onlySubBtn">${only && only.kind === 'sub' && only.v === n.sub ? 'Show everything' : 'Show only ' + esc(n.sub)}</button>` : ''}
+      ${n.group ? `<button id="onlyGroupBtn">${only && only.kind === 'group' && only.v === n.group ? 'Show everything' : 'Show only ' + esc(n.group)}</button>` : ''}
       <button id="relateBtn">Compare with…</button>
       <button id="centerBtn">Centre on it</button>
     </div>
@@ -1466,7 +1523,7 @@ function select(id, fly, keepView) {
   const n = byId.get(id);
   if (!n || n.legend) return;
   if (tour) endTour(true);
-  if (famOnly && !famOnly.set.has(id)) setFamOnly(null, true);
+  if (visSet() && !visSet().has(id)) leaveFocus();
   path = null; sel = id;
   closeFilters();
   const t = paint();
@@ -1485,6 +1542,8 @@ panel.addEventListener('click', e => {
   else if (b.dataset.mode) { mode = b.dataset.mode; select(sel, false, true); }
   else if (b.id === 'panelClose') clearSel();
   else if (b.id === 'centerBtn') flyTo(sel);
+  else if (b.id === 'onlySubBtn') setOnly({kind: 'sub', v: byId.get(sel).sub});
+  else if (b.id === 'onlyGroupBtn') setOnly({kind: 'group', v: byId.get(sel).group});
   else if (b.id === 'famBtn') setFamOnly(famOnly && famOnly.id === sel ? null : sel);
   else if (b.id === 'relateBtn') startRelate(sel);
   else if (b.id === 'pathFit') flyToPath(path.ids);
@@ -1623,10 +1682,10 @@ document.addEventListener('pointerdown', e => {
 
 /* ================= filters ================= */
 function renderFilters() {
-  const kc = {}, fc = {}, gc = new Map(), sc = {}, kn = {}, ec = {}, cc = {};
+  const kc = {}, fc = {}, gc = new Map(), subc = new Map(), sc = {}, kn = {}, ec = {}, cc = {};
   for (const e of edges) if (!e.lg) kc[e.k] = (kc[e.k] || 0) + 1;
   for (const n of nodes) if (!n.legend && n.lines.length) {
-    fc[n.fam] = (fc[n.fam] || 0) + 1; if (n.group) gc.set(n.group, (gc.get(n.group) || 0) + 1);
+    fc[n.fam] = (fc[n.fam] || 0) + 1; if (n.group) gc.set(n.group, (gc.get(n.group) || 0) + 1); if (n.sub) subc.set(n.sub, (subc.get(n.sub) || 0) + 1);
     sc[statusOf(n)] = (sc[statusOf(n)] || 0) + 1; kn[licOf(n)] = (kn[licOf(n)] || 0) + 1; ec[eraOf(n)] = (ec[eraOf(n)] || 0) + 1; cc[confOf(n)] = (cc[confOf(n)] || 0) + 1;
   }
   $('statusList').innerHTML = STATUS.filter(x => sc[x.k]).map(x => `<button data-status="${x.k}" aria-pressed="${!off.status.has(x.k)}">${esc(x.name)} · ${sc[x.k] || 0}</button>`).join('');
@@ -1635,26 +1694,38 @@ function renderFilters() {
   $('eraList').innerHTML = ERAS.map(y => `<button data-era="${y}" aria-pressed="${!off.era.has(y)}">${y === 0 ? 'Year not on record' : y === 1950 ? 'Before 1960' : y + 's'} · ${ec[y] || 0}</button>`).join('');
   $('kindList').innerHTML = KINDS.map(x => `<button data-kind="${x.k}" aria-pressed="${!hiddenKinds.has(x.k)}">${kline(x)}<span><span class="t">${esc(x.name)}</span><span class="l">${esc(x.sub)}</span></span><span class="n">${kc[x.k] || 0}</span></button>`).join('');
   $('famList').innerHTML = FAMS.map(x => `<button data-fam="${x.f}" aria-pressed="${!off.fam.has(x.f)}">${swatch(x.fill, x.stroke)}<span><span class="t">${esc(x.name)}</span>${x.sub ? `<span class="l">${esc(x.sub)}</span>` : ''}</span><span class="n">${fc[x.f] || 0}</span></button>`).join('');
-  $('groupList').innerHTML = [...gc].map(([g, c]) => `<button data-group="${esc(g)}" aria-pressed="${!off.group.has(g)}">${esc(g)} · ${c}</button>`).join('');
-  const nOff = hiddenKinds.size + Object.values(off).reduce((s, x) => s + x.size, 0);
+  $('groupList').innerHTML = [...gc].map(([g, c]) => `<button data-group="${esc(g)}" aria-pressed="${!off.group.has(g) && (!only || (only.kind === 'group' ? only.v === g : subParent(only.v) === g))}">${esc(g)} · ${c}</button>`).join('');
+  $('subList').innerHTML = (DATA.subs || []).filter(x => subc.get(x[0])).sort((a, b) => a[1].localeCompare(b[1]) || subc.get(b[0]) - subc.get(a[0]))
+    .map(([l, par]) => `<button data-sub="${esc(l)}" title="${esc(par)}" aria-pressed="${!off.sub.has(l) && (!only || (only.kind === 'sub' ? only.v === l : par === only.v))}">${esc(l)} · ${subc.get(l)}</button>`).join('');
+  $('compactBtn').setAttribute('aria-pressed', String(compactOn));
+  const nOff = hiddenKinds.size + Object.values(off).reduce((s, x) => s + x.size, 0) + (only ? 1 : 0);
   $('filtersBtn').textContent = nOff ? `Filters · ${nOff}` : 'Filters';
 }
+let lastChip = {k: '', t: 0};
 filters.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const flip = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+  const ck = b.dataset.sub ? 'sub:' + b.dataset.sub : b.dataset.group ? 'group:' + b.dataset.group : '', tnow = performance.now();
+  if (ck) {                                   // a quick second tap on a group or sub-family chip shows only that one
+    const dbl = lastChip.k === ck && tnow - lastChip.t < 450; lastChip = {k: ck, t: dbl ? 0 : tnow};
+    if (dbl) { flip(b.dataset.sub ? off.sub : off.group, b.dataset.sub || b.dataset.group); setOnly(b.dataset.sub ? {kind: 'sub', v: b.dataset.sub} : {kind: 'group', v: b.dataset.group}); return; }
+  }
   if (b.dataset.kind) flip(hiddenKinds, b.dataset.kind);
   else if (b.dataset.fam) flip(off.fam, b.dataset.fam);
   else if (b.dataset.group) flip(off.group, b.dataset.group);
+  else if (b.dataset.sub) flip(off.sub, b.dataset.sub);
+  else if (b.id === 'compactBtn') compactOn = !compactOn;
   else if (b.dataset.status) flip(off.status, b.dataset.status);
   else if (b.dataset.lic) flip(off.lic, b.dataset.lic);
   else if (b.dataset.era) flip(off.era, +b.dataset.era);
   else if (b.dataset.conf) flip(off.conf, b.dataset.conf);
-  else if (b.id === 'showAll') { hiddenKinds.clear(); Object.values(off).forEach(s => s.clear()); }
+  else if (b.id === 'showAll') { hiddenKinds.clear(); Object.values(off).forEach(s => s.clear()); only = null; if (famOnly) { famOnly = null; $('famBar').hidden = true; document.body.classList.remove('fam-on'); } }
   else if (b.id === 'filtersClose') { closeFilters(); return; }
   else return;
   renderFilters();
   const t = paint();
   if (sel && !path) renderPanel(t), panel.hidden = true;
+  focusSync();
   snap();
 });
 function openFilters() { filters.hidden = false; $('filtersBtn').setAttribute('aria-expanded', 'true'); panel.hidden = true; hideHint(); closeMenu(); document.body.classList.add('panel-open'); }
@@ -1695,14 +1766,165 @@ function famSet(id) {
 function setFamOnly(id, quiet) {
   famOnly = id ? {id, set: famSet(id)} : null;
   $('famBar').hidden = !famOnly; document.body.classList.toggle('fam-on', !!famOnly);
-  if (famOnly) $('famText').textContent = `Showing only ${name(byId.get(id))}'s family: ${famOnly.set.size} system${famOnly.set.size > 1 ? 's' : ''} linked to it.`;
+  if (famOnly) { only = null; $('famText').textContent = `Showing only ${name(byId.get(id))}'s family: ${famOnly.set.size} system${famOnly.set.size > 1 ? 's' : ''} linked to it.`; }
   if (quiet) return;
   const t = paint();
+  renderFilters();
   if (sel && !path) renderPanel(t);
-  if (famOnly) flyToPath([...famOnly.set]); else if (sel) flyTo(sel);
+  if (!compactOn || !R.supportsFocus) { if (famOnly) flyToPath([...famOnly.set]); else if (sel) flyTo(sel); }
+  focusSync();
   snap();
 }
-$('famAll').addEventListener('click', () => setFamOnly(null));
+function applyOnlyUI() {
+  $('famBar').hidden = !only && !famOnly; document.body.classList.toggle('fam-on', !!only || !!famOnly);
+  if (only) $('famText').textContent = `Showing only ${only.v}: ${nodes.filter(n => !n.legend && n.lines.length && (only.kind === 'sub' ? n.sub === only.v : n.group === only.v)).length} systems.`;
+}
+function setOnly(o) {
+  only = o && only && only.kind === o.kind && only.v === o.v ? null : o;
+  if (only) { famOnly = null; off.fam.clear(); off.group.clear(); off.sub.clear(); }
+  applyOnlyUI();
+  const t = paint(); renderFilters();
+  if (sel && !path) renderPanel(t);
+  if (!compactOn || !R.supportsFocus) { const ids = nodes.filter((n, i) => !n.legend && n.lines.length && !isOff(i)).map(n => n.id); if (only && ids.length) flyToPath(ids); else if (sel) flyTo(sel); }
+  focusSync();
+  snap();
+}
+function clearNarrow() { only = null; if (famOnly) setFamOnly(null); else setOnly(null); }
+$('famAll').addEventListener('click', () => { if (famOnly) setFamOnly(null); else setOnly(null); });
+function leaveFocus() {          // a system outside the narrowed view was picked: show everything again, at once
+  famOnly = null; only = null; focusSet = null; focusKey = '';
+  $('famBar').hidden = true; document.body.classList.remove('fam-on');
+  if (lt > 0 && lay === 4) { lt = 0; ltTarget = 0; markLayout(); }
+  renderFilters();
+}
+
+/* ================= compact view of a narrowed selection ================= */
+// When one family, sub-family or lineage is shown on its own, its systems glide into a compact map of their own
+// (layers left to right like the main tree, each family and sub-family in its own box) and glide back when it is cleared.
+function focusIds() {
+  const total = nodes.filter(n => !n.legend && n.lines.length).length;
+  if (famOnly) return [...famOnly.set].filter(id => byId.get(id) && !isOff(ix.get(id)));
+  const narrowed = !!only || off.fam.size || off.group.size || off.sub.size;
+  if (!narrowed) return null;
+  const ids = nodes.filter((n, i) => !n.legend && n.lines.length && !isOff(i)).map(n => n.id);
+  return ids.length && ids.length <= total * 0.55 ? ids : null;
+}
+function layoutFocus(ids) {
+  const list = ids.map(id => ix.get(id)), set = new Set(list), c = Float32Array.from(cA);
+  const bw = i => nbA[i][2] - nbA[i][0], bh = i => nbA[i][3] - nbA[i][1];
+  const inn = new Map(), outm = new Map();
+  for (const e of edges) {
+    if (e.lg || hiddenKinds.has(e.k)) continue;
+    const a = ix.get(e.t), b = ix.get(e.h); if (a === b || !set.has(a) || !set.has(b)) continue;
+    (outm.get(a) || outm.set(a, []).get(a)).push(b); (inn.get(b) || inn.set(b, []).get(b)).push(a);
+  }
+  const yr = i => nodes[i].y || 9999, byYear = (a, b) => yr(a) - yr(b) || name(nodes[a]).localeCompare(name(nodes[b]));
+  const GAPX = 120, GAPY = 16;
+  function layerBlock(items) {                      // one box worth of systems: layers by longest path, ordered to cut crossings
+    const inB = new Set(items), L = new Map(), st = new Map();
+    const depth = u => {
+      if (L.has(u)) return L.get(u); if (st.get(u) === 1) return 0; st.set(u, 1);
+      let d = 0; for (const q of inn.get(u) || []) if (inB.has(q)) d = Math.max(d, depth(q) + 1);
+      st.set(u, 2); L.set(u, d); return d;
+    };
+    items.forEach(depth);
+    const layers = []; items.slice().sort(byYear).forEach(i => (layers[L.get(i)] || (layers[L.get(i)] = [])).push(i));
+    for (let l = 0; l < layers.length; l++) if (!layers[l]) layers[l] = [];
+    const pos = new Map(); const setPos = () => layers.forEach(ly => ly.forEach((i, j) => pos.set(i, (j + .5) / ly.length)));
+    setPos();
+    const bary = (i, nb) => { const q = (nb.get(i) || []).filter(x => inB.has(x)); return q.length ? q.reduce((t, x) => t + pos.get(x), 0) / q.length : pos.get(i); };
+    for (let it = 0; it < 4; it++) {
+      for (let l = 1; l < layers.length; l++) { const k2 = new Map(layers[l].map(i => [i, bary(i, inn)])); layers[l].sort((a, b) => k2.get(a) - k2.get(b) || byYear(a, b)); setPos(); }
+      for (let l = layers.length - 2; l >= 0; l--) { const k2 = new Map(layers[l].map(i => [i, bary(i, outm)])); layers[l].sort((a, b) => k2.get(a) - k2.get(b) || byYear(a, b)); setPos(); }
+    }
+    const rowH = items.reduce((t, i) => t + bh(i), 0) / items.length + GAPY, maxRows = Math.max(5, Math.ceil(Math.sqrt(items.length * 1.7)));
+    const cols = [];
+    layers.forEach(ly => { for (let j = 0; j < ly.length; j += maxRows) cols.push(ly.slice(j, j + maxRows)); });
+    let x = 0, H = 0; const rel = [];
+    for (const col of cols) {
+      const w = Math.max(...col.map(bw));
+      col.forEach((i, j) => rel.push([i, x + w / 2, j * rowH + bh(i) / 2]));
+      H = Math.max(H, col.length * rowH - GAPY); x += w + GAPX;
+    }
+    for (const r of rel) { const colN = cols.find(cl => cl.includes(r[0])).length; r[2] += (H - (colN * rowH - GAPY)) / 2; }
+    return {w: Math.max(100, x - GAPX), h: H, rel};
+  }
+  function shelf(blocks, T, gap) {                  // pack boxes into rows no wider than T
+    let x = 0, y = 0, rowH = 0, W2 = 0;
+    for (const b of blocks) {
+      if (x > 0 && x + b.w > T) { x = 0; y += rowH + gap; rowH = 0; }
+      b.x = x; b.y = y; x += b.w + gap; rowH = Math.max(rowH, b.h); W2 = Math.max(W2, x - gap);
+    }
+    return {w: W2, h: y + rowH};
+  }
+  // containers: group (or the virtual parent of a group-less sub-family); blocks: sub-families, then the rest
+  const cont = new Map();
+  for (const i of list) {
+    const n = nodes[i], cn = n.group || (n.sub ? subParent(n.sub) : '') || FAM[n.fam].name, bn = n.sub || '';
+    const C = cont.get(cn) || cont.set(cn, {name: cn, blocks: new Map(), fam: n.fam}).get(cn);
+    (C.blocks.get(bn) || C.blocks.set(bn, []).get(bn)).push(i);
+  }
+  // tiny containers would only add labels that overlap: gather them into one box
+  const small = [...cont.values()].filter(C => [...C.blocks.values()].reduce((t, a) => t + a.length, 0) < 3);
+  if (small.length > 1 && cont.size > small.length) {
+    const O = {name: 'Other systems in this view', blocks: new Map([['', []]]), fam: small[0].fam};
+    for (const C of small) { cont.delete(C.name); for (const a of C.blocks.values()) O.blocks.get('').push(...a); }
+    cont.set(O.name, O);
+  }
+  const HEAD = 52, PAD = 26, BG2 = 40, lw = t => t.length * 11 + 40;
+  const asp = Math.max(0.7, Math.min(2.4, cw / Math.max(ch, 1)));
+  const conts = [...cont.values()].map(C => {
+    const blocks = [...C.blocks].map(([bn, items]) => ({bn, items, ...layerBlock(items)}));
+    blocks.sort((a, b) => (a.bn ? 0 : 1) - (b.bn ? 0 : 1) || Math.min(...a.items.map(yr)) - Math.min(...b.items.map(yr)));
+    const nested = blocks.length > 1;
+    const framed = blocks.map(b => ({...b, w: Math.max(b.w + 2 * PAD, lw(`${b.bn || C.name} (${b.items.length})`)), h: b.h + HEAD + PAD}));
+    const area = framed.reduce((t, b) => t + b.w * b.h, 0), T = Math.max(Math.max(...framed.map(b => b.w)), Math.sqrt(area * asp) * 1.1);
+    const sz = shelf(framed, T, BG2);
+    const w = Math.max(sz.w + (nested ? 2 * PAD : 0), nested ? lw(C.name + ' (999)') : 0), h = sz.h + (nested ? HEAD + PAD : 0);
+    return {C, framed, nested, w, h, y0: Math.min(...C.blocks.size ? [...C.blocks.values()].flat().map(yr) : [0]), ox: nested ? PAD : 0, oy: nested ? HEAD : 0};
+  }).sort((a, b) => FAMS.findIndex(f => f.f === a.C.fam) - FAMS.findIndex(f => f.f === b.C.fam) || a.y0 - b.y0);
+  const totArea = conts.reduce((t, k) => t + k.w * k.h, 0), TT = Math.max(Math.max(...conts.map(k => k.w)), Math.sqrt(totArea * asp) * 1.1);
+  const top = shelf(conts, TT, 70);
+  const M = 120, frames = [];
+  for (const k of conts) {
+    const X0 = M + k.x, Y0 = M + k.y;
+    if (k.nested) frames.push({x: X0, y: Y0, w: k.w, h: k.h, t: `${k.C.name} (${[...k.C.blocks.values()].reduce((t, a) => t + a.length, 0)})`, lv: 0, col: FAM[k.C.fam].stroke});
+    for (const b of k.framed) {
+      const bx = X0 + k.ox + b.x, by = Y0 + k.oy + b.y;
+      const only1 = !k.nested && k.framed.length === 1;
+      frames.push({x: bx, y: by, w: b.w, h: b.h, t: b.bn ? `${b.bn} (${b.items.length})` : `${k.C.name}${k.nested ? ': other' : ''} (${b.items.length})`, lv: only1 || !b.bn ? 0 : 1, col: FAM[k.C.fam].stroke});
+      for (const [i, rx, ry] of b.rel) { c[2 * i] = bx + PAD + rx; c[2 * i + 1] = by + HEAD + ry; }
+    }
+  }
+  return {c, b: [0, 0, top.w + 2 * M, top.h + 2 * M], frames};
+}
+let focusBusy = false, focusAgain = false;
+async function focusSync(instant) {
+  if (!R || !R.supportsFocus || !DATA) return;
+  if (visSet() || focusIds()) hideHint();
+  if (focusBusy) { focusAgain = true; return; }
+  if (layBusy || (ltTarget && lay !== 4)) return;      // a layout picked from the menu stays as it is
+  const want = compactOn ? focusIds() : null;
+  const key = want ? want.slice().sort().join('|') : '';
+  if (key === focusKey) return;
+  focusBusy = true;
+  try {
+    const slide = (to, T, view) => new Promise(res => { const from = lt; if (instant) { lt = to; requestDraw(); res(); } else animateView(view || viewAt(to), T, e => { lt = from + (to - from) * e; }, res); });
+    if (!want) {
+      focusKey = ''; focusSet = null; ltTarget = 0; markLayout();
+      paint();
+      await slide(0, 800);
+    } else {
+      if (lay === 4 && lt > 0.01) { ltTarget = 0; await new Promise(res => { const from = lt; if (instant) { lt = 0; res(); } else animateView({k, vx, vy}, 450, e => { lt = from * (1 - e); }, res); }); }
+      focusKey = key; focusSet = new Set(want); paint();
+      layouts[4] = layoutFocus(want); lay = 4; cB = layouts[4].c; bB = layouts[4].b;
+      if (R.kind === 'webgl') { R.build(DATA); paint(); }
+      ltTarget = 1; markLayout();
+      await slide(1, 800);
+    }
+    snap();
+  } finally { focusBusy = false; if (focusAgain) { focusAgain = false; focusSync(); } }
+}
 
 /* ================= layouts: family tree, by year, radial, groups ================= */
 function realItems() {
@@ -1813,8 +2035,8 @@ function fitViewAt(T) { const save = lt; lt = T; const v = fitView(); lt = save;
 function viewAt(T) {
   const save = lt; lt = T;
   let v;
-  const ids = path ? path.ids : famOnly ? [...famOnly.set] : null;
-  if (ids && !(tour && !path)) { const bs = ids.map(id => box(ix.get(id))); const b = [Math.min(...bs.map(x => x[0])), Math.min(...bs.map(x => x[1])), Math.max(...bs.map(x => x[2])), Math.max(...bs.map(x => x[3]))]; const fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 120), fa.h / (b[3] - b[1] + 120))); v = {k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}; }
+  const ids = path ? path.ids : focusSet ? [...focusSet] : famOnly ? [...famOnly.set] : null;
+  if (ids && !(tour && !path)) { const bs = ids.map(id => box(ix.get(id))); const b = focusSet && T === 1 && lay === 4 ? bB.slice() : [Math.min(...bs.map(x => x[0])), Math.min(...bs.map(x => x[1])), Math.max(...bs.map(x => x[2])), Math.max(...bs.map(x => x[3]))]; const fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 120), fa.h / (b[3] - b[1] + 120))); v = {k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}; }
   else if (sel) v = viewOn(ix.get(sel), T, k);
   else v = fitView();
   lt = save; return v;
@@ -1945,6 +2167,7 @@ function openStats() {
     ${bars('Programming languages', top(count(real, n => n.lang || []), 12), 'A system can list several languages.')}
     ${bars('Families in this tree', FAMS.map(f => [f.name, fm.get(f.f) || 0]))}
     ${bars('Biggest groups in this tree', top(count(real, n => n.group || []), 10))}
+    ${bars('Biggest sub-families', top(count(real, n => n.sub || []), 12), 'Lines inside a group, such as the Ubuntu family inside Debian.')}
     ${bars('Link kinds', KINDS.map(x => [x.name, kd.get(x.k) || 0]))}
     <p class="note">Status, years, kernel types and confidence from the December 2026 audit; developers, licences and languages from Wikidata (CC0). Systems, links, families and groups come from this database.</p>`);
 }
@@ -1952,7 +2175,7 @@ function openStats() {
 /* ================= data downloads ================= */
 function dataRows() {
   return nodes.filter(n => !n.legend && n.lines.length).map(n => ({
-    id: n.id, name: name(n), label: n.lines.join(' / '), family: FAM[n.fam].name, group: n.group || '',
+    id: n.id, name: name(n), label: n.lines.join(' / '), family: FAM[n.fam].name, group: n.group || '', subfamily: n.sub || '',
     full_name: n.nm || '', aliases: (n.al || []).join('; '), category: n.cat || '', kernel: n.kt || '',
     year: n.y || '', year_kind: n.fyk || '', year_sourced: n.ys === 1 ? 'yes' : n.ys === 0 ? 'no' : '',
     end_year: n.e > 0 ? n.e : n.e === -1 ? 'unknown' : '', end_kind: n.eyk || '', end_sourced: n.es === 1 ? 'yes' : n.es === 0 ? 'no' : '', status: statusOf(n),
@@ -2225,7 +2448,7 @@ matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', e => { 
 
 /* ================= keep state across a refresh ================= */
 function snap() {
-  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, path: !tour && path && [path.a, path.b]}));
+  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, only, compact: compactOn, path: !tour && path && [path.a, path.b]}));
 }
 
 /* ================= export ================= */
@@ -2234,7 +2457,7 @@ addEventListener('claude:export', e => e.detail.setRows('#stage', nodes.filter(n
   'Year': n.y || '', 'Year is': yearSrc(n),
   'Status': statusText(n), 'Kernel': n.kt ? pretty(KT, n.kt) : '', 'Audit': n.au ? AUDIT[n.au][0] : '', 'Confidence': n.cf || '', 'Also known as': (n.al || []).join('; '), 'Developer': listText(n.dev), 'Licence': listText(n.lic), 'Licence group': LT[licOf(n)].name, 'Written in': listText(n.lang),
   'Wikipedia': wikiURL(n), 'Wikidata': n.q || '',
-  'Family': FAM[n.fam].name, 'Group': n.group,
+  'Family': FAM[n.fam].name, 'Group': n.group, 'Sub-family': n.sub || '',
   'Came from': (inE.get(n.id) || []).map(i => `${name(byId.get(edges[i].t))} (${KIND[edges[i].k].name})`).join('; '),
   'Led to': (outE.get(n.id) || []).map(i => `${name(byId.get(edges[i].h))} (${KIND[edges[i].k].name})`).join('; ')
 }))));
@@ -2268,6 +2491,7 @@ async function boot(saved) {
   try { data = await getData(); }
   catch { $('loading').innerHTML = '<div><b>The tree didn’t load</b>Reload the page to try again.</div>'; return; }
   DATA = data; W = data.W; H = data.H;
+  for (const x of data.subs || []) SUBP.set(x[0], x[1]);
   LMAP = new Map(Object.entries(data.light || {}).map(([a, b]) => [a.toLowerCase(), b]));
   themeConsts(); BG = TC(data.bg || '#08090c'); syncThemeUI();
   nodes = data.nodes; edges = data.edges;
@@ -2287,7 +2511,7 @@ async function boot(saved) {
   // worker: search index, links, and the by-year layout
   const S = nodes.filter(n => !n.legend && n.lines.length).map(n => {
     const all = norm([n.lines.join(' '), n.id, (n.dev || []).join(' '), n.nm || '', (n.al || []).join(' '), n.dv || ''].join(' '));
-    return {id: n.id, y: n.y, n: all, first: norm(n.lines[0]), words: all.split(/[^a-z0-9]+/)};
+    return {id: n.id, y: n.y, n: all, x: norm([n.sub || '', n.group || ''].join(' ')), first: norm(n.lines[0]), words: all.split(/[^a-z0-9]+/)};
   });
   const G = edges.map(e => ({t: e.t, h: e.h, k: e.k, lg: e.lg ? 1 : 0}));
   $('prog').textContent = 'Laying out the years…';
@@ -2341,9 +2565,12 @@ async function boot(saved) {
     if (first) select(first, !saved.view || !!hashId && hashId !== saved.sel);
     else paint();
   }
+  if (saved.compact === false) compactOn = false;
   if (saved.fam && byId.has(saved.fam)) setFamOnly(saved.fam, true), paint(), sel && renderPanel(trace(sel));
+  else if (saved.only) { only = saved.only; applyOnlyUI(); paint(); renderFilters(); }
+  focusSync(true);
   buildTours();
-  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
+  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
 }
 const hot = window.claude?.hot;
 if (hot?.ready) hot.ready(d => boot(d || {})); else boot(hot?.data ?? {});

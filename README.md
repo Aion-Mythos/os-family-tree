@@ -7,8 +7,10 @@ Open `web3/index.html` through a local web server (for example `python3 -m http.
 ## What's in it
 
 - The Carbon theme (from the Leix design system) in dark and light, switched with ☀ / ☾ in the top bar or the ⋯ menu. The choice is remembered, and the page follows the system setting until you pick one.
-- 4 layouts (family tree, by year, radial, groups), a timeline, filters (status, audit confidence, licence, era, link kind, family, group) and search by name, alias, developer or year
+- 4 layouts (family tree, by year, radial, groups), a timeline, filters (status, audit confidence, licence, era, link kind, family, group, sub-family) and search by name, alias, developer or year
 - Cards for each system: first year and how it's dated, status and end year, kernel type, audit result and confidence, developer, aliases, licence, language, the audit's notes and corrections, links the audit removed, and the sources it cited. Each link has its own evidence.
+- Sub-families inside each group box (for example the Ubuntu, Knoppix and Devuan families inside Debian, Windows NT inside Microsoft, FreeBSD and OpenBSD as their own boxes), drawn as nested boxes, shown on the card, searchable, filterable (double-tap a chip to show only it) and in the CSV and JSON exports. The rules live in `SUBFAMILIES` in `build4.py`, not in `data/`: a system joins the sub-family whose root it descends from through based/same links, nearest root first.
+- Narrowed views: when one family, sub-family or lineage is shown on its own, its systems glide together into a compact map (layers left to right, one box per family and sub-family) and glide back when cleared; it jumps instead under reduced motion, and works in both the WebGL and canvas drawing
 - Guided tours, compare two systems, a family-only view and stats
 - A0 posters (841 × 1189 mm) in dark and light, as PDF for printing and SVG for editing, plus PNG, CSV and JSON downloads and an offline copy
 
