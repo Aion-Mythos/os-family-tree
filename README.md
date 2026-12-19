@@ -54,6 +54,10 @@ python3 build_offline3.py                                # the single-file offli
 - `facts/`: the Wikidata queries and their answers
 - `web3/`: the page
 
+## Hosting on GitHub Pages
+
+`.github/workflows/pages.yml` publishes the `web3/` folder to GitHub Pages on every push to `main`. One-time setup: in the repository's Settings → Pages, set "Build and deployment" → Source to "GitHub Actions". The site is then at `https://aion-mythos.github.io/os-family-tree/`. A Pages site is public even when the repository is private, and GitHub Pages for a private repository needs a paid plan (GitHub Pro or higher).
+
 ## Licence
 
 - **Data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).** This covers the datasets in `data/`, `web3/data.json`, the CSV and JSON downloads, and the drawings made from the data: `web3/tree.svg`, the posters and their thumbnails. Credit it as "OS family tree by Aion", link to the licence, and share changed versions under the same licence. Full text: `data/LICENSE`.
