@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Build the Carbon-themed OS family tree page from the audited dataset.
 
 Run: python3 build4.py            (needs Python 3 and Graphviz 9 or later; set DOT=/path/to/dot to pick one.

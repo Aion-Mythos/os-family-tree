@@ -35,12 +35,21 @@ python3 build_offline3.py                                # the single-file offli
 - `facts/`: the Wikidata queries and their answers
 - `web3/`: the page
 
+## Licence
+
+- **Data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).** This covers the datasets in `data/`, `web3/data.json`, the CSV and JSON downloads, and the drawings made from the data: `web3/tree.svg`, the posters and their thumbnails. Credit it as "OS family tree by Aion", link to the licence, and share changed versions under the same licence. Full text: `data/LICENSE`.
+- **Code: [GNU AGPL 3.0 or later](https://www.gnu.org/licenses/agpl-3.0.html).** This covers the page and its scripts (`web3/index.html`, `web3/sw.js`, `web3/manifest.webmanifest`) and the build scripts (`build4.py`, `build_offline3.py`, `poster.py`). If you run a changed version as a website, you must offer its source to its users. Full text: `LICENSE`.
+- **Not covered by either:**
+  - The fonts keep the SIL Open Font License 1.1.
+  - Facts from Wikidata are CC0.
+  - Operating system names and trademarks belong to their owners.
+
 ## Sources and credits
 
 - Systems, links, families and groups: this database.
 - Years, status, kernel types, confidence, notes and sources: the December 2026 audit of the tree (`data/`).
 - Developers, licences and languages: [Wikidata](https://www.wikidata.org/), read in December 2026, used under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-- Wikipedia buttons only link to Wikipedia. No Wikipedia text is copied.
+- Wikipedia buttons link to Wikipedia. Short excerpts quoted in the sources come from the cited pages; Wikipedia text is CC BY-SA, which matches the data licence.
 - Operating system names and trademarks belong to their owners and are used only to say which system each box is.
 - Theme: Carbon, from the Leix design system.
 - Fonts: Space Grotesk, Inter and Arimo, under the SIL Open Font License 1.1. See `web3/fonts/OFL-SpaceGrotesk.txt`, `web3/fonts/OFL-Inter.txt` and `web3/fonts/OFL-Arimo.txt`.

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- OS family tree by Aion. Code: AGPL-3.0-or-later. Data (data.json): CC BY-SA 4.0. See LICENSE and data/LICENSE. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1976,6 +1977,7 @@ function openData() {
     <p class="note">Audit data from the December 2026 review; facts from Wikidata (CC0). Systems and links from this database.</p>`);
   $('dlCsv').addEventListener('click', () => saveFile('os-family-tree.csv', async () => new Blob([toCSV(dataRows())], {type: 'text/csv'}), $('dlCsvMsg')));
   $('dlJson').addEventListener('click', () => saveFile('os-family-tree.json', async () => new Blob([JSON.stringify({
+    license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion. Wikidata facts are CC0.",
     about: "Operating system family tree by Aion. Systems, links, families and groups from this database; facts from Wikidata (CC0), read December 2026.",
     systems: dataRows(), links: edges.filter(e => !e.lg).map(e => ({from: e.t, to: e.h, kind: KIND[e.k].name, label: e.l || '', confidence: e.cf || '', verdict: e.vd || '', note: e.no || '', sources: (e.src || []).map(x => ({title: x[0], url: x[1], publisher: x[2], date: x[3], supports: x[4]}))})),
     removed_links: (DATA.removed || []).map(([t, h, k, why]) => ({from: t, to: h, kind: k, why})),
@@ -2044,6 +2046,7 @@ function openAbout() {
     <p>An operating system family tree by Aion, with ${real.length} systems and ${edges.filter(e => !e.lg).length} links.</p>
     <div class="opt">
       <div><b>The tree</b><span>The systems, the links between them, their families and their groups come from this database.</span></div>
+      <div><b>Licence</b><span>The data (systems, links, audit notes and sources, the downloads and the posters) is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>: credit "OS family tree by Aion" and share changes alike. The code of this page and its build scripts is under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL 3.0 or later</a>. Fonts keep the SIL Open Font License, and Wikidata facts are CC0.</span></div>
       <div><b>The audit</b><span>In December 2026 every system and link was checked against published sources. The audit corrected ${real.filter(n => n.au === 'corrected').length} systems, added ${real.filter(n => n.new).length} systems and ${edges.filter(e => !e.lg && e.vd === 'new').length || 'many'} links, and removed ${(DATA.removed || []).length} links it found wrong. Each card shows the audit's result, its confidence, its notes and the sources it used. To add more systems, drop another audited .txt file into the data folder and rebuild.</span></div>
       <div><b>The facts</b><span>Developers, licences and languages also come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read in December 2026. Wikidata's data is free to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Years and status come from the audit; ${noYear} systems have no year on record.</span></div>
       <div><b>Look</b><span>The Carbon theme from the Leix design system: near-black ash grey with one soft lilac light, and a paper-white light twin. Switch with ☀ / ☾ in the top bar.</span></div>

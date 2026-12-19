@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Makes web3/os-family-tree-wikipedia-offline.html: index.html with the data and the three fonts inside it,
 so the one file works with no internet. Run after build4.py. The posters and tree.svg stay online only."""
 import base64, pathlib, shutil

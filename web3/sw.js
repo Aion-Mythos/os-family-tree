@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Keeps a copy of the page so it opens without internet.
 const C = 'os-tree-wiki-v4';
 const FILES = ['./', 'index.html', 'data.json', 'tree.svg', 'fonts/arimo.woff2', 'fonts/inter.woff2', 'fonts/space-grotesk.woff2', 'manifest.webmanifest', 'icon.svg'];

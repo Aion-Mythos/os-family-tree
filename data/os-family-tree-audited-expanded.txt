@@ -1,4 +1,5 @@
 OPERATING SYSTEM GENEALOGY — AUDITED AND EXPANDED DATASET
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
 File: os-family-tree-audited-expanded.txt   Produced: 2026-12-18   Baseline: os-family-tree-offline.html (extracted 2026-12-18)
 ================================================================================
 AUDIT REPORT (summary)

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Posters of the whole tree in the Carbon theme: an A0 page (portrait) with a title band, the tree and a credits line.
 Writes poster-dark.svg / poster-light.svg (fonts inside, open in any browser) and, when cairosvg is installed,
 poster-dark.pdf / poster-light.pdf for printing, plus small PNG thumbnails for the page's save dialog."""
@@ -73,7 +74,7 @@ def make(tree_svg, dark2light, out, n_systems, n_links, stats=()):
 <line x1="{margin + 8}" y1="{head - 40}" x2="{W - margin - 8}" y2="{head - 40}" stroke="{t['edge']}" stroke-width="2"/>
 <g transform="translate({gx:.2f} {gy:.2f}) scale({s:.6f})">{b}</g>
 {legend}
-<text x="{margin + 8}" y="{H - margin - 16}" font-family="Inter, sans-serif" font-size="22" fill="{t['faint']}">Systems, links, families and groups: this database. Facts: Wikidata (CC0), read December 2026, and the December 2026 audit with its cited sources. Names and trademarks belong to their owners.</text>
+<text x="{margin + 8}" y="{H - margin - 16}" font-family="Inter, sans-serif" font-size="22" fill="{t['faint']}">Systems, links, families and groups: this database. Facts: Wikidata (CC0), read December 2026, and the December 2026 audit with its cited sources. Names and trademarks belong to their owners. Data and poster: CC BY-SA 4.0, OS family tree by Aion.</text>
 </svg>'''
         p = out / f"poster-{name}.svg"; p.write_text(svg); made[name] = p
     try:
