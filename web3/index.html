@@ -58,11 +58,14 @@ nav.top a.l:hover{color:var(--ink)}
 .btn.p:hover{background:var(--acc-press);border-color:var(--acc-press)}
 /* hero */
 .hero{border-top:0}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,80px);align-items:center}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,72px)}
+.hero h1{max-width:13ch}
 h1{font-size:clamp(46px,8.2vw,92px);line-height:.98;letter-spacing:-.04em}
 .hero .lede{font-size:clamp(18px,1.9vw,22px)}
-.shot{margin:0;border:1px solid var(--line2);border-radius:8px;padding:10px;background:var(--panel);max-width:460px;justify-self:end;width:100%}
-.shot .ph{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg);aspect-ratio:420/594}
+.shot{margin:0;border:1px solid var(--line2);border-radius:8px;padding:10px;background:var(--panel);width:100%}
+.shot a{display:block;color:inherit}
+.shot a:hover .ph{border-color:var(--line2)}
+.shot .ph{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg);aspect-ratio:1200/440}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
 .shot img.light,:root[data-theme=light] .shot img.dark{display:none}
 :root[data-theme=light] .shot img.light{display:block}
@@ -160,8 +163,8 @@ footer a{color:var(--ink);text-underline-offset:3px;display:inline-flex;align-it
       </div>
     </div>
     <figure class="shot">
-      <div class="ph"><img class="dark" src="poster-dark-thumb.png" width="420" height="594" alt="Thumbnail of the A0 poster of the whole tree, dark theme"><img class="light" src="poster-light-thumb.png" width="420" height="594" alt="Thumbnail of the A0 poster of the whole tree, light theme"></div>
-      <figcaption><span>The whole tree, as an A0 poster</span><span>841 × 1189 mm</span></figcaption>
+      <a href="app.html#ubuntu" aria-label="Open the tree at the Ubuntu family"><div class="ph"><img class="dark" src="hero-dark.webp" width="1200" height="440" alt="The tree app showing only the Ubuntu family: 58 systems from Ubuntu (2004) to Feren OS and LXLE, dark theme"><img class="light" src="hero-light.webp" width="1200" height="440" alt="The tree app showing only the Ubuntu family: 58 systems from Ubuntu (2004) to Feren OS and LXLE, light theme"></div></a>
+      <figcaption><span>The tree app, showing only the Ubuntu family</span><span>58 of <span data-stat="systems">1,129</span> systems</span></figcaption>
     </figure>
   </div>
 </section>
