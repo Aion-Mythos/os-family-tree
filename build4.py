@@ -55,7 +55,7 @@ def load_open(path):
 
 files = sorted(glob.glob(str(HERE / "data" / "*.txt")))
 assert files, "no audited dataset in data/"
-AN, AE, REMOVED, OPENQ, RESOLVED = {}, {}, [], {}, []
+AN, AE, REMOVED, OPENQ, RESOLVED, OVERRIDES = {}, {}, [], {}, [], []
 for f in files:
     d = load_audited(f)
     for n in d["nodes"]:
@@ -64,11 +64,19 @@ for f in files:
         AE[(e["t"], e["h"])] = e
     REMOVED += d.get("removed_edges", [])
     RESOLVED += d.get("resolved_questions", [])
+    OVERRIDES += d.get("owner_overrides", [])
     for k, v in load_open(f).items(): OPENQ.setdefault(k, []).extend(v)
 # "resolved_questions": [{"ids": [...], "prefix": "..."}] drops open questions (section G) that a later file answers
 for r in RESOLVED:
     for i in r["ids"]:
         OPENQ[i] = [q for q in OPENQ.get(i, []) if not q[0].startswith(r["prefix"])]
+# "owner_overrides": [{"id", "set": {audit fields}, "add_sources": [...], "owner_high": bool}] are the owner's own decisions
+OWNER_HIGH = set()
+for o in OVERRIDES:
+    a = AN[o["id"]]
+    a.update(o.get("set", {}))
+    if o.get("add_sources"): a["sources"] = (a.get("sources") or []) + o["add_sources"]
+    if o.get("owner_high"): OWNER_HIGH.add(o["id"])
 for x in DROP: AN.pop(x, None)
 AE = {key: e for key, e in AE.items() if e["t"] in AN and e["h"] in AN}
 print("audited", len(files), "file(s):", len(AN), "systems,", len(AE), "links")
@@ -508,7 +516,7 @@ for n in nodes:
     if n["id"].startswith("n_"): n["new"] = 1
     if OPENQ.get(n["id"]): n["un"] = OPENQ[n["id"]]
     # owner's rule: "high" only with 2+ sources agreeing and no open questions
-    if n["cf"] == "high":
+    if n["cf"] == "high" and n["id"] not in OWNER_HIGH:
         why = []
         if len(n.get("src") or []) < 2: why.append("only 1 source" if n.get("src") else "no sources")
         if n.get("un"): why.append(f'{len(n["un"])} open question' + ("s" if len(n["un"]) != 1 else ""))
