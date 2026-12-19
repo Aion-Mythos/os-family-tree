@@ -29,9 +29,32 @@ def load_audited(path):
     b = next(i for i in range(a, len(L)) if L[i].startswith("====="))
     return json.loads("\n".join(L[a:b]))
 
+def load_open(path):
+    """Section G: open questions the audit could not settle, keyed by the systems they name."""
+    out = {}
+    L = pathlib.Path(path).read_text().split("\n")
+    g = next((i for i, l in enumerate(L) if l.startswith("G. ")), None)
+    if g is None: return out
+    for l in L[g + 1:]:
+        if l.startswith("====="): break
+        m = re.match(r"\s+G\d+\. \[([^\]]+)\] (.*?)(?: Evidence: (.*))?$", l)
+        if m:
+            for i in m.group(1).split(","):
+                out.setdefault(i.strip(), []).append([m.group(2).strip(), (m.group(3) or "").strip()])
+            continue
+        m = re.match(r"\s+chronology: (\w+)\((\d+)\) -\[(\w+)\]-> (\w+)\((\d+)\)", l)
+        if m:
+            q = f"{m.group(4)} ({m.group(5)}) is drawn as {m.group(3)} on {m.group(1)} ({m.group(2)}), which came later. Was it rebased onto it, or is the link wrong?"
+            for i in (m.group(1), m.group(4)): out.setdefault(i, []).append([q, "Date check: the child's first year is earlier than the parent's."])
+            continue
+        m = re.match(r"\s+(\w+): audit first_year (\d+) differs from kept y (\d+)", l)
+        if m:
+            out.setdefault(m.group(1), []).append([f"First year: the audit found {m.group(2)}, but {m.group(3)} was kept because no correction was filed.", "Merge check."])
+    return out
+
 files = sorted(glob.glob(str(HERE / "data" / "*.txt")))
 assert files, "no audited dataset in data/"
-AN, AE, REMOVED = {}, {}, []
+AN, AE, REMOVED, OPENQ = {}, {}, [], {}
 for f in files:
     d = load_audited(f)
     for n in d["nodes"]:
@@ -39,6 +62,7 @@ for f in files:
     for e in d["edges"]:
         AE[(e["t"], e["h"])] = e
     REMOVED += d.get("removed_edges", [])
+    for k, v in load_open(f).items(): OPENQ.setdefault(k, []).extend(v)
 for x in DROP: AN.pop(x, None)
 AE = {key: e for key, e in AE.items() if e["t"] in AN and e["h"] in AN}
 print("audited", len(files), "file(s):", len(AN), "systems,", len(AE), "links")
@@ -378,7 +402,8 @@ for n in nodes:
     if a.get("corrections"):
         n["cor"] = [[c.get("field", ""), c.get("old"), c.get("new"), c.get("why", "")] for c in a["corrections"]]
     if n["id"].startswith("n_"): n["new"] = 1
-print("facts", stats)
+    if OPENQ.get(n["id"]): n["un"] = OPENQ[n["id"]]
+print("facts", stats, "systems with open questions", sum(1 for n in nodes if n.get("un")))
 
 OUT.mkdir(exist_ok=True)
 data = {"W": r1(W), "H": r1(H), "bg": retheme("#0f1418")[0], "light": DARK2LIGHT,

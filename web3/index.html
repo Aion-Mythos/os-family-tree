@@ -147,6 +147,31 @@ body.panel-open .zoom{display:none}
 .srcs .pub{color:var(--faint);font-size:12px}
 .srcs q{display:block;color:var(--mute);margin-top:3px;quotes:none}
 .cor{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trail{margin:18px 0 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);overflow:hidden}
+.trail>header{padding:14px 16px 10px}
+.trail>header h3{margin:0 0 8px}
+.trail .sum{display:flex;flex-wrap:wrap;gap:6px}
+.trail .sum span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.trail .sum b{color:var(--ink);font-weight:600}
+.trail details{border-top:1px solid var(--line);padding:0 16px}
+.trail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}
+.trail summary::-webkit-details-marker{display:none}
+.trail summary i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint)}
+.trail summary::after{content:'›';color:var(--faint);transition:transform .15s}
+.trail details[open] summary::after{transform:rotate(90deg)}
+.trail details>div{padding:0 0 14px 34px;display:grid;gap:8px;font-size:14px}
+.trail details>div p{margin:0;color:var(--mute)}
+.trail .fl{display:flex;flex-wrap:wrap;gap:6px}
+.trail .fl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acc-wash,var(--panel));border:1px solid var(--line)}
+.trail .rel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trail .rel li{border-left:3px solid var(--line);background:var(--panel);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
+.trail .rel li.add{border-color:var(--ok)}.trail .rel li.chg{border-color:var(--warn)}.trail .rel li.del{border-color:var(--bad)}.trail .rel li.unc{border-color:var(--bad)}
+.trail .rel button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.trail .rel button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.trail .rel small{display:block;color:var(--mute)}
+.trail .ok{color:var(--ok)}
+@media(prefers-reduced-motion:reduce){.trail summary::after{transition:none}}
 .cor li{border-left:3px solid var(--warn);background:var(--warn-wash);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
 .cor li b{color:var(--warn);font-weight:600}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -1322,6 +1347,57 @@ function sourceNote(n) {
   if (!n.wk) return n.fam === 'yours' ? 'This is one of the Aion products, so it has no Wikipedia article.' : 'No Wikipedia article is linked for this box.';
   return n.q ? 'Developer, licence and language facts from Wikidata (CC0), read in December 2026.' : '';
 }
+/* the audit trail: why a system is here, what was checked and what is still open */
+const FIELD = {y: 'First year', e: 'End year', lines: 'Box label', k: 'Kernel', fam: 'Family', group: 'Group', st: 'Status', name: 'Name', status: 'Status'};
+const VD = {new: ['Added', 'add'], corrected: ['Corrected', 'chg'], reversed: ['Direction reversed', 'chg'], uncertain: ['Uncertain', 'unc']};
+function auditTrail(n, parents, kids, removed) {
+  const val = v => v === '' || v == null ? '–' : Array.isArray(v) ? v.join(' / ') : String(v);
+  const other = e => byId.get(e.t === n.id ? e.h : e.t) || {id: '', lines: ['?']};
+  const relLi = (e, cls, tag, note) => { const o = other(e), dir = e.t === n.id ? 'led to' : 'came from';
+    return `<li class="${cls}"><b>${esc(tag)}</b> · ${esc(dir)} ${o.id ? `<button data-go="${esc(o.id)}">${esc(name(o))}</button>` : esc(name(o))} (${esc((KIND[e.k] || {name: e.k}).name.toLowerCase())})${note ? `<small>${esc(note)}</small>` : ''}</li>`; };
+  const all = [...parents, ...kids].map(i => edges[i]);
+  const added = all.filter(e => e.vd === 'new'), changed = all.filter(e => e.vd === 'corrected' || e.vd === 'reversed');
+  const unsure = all.filter(e => e.vd === 'uncertain' || e.cf === 'low');
+  // fields the audit filled in or checked, beyond the original box
+  const found = [
+    n.st && ['Status', ST[statusOf(n)].name],
+    n.kt && ['Kernel', pretty(KT, n.kt)],
+    n.cat && ['Kind', pretty(CAT, n.cat)],
+    n.dv && ['Developer', n.dv],
+    n.al && n.al.length && ['Other names', n.al.length + ''],
+    n.fyk && n.fyk !== 'unknown' && ['How the first year is dated', pretty(YK, n.fyk)],
+    n.eyk && n.eyk !== 'unknown' && ['How it ended', pretty(EK, n.eyk)],
+    n.cf && ['Confidence', CF[n.cf].name]
+  ].filter(Boolean);
+  const open = [...(n.un || [])];
+  if (n.y && n.ys !== 1) open.push([`The first year (${n.y}) is not confirmed by a source.`, '']);
+  if (n.e > 0 && n.es !== 1) open.push([`The end year (${n.e}) is not confirmed by a source.`, '']);
+  if (n.au === 'unverified') open.push(['No source could confirm this system in the audit.', '']);
+  if (n.cf === 'low') open.push(['The audit has low confidence in this record.', '']);
+  const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length;
+  const src = n.src || [], lsrc = all.reduce((a, e) => a + (e.src ? e.src.length : 0), 0);
+  const why = n.new
+    ? `Added by the December 2026 audit: it was missing from Aion's original tree.`
+    : `Part of Aion's original tree. The audit marked it ${(AUDIT[n.au] || ['not audited'])[0].toLowerCase()}.`;
+  const step = (i, title, count, body, openIt) => `<details${openIt ? ' open' : ''}><summary><i>${i}</i>${title}<em>${count}</em></summary><div>${body}</div></details>`;
+  const none = t => `<p>${t}</p>`;
+  return `<section class="trail" aria-label="Audit trail">
+    <header><h3>Audit trail</h3><div class="sum">
+      ${[[n.cor ? n.cor.length : 0, 'field corrected', 'fields corrected'], [src.length, 'source', 'sources'], [added.length, 'link added', 'links added'], [nOpen, 'open question', 'open questions']]
+        .map(([c, one, many]) => `<span><b>${c}</b> ${c === 1 ? one : many}</span>`).join('')}</div></header>
+    ${step(1, n.new ? 'Why it was added' : 'Why it is here', n.new ? 'New' : (AUDIT[n.au] || ['–'])[0],
+      `<p>${esc(why)}</p>${n.no ? `<p>${esc(n.no)}</p>` : ''}`, true)}
+    ${step(2, 'What the audit found or fixed', `${n.cor ? n.cor.length : 0} fixed · ${found.length} found`,
+      (n.cor && n.cor.length ? `<ul class="cor">${n.cor.map(([fl, o, v, w]) => `<li><b>${esc(FIELD[fl] || pretty({}, fl))}</b>: ${esc(val(o))} → ${esc(val(v))}${w ? `<br>${esc(w)}` : ''}</li>`).join('')}</ul>` : none('No field needed correcting.'))
+      + (found.length ? `<p>${n.new ? 'Everything here comes from the audit:' : 'Filled in by the audit:'}</p><div class="fl">${found.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>` : ''), !!(n.cor && n.cor.length))}
+    ${step(3, 'Sources used to verify it', `${src.length}${lsrc ? ` + ${lsrc} for links` : ''}`,
+      src.length ? `<ul class="srcs">${srcList(src)}</ul>` : none('The audit cited no source for this system itself.') , false)}
+    ${step(4, 'Relationships the audit changed', nRel ? `${added.length} added · ${changed.length} changed · ${removed.length} removed` : 'None',
+      nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were in the original tree.'), false)}
+    ${step(5, 'Still uncertain', nOpen ? nOpen + '' : 'Nothing',
+      nOpen ? `<ul class="rel">${open.map(([q, ev]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
+  </section>`;
+}
 function renderPanel(t) {
   const n = byId.get(sel), f = FAM[n.fam];
   const parents = inE.get(sel) || [], kids = outE.get(sel) || [];
@@ -1358,8 +1434,7 @@ function renderPanel(t) {
     </div>
     ${lifeBar(n)}
     <div class="tags">${tags}</div>
-    ${n.no ? `<h3>Audit note</h3><p class="summary">${esc(n.no)}</p>` : ''}
-    ${n.cor && n.cor.length ? `<h3>Corrected by the audit (${n.cor.length})</h3><ul class="cor">${n.cor.map(([fl, o, v, w]) => `<li><b>${esc(pretty({}, fl))}</b>: ${esc(o === '' || o == null ? '–' : o)} → ${esc(v === '' || v == null ? '–' : v)}${w ? `<br>${esc(w)}` : ''}</li>`).join('')}</ul>` : ''}
+    ${auditTrail(n, parents, kids, removed)}
     <div class="counts">
       <div style="border-color:var(--anc)"><b>${mode === 'des' ? '–' : t.anc.size}</b><span>came before it</span></div>
       <div style="border-color:var(--des)"><b>${mode === 'anc' ? '–' : t.des.size}</b><span>came after it</span></div>
@@ -1378,8 +1453,6 @@ function renderPanel(t) {
     <ul class="links">${linkList(parents, 't')}</ul>
     <h3>Led to (${kids.length})</h3>
     <ul class="links">${linkList(kids, 'h')}</ul>
-    ${removed.length ? `<h3>Links the audit removed (${removed.length})</h3><ul class="cor">${removed.map(([a, b, k, w]) => `<li><b>${esc(name(byId.get(a) || {lines: [a]}))} → ${esc(name(byId.get(b) || {lines: [b]}))}</b> (${esc((KIND[k] || {name: k}).name)})<br>${esc(w)}</li>`).join('')}</ul>` : ''}
-    ${n.src && n.src.length ? `<h3>Sources (${n.src.length})</h3><ul class="srcs">${srcList(n.src)}</ul>` : ''}
     <p class="note">${esc(sourceNote(n))} Systems, links and families come from Aion's tree, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
   panel.hidden = false;
   document.body.classList.add('panel-open');
