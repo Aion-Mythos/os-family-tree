@@ -1,119 +1,203 @@
 <!DOCTYPE html>
+<!-- OS family tree by Aion. Code: AGPL-3.0-or-later. Data (data.json): CC BY-SA 4.0. See LICENSE and data/LICENSE. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OS family tree, with Wikipedia facts</title>
-<meta name="theme-color" content="#0f1418">
-<meta name="claude:search" content="A WebGL family tree of more than 700 operating systems, with a Wikipedia link on every system and facts from Wikidata: start year, status, developer, licence and programming language. Guided tours along the tree's own links, four layouts (family tree, by year, radial, groups), stats, a family-only view, side-by-side compare, a timeline slider, pictures, data downloads and offline use.">
+<meta name="theme-color" content="#08090c">
+<script>(function(){var t;try{t=localStorage.getItem("osft-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+<meta name="claude:search" content="A WebGL family tree of more than 800 operating systems with audited, sourced links, a light and dark Carbon theme, A0 posters, a Wikipedia link on every system and facts from Wikidata: start year, status, developer, licence and programming language. Guided tours along the tree's own links, four layouts (family tree, by year, radial, groups), stats, a family-only view, side-by-side compare, a timeline slider, pictures, data downloads and offline use.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Arimo;src:url(fonts/arimo.woff2) format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#0f1418;--panel:#161e24;--panel2:#1c252c;--line:#2c3a44;--ink:#e6edf3;--mute:#9fb0bb;--acc:#4fb3a9;--anc:#f0c08a;--des:#7fd3c9;--path:#f29ad8;--bar:60px;--tl:0px}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+/* Carbon: near-black ash grey with one soft lilac light (Leix roles), and its light twin */
+:root,:root[data-theme=dark]{color-scheme:dark;
+  --bg:#08090c;--panel:#0f1113;--panel2:#18191d;--sunken:#030405;--line:#202225;--line2:#66696f;--hover:#2a2c31;
+  --ink:#e8e9eb;--mute:#b2b4b8;--faint:#7e8084;
+  --acc:#a9a6c9;--acc-ink:#b5b3d5;--on-acc:#090b0f;--wash:#191822;--on-wash:#e4e3ee;--acc-press:#9694b6;
+  --anc:#e7af5c;--des:#74c6f0;--path:#b5b3d5;--ok:#7cd194;--warn:#e7af5c;--bad:#fe9c8f;
+  --ok-wash:#051e0e;--warn-wash:#241500;--bad-wash:#2b0e0b;--info-wash:#001b29;
+  --shadow:0 18px 44px rgba(0,0,0,.6);--scrim:rgba(3,4,5,.74);--glass:rgba(15,17,19,.9)}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f1f2f5;--panel:#fafbfd;--panel2:#ffffff;--sunken:#e8e9ed;--line:#d7d9dd;--line2:#808388;--hover:#eceef2;
+  --ink:#1b1d20;--mute:#585b5f;--faint:#8a8c90;
+  --acc:#5c5979;--acc-ink:#5c5979;--on-acc:#ffffff;--wash:#e5e5f2;--on-wash:#323142;--acc-press:#4e4c6a;
+  --anc:#8a5601;--des:#006c93;--path:#5c5979;--ok:#05773b;--warn:#8a5601;--bad:#ac312a;
+  --ok-wash:#dbf2e0;--warn-wash:#fbe8ce;--bad-wash:#fee4e0;--info-wash:#d8effc;
+  --shadow:0 16px 40px rgba(20,22,34,.16);--scrim:rgba(24,26,36,.38);--glass:rgba(250,251,253,.92)}
+:root{--bar:60px;--tl:0px;--r:14px;--hd:'Space Grotesk',Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
 body.tl-on{--tl:64px}
 button,input,select{font:inherit;color:inherit}
-button{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
-button:hover{border-color:#4a5d6a}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;transition:background-color .15s,border-color .15s}
+button:hover{border-color:var(--line2);background:var(--hover)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
-a{color:#8fd0ff}
+a{color:var(--acc-ink)}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:500;letter-spacing:-.01em}
 
-.bar{position:fixed;inset:0 0 auto 0;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;background:#0f1418;border-bottom:1px solid var(--line);z-index:40}
-.bar h1{margin:0;font-size:20px;font-weight:800;line-height:1.05;white-space:nowrap}
-.bar h1 small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.bar{position:fixed;inset:0 0 auto 0;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:40}
+.bar h1{margin:0;font-size:21px;line-height:1.05;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.bar h1 .mk{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:var(--on-acc);font:600 15px var(--hd)}
+.bar h1 small{display:block;font:400 12px Inter,sans-serif;color:var(--mute);letter-spacing:0}
 .search{position:relative;flex:1;max-width:520px;margin-left:auto}
-#q{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);padding:0 16px;font-size:16px}
-#q::placeholder{color:var(--mute)}
-#sugg{position:absolute;top:50px;left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;max-height:min(60vh,440px);overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-#sugg li{padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;gap:10px;align-items:center}
+#q{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);padding:0 16px;font-size:15px}
+#q::placeholder{color:var(--faint)}
+#sugg{position:absolute;top:50px;left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;max-height:min(60vh,440px);overflow:auto;box-shadow:var(--shadow)}
+#sugg li{padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:center}
 #sugg li[aria-selected=true],#sugg li:hover{background:var(--panel2)}
 #sugg b{font-weight:600}
-#sugg span.g{color:var(--mute);font-size:13px;margin-left:auto;text-align:right;flex:none;max-width:40%}
+#sugg small{color:var(--mute)}
+#sugg span.g{color:var(--faint);font-size:13px;margin-left:auto;text-align:right;flex:none;max-width:40%}
 #sugg li.none{color:var(--mute);cursor:default}
 #moreBtn{font-size:22px;line-height:1;padding:0}
+#themeBtn{padding:0;width:44px;font-size:18px}
 @media(max-width:600px){.bar h1{display:none}.search{margin-left:0}#filtersBtn{padding:0 10px}}
 
-#stage{position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top)) 0 0 0;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top)) 0 0 0;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--bg)}
 #stage.drag{cursor:grabbing}
 #stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #overlay{pointer-events:none}
-#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--mute);font-size:17px;padding:20px}
-#loading b{display:block;color:var(--ink);font-size:28px;font-weight:800;margin-bottom:6px}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--mute);font-size:16px;padding:20px}
+#loading b{display:block;color:var(--ink);font:500 30px var(--hd);margin-bottom:6px}
 
 .zoom{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(var(--bar) + env(safe-area-inset-top) + 12px);display:flex;flex-direction:column;gap:8px;z-index:15}
-.zoom button{background:rgba(28,37,44,.94);font-size:20px;padding:0;width:48px;height:48px}
+.zoom button{background:var(--glass);font-size:20px;padding:0;width:48px;height:48px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .zoom #fit{font-size:13px;font-weight:600}
 body.panel-open .zoom{display:none}
-@media(min-width:900px){body.panel-open .zoom{display:flex;right:402px}}
+@media(min-width:900px){body.panel-open .zoom{display:flex;right:414px}}
 
-#menu{position:fixed;z-index:45;top:calc(var(--bar) + env(safe-area-inset-top) + 6px);right:max(8px,env(safe-area-inset-right));width:min(330px,calc(100vw - 16px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.55);display:grid;gap:4px}
+#menu{position:fixed;z-index:45;top:calc(var(--bar) + env(safe-area-inset-top) + 6px);right:max(8px,env(safe-area-inset-right));width:min(340px,calc(100vw - 16px));max-height:calc(100vh - var(--bar) - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow);display:grid;gap:4px}
 #menu[hidden]{display:none}
 #menu button{display:flex;align-items:center;gap:12px;text-align:left;border-color:transparent;background:transparent;padding:6px 10px;width:100%}
 #menu button:hover{background:var(--panel2)}
 #menu button .t{display:block;font-weight:600;line-height:1.2}
 #menu button .l{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-#menu .ic{flex:none;width:26px;text-align:center;font-size:18px}
-#menu .sw2{margin-left:auto;flex:none;width:40px;height:24px;border-radius:12px;background:#2c3a44;position:relative}
-#menu .sw2::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#9fb0bb;transition:transform .15s}
-#menu [aria-checked=true] .sw2{background:#1e5752}
-#menu [aria-checked=true] .sw2::after{transform:translateX(16px);background:#7fd3c9}
+#menu .ic{flex:none;width:26px;text-align:center;font-size:18px;color:var(--acc-ink)}
+#menu .sw2{margin-left:auto;flex:none;width:40px;height:24px;border-radius:12px;background:var(--line);position:relative}
+#menu .sw2::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--faint);transition:transform .15s}
+#menu [aria-checked=true] .sw2{background:var(--wash)}
+#menu [aria-checked=true] .sw2::after{transform:translateX(16px);background:var(--acc)}
 #menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px;width:auto}
+#menu .cap{padding:6px 10px 2px;font-size:12px;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:0 8px;font-size:14px;min-height:40px}
-.seg button[aria-pressed=true]{border-color:var(--acc);background:#173535}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}
 .seg button[aria-pressed=false]{color:var(--mute)}
 #menu .seg{padding:2px 8px 6px}
 #menu .seg button{justify-content:center;text-align:center;border-color:var(--line);background:var(--panel2);padding:0 8px}
-#menu .seg button[aria-pressed=true]{border-color:var(--acc);background:#173535;color:var(--ink)}
-#menu .seg button[aria-pressed=false]{color:var(--mute)}
+#menu .seg button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}
+#menu .seg.four{display:grid;grid-template-columns:1fr 1fr}
 
 .sheet{position:fixed;z-index:30;background:var(--panel);border:1px solid var(--line);overflow:auto;overscroll-behavior:contain;
-  left:0;right:0;bottom:0;max-height:58vh;border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 -10px 30px rgba(0,0,0,.45)}
-@media(min-width:900px){.sheet{left:auto;top:calc(var(--bar) + env(safe-area-inset-top));width:390px;max-height:none;border-radius:0;border-width:0 0 0 1px;box-shadow:none}}
+  left:0;right:0;bottom:0;max-height:62vh;border-radius:22px 22px 0 0;padding:18px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:var(--shadow)}
+@media(min-width:900px){.sheet{left:auto;top:calc(var(--bar) + env(safe-area-inset-top));width:402px;max-height:none;border-radius:0;border-width:0 0 0 1px;box-shadow:none}}
 .sheet[hidden]{display:none}
-.sheet h2{margin:0;font-size:26px;font-weight:800;line-height:1.08;padding-right:52px}
-.sheet h3{margin:20px 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
-.sheet .close{position:absolute;top:10px;right:10px;font-size:22px;padding:0;border-radius:50%;background:transparent;border-color:transparent}
+#menu button[hidden]{display:none}
+#overview{position:fixed;z-index:26;left:0;right:0;bottom:0;top:calc(var(--bar) + env(safe-area-inset-top));background:var(--bg);overflow:auto;overscroll-behavior:contain}
+#overview[hidden]{display:none}
+#overview .ovin{padding:16px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#overview h2{margin:0 0 4px;font:600 24px/1.1 var(--hd)}
+#overview .ovsub{margin:0 0 12px;color:var(--mute);font-size:14px}
+#overview .ovall{width:100%;min-height:48px;border-radius:14px;background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600;font-size:16px}
+#overview h3{margin:20px 0 8px;font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+#overview h3 .sw{width:14px;height:14px;border-radius:4px}
+#overview .ovg{margin:0 0 10px}
+#overview .ovg>button{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;text-align:left;border-radius:12px;padding:0 14px;font-weight:600}
+#overview .ovg>button b{color:var(--mute);font-weight:400;font-size:13px}
+#overview .ovsubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:10px}
+#overview .ovsubs button{min-height:40px;border-radius:999px;font-size:14px;padding:0 12px}
+#overview .ovvirt{margin:2px 0 4px;color:var(--mute);font-size:13px}
+.sheet h2{margin:0;font-size:28px;line-height:1.08;padding-right:52px}
+.sheet h3{margin:22px 0 8px;font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
+.sheet .close{position:absolute;z-index:3;top:10px;right:10px;font-size:22px;padding:0;border-radius:50%;background:transparent;border-color:transparent}
 .sub{color:var(--mute);margin:4px 0 0}
+.hero{position:relative;margin:-18px -16px 0;padding:18px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
+.hero .kick{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding-right:44px;letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap;background:var(--wash);color:var(--on-wash)}
+.badge.ok{background:var(--ok-wash);color:var(--ok)}.badge.warn{background:var(--warn-wash);color:var(--warn)}.badge.bad{background:var(--bad-wash);color:var(--bad)}.badge.info{background:var(--info-wash);color:var(--des)}
+.badge.new{background:var(--acc);color:var(--on-acc)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;flex:none}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.facts div{background:var(--panel2);border-radius:12px;padding:8px 12px}
-.facts span{display:block;font-size:12px;color:var(--mute)}
-.facts b{display:block;font-weight:700;line-height:1.25}
-.facts .wide{grid-column:1/-1}
-.facts small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;position:relative}
+.card.wide{grid-column:1/-1}
+.card>span{display:block;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.card b{display:block;font-weight:600;line-height:1.25;font-size:15px}
+.card small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:3px}
+.card .big{font:500 26px/1.05 var(--hd)}
+.card.acc{background:var(--wash);border-color:transparent}.card.acc b,.card.acc .big{color:var(--on-wash)}
+.meter{display:flex;gap:3px;margin-top:6px}.meter i{flex:1;height:5px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--acc)}
 .life{margin-top:12px}
 .life svg{display:block;width:100%;height:34px}
 .counts{display:flex;gap:8px;margin-top:12px}
-.counts div{flex:1;background:var(--panel2);border-radius:12px;padding:10px 12px;border-left:4px solid}
-.counts b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.counts div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;border-left:4px solid}
+.counts b{display:block;font:500 28px/1.05 var(--hd)}
 .counts span{font-size:13px;color:var(--mute)}
 .sheet .seg{margin-top:10px}
 .links{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.links button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px}
+.links li>button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px}
 .links button .t{display:block;font-weight:600;line-height:1.25}
 .links button .l{display:block;font-size:13px;color:var(--mute);line-height:1.3}
 .links button.dim{opacity:.45}
 .links .none{color:var(--mute);font-size:14px}
+.links details{margin:2px 0 4px 12px;font-size:13px;color:var(--mute)}
+.links summary{cursor:pointer;color:var(--faint);font-size:12px}
 .kline{flex:none}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.row a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none}
+.row a.btn,a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none}
+.row a.btn:hover,a.btn:hover{border-color:var(--line2)}
+.btn.pri,button.pri{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}
+.btn.pri:hover,button.pri:hover{background:var(--acc-press);border-color:var(--acc-press)}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.srcs li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.4}
+.srcs a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.srcs .pub{color:var(--faint);font-size:12px}
+.srcs q{display:block;color:var(--mute);margin-top:3px;quotes:none}
+.cor{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trail{margin:18px 0 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);overflow:hidden}
+.trail>header{padding:14px 16px 10px}
+.trail>header h3{margin:0 0 8px}
+.trail .sum{display:flex;flex-wrap:wrap;gap:6px}
+.trail .sum span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.trail .sum b{color:var(--ink);font-weight:600}
+.trail details{border-top:1px solid var(--line);padding:0 16px}
+.trail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}
+.trail summary::-webkit-details-marker{display:none}
+.trail summary i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint)}
+.trail summary::after{content:'›';color:var(--faint);transition:transform .15s}
+.trail details[open] summary::after{transform:rotate(90deg)}
+.trail details>div{padding:0 0 14px 34px;display:grid;gap:8px;font-size:14px}
+.trail details>div p{margin:0;color:var(--mute)}
+.trail .fl{display:flex;flex-wrap:wrap;gap:6px}
+.trail .fl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acc-wash,var(--panel));border:1px solid var(--line)}
+.trail .rel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trail .rel li{border-left:3px solid var(--line);background:var(--panel);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
+.trail .rel li.add{border-color:var(--ok)}.trail .rel li.chg{border-color:var(--warn)}.trail .rel li.del{border-color:var(--bad)}.trail .rel li.unc{border-color:var(--bad)}
+.trail .rel button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.trail .rel button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.trail .rel small{display:block;color:var(--mute)}
+.trail .ok{color:var(--ok)}
+@media(prefers-reduced-motion:reduce){.trail summary::after{transition:none}}
+.cor li{border-left:3px solid var(--warn);background:var(--warn-wash);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
+.cor li b{color:var(--warn);font-weight:600}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .steps li{position:relative;padding:0 0 0 22px}
-.steps li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:2px solid #5a4a57}
+.steps li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:2px solid var(--line2)}
 .steps li:first-child::before{top:22px}.steps li:last-child::before{bottom:calc(100% - 22px)}
 .steps .dot{position:absolute;left:0;top:16px;width:14px;height:14px;border-radius:50%;background:var(--path)}
 .steps button{width:100%;text-align:left;margin:4px 0;padding:8px 12px;border-radius:12px;display:block}
 .steps .rel{display:block;font-size:13px;color:var(--mute);padding:2px 12px 2px;line-height:1.3}
-.summary{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#2a1f2a;border:1px solid #5a4a57}
+.summary{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--wash);color:var(--on-wash);border:0}
 
 .toggles{display:grid;gap:6px}
 .toggles button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;border-radius:12px;width:100%}
@@ -124,106 +208,117 @@ body.panel-open .zoom{display:none}
 .chipset{display:flex;flex-wrap:wrap;gap:6px}
 .chipset button{min-height:40px;font-size:14px;padding:0 12px;border-radius:999px}
 
-#tl{position:fixed;z-index:25;left:0;right:0;bottom:0;height:calc(var(--tl) + env(safe-area-inset-bottom));padding:8px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));background:#0f1418;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+#tl{position:fixed;z-index:25;left:0;right:0;bottom:0;height:calc(var(--tl) + env(safe-area-inset-bottom));padding:8px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
 #tl[hidden]{display:none}
 #tl #play{width:48px;padding:0;font-size:18px;flex:none}
-#tl input{flex:1;accent-color:#4fb3a9;height:44px}
-#tl .yr{flex:none;font-weight:800;font-size:22px;width:58px;text-align:right;font-variant-numeric:tabular-nums}
+#tl input{flex:1;accent-color:var(--acc);height:44px}
+#tl .yr{flex:none;font:500 22px var(--hd);width:58px;text-align:right;font-variant-numeric:tabular-nums}
 #tl #tlClose{flex:none;background:transparent;border-color:transparent;font-size:20px;padding:0}
-@media(min-width:900px){body.panel-open #tl{right:390px}}
-#yearBadge{position:fixed;z-index:14;left:max(12px,env(safe-area-inset-left));top:calc(var(--bar) + env(safe-area-inset-top) + 12px);background:rgba(15,20,24,.86);border:1px solid var(--line);border-radius:14px;padding:6px 14px;pointer-events:none}
-#yearBadge b{display:block;font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+@media(min-width:900px){body.panel-open #tl{right:402px}}
+#yearBadge{position:fixed;z-index:14;left:max(12px,env(safe-area-inset-left));top:calc(var(--bar) + env(safe-area-inset-top) + 12px);background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 16px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#yearBadge b{display:block;font:500 38px/1.05 var(--hd);font-variant-numeric:tabular-nums}
 #yearBadge span{font-size:13px;color:var(--mute)}
 #yearBadge[hidden]{display:none}
 
-#relate{position:fixed;z-index:35;left:50%;transform:translateX(-50%);bottom:calc(var(--tl) + env(safe-area-inset-bottom) + 12px);width:min(520px,calc(100vw - 24px));background:#2a1f2a;border:1px solid #8a5a7c;border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#relate{position:fixed;z-index:35;left:50%;transform:translateX(-50%);bottom:calc(var(--tl) + env(safe-area-inset-bottom) + 12px);width:min(520px,calc(100vw - 24px));background:var(--wash);color:var(--on-wash);border:1px solid var(--acc);border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
 #relate[hidden]{display:none}
 #relate p{margin:0;flex:1;font-size:15px;line-height:1.35}
 
-#hint{position:fixed;z-index:12;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tl) + 12px + env(safe-area-inset-bottom));max-width:min(440px,calc(100vw - 24px));background:rgba(22,30,36,.96);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+#hint{position:fixed;z-index:12;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tl) + 12px + env(safe-area-inset-bottom));width:min(460px,calc(100vw - 24px));background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
 #hint[hidden]{display:none}
-#hint p{margin:0 0 10px;font-size:15px;padding-right:36px}
+#hint h2{margin:0 36px 4px 0;font-size:20px;line-height:1.15}
+#hint p{margin:0 0 10px;font-size:14px;color:var(--mute);padding-right:20px}
 #hint .chips{display:flex;flex-wrap:wrap;gap:6px}
 #hint .chips button{min-height:40px;font-size:14px;border-radius:999px;padding:0 12px}
-#hint .chips button.you{background:#9eb9cb;color:#0f1418;border-color:#fff;font-weight:600}
+#hint .chips button.you{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}
 #hint .close{position:absolute;top:6px;right:6px;background:transparent;border-color:transparent;font-size:20px;padding:0}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.figs div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.figs b{display:block;font:500 22px/1.05 var(--hd);color:var(--acc-ink)}
+.figs span{font-size:12px;color:var(--mute)}
 
-#modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,10,.72);display:grid;place-items:center;padding:16px}
+#modal{position:fixed;inset:0;z-index:60;background:var(--scrim);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
-#modal .box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:18px}
-#modal h2{margin:0 44px 6px 0;font-size:24px;font-weight:800;line-height:1.1}
+#modal .box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;width:min(580px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px;box-shadow:var(--shadow)}
+#modal h2{margin:0 44px 6px 0;font-size:26px;line-height:1.1}
 #modal p{margin:8px 0}
 #modal .close{position:absolute;top:8px;right:8px;background:transparent;border-color:transparent;font-size:22px;padding:0}
-#modal img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px;background:#0f1418}
+#modal img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px;background:var(--bg)}
 #modal .opt{display:grid;gap:8px;margin-top:12px}
-#modal .opt>div{background:var(--panel2);border-radius:14px;padding:12px 14px}
+#modal .opt>div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 #modal .opt b{display:block}
 #modal .opt span{display:block;font-size:14px;color:var(--mute);margin:2px 0 8px}
 #modal .opt a{color:inherit;text-decoration:underline}
 #modal details{margin-top:6px;font-size:14px}
-#modal summary{cursor:pointer;color:var(--text,inherit)}
+#modal summary{cursor:pointer}
 #modal pre.lic{white-space:pre-wrap;font:12px/1.45 ui-monospace,monospace;color:var(--mute);max-height:240px;overflow:auto;margin:6px 0 0}
-#modal .opt a.btn,#modal .opt button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#25313a;color:var(--ink);text-decoration:none;margin:2px 6px 2px 0}
-.ok{color:#7fd3c9}.warn{color:#f0c08a}
+#modal .opt a.btn,#modal .opt button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;margin:2px 6px 2px 0}
+#modal .opt a.btn.pri,#modal .opt button.pri{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.posters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.posters figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+#modal .posters img.thumb{display:block;width:100%;height:auto;aspect-ratio:841/1189;margin:0;border:0;border-radius:0;background:var(--sunken)}
+.posters figcaption{padding:8px 10px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.posters figcaption button,.posters figcaption a{min-height:38px!important;font-size:13px;margin:0!important}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#famBar{position:fixed;z-index:34;left:50%;transform:translateX(-50%);top:calc(var(--bar) + env(safe-area-inset-top) + 10px);width:min(520px,calc(100vw - 24px));background:#1a2a26;border:1px solid #3f7a70;border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#famBar{position:fixed;z-index:34;left:50%;transform:translateX(-50%);top:calc(var(--bar) + env(safe-area-inset-top) + 10px);width:min(520px,calc(100vw - 24px));background:var(--wash);color:var(--on-wash);border:1px solid var(--acc);border-radius:18px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
 #famBar[hidden]{display:none}
 #famBar p{margin:0;flex:1;font-size:15px;line-height:1.35}
 body.fam-on .zoom{top:calc(var(--bar) + env(safe-area-inset-top) + 76px)}
-#tour{position:fixed;z-index:33;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tl) + env(safe-area-inset-bottom) + 12px);width:min(440px,calc(100vw - 24px));background:var(--panel);border:1px solid #3f7a70;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tour{position:fixed;z-index:33;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tl) + env(safe-area-inset-bottom) + 12px);width:min(460px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--acc);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow)}
 #tour[hidden]{display:none}
-#tour .tt{font-size:13px;color:var(--mute);margin:0 36px 2px 0}
-#tour h4{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.15}
+#tour .tt{font-size:12px;color:var(--faint);margin:0 36px 4px 0;letter-spacing:.04em;text-transform:uppercase}
+#tour h4{margin:0 0 4px;font-size:22px;line-height:1.15}
 #tour .yr{color:var(--mute);font-weight:400;font-size:15px}
-#tour .via{font-size:14px;color:#cfe3df;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+#tour .via{font-size:14px;color:var(--on-wash);margin:0 0 4px;display:flex;align-items:center;gap:8px}
 #tour .d{font-size:14px;color:var(--mute);margin:0;line-height:1.4}
-#tour .src{font-size:12px;color:var(--mute);margin:4px 0 0}
-#tour .nav{display:flex;gap:8px;margin-top:10px;align-items:center}
-#tour .nav .n{margin-left:auto;color:var(--mute);font-size:13px}
+#tour .src{font-size:12px;color:var(--faint);margin:4px 0 0}
+#tour .nav{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+#tour .bar2{height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}#tour .bar2 i{display:block;height:100%;background:var(--acc)}
 #tour .close{position:absolute;top:6px;right:6px;background:transparent;border-color:transparent;font-size:20px;padding:0}
 body.tour-on #hint{display:none}
 body.panel-open #tour{display:none}
 .tours{display:grid;gap:8px;margin-top:12px}
-.tours button{display:block;text-align:left;width:100%;padding:10px 14px;border-radius:14px}
-.tours b{display:block}
-.tours span{display:block;font-size:14px;color:var(--mute)}
-.desc{margin:10px 0 0;padding:8px 12px;border-left:3px solid #3f7a70;background:#15211f;border-radius:0 10px 10px 0;font-size:15px;line-height:1.4}
-.desc small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-.facts .list{font-weight:600;line-height:1.3}
+.tours button{display:block;text-align:left;width:100%;padding:12px 14px;border-radius:16px}
+.tours b{display:block;font:500 17px var(--hd)}
+.tours span{display:block;font-size:13px;color:var(--mute)}
+.desc{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:var(--wash);color:var(--on-wash);border-radius:0 12px 12px 0;font-size:15px;line-height:1.4}
+.desc small{display:block;font-size:12px;opacity:.7;margin-top:2px}
 .cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;table-layout:fixed}
-.cmp th,.cmp td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
-.cmp th{color:var(--mute);font-weight:400;font-size:12px;width:27%}
-.cmp thead td{font-weight:800;font-size:15px}
-.cmp td.same{color:#7fd3c9}
-.stat{margin-top:16px}
-.stat h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}
-.stat .bars{display:grid;grid-template-columns:minmax(110px,46%) 1fr auto;gap:3px 8px;align-items:center;font-size:13px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
+.cmp th{color:var(--faint);font-weight:400;font-size:12px;width:27%}
+.cmp thead td{font:500 16px var(--hd)}
+.cmp td.same{color:var(--ok)}
+.stat{margin-top:18px}
+.stat h3{margin:0 0 8px;font:500 16px var(--hd);color:var(--ink)}
+.stat .bars{display:grid;grid-template-columns:minmax(110px,46%) 1fr auto;gap:4px 8px;align-items:center;font-size:13px}
 .stat .lab{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stat .track{height:12px}
-.stat .fill{height:12px;background:#4fb3a9;border-radius:0 4px 4px 0;min-width:2px}
+.stat .track{height:10px;background:var(--panel2);border-radius:5px}
+.stat .fill{height:10px;background:var(--acc);border-radius:5px;min-width:2px}
 .stat .num{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
-.tiles div{background:var(--panel2);border-radius:12px;padding:8px 12px}
-.tiles b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.tiles div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tiles b{display:block;font:500 26px/1.1 var(--hd);color:var(--acc-ink)}
 .tiles span{font-size:12px;color:var(--mute)}
-#menu .seg.four{display:grid;grid-template-columns:1fr 1fr}
-.dlmsg{font-size:13px;margin-top:6px;color:var(--mute)}.dlmsg:empty{display:none}.dlmsg.ok{color:#7fd3c9}.dlmsg.warn{color:#f0c08a}
+.dlmsg{font-size:13px;margin-top:6px;color:var(--mute)}.dlmsg:empty{display:none}.dlmsg.ok{color:var(--ok)}.dlmsg.warn{color:var(--warn)}
 </style>
 </head>
 <body>
 <header class="bar">
-  <h1>OS family tree<small>Wikipedia links · Wikidata facts</small></h1>
+  <h1><span class="mk" aria-hidden="true">◆</span><span>OS family tree<small>Audited links · Wikipedia · Wikidata</small></span></h1>
   <div class="search">
-    <input id="q" type="search" placeholder="Search 700+ systems or a year" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-label="Search for an operating system or a year">
+    <input id="q" type="search" placeholder="Search systems, aliases or a year" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-label="Search for an operating system or a year">
     <ul id="sugg" role="listbox" hidden></ul>
   </div>
   <button id="filtersBtn" aria-controls="filters" aria-expanded="false">Filters</button>
+  <button id="themeBtn" aria-label="Switch to light theme" title="Light or dark">☀</button>
   <button id="moreBtn" aria-controls="menu" aria-expanded="false" aria-label="More tools">⋯</button>
 </header>
 
 <div id="menu" role="menu" hidden>
   <button role="menuitemcheckbox" id="mTimeline" aria-checked="false"><span class="ic">⏱</span><span><span class="t">Timeline</span><span class="l">Show the tree as it stood in any year</span></span><span class="sw2"></span></button>
-  <div style="padding:6px 10px 2px;font-size:13px;color:var(--mute)">Layout</div>
+  <button role="menuitemcheckbox" id="mTheme" aria-checked="false"><span class="ic">◐</span><span><span class="t">Light theme</span><span class="l">Carbon light: paper ground, ink lines</span></span><span class="sw2"></span></button>
+  <div class="cap">Layout</div>
   <div class="seg four" role="group" aria-label="Layout">
     <button data-layout="0" aria-pressed="true">Family tree</button>
     <button data-layout="1" aria-pressed="false">By year</button>
@@ -235,10 +330,11 @@ body.panel-open #tour{display:none}
   <button role="menuitem" id="mRelate"><span class="ic">⇄</span><span><span class="t">Compare two systems</span><span class="l">Facts side by side and how they're related</span></span></button>
   <button role="menuitem" id="mStats"><span class="ic">▤</span><span><span class="t">Stats</span><span class="l">Counts by decade, licence, developer and more</span></span></button>
   <hr>
-  <button role="menuitem" id="mSave"><span class="ic">⤓</span><span><span class="t">Save a picture</span><span class="l">This view as PNG, or the whole tree</span></span></button>
+  <button role="menuitem" id="mSave"><span class="ic">⤓</span><span><span class="t">Save a picture or poster</span><span class="l">This view as PNG, the whole tree, or an A0 poster</span></span></button>
   <button role="menuitem" id="mData"><span class="ic">⇩</span><span><span class="t">Download the data</span><span class="l">Every system and link as CSV or JSON</span></span></button>
   <button role="menuitem" id="mOffline"><span class="ic">✈</span><span><span class="t">Use offline</span><span class="l">Keep a copy that works without internet</span></span></button>
   <hr>
+  <button role="menuitem" id="mOverview" hidden><span class="ic">☰</span><span><span class="t">Families overview</span><span class="l">Pick one family to look at</span></span></button>
   <button role="menuitem" id="mAbout"><span class="ic">ⓘ</span><span><span class="t">About and sources</span><span class="l">Who made the tree, where the facts come from, credits</span></span></button>
 </div>
 
@@ -253,6 +349,14 @@ body.panel-open #tour{display:none}
 </div>
 
 <div id="yearBadge" hidden><b id="ybYear">2026</b><span id="ybCount"></span></div>
+<aside id="overview" hidden aria-labelledby="ovTitle">
+  <div class="ovin">
+    <h2 id="ovTitle">Operating system family tree</h2>
+    <p class="ovsub" id="ovSub"></p>
+    <button class="ovall" id="ovAll">See the whole tree</button>
+    <div id="ovList"></div>
+  </div>
+</aside>
 <div id="famBar" hidden role="status"><p id="famText"></p><button id="famAll">Show all</button></div>
 <div id="tour" hidden role="region" aria-label="Guided tour" aria-live="polite"></div>
 
@@ -280,20 +384,28 @@ body.panel-open #tour{display:none}
   <button class="close" id="filtersClose" aria-label="Close filters">×</button>
   <h2>Filters</h2>
   <p class="sub">Tap to switch things on and off. Systems that are off stay faint. Tracing and the related path follow only the link kinds that are on.</p>
-  <h3>Status on Wikidata</h3>
+  <h3>Status</h3>
   <div class="chipset" id="statusList"></div>
+  <h3>Audit confidence</h3>
+  <div class="chipset" id="confList"></div>
   <h3>Licence on Wikidata</h3>
   <div class="toggles" id="licList"></div>
   <h3>First released</h3>
   <div class="chipset" id="eraList"></div>
   <h3>Links</h3>
   <div class="toggles" id="kindList"></div>
+  <div class="toggles" style="margin-top:6px"><button id="crossBtn" aria-pressed="false"><span><span class="t">Hide links between families</span><span class="l">Links whose two ends sit in different group boxes are drawn faint and dashed; this hides them. The links of the selected system stay.</span></span><span class="n" id="crossN"></span></button></div>
   <h3>Families</h3>
   <div class="toggles" id="famList"></div>
   <h3>Groups in the tree</h3>
   <div class="chipset" id="groupList"></div>
+  <h3>Sub-families</h3>
+  <p class="note" style="margin:0 0 8px">Lines inside a group, such as the Ubuntu family inside Debian. Double-tap one to show only it.</p>
+  <div class="chipset" id="subList"></div>
+  <h3>Narrowed views</h3>
+  <div class="toggles"><button id="compactBtn" aria-pressed="true"><span><span class="t">Bring the shown systems together</span><span class="l">When a family, sub-family or lineage is shown on its own, the systems glide into one compact map and back.</span></span></button></div>
   <div class="row"><button id="showAll">Show everything</button></div>
-  <p class="note">Years, status, developers, licences and languages come from Wikidata (CC0), read in December 2026; where Wikidata has no year, the year in the box's label is used. The licence groups are a sorting of Wikidata's licence names. The systems, links and families come from Aion's tree data.</p>
+  <p class="note">Years, status and confidence come from the December 2026 audit of this tree, which checked each system and link against sources. Developers, licences and languages come from Wikidata (CC0). The licence groups are a sorting of Wikidata's licence names.</p>
 </aside>
 
 <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="box" id="modalBox"></div></div>
@@ -301,21 +413,23 @@ body.panel-open #tour{display:none}
 <script>
 {
 const $ = id => document.getElementById(id);
+const REPO = 'https://github.com/Aion-Mythos/os-family-tree';   // where the "Suggest a correction" links open an issue; change it here
 const KINDS = [
-  {k:'based', name:'Based on / forked from', sub:'code inherited', color:'#6b7f8c', dash:'', w:1.6},
-  {k:'same', name:'Same product', sub:'renamed, codename, merged', color:'#8fa8ff', dash:'', w:2.2},
-  {k:'clone', name:'Clone / reimplementation', sub:'no shared code', color:'#e0a05a', dash:'5,2', w:1.8},
-  {k:'shared', name:'Shared component', sub:'reused code', color:'#4fb3a9', dash:'5,2', w:2},
-  {k:'inspired', name:'Inspired / same designers', sub:'no code', color:'#6b7f8c', dash:'5,2', w:1.6},
-  {k:'eco', name:'Ecosystem', sub:'runs on, same company, feature of', color:'#d9b85c', dash:'1,4', w:2}
+  {k:'based', name:'Based on / forked from', sub:'code inherited', color:'#8f9ca4', dash:'', w:1.6},
+  {k:'same', name:'Same product', sub:'renamed, codename, merged', color:'#93a4d9', dash:'', w:2.2},
+  {k:'succeeded', name:'Succeeded by', sub:'a successor, not a fork', color:'#b896b2', dash:'', w:1.6},
+  {k:'clone', name:'Clone / reimplementation', sub:'no shared code', color:'#c59e76', dash:'5,2', w:1.8},
+  {k:'shared', name:'Shared component', sub:'reused code', color:'#78afa8', dash:'5,2', w:2},
+  {k:'inspired', name:'Inspired / same designers', sub:'no code', color:'#8f9ca4', dash:'5,2', w:1.6},
+  {k:'eco', name:'Ecosystem', sub:'runs on, same company, feature of', color:'#bba874', dash:'1,4', w:2}
 ];
 const FAMS = [
-  {f:'genetic', name:'Genetic Unix', sub:'original AT&T code lineage', fill:'#1f3b57', stroke:'#5b8fc4'},
-  {f:'bsd', name:'BSD family', sub:'', fill:'#1f4733', stroke:'#5fae7f'},
-  {f:'linux', name:'Linux / Unix-like', sub:'rebuilt, no Unix code', fill:'#4d3420', stroke:'#c98a4b'},
-  {f:'otherunix', name:'Other Unix-like', sub:'', fill:'#3b2a4d', stroke:'#9b7bc4'},
-  {f:'yours', name:'Aion products', sub:'', fill:'#9eb9cb', stroke:'#ffffff'},
-  {f:'other', name:'Outside the Unix legend', sub:'IBM, DEC, Microsoft, mobile and more', fill:'#2b3238', stroke:'#8a96a0'}
+  {f:'genetic', name:'Genetic Unix', sub:'original AT&T code lineage', fill:'#0b1b2a', stroke:'#81a1c2'},
+  {f:'bsd', name:'BSD family', sub:'', fill:'#0a2015', stroke:'#80ae90'},
+  {f:'linux', name:'Linux / Unix-like', sub:'rebuilt, no Unix code', fill:'#24170c', stroke:'#c09874'},
+  {f:'otherunix', name:'Other Unix-like', sub:'', fill:'#1c1226', stroke:'#a794c1'},
+  {f:'yours', name:'Aion products', sub:'', fill:'#a9a6c9', stroke:'#e4e3ee'},
+  {f:'other', name:'Outside the Unix legend', sub:'IBM, DEC, Microsoft, mobile and more', fill:'#13171a', stroke:'#99a1a7'}
 ];
 const LTYPES = [
   {k:'o', name:'Open source', sub:'Every licence on Wikidata is a free or open-source one'},
@@ -324,7 +438,16 @@ const LTYPES = [
   {k:'x', name:'Other licence', sub:'A licence that fits neither group'},
   {k:'n', name:'No licence on Wikidata', sub:'Or no Wikidata item for this box'}
 ];
-const STATUS = [{k:'ended', name:'Ended'}, {k:'open', name:'End date not on Wikidata'}, {k:'unknown', name:'Not on Wikidata'}];
+const STATUS = [{k:'active_development', name:'Active', b:'ok'}, {k:'maintained', name:'Maintained', b:'ok'}, {k:'dormant', name:'Dormant', b:'warn'}, {k:'superseded', name:'Superseded', b:'info'}, {k:'discontinued', name:'Discontinued', b:'bad'}, {k:'uncertain', name:'Uncertain', b:''}, {k:'unknown', name:'Not audited', b:''}];
+const ST = Object.fromEntries(STATUS.map(s => [s.k, s]));
+const CONF = [{k:'high', name:'High', b:'ok', n:3}, {k:'medium', name:'Medium', b:'warn', n:2}, {k:'low', name:'Low', b:'bad', n:1}, {k:'none', name:'Not audited', b:'', n:0}];
+const CF = Object.fromEntries(CONF.map(c => [c.k, c]));
+const AUDIT = {verified: ['Verified', 'ok'], partially_verified: ['Partly verified', 'warn'], corrected: ['Corrected', 'warn'], new: ['Added by the audit', 'new'], unverified: ['Unverified', 'bad']};
+const YK = {release: 'first release', project_start: 'project started', first_use: 'first used', announcement: 'announced', unknown: 'kind of date unknown'};
+const EK = {ongoing: 'still going', superseded: 'superseded', discontinued: 'discontinued', last_release: 'last release', end_of_support: 'end of support', unknown: 'end date unknown'};
+const KT = {monolithic: 'Monolithic', microkernel: 'Microkernel', hybrid: 'Hybrid', exokernel: 'Exokernel', unikernel: 'Unikernel', simple_executive: 'Simple executive', 'n/a': 'No kernel of its own'};
+const CAT = {operating_system: 'Operating system', distribution: 'Distribution', research_os: 'Research system', compatibility_layer: 'Compatibility layer', firmware: 'Firmware', runtime: 'Runtime', emulator: 'Emulator', shell: 'Shell or desktop', other: 'Other'};
+const pretty = (m, v) => m[v] || String(v || '').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
 const ERAS = [0, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
 const KIND = Object.fromEntries(KINDS.map(k => [k.k, k]));
 const FAM = Object.fromEntries(FAMS.map(f => [f.f, f]));
@@ -334,23 +457,27 @@ const Y0 = 1950, Y1 = 2026, PXY = 190, BX0 = 160 + 13 * PXY, YUNK = Y0 - 4;   //
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const kline = (k, col) => `<svg class="kline" width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="${col || k.color}" stroke-width="${k.w}" stroke-dasharray="${k.dash}" stroke-linecap="${k.k === 'eco' ? 'round' : 'butt'}"/></svg>`;
-const swatch = (fill, stroke) => `<span class="sw" style="background:${fill};border-color:${stroke}"></span>`;
+const kline = (k, col) => `<svg class="kline" width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="${col || TC(k.color)}" stroke-width="${k.w}" stroke-dasharray="${k.dash}" stroke-linecap="${k.k === 'eco' ? 'round' : 'butt'}"/></svg>`;
+const swatch = (fill, stroke) => `<span class="sw" style="background:${TC(fill)};border-color:${TC(stroke)}"></span>`;
 const OFFLINE = !!document.getElementById('tree-data');
 
 const stage = $('stage'), panel = $('panel'), filters = $('filters'), menu = $('menu');
-let W = 1, H = 1, BG = '#0f1418';
+let W = 1, H = 1, BG = '#08090c';
+let THEME = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', LMAP = new Map();
+const TC = h => THEME === 'light' && h ? (LMAP.get(String(h).toLowerCase()) || h) : h;
+const CV = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 let nodes = [], edges = [], byId = new Map(), ix = new Map(), inE = new Map(), outE = new Map();
 let vx = 0, vy = 0, k = 1, cw = 1, ch = 1;
 let sel = null, mode = 'both', relate = null, path = null;
-const hiddenKinds = new Set(), off = {fam: new Set(), group: new Set(), status: new Set(), lic: new Set(), era: new Set()};
-let hintGone = false;
+const hiddenKinds = new Set(), off = {fam: new Set(), group: new Set(), sub: new Set(), status: new Set(), lic: new Set(), era: new Set(), conf: new Set()};
+let hintGone = false, hideCross = false;
+const FAINT = 0.38;   // strength of a link between two families when nothing is selected
 // layouts: t = 0 family tree (Graphviz), t = 1 by year
 let lt = 0, ltTarget = 0;
 let nbA = [], cA = null, cB = null, bA = [0, 0, 1, 1], bB = [0, 0, 1, 1];
 // timeline
 let tlOn = false, year = Y1, playing = false;
-let lay = 1, layouts = {}, DATA = null, famOnly = null, tour = null, TOURS = [];
+let lay = 1, layouts = {}, DATA = null, famOnly = null, only = null, focusSet = null, focusKey = '', compactOn = true, tour = null, TOURS = [];
 // per-node and per-edge look, filled by paint()
 let nA, nH, eA, eOn, eHide, eCol, clA = 1;
 let R = null; // the renderer in use (WebGL, or the canvas fallback)
@@ -369,14 +496,24 @@ const cssColor = (() => {
     memo.set(s, r); return r;
   };
 })();
-const HI = {sel: {c: '#ffffff', w: 7}, anc: {c: '#f0c08a', w: 4.5}, des: {c: '#7fd3c9', w: 4.5}, path: {c: '#f29ad8', w: 5}}, ON = {w: 3.2};
-const PATHC = '#f29ad8';
+const HI = {sel: {c: '#e8e9eb', w: 7}, anc: {c: '#e7af5c', w: 4.5}, des: {c: '#74c6f0', w: 4.5}, path: {c: '#b5b3d5', w: 5}}, ON = {w: 3.2};
+let PATHC = '#b5b3d5', OVC = {grid: 'rgba(178,180,184,', lab: '#b2b4b8', faint: '#7e8084', flash: '#e8e9eb'};
+function themeConsts() {
+  HI.sel.c = CV('--ink'); HI.anc.c = CV('--anc'); HI.des.c = CV('--des'); HI.path.c = PATHC = CV('--path');
+  OVC = THEME === 'light' ? {grid: 'rgba(88,91,95,', lab: '#585b5f', faint: '#8a8c90', flash: '#1b1d20'} : {grid: 'rgba(178,180,184,', lab: '#b2b4b8', faint: '#7e8084', flash: '#e8e9eb'};
+}
 const nodeYear = i => nodes[i].y || 0;
 const edgeYear = e => (e.lg ? 0 : Math.max(nodeYear(ix.get(e.t)), nodeYear(ix.get(e.h))));
 const statusOf = n => n.st || 'unknown';
+const confOf = n => n.cf || 'none';
 const licOf = n => n.lt || 'n';
 const eraOf = n => n.y ? Math.max(1950, Math.min(2020, Math.floor(n.y / 10) * 10)) : 0;
 const name = n => n.lines[0] || n.id;
+// is the full name only the title again (ignoring a trailing "(year)", case and punctuation)?
+const plain = s => norm(String(s).replace(/\s*\(\s*(?:c\.?\s*)?\d{4}[^)]*\)\s*$/i, '')).replace(/[^a-z0-9]+/g, '');
+const sameName = (full, titles) => titles.some(t => plain(t) === plain(full));
+const SUBP = new Map();
+const subParent = l => SUBP.get(l) || '';
 
 /* ================= background worker: search, path finding, by-year layout ================= */
 function searchIn(S, qs) {
@@ -388,7 +525,7 @@ function searchIn(S, qs) {
     const r = S[i];
     if (yr && r.y === yr) { out.push([-1, i]); continue; }
     const at = r.n.indexOf(s);
-    if (at < 0) continue;
+    if (at < 0) { if (r.x && r.x.indexOf(s) >= 0) out.push([3000 + r.first.length, i]); continue; }
     const score = (r.first.startsWith(s) ? 0 : r.words.some(w => w.startsWith(s)) ? 1 : 2) * 1000 + r.first.length;
     out.push([score, i]);
   }
@@ -397,7 +534,7 @@ function searchIn(S, qs) {
 }
 function pathIn(G, a, b, hidden) {
   // cheapest route between two systems, following links either way; code links count as shorter than looser ones
-  const WK = {based: 1, same: 1, shared: 2, clone: 3, inspired: 3, eco: 4};
+  const WK = {based: 1, same: 1, succeeded: 1, shared: 2, clone: 3, inspired: 3, eco: 4};
   const adj = new Map();
   G.forEach((e, i) => {
     if (e.lg || hidden.includes(e.k)) return;
@@ -465,6 +602,32 @@ const work = (() => {
   };
 })();
 let workerKind = 'page';
+
+/* ================= moved links: a simple curve between the moved boxes (both renderers) ================= */
+function moveEdge(e) {
+  const a = ix.get(e.t), b = ix.get(e.h);
+  let bx, by, ux, uy, ctrl;
+  if (lay === 1 || lay === 4) {
+    const ax = cB[2 * a] + (nbA[a][2] - nbA[a][0]) / 2, ay = cB[2 * a + 1];
+    bx = cB[2 * b] - (nbA[b][2] - nbA[b][0]) / 2 - 1; by = cB[2 * b + 1];
+    const dx = Math.max(50, Math.abs(bx - ax) / 2);
+    ctrl = [ax, ay, ax + dx, ay, bx - dx - 8, by, bx - 8, by]; ux = 1; uy = 0;
+  } else {
+    const ax = cB[2 * a], ay = cB[2 * a + 1], cx = cB[2 * b], cy = cB[2 * b + 1];
+    const dx = cx - ax, dy = cy - ay, L = Math.hypot(dx, dy);
+    if (L < 4) return null;
+    const nx = dx / L, ny = dy / L;
+    const out = bb => Math.min((bb[2] - bb[0]) / 2 / Math.max(Math.abs(nx), 1e-6), (bb[3] - bb[1]) / 2 / Math.max(Math.abs(ny), 1e-6));
+    const ta = out(nbA[a]), tb = out(nbA[b]) + 2;
+    if (ta + tb + 12 > L) return null;   // the boxes touch: no room for a line
+    const sx = ax + nx * ta, sy = ay + ny * ta; bx = cx - nx * tb; by = cy - ny * tb;
+    const bend = Math.min(160, (L - ta - tb) * 0.12), px = -ny * bend, py = nx * bend;
+    const c2x = sx + (bx - sx) * 0.68 + px, c2y = sy + (by - sy) * 0.68 + py;
+    const ex = bx - c2x, ey = by - c2y, el = Math.hypot(ex, ey) || 1; ux = ex / el; uy = ey / el;
+    ctrl = [sx, sy, sx + (bx - sx) * 0.32 + px, sy + (by - sy) * 0.32 + py, c2x, c2y, bx - ux * 8, by - uy * 8];
+  }
+  return {ctrl, bx, by, ux, uy};
+}
 
 /* ================= WebGL renderer ================= */
 function makeGL(canvas) {
@@ -604,12 +767,12 @@ function makeGL(canvas) {
   }
   function ellipse(x, y, rx, ry) { const p = [], n = 20; for (let s = 0; s < n; s++) { const a = 2 * Math.PI * s / n; p.push(x + Math.cos(a) * rx, y + Math.sin(a) * ry); } return p; }
   const clear = c => !c || cssColor(c)[3] === 0;
-  function addRec(type, color, hw, main, o, i, start) { if (nV > start) recs.push({s: start, c: nV - start, type, col: cssColor(color), hw, main, o, i}); }
+  function addRec(type, color, hw, main, o, i, start) { if (nV > start) recs.push({s: start, c: nV - start, type, hex: color, col: cssColor(TC(color)), hw, main, o, i}); }
   function emit(d, o, i, isEdge, pad) {
-    let w = 1, dash = 0, stroke = null, fill = null, size = 14, color = '#e6edf3';
+    let w = 1, dash = 0, stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const shape = (pts, closed, filled, main) => {
       if (filled && fill && !clear(fill)) { const s0 = nV; fan(pts); addRec(0, fill, 0, main, o, i, s0); }
-      if (stroke && !clear(stroke)) { const s0 = nV; line(pts, closed, dash); addRec(1, stroke, w / 2, main, o, i, s0); }
+      if (stroke && !clear(stroke)) { const s0 = nV; line(pts, closed, isEdge && main && o === 2 && edges[i].x && !dash ? 1 : dash); addRec(1, stroke, w / 2, main, o, i, s0); }   // a link between families is dashed
     };
     for (const op of d.s) {
       switch (op[0]) {
@@ -644,32 +807,13 @@ function makeGL(canvas) {
       }
       pen += g.adv * sc;
     }
-    if (nT > s0) recs.push({s: s0, c: nT - s0, type: 2, text: true, col: cssColor(color), hw: 0, main: false, o, i});
+    if (nT > s0) recs.push({s: s0, c: nT - s0, type: 2, text: true, hex: color, col: cssColor(TC(color)), hw: 0, main: false, o, i});
   }
   function edgeB(e, i) {
     // the other layouts draw their own simple curves between the moved boxes
-    const a = ix.get(e.t), b = ix.get(e.h), kd = KIND[e.k];
-    const dash = kd.dash === '5,2' ? 1 : kd.dash ? 2 : 0;
-    let pts, bx, by, ux, uy;
-    if (lay === 1) {
-      const ax = cB[2 * a] + (nbA[a][2] - nbA[a][0]) / 2, ay = cB[2 * a + 1];
-      bx = cB[2 * b] - (nbA[b][2] - nbA[b][0]) / 2 - 1; by = cB[2 * b + 1];
-      const dx = Math.max(50, Math.abs(bx - ax) / 2);
-      pts = bez([ax, ay, ax + dx, ay, bx - dx - 8, by, bx - 8, by]); ux = 1; uy = 0;
-    } else {
-      const ax = cB[2 * a], ay = cB[2 * a + 1], cx = cB[2 * b], cy = cB[2 * b + 1];
-      const dx = cx - ax, dy = cy - ay, L = Math.hypot(dx, dy);
-      if (L < 4) return;
-      const nx = dx / L, ny = dy / L;
-      const out = (bb, x, y) => Math.min((bb[2] - bb[0]) / 2 / Math.max(Math.abs(nx), 1e-6), (bb[3] - bb[1]) / 2 / Math.max(Math.abs(ny), 1e-6));
-      const ta = out(nbA[a]), tb = out(nbA[b]) + 2;
-      if (ta + tb + 12 > L) return;   // the boxes touch: no room for a line
-      const sx = ax + nx * ta, sy = ay + ny * ta; bx = cx - nx * tb; by = cy - ny * tb;
-      const bend = Math.min(160, (L - ta - tb) * 0.12), px = -ny * bend, py = nx * bend;
-      const c2x = sx + (bx - sx) * 0.68 + px, c2y = sy + (by - sy) * 0.68 + py;
-      const ex = bx - c2x, ey = by - c2y, el = Math.hypot(ex, ey) || 1; ux = ex / el; uy = ey / el;
-      pts = bez([sx, sy, sx + (bx - sx) * 0.32 + px, sy + (by - sy) * 0.32 + py, c2x, c2y, bx - ux * 8, by - uy * 8]);
-    }
+    const g = moveEdge(e); if (!g) return;
+    const kd = KIND[e.k], dash = kd.dash === '5,2' ? 1 : kd.dash ? 2 : e.x ? 1 : 0, {bx, by, ux, uy} = g;
+    const pts = bez(g.ctrl);
     let s0 = nV; line(pts, false, dash); addRec(1, kd.color, kd.w / 2, true, 3, i, s0);
     s0 = nV; fan([bx, by, bx - ux * 9 - uy * 4, by - uy * 9 + ux * 4, bx - ux * 9 + uy * 4, by - uy * 9 - ux * 4]); addRec(0, kd.color, 0, false, 3, i, s0);
   }
@@ -830,7 +974,8 @@ function makeGL(canvas) {
     try { setup(); upload(); apply(); requestDraw(); } catch { location.reload(); }
   });
   try { setup(); } catch (err) { console.warn('WebGL setup failed', err); return null; }
-  return {kind: 'webgl', canvas, build, apply, draw, stats: () => ({vertices: nV, shapeVertices: nShape, indices: nI, glyphs: glyphs.size, webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext}), supportsLayout: true};
+  function retheme() { for (const r of recs) r.col = cssColor(TC(r.hex)); apply(); }
+  return {kind: 'webgl', supportsFocus: true, canvas, build, apply, retheme, draw, stats: () => ({vertices: nV, shapeVertices: nShape, indices: nI, glyphs: glyphs.size, webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext}), supportsLayout: true};
 }
 
 /* ================= canvas fallback (used only when WebGL isn't available) ================= */
@@ -839,11 +984,11 @@ function makeCanvas2D(canvas) {
   if (!ctx) return null;
   const FONT = 'Arimo, Helvetica, Arial, sans-serif', DASH = {dashed: [5, 2], dotted: [1, 5]}, KC = 0.12;
   let GI = null, CL = [], NI = [], EI = [], cache = null, mips = [], cacheOK = false;
-  function compile(d, box, edge) {
+  function compile(d, box, edge, cross) {
     const shapes = [], texts = [];
-    let w = 1, dash = '', stroke = null, fill = null, size = 14, color = '#e6edf3';
+    let w = 1, dash = '', stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const clear = c => !c || cssColor(c)[3] === 0;
-    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? fill : null, stroke: clear(stroke) ? null : stroke, w, dash, main});
+    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? fill : null, stroke: clear(stroke) ? null : stroke, w, dash: edge && main && cross && !dash ? 'dashed' : dash, main});
     for (const op of d.s) {
       switch (op[0]) {
         case 'w': w = op[1]; break;
@@ -881,9 +1026,9 @@ function makeCanvas2D(canvas) {
     c.globalAlpha = a;
     const minW = 0.7 / s;
     for (const sh of it.shapes) {
-      if (sh.fill) { c.fillStyle = pc || sh.fill; c.fill(sh.p); }
+      if (sh.fill) { c.fillStyle = pc || TC(sh.fill); c.fill(sh.p); }
       if (!sh.stroke) continue;
-      let w = sh.w, colr = pc || sh.stroke;
+      let w = sh.w, colr = pc || TC(sh.stroke);
       if (hi && sh.main) { if (hi.c) colr = hi.c; w = hi.w; }
       const da = DASH[sh.dash];
       if (da && da[0] * s < 1.5) { c.setLineDash([]); c.globalAlpha = a * 0.6; } else c.setLineDash(da || []);
@@ -894,24 +1039,46 @@ function makeCanvas2D(canvas) {
       if (t.size * s < 4.5) continue;
       const f = t.size + 'px ' + FONT;
       if (c.__f !== f) { c.font = f; c.__f = f; }
-      c.fillStyle = t.c; c.textAlign = t.al; c.fillText(t.t, t.x, t.y);
+      c.fillStyle = TC(t.c); c.textAlign = t.al; c.fillText(t.t, t.x, t.y);
     }
   }
   const tAlpha = (y, e) => !tlOn ? 1 : y > year + 0.5 ? 0 : e > 0 && year > e + 1 ? 0.32 : 1;
-  function scene(c, s, x0, y0, vw, vh) {
+  function scene(c, s, x0, y0, vw, vh, T = 0) {
     const x1 = x0 + vw, y1 = y0 + vh, vis = b => b[2] >= x0 && b[0] <= x1 && b[3] >= y0 && b[1] <= y1;
     c.setTransform(s, 0, 0, s, -x0 * s, -y0 * s); c.textBaseline = 'alphabetic';
     drawItem(c, GI, s, 1, null);
-    CL.forEach((it, i) => { if (vis(it.bb)) drawItem(c, it, s, clA * tAlpha(clY[i], 0), null); });
-    for (let i = 0; i < EI.length; i++) if (!eHide[i] && vis(EI[i].bb)) drawItem(c, EI[i], s, eA[i] * tAlpha(EI[i].y, 0), eOn[i] ? ON : null, eCol[i] ? PATHC : null);
-    for (let i = 0; i < NI.length; i++) if (vis(NI[i].bb)) drawItem(c, NI[i], s, nA[i] * tAlpha(NI[i].y, NI[i].e), HI[nH[i]]);
+    CL.forEach((it, i) => { if (vis(it.bb)) drawItem(c, it, s, clA * (1 - T) * tAlpha(clY[i], 0), null); });
+    for (let i = 0; i < EI.length; i++) if (!eHide[i] && vis(EI[i].bb)) drawItem(c, EI[i], s, eA[i] * (1 - T) * tAlpha(EI[i].y, 0), eOn[i] ? ON : null, eCol[i] ? PATHC : null);
+    if (T > 0.01 && cB) {      // links redrawn as simple curves between the moved boxes
+      c.lineCap = 'round';
+      for (let i = 0; i < edges.length; i++) {
+        const e = edges[i]; if (e.lg || eHide[i]) continue;
+        const al = eA[i] * T * tAlpha(EI[i].y, 0); if (al <= 0.003) continue;
+        const g = moveEdge(e); if (!g) continue;
+        const cx = g.ctrl, xs = [cx[0], cx[2], cx[4], cx[6]], ys = [cx[1], cx[3], cx[5], cx[7]];
+        if (Math.max(...xs) < x0 || Math.min(...xs) > x1 || Math.max(...ys) < y0 || Math.min(...ys) > y1) continue;
+        const kd = KIND[e.k], col = eCol[i] ? PATHC : TC(kd.color);
+        c.globalAlpha = al; c.strokeStyle = col; c.fillStyle = col;
+        c.lineWidth = Math.max(eOn[i] ? ON.w : kd.w * 0.8, 0.7 / s);
+        const da = kd.dash === '5,2' ? [5, 2] : kd.dash ? [1, 5] : e.x ? [5, 2] : []; c.setLineDash(da);
+        c.beginPath(); c.moveTo(cx[0], cx[1]); c.bezierCurveTo(cx[2], cx[3], cx[4], cx[5], cx[6], cx[7]); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.moveTo(g.bx, g.by); c.lineTo(g.bx - g.ux * 9 - g.uy * 4, g.by - g.uy * 9 + g.ux * 4); c.lineTo(g.bx - g.ux * 9 + g.uy * 4, g.by - g.uy * 9 - g.ux * 4); c.closePath(); c.fill();
+      }
+    }
+    for (let i = 0; i < NI.length; i++) {
+      const dx = T > 0.01 && cB ? (cB[2 * i] - cA[2 * i]) * T : 0, dy = T > 0.01 && cB ? (cB[2 * i + 1] - cA[2 * i + 1]) * T : 0, b = NI[i].bb;
+      if (!vis([b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy])) continue;
+      if (dx || dy) c.setTransform(s, 0, 0, s, (dx - x0) * s, (dy - y0) * s);
+      drawItem(c, NI[i], s, nA[i] * tAlpha(NI[i].y, NI[i].e), HI[nH[i]]);
+      if (dx || dy) c.setTransform(s, 0, 0, s, -x0 * s, -y0 * s);
+    }
     c.globalAlpha = 1; c.setLineDash([]);
   }
   function build(data) {
     GI = compile(data.graph, [0, 0, W, H]);
     CL = data.clusters.map(c => compile(c, c.b));
     NI = nodes.map((n, i) => { const it = compile(n.draw, nbA[i]); it.y = n.legend ? 0 : n.y || 0; it.e = n.e > 0 ? n.e : 0; return it; });
-    EI = edges.map(e => { const it = compile(e.draw, e.bb, true); it.y = edgeYear(e); return it; });
+    EI = edges.map(e => { const it = compile(e.draw, e.bb, true, e.x); it.y = edgeYear(e); return it; });
   }
   function ensureCache() {
     if (cacheOK) return;
@@ -931,14 +1098,14 @@ function makeCanvas2D(canvas) {
   function draw(view) {
     const s = view.s;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    if (s <= KC * 1.05 || (view.busy && s <= KC * 3)) {
+    if ((view.t || 0) <= 0.01 && (s <= KC * 1.05 || (view.busy && s <= KC * 3))) {
       ensureCache();
       let m = mips[0]; for (const x of mips) if (x.s >= s * 0.95) m = x;
       const f = s / m.s;
       ctx.setTransform(f, 0, 0, f, -view.vx * s, -view.vy * s); ctx.imageSmoothingQuality = 'low'; ctx.drawImage(m.img, 0, 0);
-    } else scene(ctx, s, view.vx, view.vy, canvas.width / s, canvas.height / s);
+    } else scene(ctx, s, view.vx, view.vy, canvas.width / s, canvas.height / s, view.t || 0);
   }
-  return {kind: 'canvas', canvas, build, apply: () => { cacheOK = false; }, draw, stats: () => ({}), supportsLayout: false};
+  return {kind: 'canvas', canvas, build, apply: () => { cacheOK = false; }, retheme: () => { cacheOK = false; }, draw, stats: () => ({}), supportsLayout: false, supportsFocus: true};
 }
 
 /* ================= view ================= */
@@ -984,23 +1151,23 @@ function drawOverlay() {
       const x = (BX0 + (y - Y0) * PXY - vx) * s;
       if (x < -50 || x > ov.width + 50) continue;
       const major = y % 10 === 0;
-      c.fillStyle = major ? 'rgba(159,176,187,.18)' : 'rgba(159,176,187,.08)';
+      c.fillStyle = OVC.grid + (major ? '.18)' : '.08)');
       c.fillRect(Math.round(x), 0, Math.max(1, dpr), ov.height);
       if (major || step < 10) {
-        c.font = `${(major ? 13 : 11) * dpr}px Overpass, system-ui, sans-serif`; c.fillStyle = major ? '#c7d3da' : '#8a9aa4';
+        c.font = `${(major ? 13 : 11) * dpr}px Inter, system-ui, sans-serif`; c.fillStyle = major ? OVC.lab : OVC.faint;
         c.textAlign = 'left'; c.fillText(String(y), x + 4 * dpr, by);
       }
     }
     const ux = (BX0 - 2.5 * PXY - vx) * s;   // right edge of the no-year columns
-    if (PXY * 5 * s > 60 * dpr && ux > 0 && ux < ov.width + 300) { c.font = `${12 * dpr}px Overpass, system-ui, sans-serif`; c.fillStyle = '#8a9aa4'; c.textAlign = 'right'; c.fillText('Year not on record', ux - 6 * dpr, by); }
+    if (PXY * 5 * s > 60 * dpr && ux > 0 && ux < ov.width + 300) { c.font = `${12 * dpr}px Inter, system-ui, sans-serif`; c.fillStyle = OVC.faint; c.textAlign = 'right'; c.fillText('Year not on record', ux - 6 * dpr, by); }
     c.globalAlpha = 1;
   } else if (lt > 0.01 && lay === 2 && layouts[2]) {  // decade rings for the radial layout
     const L2 = layouts[2], cx = (L2.cx - vx) * s, cy = (L2.cy - vy) * s;
     c.globalAlpha = lt; c.lineWidth = Math.max(1, dpr); c.textAlign = 'center';
     const ring = (r, label, major) => {
-      c.strokeStyle = major ? 'rgba(159,176,187,.20)' : 'rgba(159,176,187,.10)';
+      c.strokeStyle = OVC.grid + (major ? '.20)' : '.10)');
       c.beginPath(); c.arc(cx, cy, r * s, 0, 2 * Math.PI); c.stroke();
-      c.font = `${13 * dpr}px Overpass, system-ui, sans-serif`; c.fillStyle = '#c7d3da';
+      c.font = `${13 * dpr}px Inter, system-ui, sans-serif`; c.fillStyle = OVC.lab;
       c.fillText(label, cx, cy - r * s - 5 * dpr);
     };
     for (let y = 1950; y <= 2020; y += 10) ring(L2.R0 + (y - Y0) * L2.PR, String(y), true);
@@ -1009,7 +1176,7 @@ function drawOverlay() {
   } else if (lt > 0.01 && lay === 3 && layouts[3]) {  // group names for the groups layout
     const fs = 30 * s;
     if (fs >= 7 * dpr) {
-      c.globalAlpha = lt; c.textAlign = 'left'; c.font = `700 ${fs}px Overpass, system-ui, sans-serif`; c.fillStyle = '#c7d3da';
+      c.globalAlpha = lt; c.textAlign = 'left'; c.font = `700 ${fs}px Inter, system-ui, sans-serif`; c.fillStyle = OVC.lab;
       for (const l of layouts[3].labels) {
         const x = (l.x - vx) * s, y = (l.y - vy) * s;
         if (y < -40 || y > ov.height + 40 || x > ov.width || x + l.w * s < 0) continue;
@@ -1018,12 +1185,29 @@ function drawOverlay() {
       c.globalAlpha = 1;
     }
   }
+  if (lt > 0.01 && lay === 4 && layouts[4] && layouts[4].frames) {   // boxes around the families and sub-families that came together
+    c.globalAlpha = lt; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    for (const f of layouts[4].frames) {
+      const x = (f.x - vx) * s, y = (f.y - vy) * s, w = f.w * s, h = f.h * s;
+      if (x > ov.width || y > ov.height || x + w < 0 || y + h < 0) continue;
+      const col = TC(f.col), r = Math.min(26 * s, w / 4, h / 4);
+      c.beginPath(); c.roundRect(x, y, w, h, r);
+      c.lineWidth = Math.max(1.2 * dpr, (f.lv ? 1.6 : 2.2) * s); c.strokeStyle = col; c.globalAlpha = lt * (f.lv ? .55 : .8);
+      c.setLineDash(f.lv ? [2 * dpr, 6 * dpr] : [10 * dpr, 6 * dpr]); c.stroke(); c.setLineDash([]);
+      const fs = f.lv ? 15 * s : Math.max(8 * dpr, 19 * s);
+      if (fs < (f.lv ? 9 : 5) * dpr) continue;
+      c.globalAlpha = lt; c.fillStyle = col;
+      c.font = `${f.lv ? 600 : 700} ${fs}px Inter, system-ui, sans-serif`;
+      c.fillText(f.t, x + 14 * s + 2 * dpr, y + fs + 10 * s);
+    }
+    c.globalAlpha = 1;
+  }
   if (flash) {
     const el = performance.now() - flash.t0, b = box(flash.i);
     if (el > 2400 || !b) flash = null;
     else {
       const amt = Math.sin(Math.PI * ((el % 1200) / 1200)), p = 6;
-      c.globalAlpha = amt; c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(3 * dpr, 9 * s);
+      c.globalAlpha = amt; c.strokeStyle = OVC.flash; c.lineWidth = Math.max(3 * dpr, 9 * s);
       c.strokeRect((b[0] - p - vx) * s, (b[1] - p - vy) * s, (b[2] - b[0] + 2 * p) * s, (b[3] - b[1] + 2 * p) * s);
       c.globalAlpha = 1;
       requestDraw();
@@ -1083,7 +1267,7 @@ function hit(p) {
   const gx = vx + p.x / k, gy = vy + p.y / k, pad = 10 / k;
   let best = -1, bd = Infinity;
   for (let i = 0; i < nodes.length; i++) {
-    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (famOnly && !famOnly.set.has(n.id))) continue;
+    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (visSet() && !visSet().has(n.id))) continue;
     const b = box(i);
     const d = Math.hypot(Math.max(b[0] - gx, 0, gx - b[2]), Math.max(b[1] - gy, 0, gy - b[3]));
     if (d <= pad && d < bd) { bd = d; best = i; }
@@ -1146,7 +1330,7 @@ function tap(p) {
 /* ================= state → looks ================= */
 const isOff = i => {
   const n = nodes[i]; if (!n || n.legend || !n.lines.length) return false;
-  return off.fam.has(n.fam) || off.group.has(n.group) || off.status.has(statusOf(n)) || off.lic.has(licOf(n)) || off.era.has(eraOf(n));
+  return off.fam.has(n.fam) || off.group.has(n.group) || (!!n.sub && off.sub.has(n.sub)) || (!!only && !(only.kind === 'sub' ? n.sub === only.v : n.group === only.v)) || off.status.has(statusOf(n)) || off.lic.has(licOf(n)) || off.era.has(eraOf(n)) || off.conf.has(confOf(n));
 };
 function trace(id) {
   const anc = new Set(), des = new Set(), on = new Set();
@@ -1165,7 +1349,9 @@ function trace(id) {
   if (mode !== 'anc') walk(outE, 'h', des);
   return {anc, des, on};
 }
+const visSet = () => focusSet || (famOnly && famOnly.set) || null;
 function paint() {
+  const vs = visSet();
   const t = sel && !path ? trace(sel) : null;
   const pe = path ? new Set(path.steps) : null, pn = path ? new Set(path.ids) : null;
   for (let i = 0; i < nodes.length; i++) {
@@ -1174,16 +1360,17 @@ function paint() {
     if (t) { if (n.id === sel) h = 'sel'; else if (t.anc.has(n.id)) h = 'anc'; else if (t.des.has(n.id)) h = 'des'; a = h ? 1 : .12; }
     if (pn) { h = n.id === path.a || n.id === path.b ? 'sel' : pn.has(n.id) ? 'path' : ''; a = h ? 1 : .1; }
     if (tour && n.id === tour.ids[tour.i]) h = 'sel';
-    if (famOnly && !n.legend && n.lines.length && !famOnly.set.has(n.id)) { a = 0; h = ''; }
+    if (vs && !n.legend && n.lines.length && !vs.has(n.id)) { a = 0; h = ''; }
     nA[i] = a; nH[i] = h;
   }
   edges.forEach((e, i) => {
-    eHide[i] = (hiddenKinds.has(e.k) && !e.lg) || (!!famOnly && !e.lg && !(famOnly.set.has(e.t) && famOnly.set.has(e.h)));
     eOn[i] = (!!t && t.on.has(i)) || (!!pe && pe.has(i));
     eCol[i] = !!pe && pe.has(i);
-    eA[i] = t || pe ? (eOn[i] ? 1 : .1) : (isOff(ix.get(e.t)) || isOff(ix.get(e.h)) ? .1 : 1);
+    // links of the selected system or the path keep full strength; other links between families are faint (or hidden by the filter)
+    eHide[i] = (hiddenKinds.has(e.k) && !e.lg) || (!!vs && !e.lg && !(vs.has(e.t) && vs.has(e.h))) || (hideCross && !!e.x && !eOn[i] && !(sel && (e.t === sel || e.h === sel)));
+    eA[i] = t || pe ? (eOn[i] ? 1 : .1) : (isOff(ix.get(e.t)) || isOff(ix.get(e.h)) ? .1 : e.x ? FAINT : 1);
   });
-  clA = t || pe || famOnly ? .12 : 1;
+  clA = t || pe || vs ? .12 : 1;
   R.apply();
   requestDraw();
   updateCounts();
@@ -1193,62 +1380,167 @@ function paint() {
 /* ================= info card ================= */
 const yearText = n => n.y ? String(n.y) : 'Year not on record';
 const yearTag = n => !n.y || name(n).includes(String(n.y)) ? '' : `<span style="color:var(--mute);font-size:13px">${n.y}</span>`;
-const yearSrc = n => ({w: 'Earliest start or release date on Wikidata', l: "From the box's label", v: 'Earliest version date on Wikidata'}[n.ys] || 'Not on Wikidata or in the box\'s label') + (n.yl ? `. The box's label says ${n.yl}.` : '');
-const statusText = n => n.st === 'ended' ? `Ended ${n.e}` : n.st === 'open' ? (n.e > Y1 ? `Support listed until ${n.e}` : 'End date not on Wikidata') : 'Not on Wikidata';
-const statusSrc = n => n.st === 'ended' ? (n.es === 'l' ? "End year from the box's label" : 'End date on Wikidata, often the end of support') : n.st === 'open' ? (n.e > Y1 ? 'End-of-support date on Wikidata' : 'Wikidata has no end date for it') : 'No Wikidata item matched this box';
+const yearSrc = n => [n.fyk ? cap(pretty(YK, n.fyk)) : '', n.ys === 1 ? 'sourced' : n.y ? 'not confirmed by a source' : ''].filter(Boolean).join(', ') || (n.q ? 'From Wikidata' : '');
+const isEnded = n => n.e === -1 || (n.e > 0 && n.e <= Y1 && n.eyk !== 'ongoing');
+const statusText = n => {
+  const s = ST[statusOf(n)];
+  if (n.e > 0 && n.e <= Y1) return `${s.name} · ${n.e}`;
+  if (n.e > Y1) return `${s.name} · support to ${n.e}`;
+  return s.name;
+};
+const statusSrc = n => {
+  if (!n.st) return 'Not in the audit';
+  const ek = n.eyk && n.eyk !== n.st && !(n.eyk === 'ongoing' && /active|maintained/.test(n.st)) ? cap(pretty(EK, n.eyk)) : '';
+  const sv = n.e ? (n.es === 1 ? 'end year sourced' : 'end year not confirmed') : '';
+  return cap([ek, sv].filter(Boolean).join(', '));
+};
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 const wikiURL = n => n.wk ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(n.wk.replace(/ /g, '_')).replace(/%2F/g, '/')
   : n.ws ? 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(n.ws.replace(/\s*\([^)]*\d{4}[^)]*\)\s*/g, ' ').trim()) : '';
 const wdURL = n => n.q ? 'https://www.wikidata.org/wiki/' + n.q : '';
 const listText = a => (a || []).join(', ');
+const safeURL = u => /^https?:\/\//i.test(u || '') ? u : '';
+const cfNote = n => {
+  if (n.cfw && n.cfw.length) return 'Lowered from high: ' + n.cfw.join(' · ');
+  if (n.cf === 'high' || !n.cf) return '';
+  const w = [];
+  if (n.un && n.un.length) w.push(n.un.length + (n.un.length === 1 ? ' open question' : ' open questions'));
+  if (!n.kt || n.kt === 'unknown') w.push('kernel type unknown');
+  if (!(n.src && n.src.length)) w.push('no source');
+  return w.join(' · ');
+};
+const meter = c => { const n = (CF[c] || CF.none).n; return `<div class="meter" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`; };
 function lifeBar(n) {
   if (!n.y) return '';
   const x = y => 6 + (Math.max(Y0, Math.min(Y1, y)) - Y0) / (Y1 - Y0) * 288;
-  const ended = n.st === 'ended', end = ended ? n.e : Y1, color = ended ? '#f0c08a' : n.st === 'open' ? '#7fd3c9' : '#9fb0bb';
-  const ticks = [1950, 1970, 1990, 2010, 2026].map(y => `<line x1="${x(y)}" y1="18" x2="${x(y)}" y2="22" stroke="#4a5d6a"/><text x="${x(y)}" y="33" fill="#9fb0bb" font-size="9" text-anchor="${y === 1950 ? 'start' : y === 2026 ? 'end' : 'middle'}">${y}</text>`).join('');
-  return `<div class="life" aria-label="From ${n.y} to ${ended ? n.e : 'today'}"><svg viewBox="0 0 300 34" preserveAspectRatio="none">
-    <line x1="6" y1="12" x2="294" y2="12" stroke="#2c3a44" stroke-width="6" stroke-linecap="round"/>
-    <line x1="${x(n.y)}" y1="12" x2="${Math.max(x(end), x(n.y) + 3)}" y2="12" stroke="${color}" stroke-width="6" stroke-linecap="round"${n.st === 'unknown' ? ' stroke-dasharray="4 3"' : ''}/>
+  const ended = isEnded(n), end = ended && n.e > 0 ? n.e : Y1;
+  const color = CV(ended ? (n.st === 'superseded' ? '--des' : '--anc') : n.st ? '--ok' : '--mute');
+  const ticks = [1950, 1970, 1990, 2010, 2026].map(y => `<line x1="${x(y)}" y1="18" x2="${x(y)}" y2="22" stroke="${CV('--line2')}"/><text x="${x(y)}" y="33" fill="${CV('--mute')}" font-size="9" font-family="Inter, sans-serif" text-anchor="${y === 1950 ? 'start' : y === 2026 ? 'end' : 'middle'}">${y}</text>`).join('');
+  return `<div class="life" aria-label="From ${n.y} to ${ended ? (n.e > 0 ? n.e : 'an unknown year') : 'today'}"><svg viewBox="0 0 300 34" preserveAspectRatio="none">
+    <line x1="6" y1="12" x2="294" y2="12" stroke="${CV('--line')}" stroke-width="6" stroke-linecap="round"/>
+    <line x1="${x(n.y)}" y1="12" x2="${Math.max(x(end), x(n.y) + 3)}" y2="12" stroke="${color}" stroke-width="6" stroke-linecap="round"${!n.st || n.e === -1 ? ' stroke-dasharray="4 3"' : ''}/>
     ${ticks}</svg></div>`;
+}
+function srcList(src) {
+  return (src || []).map(([t, u, pub, d, sup]) => {
+    const url = safeURL(u);
+    return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t || url)}</a>` : `<b>${esc(t)}</b>`}
+      <div class="pub">${esc([pub, d && !/^unknown/.test(d) ? d : ''].filter(Boolean).join(' · '))}</div>${sup ? `<q>${esc(sup)}</q>` : ''}</li>`;
+  }).join('');
 }
 function linkList(list, end) {
   if (!list.length) return `<li class="none">${end === 't' ? 'No parent in this map.' : 'Nothing after it in this map.'}</li>`;
   return list.map(i => {
     const e = edges[i], o = byId.get(e[end]), kd = KIND[e.k];
-    const lbl = [o.y || '', kd.name, e.l].filter(Boolean).join(' · ');
-    return `<li><button data-go="${esc(o.id)}" class="${hiddenKinds.has(e.k) ? 'dim' : ''}">${kline(kd)}<span><span class="t">${esc(name(o))}</span><span class="l">${esc(lbl)}</span></span></button></li>`;
+    const lbl = [o.y || '', kd.name, e.l, e.cf ? (CF[e.cf] || CF.none).name.toLowerCase() + ' confidence' : ''].filter(Boolean).join(' · ');
+    const ev = e.no || (e.src && e.src.length) ? `<details><summary>Evidence${e.vd ? ' · ' + esc(pretty({}, e.vd)) : ''}</summary>${e.no ? `<p style="margin:4px 0">${esc(e.no)}</p>` : ''}${e.src && e.src.length ? `<ul class="srcs">${srcList(e.src)}</ul>` : ''}</details>` : '';
+    return `<li><button data-go="${esc(o.id)}" class="${hiddenKinds.has(e.k) ? 'dim' : ''}">${kline(kd)}<span><span class="t">${esc(name(o))}</span><span class="l">${esc(lbl)}</span></span></button>${ev}</li>`;
   }).join('');
 }
 function sourceNote(n) {
   if (n.lo) return 'Wikipedia covers this inside a wider article, so the link goes there and no Wikidata facts are shown for this box.';
   if (!n.wk && n.ws) return 'No Wikipedia article matched this name, so the button searches Wikipedia for it.';
   if (!n.wk) return n.fam === 'yours' ? 'This is one of the Aion products, so it has no Wikipedia article.' : 'No Wikipedia article is linked for this box.';
-  return n.q ? 'Facts from Wikidata (CC0), read in December 2026.' : '';
+  return n.q ? 'Developer, licence and language facts from Wikidata (CC0), read in December 2026.' : '';
+}
+/* the audit trail: why a system is here, what was checked and what is still open */
+const FIELD = {y: 'First year', e: 'End year', lines: 'Box label', k: 'Kernel', fam: 'Family', group: 'Group', st: 'Status', name: 'Name', status: 'Status'};
+const VD = {new: ['Added', 'add'], corrected: ['Corrected', 'chg'], reversed: ['Direction reversed', 'chg'], uncertain: ['Uncertain', 'unc']};
+function auditTrail(n, parents, kids, removed) {
+  const val = v => v === '' || v == null ? '–' : Array.isArray(v) ? v.join(' / ') : String(v);
+  const other = e => byId.get(e.t === n.id ? e.h : e.t) || {id: '', lines: ['?']};
+  const relLi = (e, cls, tag, note) => { const o = other(e), dir = e.t === n.id ? 'led to' : 'came from';
+    return `<li class="${cls}"><b>${esc(tag)}</b> · ${esc(dir)} ${o.id ? `<button data-go="${esc(o.id)}">${esc(name(o))}</button>` : esc(name(o))} (${esc((KIND[e.k] || {name: e.k}).name.toLowerCase())})${note ? `<small>${esc(note)}</small>` : ''}</li>`; };
+  const all = [...parents, ...kids].map(i => edges[i]);
+  const added = all.filter(e => e.vd === 'new'), changed = all.filter(e => e.vd === 'corrected' || e.vd === 'reversed');
+  const unsure = all.filter(e => e.vd === 'uncertain' || e.cf === 'low');
+  // fields the audit filled in or checked, beyond the original box
+  const found = [
+    n.st && ['Status', ST[statusOf(n)].name],
+    n.kt && ['Kernel', pretty(KT, n.kt)],
+    n.cat && ['Kind', pretty(CAT, n.cat)],
+    n.dv && ['Developer', n.dv],
+    n.al && n.al.length && ['Other names', n.al.length + ''],
+    n.fyk && n.fyk !== 'unknown' && ['How the first year is dated', pretty(YK, n.fyk)],
+    n.eyk && n.eyk !== 'unknown' && ['How it ended', pretty(EK, n.eyk)],
+    n.cf && ['Confidence', CF[n.cf].name]
+  ].filter(Boolean);
+  const open = [...(n.un || [])];
+  if (n.y && n.ys !== 1) open.push([`The first year (${n.y}) is not confirmed by a source.`, '']);
+  if (n.e > 0 && n.es !== 1) open.push([`The end year (${n.e}) is not confirmed by a source.`, '']);
+  if (n.au === 'unverified') open.push(['No source could confirm this system in the audit.', '']);
+  if (n.cf === 'low') open.push(['The audit has low confidence in this record.', '']);
+  const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length;
+  const src = n.src || [], lsrc = all.reduce((a, e) => a + (e.src ? e.src.length : 0), 0);
+  const why = n.new
+    ? `Added by the December 2026 audit.`
+    : `Part of this tree before the December 2026 audit. The audit marked it ${(AUDIT[n.au] || ['not audited'])[0].toLowerCase()}.`;
+  const step = (i, title, count, body, openIt) => `<details${openIt ? ' open' : ''}><summary><i>${i}</i>${title}<em>${count}</em></summary><div>${body}</div></details>`;
+  const none = t => `<p>${t}</p>`;
+  return `<section class="trail" aria-label="Audit trail">
+    <header><h3>Audit trail</h3><div class="sum">
+      ${[[n.cor ? n.cor.length : 0, 'field corrected', 'fields corrected'], [src.length, 'source', 'sources'], [added.length, 'link added', 'links added'], [nOpen, 'open question', 'open questions']]
+        .map(([c, one, many]) => `<span><b>${c}</b> ${c === 1 ? one : many}</span>`).join('')}</div></header>
+    ${step(1, n.new ? 'Why it was added' : 'Why it is here', n.new ? 'New' : (AUDIT[n.au] || ['–'])[0],
+      `<p>${esc(why)}</p>${n.no ? `<p>${esc(n.no)}</p>` : ''}`, true)}
+    ${step(2, 'What the audit found or fixed', `${n.cor ? n.cor.length : 0} fixed · ${found.length} found`,
+      (n.cor && n.cor.length ? `<ul class="cor">${n.cor.map(([fl, o, v, w]) => `<li><b>${esc(FIELD[fl] || pretty({}, fl))}</b>: ${esc(val(o))} → ${esc(val(v))}${w ? `<br>${esc(w)}` : ''}</li>`).join('')}</ul>` : none('No field needed correcting.'))
+      + (found.length ? `<p>${n.new ? 'Everything here comes from the audit:' : 'Filled in by the audit:'}</p><div class="fl">${found.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>` : ''), !!(n.cor && n.cor.length))}
+    ${step(3, 'Sources used to verify it', `${src.length}${lsrc ? ` + ${lsrc} for links` : ''}`,
+      src.length ? `<ul class="srcs">${srcList(src)}</ul>` : none('The audit cited no source for this system itself.') , false)}
+    ${step(4, 'Relationships the audit changed', nRel ? `${added.length} added · ${changed.length} changed · ${removed.length} removed` : 'None',
+      nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were before the December 2026 audit.'), false)}
+    ${step(5, 'Still uncertain', nOpen ? nOpen + '' : 'Nothing',
+      nOpen ? `<ul class="rel">${open.map(([q, ev]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
+  </section>`;
+}
+function suggestURL(n, parents, kids) {
+  const nm = e => name(byId.get(e)) ;
+  const body = ['System id: ' + n.id, 'Name: ' + name(n) + (n.nm && n.nm !== name(n) ? ' (' + n.nm + ')' : ''),
+    'First year: ' + (n.y || 'not on record'), 'Status: ' + statusText(n), n.kt ? 'Kernel: ' + pretty(KT, n.kt) : '',
+    n.cf ? 'Audit confidence: ' + CF[n.cf].name + (n.cfw ? ' (' + cfNote(n) + ')' : '') : '',
+    (n.dv || listText(n.dev)) ? 'Developer: ' + (n.dv || listText(n.dev)) : '',
+    'Came from: ' + (parents.map(i => nm(edges[i].t)).join(', ') || 'none'), 'Led to: ' + (kids.map(i => nm(edges[i].h)).join(', ') || 'none'),
+    '', 'What is wrong, and what should it say? A source (link, title or page) helps:', '', ''].filter((x, i) => x !== '' || i > 8).join('\n');
+  return REPO + '/issues/new?title=' + encodeURIComponent('Correction: ' + name(n)) + '&body=' + encodeURIComponent(body);
 }
 function renderPanel(t) {
   const n = byId.get(sel), f = FAM[n.fam];
   const parents = inE.get(sel) || [], kids = outE.get(sel) || [];
+  const au = AUDIT[n.au], st = ST[statusOf(n)];
   const tags = [
     `<span class="tag">${swatch(n.fill, n.stroke)}${esc(f.name)}</span>`,
-    n.group ? `<span class="tag">${esc(n.group)}</span>` : '',
+    n.group || n.sub ? `<span class="tag">${esc([n.group || subParent(n.sub), n.sub].filter(Boolean).join(' › '))}</span>` : '',
     n.indep ? `<span class="tag">Independent: no known parent or child in this map</span>` : ''
   ].join('');
+  const removed = (DATA.removed || []).filter(r => r[0] === sel || r[1] === sel);
   const wl = wikiURL(n), dl = wdURL(n);
+  const dev = n.dv || listText(n.dev);
   panel.innerHTML = `
     <button class="close" id="panelClose" aria-label="Close details">×</button>
-    <h2>${esc(name(n))}</h2>
-    ${n.lines.length > 1 ? `<p class="sub">${n.lines.slice(1).map(esc).join(' · ')}</p>` : ''}
+    <div class="hero" style="--hero:${TC(n.fill)}">
+      <div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span>${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
+      <h2>${esc(name(n))}</h2>
+      ${n.lines.length > 1 ? `<p class="sub">${n.lines.slice(1).map(esc).join(' · ')}</p>` : ''}
+      ${n.nm && !sameName(n.nm, [name(n), n.lines.join(' ')]) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
+    </div>
     ${n.d ? `<p class="desc">${esc(cap(n.d))}<small>Wikidata description</small></p>` : ''}
-    ${wl || dl ? `<div class="row">${wl ? `<a class="btn" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}</div>` : ''}
-    <div class="facts">
-      <div><span>Year</span><b>${esc(yearText(n))}</b><small>${esc(yearSrc(n))}</small></div>
-      <div><span>Status</span><b>${esc(statusText(n))}</b><small>${esc(statusSrc(n))}</small></div>
-      ${n.dev ? `<div class="wide"><span>Developer</span><b class="list">${esc(listText(n.dev))}</b></div>` : ''}
-      ${n.lic ? `<div class="wide"><span>Licence</span><b class="list">${esc(listText(n.lic))}</b><small>Grouped as: ${esc(LT[licOf(n)].name)}</small></div>` : ''}
-      ${n.lang ? `<div class="wide"><span>Written in</span><b class="list">${esc(listText(n.lang))}</b></div>` : ''}
+    ${wl || dl ? `<div class="row">${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}</div>` : ''}
+    <div class="cards">
+      <div class="card acc"><span>First year</span><b class="big">${esc(n.y || '–')}</b><small>${esc(yearSrc(n) || 'Year not on record')}</small></div>
+      <div class="card"><span>Status</span><b>${esc(statusText(n))}</b><small>${esc(statusSrc(n))}</small></div>
+      ${n.kt ? `<div class="card"><span>Kernel</span><b>${esc(pretty(KT, n.kt))}</b></div>` : ''}
+      ${n.cf ? `<div class="card"><span>Audit confidence</span><b>${esc(CF[n.cf].name)}</b>${meter(n.cf)}${cfNote(n) ? `<small class="cfnote">${esc(cfNote(n))}</small>` : ''}</div>` : ''}
+      ${dev ? `<div class="card wide"><span>Developer</span><b>${esc(dev)}</b>${n.dv && n.dev ? `<small>Wikidata: ${esc(listText(n.dev))}</small>` : ''}</div>` : ''}
+      ${n.al && n.al.length ? `<div class="card wide"><span>Also known as</span><b>${esc(n.al.join(' · '))}</b></div>` : ''}
+      ${n.lic ? `<div class="card wide"><span>Licence</span><b>${esc(listText(n.lic))}</b><small>Grouped as: ${esc(LT[licOf(n)].name)}</small></div>` : ''}
+      ${n.lang ? `<div class="card wide"><span>Written in</span><b>${esc(listText(n.lang))}</b></div>` : ''}
+      <div class="card"><span>Came from</span><b class="big">${parents.length}</b><small>direct parents</small></div>
+      <div class="card"><span>Led to</span><b class="big">${kids.length}</b><small>direct children</small></div>
     </div>
     ${lifeBar(n)}
     <div class="tags">${tags}</div>
+    ${auditTrail(n, parents, kids, removed)}
     <div class="counts">
       <div style="border-color:var(--anc)"><b>${mode === 'des' ? '–' : t.anc.size}</b><span>came before it</span></div>
       <div style="border-color:var(--des)"><b>${mode === 'anc' ? '–' : t.des.size}</b><span>came after it</span></div>
@@ -1260,6 +1552,8 @@ function renderPanel(t) {
     </div>
     <div class="row">
       <button id="famBtn">${famOnly && famOnly.id === sel ? 'Show everything' : 'Show only its family'}</button>
+      ${n.sub ? `<button id="onlySubBtn">${only && only.kind === 'sub' && only.v === n.sub ? 'Show everything' : 'Show only ' + esc(n.sub)}</button>` : ''}
+      ${n.group ? `<button id="onlyGroupBtn">${only && only.kind === 'group' && only.v === n.group ? 'Show everything' : 'Show only ' + esc(n.group)}</button>` : ''}
       <button id="relateBtn">Compare with…</button>
       <button id="centerBtn">Centre on it</button>
     </div>
@@ -1267,7 +1561,8 @@ function renderPanel(t) {
     <ul class="links">${linkList(parents, 't')}</ul>
     <h3>Led to (${kids.length})</h3>
     <ul class="links">${linkList(kids, 'h')}</ul>
-    <p class="note">${esc(sourceNote(n))} The links and families come from Aion's tree data. Warm outlines came before it and teal outlines came after it.</p>`;
+    <div class="row"><a class="btn" href="${esc(suggestURL(n, parents, kids))}" target="_blank" rel="noopener" id="suggestBtn">Suggest a correction ↗</a></div>
+    <p class="note">${esc(sourceNote(n))} Systems, links and families come from this database, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
   panel.hidden = false;
   document.body.classList.add('panel-open');
 }
@@ -1279,7 +1574,8 @@ function select(id, fly, keepView) {
   const n = byId.get(id);
   if (!n || n.legend) return;
   if (tour) endTour(true);
-  if (famOnly && !famOnly.set.has(id)) setFamOnly(null, true);
+  if (!$('overview').hidden) showOverview(false);
+  if (visSet() && !visSet().has(id)) leaveFocus();
   path = null; sel = id;
   closeFilters();
   const t = paint();
@@ -1298,6 +1594,8 @@ panel.addEventListener('click', e => {
   else if (b.dataset.mode) { mode = b.dataset.mode; select(sel, false, true); }
   else if (b.id === 'panelClose') clearSel();
   else if (b.id === 'centerBtn') flyTo(sel);
+  else if (b.id === 'onlySubBtn') setOnly({kind: 'sub', v: byId.get(sel).sub});
+  else if (b.id === 'onlyGroupBtn') setOnly({kind: 'group', v: byId.get(sel).group});
   else if (b.id === 'famBtn') setFamOnly(famOnly && famOnly.id === sel ? null : sel);
   else if (b.id === 'relateBtn') startRelate(sel);
   else if (b.id === 'pathFit') flyToPath(path.ids);
@@ -1436,36 +1734,52 @@ document.addEventListener('pointerdown', e => {
 
 /* ================= filters ================= */
 function renderFilters() {
-  const kc = {}, fc = {}, gc = new Map(), sc = {}, kn = {}, ec = {};
+  const kc = {}, fc = {}, gc = new Map(), subc = new Map(), sc = {}, kn = {}, ec = {}, cc = {};
   for (const e of edges) if (!e.lg) kc[e.k] = (kc[e.k] || 0) + 1;
   for (const n of nodes) if (!n.legend && n.lines.length) {
-    fc[n.fam] = (fc[n.fam] || 0) + 1; if (n.group) gc.set(n.group, (gc.get(n.group) || 0) + 1);
-    sc[statusOf(n)] = (sc[statusOf(n)] || 0) + 1; kn[licOf(n)] = (kn[licOf(n)] || 0) + 1; ec[eraOf(n)] = (ec[eraOf(n)] || 0) + 1;
+    fc[n.fam] = (fc[n.fam] || 0) + 1; if (n.group) gc.set(n.group, (gc.get(n.group) || 0) + 1); if (n.sub) subc.set(n.sub, (subc.get(n.sub) || 0) + 1);
+    sc[statusOf(n)] = (sc[statusOf(n)] || 0) + 1; kn[licOf(n)] = (kn[licOf(n)] || 0) + 1; ec[eraOf(n)] = (ec[eraOf(n)] || 0) + 1; cc[confOf(n)] = (cc[confOf(n)] || 0) + 1;
   }
-  $('statusList').innerHTML = STATUS.map(x => `<button data-status="${x.k}" aria-pressed="${!off.status.has(x.k)}">${esc(x.name)} · ${sc[x.k] || 0}</button>`).join('');
+  $('statusList').innerHTML = STATUS.filter(x => sc[x.k]).map(x => `<button data-status="${x.k}" aria-pressed="${!off.status.has(x.k)}">${esc(x.name)} · ${sc[x.k] || 0}</button>`).join('');
+  $('confList').innerHTML = CONF.filter(x => cc[x.k]).map(x => `<button data-conf="${x.k}" aria-pressed="${!off.conf.has(x.k)}">${esc(x.name)} · ${cc[x.k] || 0}</button>`).join('');
   $('licList').innerHTML = LTYPES.map(x => `<button data-lic="${x.k}" aria-pressed="${!off.lic.has(x.k)}"><span><span class="t">${esc(x.name)}</span><span class="l">${esc(x.sub)}</span></span><span class="n">${kn[x.k] || 0}</span></button>`).join('');
   $('eraList').innerHTML = ERAS.map(y => `<button data-era="${y}" aria-pressed="${!off.era.has(y)}">${y === 0 ? 'Year not on record' : y === 1950 ? 'Before 1960' : y + 's'} · ${ec[y] || 0}</button>`).join('');
   $('kindList').innerHTML = KINDS.map(x => `<button data-kind="${x.k}" aria-pressed="${!hiddenKinds.has(x.k)}">${kline(x)}<span><span class="t">${esc(x.name)}</span><span class="l">${esc(x.sub)}</span></span><span class="n">${kc[x.k] || 0}</span></button>`).join('');
   $('famList').innerHTML = FAMS.map(x => `<button data-fam="${x.f}" aria-pressed="${!off.fam.has(x.f)}">${swatch(x.fill, x.stroke)}<span><span class="t">${esc(x.name)}</span>${x.sub ? `<span class="l">${esc(x.sub)}</span>` : ''}</span><span class="n">${fc[x.f] || 0}</span></button>`).join('');
-  $('groupList').innerHTML = [...gc].map(([g, c]) => `<button data-group="${esc(g)}" aria-pressed="${!off.group.has(g)}">${esc(g)} · ${c}</button>`).join('');
-  const nOff = hiddenKinds.size + Object.values(off).reduce((s, x) => s + x.size, 0);
+  $('groupList').innerHTML = [...gc].map(([g, c]) => `<button data-group="${esc(g)}" aria-pressed="${!off.group.has(g) && (!only || (only.kind === 'group' ? only.v === g : subParent(only.v) === g))}">${esc(g)} · ${c}</button>`).join('');
+  $('subList').innerHTML = (DATA.subs || []).filter(x => subc.get(x[0])).sort((a, b) => a[1].localeCompare(b[1]) || subc.get(b[0]) - subc.get(a[0]))
+    .map(([l, par]) => `<button data-sub="${esc(l)}" title="${esc(par)}" aria-pressed="${!off.sub.has(l) && (!only || (only.kind === 'sub' ? only.v === l : par === only.v))}">${esc(l)} · ${subc.get(l)}</button>`).join('');
+  $('compactBtn').setAttribute('aria-pressed', String(compactOn));
+  $('crossBtn').setAttribute('aria-pressed', String(hideCross)); $('crossN').textContent = edges.filter(e => e.x).length;
+  const nOff = hideCross + hiddenKinds.size + Object.values(off).reduce((s, x) => s + x.size, 0) + (only ? 1 : 0);
   $('filtersBtn').textContent = nOff ? `Filters · ${nOff}` : 'Filters';
 }
+let lastChip = {k: '', t: 0};
 filters.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const flip = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+  const ck = b.dataset.sub ? 'sub:' + b.dataset.sub : b.dataset.group ? 'group:' + b.dataset.group : '', tnow = performance.now();
+  if (ck) {                                   // a quick second tap on a group or sub-family chip shows only that one
+    const dbl = lastChip.k === ck && tnow - lastChip.t < 450; lastChip = {k: ck, t: dbl ? 0 : tnow};
+    if (dbl) { flip(b.dataset.sub ? off.sub : off.group, b.dataset.sub || b.dataset.group); setOnly(b.dataset.sub ? {kind: 'sub', v: b.dataset.sub} : {kind: 'group', v: b.dataset.group}); return; }
+  }
   if (b.dataset.kind) flip(hiddenKinds, b.dataset.kind);
   else if (b.dataset.fam) flip(off.fam, b.dataset.fam);
   else if (b.dataset.group) flip(off.group, b.dataset.group);
+  else if (b.dataset.sub) flip(off.sub, b.dataset.sub);
+  else if (b.id === 'compactBtn') compactOn = !compactOn;
+  else if (b.id === 'crossBtn') hideCross = !hideCross;
   else if (b.dataset.status) flip(off.status, b.dataset.status);
   else if (b.dataset.lic) flip(off.lic, b.dataset.lic);
   else if (b.dataset.era) flip(off.era, +b.dataset.era);
-  else if (b.id === 'showAll') { hiddenKinds.clear(); Object.values(off).forEach(s => s.clear()); }
+  else if (b.dataset.conf) flip(off.conf, b.dataset.conf);
+  else if (b.id === 'showAll') { hideCross = false; hiddenKinds.clear(); Object.values(off).forEach(s => s.clear()); only = null; if (famOnly) { famOnly = null; $('famBar').hidden = true; document.body.classList.remove('fam-on'); } }
   else if (b.id === 'filtersClose') { closeFilters(); return; }
   else return;
   renderFilters();
   const t = paint();
   if (sel && !path) renderPanel(t), panel.hidden = true;
+  focusSync();
   snap();
 });
 function openFilters() { filters.hidden = false; $('filtersBtn').setAttribute('aria-expanded', 'true'); panel.hidden = true; hideHint(); closeMenu(); document.body.classList.add('panel-open'); }
@@ -1506,14 +1820,165 @@ function famSet(id) {
 function setFamOnly(id, quiet) {
   famOnly = id ? {id, set: famSet(id)} : null;
   $('famBar').hidden = !famOnly; document.body.classList.toggle('fam-on', !!famOnly);
-  if (famOnly) $('famText').textContent = `Showing only ${name(byId.get(id))}'s family: ${famOnly.set.size} system${famOnly.set.size > 1 ? 's' : ''} linked to it.`;
+  if (famOnly) { only = null; $('famText').textContent = `Showing only ${name(byId.get(id))}'s family: ${famOnly.set.size} system${famOnly.set.size > 1 ? 's' : ''} linked to it.`; }
   if (quiet) return;
   const t = paint();
+  renderFilters();
   if (sel && !path) renderPanel(t);
-  if (famOnly) flyToPath([...famOnly.set]); else if (sel) flyTo(sel);
+  if (!compactOn || !R.supportsFocus) { if (famOnly) flyToPath([...famOnly.set]); else if (sel) flyTo(sel); }
+  focusSync();
   snap();
 }
-$('famAll').addEventListener('click', () => setFamOnly(null));
+function applyOnlyUI() {
+  $('famBar').hidden = !only && !famOnly; document.body.classList.toggle('fam-on', !!only || !!famOnly);
+  if (only) $('famText').textContent = `Showing only ${only.v}: ${nodes.filter(n => !n.legend && n.lines.length && (only.kind === 'sub' ? n.sub === only.v : n.group === only.v)).length} systems.`;
+}
+function setOnly(o) {
+  only = o && only && only.kind === o.kind && only.v === o.v ? null : o;
+  if (only) { famOnly = null; off.fam.clear(); off.group.clear(); off.sub.clear(); }
+  applyOnlyUI();
+  const t = paint(); renderFilters();
+  if (sel && !path) renderPanel(t);
+  if (!compactOn || !R.supportsFocus) { const ids = nodes.filter((n, i) => !n.legend && n.lines.length && !isOff(i)).map(n => n.id); if (only && ids.length) flyToPath(ids); else if (sel) flyTo(sel); }
+  focusSync();
+  snap();
+}
+function clearNarrow() { only = null; if (famOnly) setFamOnly(null); else setOnly(null); }
+$('famAll').addEventListener('click', () => { if (famOnly) setFamOnly(null); else setOnly(null); });
+function leaveFocus() {          // a system outside the narrowed view was picked: show everything again, at once
+  famOnly = null; only = null; focusSet = null; focusKey = '';
+  $('famBar').hidden = true; document.body.classList.remove('fam-on');
+  if (lt > 0 && lay === 4) { lt = 0; ltTarget = 0; markLayout(); }
+  renderFilters();
+}
+
+/* ================= compact view of a narrowed selection ================= */
+// When one family, sub-family or lineage is shown on its own, its systems glide into a compact map of their own
+// (layers left to right like the main tree, each family and sub-family in its own box) and glide back when it is cleared.
+function focusIds() {
+  const total = nodes.filter(n => !n.legend && n.lines.length).length;
+  if (famOnly) return [...famOnly.set].filter(id => byId.get(id) && !isOff(ix.get(id)));
+  const narrowed = !!only || off.fam.size || off.group.size || off.sub.size;
+  if (!narrowed) return null;
+  const ids = nodes.filter((n, i) => !n.legend && n.lines.length && !isOff(i)).map(n => n.id);
+  return ids.length && ids.length <= total * 0.55 ? ids : null;
+}
+function layoutFocus(ids) {
+  const list = ids.map(id => ix.get(id)), set = new Set(list), c = Float32Array.from(cA);
+  const bw = i => nbA[i][2] - nbA[i][0], bh = i => nbA[i][3] - nbA[i][1];
+  const inn = new Map(), outm = new Map();
+  for (const e of edges) {
+    if (e.lg || hiddenKinds.has(e.k)) continue;
+    const a = ix.get(e.t), b = ix.get(e.h); if (a === b || !set.has(a) || !set.has(b)) continue;
+    (outm.get(a) || outm.set(a, []).get(a)).push(b); (inn.get(b) || inn.set(b, []).get(b)).push(a);
+  }
+  const yr = i => nodes[i].y || 9999, byYear = (a, b) => yr(a) - yr(b) || name(nodes[a]).localeCompare(name(nodes[b]));
+  const GAPX = 120, GAPY = 16;
+  function layerBlock(items) {                      // one box worth of systems: layers by longest path, ordered to cut crossings
+    const inB = new Set(items), L = new Map(), st = new Map();
+    const depth = u => {
+      if (L.has(u)) return L.get(u); if (st.get(u) === 1) return 0; st.set(u, 1);
+      let d = 0; for (const q of inn.get(u) || []) if (inB.has(q)) d = Math.max(d, depth(q) + 1);
+      st.set(u, 2); L.set(u, d); return d;
+    };
+    items.forEach(depth);
+    const layers = []; items.slice().sort(byYear).forEach(i => (layers[L.get(i)] || (layers[L.get(i)] = [])).push(i));
+    for (let l = 0; l < layers.length; l++) if (!layers[l]) layers[l] = [];
+    const pos = new Map(); const setPos = () => layers.forEach(ly => ly.forEach((i, j) => pos.set(i, (j + .5) / ly.length)));
+    setPos();
+    const bary = (i, nb) => { const q = (nb.get(i) || []).filter(x => inB.has(x)); return q.length ? q.reduce((t, x) => t + pos.get(x), 0) / q.length : pos.get(i); };
+    for (let it = 0; it < 4; it++) {
+      for (let l = 1; l < layers.length; l++) { const k2 = new Map(layers[l].map(i => [i, bary(i, inn)])); layers[l].sort((a, b) => k2.get(a) - k2.get(b) || byYear(a, b)); setPos(); }
+      for (let l = layers.length - 2; l >= 0; l--) { const k2 = new Map(layers[l].map(i => [i, bary(i, outm)])); layers[l].sort((a, b) => k2.get(a) - k2.get(b) || byYear(a, b)); setPos(); }
+    }
+    const rowH = items.reduce((t, i) => t + bh(i), 0) / items.length + GAPY, maxRows = Math.max(5, Math.ceil(Math.sqrt(items.length * 1.7)));
+    const cols = [];
+    layers.forEach(ly => { for (let j = 0; j < ly.length; j += maxRows) cols.push(ly.slice(j, j + maxRows)); });
+    let x = 0, H = 0; const rel = [];
+    for (const col of cols) {
+      const w = Math.max(...col.map(bw));
+      col.forEach((i, j) => rel.push([i, x + w / 2, j * rowH + bh(i) / 2]));
+      H = Math.max(H, col.length * rowH - GAPY); x += w + GAPX;
+    }
+    for (const r of rel) { const colN = cols.find(cl => cl.includes(r[0])).length; r[2] += (H - (colN * rowH - GAPY)) / 2; }
+    return {w: Math.max(100, x - GAPX), h: H, rel};
+  }
+  function shelf(blocks, T, gap) {                  // pack boxes into rows no wider than T
+    let x = 0, y = 0, rowH = 0, W2 = 0;
+    for (const b of blocks) {
+      if (x > 0 && x + b.w > T) { x = 0; y += rowH + gap; rowH = 0; }
+      b.x = x; b.y = y; x += b.w + gap; rowH = Math.max(rowH, b.h); W2 = Math.max(W2, x - gap);
+    }
+    return {w: W2, h: y + rowH};
+  }
+  // containers: group (or the virtual parent of a group-less sub-family); blocks: sub-families, then the rest
+  const cont = new Map();
+  for (const i of list) {
+    const n = nodes[i], cn = n.group || (n.sub ? subParent(n.sub) : '') || FAM[n.fam].name, bn = n.sub || '';
+    const C = cont.get(cn) || cont.set(cn, {name: cn, blocks: new Map(), fam: n.fam}).get(cn);
+    (C.blocks.get(bn) || C.blocks.set(bn, []).get(bn)).push(i);
+  }
+  // tiny containers would only add labels that overlap: gather them into one box
+  const small = [...cont.values()].filter(C => [...C.blocks.values()].reduce((t, a) => t + a.length, 0) < 3);
+  if (small.length > 1 && cont.size > small.length) {
+    const O = {name: 'Other systems in this view', blocks: new Map([['', []]]), fam: small[0].fam};
+    for (const C of small) { cont.delete(C.name); for (const a of C.blocks.values()) O.blocks.get('').push(...a); }
+    cont.set(O.name, O);
+  }
+  const HEAD = 52, PAD = 26, BG2 = 40, lw = t => t.length * 11 + 40;
+  const asp = Math.max(0.7, Math.min(2.4, cw / Math.max(ch, 1)));
+  const conts = [...cont.values()].map(C => {
+    const blocks = [...C.blocks].map(([bn, items]) => ({bn, items, ...layerBlock(items)}));
+    blocks.sort((a, b) => (a.bn ? 0 : 1) - (b.bn ? 0 : 1) || Math.min(...a.items.map(yr)) - Math.min(...b.items.map(yr)));
+    const nested = blocks.length > 1;
+    const framed = blocks.map(b => ({...b, w: Math.max(b.w + 2 * PAD, lw(`${b.bn || C.name} (${b.items.length})`)), h: b.h + HEAD + PAD}));
+    const area = framed.reduce((t, b) => t + b.w * b.h, 0), T = Math.max(Math.max(...framed.map(b => b.w)), Math.sqrt(area * asp) * 1.1);
+    const sz = shelf(framed, T, BG2);
+    const w = Math.max(sz.w + (nested ? 2 * PAD : 0), nested ? lw(C.name + ' (999)') : 0), h = sz.h + (nested ? HEAD + PAD : 0);
+    return {C, framed, nested, w, h, y0: Math.min(...C.blocks.size ? [...C.blocks.values()].flat().map(yr) : [0]), ox: nested ? PAD : 0, oy: nested ? HEAD : 0};
+  }).sort((a, b) => FAMS.findIndex(f => f.f === a.C.fam) - FAMS.findIndex(f => f.f === b.C.fam) || a.y0 - b.y0);
+  const totArea = conts.reduce((t, k) => t + k.w * k.h, 0), TT = Math.max(Math.max(...conts.map(k => k.w)), Math.sqrt(totArea * asp) * 1.1);
+  const top = shelf(conts, TT, 70);
+  const M = 120, frames = [];
+  for (const k of conts) {
+    const X0 = M + k.x, Y0 = M + k.y;
+    if (k.nested) frames.push({x: X0, y: Y0, w: k.w, h: k.h, t: `${k.C.name} (${[...k.C.blocks.values()].reduce((t, a) => t + a.length, 0)})`, lv: 0, col: FAM[k.C.fam].stroke});
+    for (const b of k.framed) {
+      const bx = X0 + k.ox + b.x, by = Y0 + k.oy + b.y;
+      const only1 = !k.nested && k.framed.length === 1;
+      frames.push({x: bx, y: by, w: b.w, h: b.h, t: b.bn ? `${b.bn} (${b.items.length})` : `${k.C.name}${k.nested ? ': other' : ''} (${b.items.length})`, lv: only1 || !b.bn ? 0 : 1, col: FAM[k.C.fam].stroke});
+      for (const [i, rx, ry] of b.rel) { c[2 * i] = bx + PAD + rx; c[2 * i + 1] = by + HEAD + ry; }
+    }
+  }
+  return {c, b: [0, 0, top.w + 2 * M, top.h + 2 * M], frames};
+}
+let focusBusy = false, focusAgain = false;
+async function focusSync(instant) {
+  if (!R || !R.supportsFocus || !DATA) return;
+  if (visSet() || focusIds()) hideHint();
+  if (focusBusy) { focusAgain = true; return; }
+  if (layBusy || (ltTarget && lay !== 4)) return;      // a layout picked from the menu stays as it is
+  const want = compactOn ? focusIds() : null;
+  const key = want ? want.slice().sort().join('|') : '';
+  if (key === focusKey) return;
+  focusBusy = true;
+  try {
+    const slide = (to, T, view) => new Promise(res => { const from = lt; if (instant) { lt = to; requestDraw(); res(); } else animateView(view || viewAt(to), T, e => { lt = from + (to - from) * e; }, res); });
+    if (!want) {
+      focusKey = ''; focusSet = null; ltTarget = 0; markLayout();
+      paint();
+      await slide(0, 800);
+    } else {
+      if (lay === 4 && lt > 0.01) { ltTarget = 0; await new Promise(res => { const from = lt; if (instant) { lt = 0; res(); } else animateView({k, vx, vy}, 450, e => { lt = from * (1 - e); }, res); }); }
+      focusKey = key; focusSet = new Set(want); paint();
+      layouts[4] = layoutFocus(want); lay = 4; cB = layouts[4].c; bB = layouts[4].b;
+      if (R.kind === 'webgl') { R.build(DATA); paint(); }
+      ltTarget = 1; markLayout();
+      await slide(1, 800);
+    }
+    snap();
+  } finally { focusBusy = false; if (focusAgain) { focusAgain = false; focusSync(); } }
+}
 
 /* ================= layouts: family tree, by year, radial, groups ================= */
 function realItems() {
@@ -1624,8 +2089,8 @@ function fitViewAt(T) { const save = lt; lt = T; const v = fitView(); lt = save;
 function viewAt(T) {
   const save = lt; lt = T;
   let v;
-  const ids = path ? path.ids : famOnly ? [...famOnly.set] : null;
-  if (ids && !(tour && !path)) { const bs = ids.map(id => box(ix.get(id))); const b = [Math.min(...bs.map(x => x[0])), Math.min(...bs.map(x => x[1])), Math.max(...bs.map(x => x[2])), Math.max(...bs.map(x => x[3]))]; const fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 120), fa.h / (b[3] - b[1] + 120))); v = {k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}; }
+  const ids = path ? path.ids : focusSet ? [...focusSet] : famOnly ? [...famOnly.set] : null;
+  if (ids && !(tour && !path)) { const bs = ids.map(id => box(ix.get(id))); const b = focusSet && T === 1 && lay === 4 ? bB.slice() : [Math.min(...bs.map(x => x[0])), Math.min(...bs.map(x => x[1])), Math.max(...bs.map(x => x[2])), Math.max(...bs.map(x => x[3]))]; const fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 120), fa.h / (b[3] - b[1] + 120))); v = {k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}; }
   else if (sel) v = viewOn(ix.get(sel), T, k);
   else v = fitView();
   lt = save; return v;
@@ -1642,7 +2107,7 @@ const TOUR_DEFS = [
 ];
 function forwardPath(a, b) {
   // cheapest chain that only goes from a system to one that came from it; code links cost less than looser ones
-  const cost = {based: 1, same: 1, clone: 2, shared: 5, inspired: 5, eco: 6};
+  const cost = {based: 1, same: 1, succeeded: 1, clone: 2, shared: 5, inspired: 5, eco: 6};
   const dist = new Map([[a, 0]]), prev = new Map(), done = new Set();
   for (;;) {
     let u = null, du = Infinity;
@@ -1732,7 +2197,7 @@ function openStats() {
   const dec = count(real, n => n.y ? Math.floor(n.y / 10) * 10 : 'none');
   const decades = [...dec.keys()].filter(x => x !== 'none').sort((a, b) => a - b).map(d => [d + 's', dec.get(d)]);
   if (dec.get('none')) decades.push(['Year not on record', dec.get('none')]);
-  const st = count(real, statusOf), lc = count(real, licOf), fm = count(real, n => n.fam), kd = count(edges.filter(e => !e.lg), e => e.k);
+  const st = count(real, statusOf), cf = count(real, confOf), au = count(real, n => n.au || 'none'), kt = count(real, n => n.kt || []), lc = count(real, licOf), fm = count(real, n => n.fam), kd = count(edges.filter(e => !e.lg), e => e.k);
   const top = (m, nTop) => [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).slice(0, nTop);
   const withWiki = real.filter(n => n.wk).length, withQ = real.filter(n => n.q).length;
   openModal(`<h2 id="modalTitle">Stats</h2>
@@ -1741,25 +2206,35 @@ function openStats() {
       <div><b>${real.length}</b><span>systems</span></div>
       <div><b>${withWiki}</b><span>with a Wikipedia article</span></div>
       <div><b>${withQ}</b><span>with Wikidata facts</span></div>
-      <div><b>${st.get('ended') || 0}</b><span>with an end date</span></div>
+      <div><b>${(st.get('active_development') || 0) + (st.get('maintained') || 0)}</b><span>still active or maintained</span></div>
+      <div><b>${real.filter(n => n.new).length}</b><span>added by the audit</span></div>
+      <div><b>${real.reduce((s, n) => s + (n.src ? n.src.length : 0), 0)}</b><span>sources cited</span></div>
+      <div><b>${(DATA.removed || []).length}</b><span>links removed as wrong</span></div>
     </div>
     ${bars('Systems by decade of their year', decades)}
-    ${bars('Status on Wikidata', STATUS.map(x => [x.name, st.get(x.k) || 0]))}
+    ${bars('Status', STATUS.map(x => [x.name, st.get(x.k) || 0]))}
+    ${bars('Audit result', [...Object.entries(AUDIT).map(([k, v]) => [v[0], au.get(k) || 0]), ['Not audited', au.get('none') || 0]])}
+    ${bars('Audit confidence', CONF.map(x => [x.name, cf.get(x.k) || 0]))}
+    ${bars('Kernel type', top(kt, 8).map(([k, v]) => [pretty(KT, k), v]))}
     ${bars('Licence group', LTYPES.map(x => [x.name, lc.get(x.k) || 0]), 'My grouping of the licence names on Wikidata.')}
     ${bars('Developers with the most systems', top(count(real, n => n.dev || []), 12))}
     ${bars('Programming languages', top(count(real, n => n.lang || []), 12), 'A system can list several languages.')}
     ${bars('Families in this tree', FAMS.map(f => [f.name, fm.get(f.f) || 0]))}
     ${bars('Biggest groups in this tree', top(count(real, n => n.group || []), 10))}
+    ${bars('Biggest sub-families', top(count(real, n => n.sub || []), 12), 'Lines inside a group, such as the Ubuntu family inside Debian.')}
     ${bars('Link kinds', KINDS.map(x => [x.name, kd.get(x.k) || 0]))}
-    <p class="note">Facts from Wikidata (CC0), read in December 2026. Systems, links, families and groups come from Aion's tree data.</p>`);
+    <p class="note">Status, years, kernel types and confidence from the December 2026 audit; developers, licences and languages from Wikidata (CC0). Systems, links, families and groups come from this database.</p>`);
 }
 
 /* ================= data downloads ================= */
 function dataRows() {
   return nodes.filter(n => !n.legend && n.lines.length).map(n => ({
-    id: n.id, name: name(n), label: n.lines.join(' / '), family: FAM[n.fam].name, group: n.group || '',
-    year: n.y || '', year_source: {w: 'wikidata', l: 'tree label', v: 'wikidata version date'}[n.ys] || '', tree_label_year: n.yl || '',
-    end_year: n.e || '', status: statusOf(n), end_source: n.es === 'l' ? 'tree label' : n.es === 'w' ? 'wikidata' : '',
+    id: n.id, name: name(n), label: n.lines.join(' / '), family: FAM[n.fam].name, group: n.group || '', subfamily: n.sub || '',
+    full_name: n.nm || '', aliases: (n.al || []).join('; '), category: n.cat || '', kernel: n.kt || '',
+    year: n.y || '', year_kind: n.fyk || '', year_sourced: n.ys === 1 ? 'yes' : n.ys === 0 ? 'no' : '',
+    end_year: n.e > 0 ? n.e : n.e === -1 ? 'unknown' : '', end_kind: n.eyk || '', end_sourced: n.es === 1 ? 'yes' : n.es === 0 ? 'no' : '', status: statusOf(n),
+    audit: n.au || '', confidence: n.cf || '', audit_note: n.no || '', audit_developer: n.dv || '',
+    sources: (n.src || []).map(x => x[1]).filter(Boolean).join(' '),
     developer: listText(n.dev), licence: listText(n.lic), licence_group: LT[licOf(n)].name, language: listText(n.lang),
     wikidata: n.q || '', description: n.d || '', wikipedia: wikiURL(n),
     came_from: (inE.get(n.id) || []).map(i => edges[i].t).join(' '), led_to: (outE.get(n.id) || []).map(i => edges[i].h).join(' ')
@@ -1773,14 +2248,17 @@ function openData() {
   closeMenu();
   openModal(`<h2 id="modalTitle">Download the data</h2>
     <div class="opt">
-      <div><b>Spreadsheet (CSV)</b><span>One row per system: year and where it came from, status, developer, licence, language, Wikidata ID, Wikipedia link, and the ids of its parents and children.</span><button id="dlCsv">Download the CSV</button><div class="dlmsg" id="dlCsvMsg"></div></div>
-      <div><b>Data (JSON)</b><span>The same systems, plus every link with its kind and label, for your own scripts.</span><button id="dlJson">Download the JSON</button><div class="dlmsg" id="dlJsonMsg"></div></div>
+      <div><b>Spreadsheet (CSV)</b><span>One row per system: name, aliases, kernel, year and end year (with whether each is sourced), status, audit result and confidence, developer, licence, language, Wikidata ID, Wikipedia link, source links, and the ids of its parents and children.</span><button id="dlCsv">Download the CSV</button><div class="dlmsg" id="dlCsvMsg"></div></div>
+      <div><b>Data (JSON)</b><span>The same systems, plus every link with its kind, confidence and sources, the links the audit removed, and every correction it made.</span><button id="dlJson">Download the JSON</button><div class="dlmsg" id="dlJsonMsg"></div></div>
     </div>
-    <p class="note">Facts from Wikidata (CC0). Systems and links from Aion's tree data.</p>`);
+    <p class="note">Audit data from the December 2026 review; facts from Wikidata (CC0). Systems and links from this database.</p>`);
   $('dlCsv').addEventListener('click', () => saveFile('os-family-tree.csv', async () => new Blob([toCSV(dataRows())], {type: 'text/csv'}), $('dlCsvMsg')));
   $('dlJson').addEventListener('click', () => saveFile('os-family-tree.json', async () => new Blob([JSON.stringify({
-    about: "Operating system family tree by Aion. Systems, links, families and groups from Aion's tree data; facts from Wikidata (CC0), read December 2026.",
-    systems: dataRows(), links: edges.filter(e => !e.lg).map(e => ({from: e.t, to: e.h, kind: KIND[e.k].name, label: e.l || ''}))
+    license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion. Wikidata facts are CC0.",
+    about: "Operating system family tree by Aion. Systems, links, families and groups from this database; facts from Wikidata (CC0), read December 2026.",
+    systems: dataRows(), links: edges.filter(e => !e.lg).map(e => ({from: e.t, to: e.h, kind: KIND[e.k].name, label: e.l || '', confidence: e.cf || '', verdict: e.vd || '', note: e.no || '', sources: (e.src || []).map(x => ({title: x[0], url: x[1], publisher: x[2], date: x[3], supports: x[4]}))})),
+    removed_links: (DATA.removed || []).map(([t, h, k, why]) => ({from: t, to: h, kind: k, why})),
+    corrections: nodes.filter(n => n.cor).flatMap(n => n.cor.map(([field, was, now, why]) => ({system: n.id, field, was, now, why})))
   }, null, 1)], {type: 'application/json'}), $('dlJsonMsg')));
 }
 
@@ -1844,13 +2322,18 @@ function openAbout() {
   openModal(`<h2 id="modalTitle">About and sources</h2>
     <p>An operating system family tree by Aion, with ${real.length} systems and ${edges.filter(e => !e.lg).length} links.</p>
     <div class="opt">
-      <div><b>The tree</b><span>The systems, the links between them, their families and their groups come from Aion's own tree data.</span></div>
-      <div><b>The facts</b><span>Years, status, developers, licences and languages come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read in December 2026. Wikidata's data is free to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Each system's card says where its year and status came from. Where Wikidata has no year, the year in the box's label is used, and ${noYear} systems have no year on record.</span></div>
+      <div><b>The tree</b><span>The systems, the links between them, their families and their groups come from this database.</span></div>
+      <div><b>Licence</b><span>The data (systems, links, audit notes and sources, the downloads and the posters) is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>: credit "OS family tree by Aion" and share changes alike. The code of this page and its build scripts is under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL 3.0 or later</a>. Fonts keep the SIL Open Font License, and Wikidata facts are CC0.</span></div>
+      <div><b>The audit</b><span>In December 2026 every system and link was checked against published sources. The audit corrected ${real.filter(n => n.au === 'corrected').length} systems, added ${real.filter(n => n.new).length} systems and ${edges.filter(e => !e.lg && e.vd === 'new').length || 'many'} links, and removed ${(DATA.removed || []).length} links it found wrong. Each card shows the audit's result, its confidence, its notes and the sources it used. To add more systems, drop another audited .txt file into the data folder and rebuild.</span></div>
+      <div><b>The facts</b><span>Developers, licences and languages also come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read in December 2026. Wikidata's data is free to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Years and status come from the audit; ${noYear} systems have no year on record.</span></div>
+      <div><b>Look</b><span>The Carbon theme from the Leix design system: near-black ash grey with one soft lilac light, and a paper-white light twin. Switch with ☀ / ☾ in the top bar.</span></div>
+      <div><b>Colours</b><span>Colours are chosen in OKLCH, a colour space where equal steps look equal, and used in the Carbon theme from the Leix design system. Families and groups keep the same lightness and chroma and differ only in hue, so none looks brighter or louder than another. The light theme is generated from the dark colours by the same method, not picked by hand. Two groups were moved to a new hue to stay apart from their neighbours: Mainframe and enterprise (teal, away from Linux brown) and Real-time and embedded (rose-grey, away from Apple grey).</span></div>
       <div><b>Wikipedia</b><span>The Wikipedia buttons link to each system's article, or to a Wikipedia search where no article matched. No Wikipedia text is copied onto this page.</span></div>
       <div><b>Names</b><span>Operating system names and trademarks belong to their owners. They're used here only to say which system each box is.</span></div>
-      <div><b>Fonts</b><span>Arimo and Overpass, both under the SIL Open Font License 1.1.</span>
+      <div><b>Fonts</b><span>Space Grotesk for headings, Inter for text and Arimo inside the tree, all under the SIL Open Font License 1.1.</span>
         <details><summary>Arimo licence</summary><pre class="lic">${ofl('oflArimo')}</pre></details>
-        <details><summary>Overpass licence</summary><pre class="lic">${ofl('oflOverpass')}</pre></details></div>
+        <details><summary>Inter licence</summary><pre class="lic">${ofl('oflInter')}</pre></details>
+        <details><summary>Space Grotesk licence</summary><pre class="lic">${ofl('oflSpaceGrotesk')}</pre></details></div>
     </div>`);
 }
 
@@ -1867,11 +2350,11 @@ function viewPNG() {
   const x = c.getContext('2d');
   x.drawImage(R.canvas, 0, 0); x.drawImage(ov, 0, 0);
   const pad = 10 * dpr, fs = 13 * dpr;
-  x.font = `600 ${fs}px Overpass, system-ui, sans-serif`;
+  x.font = `600 ${fs}px Inter, system-ui, sans-serif`;
   const label = 'OS family tree' + (tlOn ? ' · ' + Math.floor(year) : '') + (path ? ` · ${name(byId.get(path.a))} and ${name(byId.get(path.b))}` : sel ? ' · ' + name(byId.get(sel)) : '');
   const tw = x.measureText(label).width;
-  x.fillStyle = 'rgba(15,20,24,.85)'; x.fillRect(0, c.height - fs - 2 * pad, tw + 2 * pad, fs + 2 * pad);
-  x.fillStyle = '#e6edf3'; x.textBaseline = 'middle'; x.fillText(label, pad, c.height - pad - fs / 2);
+  x.fillStyle = THEME === 'light' ? 'rgba(250,251,253,.9)' : 'rgba(8,9,12,.85)'; x.fillRect(0, c.height - fs - 2 * pad, tw + 2 * pad, fs + 2 * pad);
+  x.fillStyle = CV('--ink'); x.textBaseline = 'middle'; x.fillText(label, pad, c.height - pad - fs / 2);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
 /* Saving files: inside the Claude app the page asks the app to save (it may show a confirmation);
@@ -1907,12 +2390,23 @@ async function saveFile(name, getBlob, msg, openHref) {
 }
 let shotURL = null;
 async function openSave() {
-  openModal(`<h2 id="modalTitle">Save a picture</h2>
+  closeMenu();
+  openModal(`<h2 id="modalTitle">Save a picture or poster</h2>
     <div class="opt">
       <div><b>This view</b><span>A PNG of exactly what's on screen now, with your selection, filters and timeline year.</span><button id="mkShot">Make the picture</button><div id="shotOut"></div></div>
-      ${OFFLINE ? '' : `<div><b>The whole tree</b><span>An SVG of the full family-tree layout. It stays sharp at any size and opens in any browser.</span><button class="btn" id="dlSvg">Download the SVG</button><a class="btn" href="tree.svg" target="_blank" rel="noopener">Open it</a><div class="dlmsg" id="dlSvgMsg"></div></div>`}
+      ${OFFLINE ? `<div><b>Posters and the whole tree</b><span>The A0 posters (PDF and SVG) and the full-tree SVG are on the online page, next to this file's download link. They're left out of the offline file to keep it small.</span></div>` : `
+      <div><b>A0 poster</b><span>The whole tree on one A0 portrait sheet (841 × 1189 mm), with a title, a legend and credits. PDF for printing, SVG for editing. Pick the theme you want on paper.</span>
+        <div class="posters">${['dark', 'light'].map(t => `<figure data-theme="${t}">
+          <img class="thumb" src="poster-${t}-thumb.png" alt="Preview of the ${t} A0 poster" loading="lazy" width="420" height="594">
+          <figcaption><button class="pri" data-poster="${t}" data-ext="pdf">${t === 'dark' ? 'Dark' : 'Light'} PDF</button><button data-poster="${t}" data-ext="svg">SVG</button><a class="btn" href="poster-${t}.pdf" target="_blank" rel="noopener">Open</a></figcaption></figure>`).join('')}</div>
+        <div class="dlmsg" id="dlPosterMsg"></div></div>
+      <div><b>The whole tree</b><span>An SVG of the full family-tree layout in the dark theme. It stays sharp at any size and opens in any browser.</span><button class="btn" id="dlSvg">Download the SVG</button><a class="btn" href="tree.svg" target="_blank" rel="noopener">Open it</a><div class="dlmsg" id="dlSvgMsg"></div></div>`}
     </div>`);
   $('dlSvg')?.addEventListener('click', () => saveFile('os-family-tree.svg', () => fetch('tree.svg').then(r => r.blob()), $('dlSvgMsg'), 'tree.svg'));
+  mbox.querySelectorAll('[data-poster]').forEach(b => b.addEventListener('click', () => {
+    const f = `poster-${b.dataset.poster}.${b.dataset.ext}`;
+    saveFile('os-family-tree-' + f, () => fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }), $('dlPosterMsg'), f);
+  }));
   $('mkShot').addEventListener('click', async () => {
     const out = $('shotOut'); out.innerHTML = '<p>Making the picture…</p>';
     // hide the dialog for one frame so it isn't in the way of anything
@@ -1936,7 +2430,7 @@ async function openOffline() {
   openModal(`<h2 id="modalTitle">Use offline</h2>
     <div class="opt">
       ${OFFLINE ? `<div><b>You're using the offline copy</b><span>Everything in this file works without internet. Keep it on your phone or computer and open it in any browser.</span></div>` : `
-      <div><b>Download one file</b><span>A single HTML file with the whole tree, fonts and data inside (under 1 MB). Save it to your phone or computer and open it in Chrome or Firefox any time, with no internet.</span><button class="btn" id="dlOff">Download the offline file</button><a class="btn" href="os-family-tree-wikipedia-offline.html" target="_blank" rel="noopener">Open it in a new tab</a><div class="dlmsg" id="dlOffMsg"></div></div>
+      <div><b>Download one file</b><span>A single HTML file with the whole tree, fonts, data and sources inside (about 2 MB). Save it to your phone or computer and open it in Chrome or Firefox any time, with no internet.</span><button class="btn" id="dlOff">Download the offline file</button><a class="btn" href="os-family-tree-wikipedia-offline.html" target="_blank" rel="noopener">Open it in a new tab</a><div class="dlmsg" id="dlOffMsg"></div></div>
       <div><b>Keep it in this browser</b><span id="swState">Checking whether this browser lets the page save itself…</span><button id="swBtn" hidden>Save it in this browser</button></div>`}
     </div>`);
   if (OFFLINE) return;
@@ -1961,9 +2455,50 @@ async function openOffline() {
   });
 }
 
+/* ================= phone: open on a family overview ================= */
+const PHONE = matchMedia('(max-width: 699px)');
+function buildOverview() {
+  const real = nodes.filter(n => !n.legend && n.lines.length), tree = new Map();
+  const fam = f => tree.get(f) || tree.set(f, new Map()).get(f);
+  for (const n of real) {
+    const g = n.group || (n.sub ? subParent(n.sub) : '');
+    if (!g) continue;
+    const G = fam(n.fam).get(g) || fam(n.fam).set(g, {name: g, real: !!n.group, n: 0, subs: new Map()}).get(g);
+    if (n.group) G.n++;
+    if (n.sub) G.subs.set(n.sub, (G.subs.get(n.sub) || 0) + 1);
+    if (!n.group) G.n++;
+  }
+  $('ovSub').textContent = `${real.length.toLocaleString('en-US')} systems in ${tree.size ? [...tree.values()].reduce((t, m) => t + m.size, 0) : 0} groups. Pick one to see only that family, or open the whole tree.`;
+  $('ovList').innerHTML = FAMS.filter(f => tree.has(f.f)).map(f => {
+    const groups = [...tree.get(f.f).values()].sort((a, b) => b.n - a.n);
+    return `<h3>${swatch(f.fill, f.stroke)}${esc(f.name)}</h3>` + groups.map(g => {
+      const subs = [...g.subs].sort((a, b) => b[1] - a[1]).map(([l, c]) => `<button data-ovsub="${esc(l)}">${esc(l)} · ${c}</button>`).join('');
+      return `<div class="ovg">${g.real ? `<button data-ovgroup="${esc(g.name)}"><span>${esc(g.name)}</span><b>${g.n} ${g.n === 1 ? "system" : "systems"}</b></button>` : `<div class="ovvirt"><b>${esc(g.name)}</b> · ${g.n} ${g.n === 1 ? "system" : "systems"}</div>`}${subs ? `<div class="ovsubs">${subs}</div>` : ''}</div>`;
+    }).join('');
+  }).join('');
+}
+function showOverview(on) {
+  if (on && !$('ovList').children.length) buildOverview();
+  $('overview').hidden = !on;
+  if (on) { hideHint(); $('overview').scrollTop = 0; }
+}
+$('ovAll').addEventListener('click', () => { showOverview(false); if (only || famOnly) clearNarrow(); fit(); });
+$('ovList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  showOverview(false);
+  if (only) only = null;
+  if (b.dataset.ovgroup) setOnly({kind: 'group', v: b.dataset.ovgroup});
+  else if (b.dataset.ovsub) setOnly({kind: 'sub', v: b.dataset.ovsub});
+});
+$('mOverview').hidden = !PHONE.matches;
+PHONE.addEventListener?.('change', () => { $('mOverview').hidden = !PHONE.matches; });
+$('mOverview').addEventListener('click', () => { closeMenu(); showOverview(true); });
+
 /* ================= hint, buttons, keys ================= */
 function hideHint() { if (!hintGone) { hintGone = true; $('hint').hidden = true; } }
-$('hintClose').addEventListener('click', hideHint);
+const HINT_KEY = 'osft.hintClosed';
+try { if (localStorage.getItem(HINT_KEY)) { hintGone = true; $('hint').hidden = true; } } catch {}
+$('hintClose').addEventListener('click', () => { hideHint(); try { localStorage.setItem(HINT_KEY, '1'); } catch {} });
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.go, true); });
 $('zin').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1.6));
 $('zout').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1 / 1.6));
@@ -1981,18 +2516,44 @@ addEventListener('keydown', e => {
   else if (e.key === 'Escape') { if (!menu.hidden) closeMenu(); else if (tour) endTour(); else if (relate) cancelRelate(); else if (!filters.hidden) closeFilters(); else if (sel || path) clearSel(); }
 });
 
+/* ================= light and dark ================= */
+function syncThemeUI() {
+  const light = THEME === 'light';
+  $('themeBtn').textContent = light ? '☾' : '☀';
+  $('themeBtn').setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  $('mTheme').setAttribute('aria-checked', String(light));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#f1f2f5' : '#08090c');
+}
+function setTheme(t, keep) {
+  THEME = t === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = THEME;
+  if (!keep) try { localStorage.setItem('osft-theme', THEME); } catch {}
+  themeConsts(); syncThemeUI();
+  if (!R) return;
+  BG = TC(DATA.bg || '#08090c');
+  R.retheme();
+  renderFilters();
+  if (tour) { /* the tour card has no themed drawing of its own */ }
+  else if (sel && !path) renderPanel(trace(sel));
+  else if (path) showPath(path.a, path.b, path.steps);
+  requestDraw();
+}
+$('themeBtn').addEventListener('click', () => setTheme(THEME === 'light' ? 'dark' : 'light'));
+$('mTheme').addEventListener('click', () => { setTheme(THEME === 'light' ? 'dark' : 'light'); closeMenu(); });
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', e => { let t = null; try { t = localStorage.getItem('osft-theme'); } catch {} if (!t) setTheme(e.matches ? 'light' : 'dark', true); });
+
 /* ================= keep state across a refresh ================= */
 function snap() {
-  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, path: !tour && path && [path.a, path.b]}));
+  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, only, compact: compactOn, hc: hideCross, path: !tour && path && [path.a, path.b]}));
 }
 
 /* ================= export ================= */
 addEventListener('claude:export', e => e.detail.setRows('#stage', nodes.filter(n => !n.legend && n.lines.length).map(n => ({
   'System': n.lines.join(' · '),
-  'Year': n.y || '', 'Year from': {w: 'Wikidata', l: 'Box label', v: 'Wikidata version date'}[n.ys] || 'Not on record',
-  'Status': statusText(n), 'Developer': listText(n.dev), 'Licence': listText(n.lic), 'Licence group': LT[licOf(n)].name, 'Written in': listText(n.lang),
+  'Year': n.y || '', 'Year is': yearSrc(n),
+  'Status': statusText(n), 'Kernel': n.kt ? pretty(KT, n.kt) : '', 'Audit': n.au ? AUDIT[n.au][0] : '', 'Confidence': n.cf || '', 'Also known as': (n.al || []).join('; '), 'Developer': listText(n.dev), 'Licence': listText(n.lic), 'Licence group': LT[licOf(n)].name, 'Written in': listText(n.lang),
   'Wikipedia': wikiURL(n), 'Wikidata': n.q || '',
-  'Family': FAM[n.fam].name, 'Group': n.group,
+  'Family': FAM[n.fam].name, 'Group': n.group, 'Sub-family': n.sub || '',
   'Came from': (inE.get(n.id) || []).map(i => `${name(byId.get(edges[i].t))} (${KIND[edges[i].k].name})`).join('; '),
   'Led to': (outE.get(n.id) || []).map(i => `${name(byId.get(edges[i].h))} (${KIND[edges[i].k].name})`).join('; ')
 }))));
@@ -2025,9 +2586,15 @@ async function boot(saved) {
   let data;
   try { data = await getData(); }
   catch { $('loading').innerHTML = '<div><b>The tree didn’t load</b>Reload the page to try again.</div>'; return; }
-  DATA = data; W = data.W; H = data.H; BG = data.bg || BG;
+  DATA = data; W = data.W; H = data.H;
+  for (const x of data.subs || []) SUBP.set(x[0], x[1]);
+  LMAP = new Map(Object.entries(data.light || {}).map(([a, b]) => [a.toLowerCase(), b]));
+  themeConsts(); BG = TC(data.bg || '#08090c'); syncThemeUI();
   nodes = data.nodes; edges = data.edges;
   nodes.forEach((n, i) => { byId.set(n.id, n); ix.set(n.id, i); fromHash.set(toHash(n.id), n.id); });
+  const boxOf = n => n.group || (n.sub && SUBP.get(n.sub)) || n.fam;      // the group box a system sits in
+  for (const e of data.edges) if (!e.lg) e.x = boxOf(byId.get(e.t)) !== boxOf(byId.get(e.h));
+  $('q').placeholder = `Search ${nodes.filter(n => !n.legend && n.lines.length).length.toLocaleString('en-US')} systems, aliases or a year`;
   edges.forEach((e, i) => { (outE.get(e.t) || outE.set(e.t, []).get(e.t)).push(i); (inE.get(e.h) || inE.set(e.h, []).get(e.h)).push(i); e.bb = itemBox(e.draw); });
   nA = new Float32Array(nodes.length).fill(1); nH = new Array(nodes.length).fill('');
   eA = new Float32Array(edges.length).fill(1); eOn = new Array(edges.length).fill(false); eHide = new Array(edges.length).fill(false); eCol = new Array(edges.length).fill(false);
@@ -2042,8 +2609,8 @@ async function boot(saved) {
 
   // worker: search index, links, and the by-year layout
   const S = nodes.filter(n => !n.legend && n.lines.length).map(n => {
-    const all = norm(n.lines.join(' ') + ' ' + n.id + ' ' + (n.dev || []).join(' '));
-    return {id: n.id, y: n.y, n: all, first: norm(n.lines[0]), words: all.split(/[^a-z0-9]+/)};
+    const all = norm([n.lines.join(' '), n.id, (n.dev || []).join(' '), n.nm || '', (n.al || []).join(' '), n.dv || ''].join(' '));
+    return {id: n.id, y: n.y, n: all, x: norm([n.sub || '', n.group || ''].join(' ')), first: norm(n.lines[0]), words: all.split(/[^a-z0-9]+/)};
   });
   const G = edges.map(e => ({t: e.t, h: e.h, k: e.k, lg: e.lg ? 1 : 0}));
   $('prog').textContent = 'Laying out the years…';
@@ -2097,9 +2664,14 @@ async function boot(saved) {
     if (first) select(first, !saved.view || !!hashId && hashId !== saved.sel);
     else paint();
   }
+  if (saved.compact === false) compactOn = false;
+  if (saved.hc) { hideCross = true; renderFilters(); paint(); }
   if (saved.fam && byId.has(saved.fam)) setFamOnly(saved.fam, true), paint(), sel && renderPanel(trace(sel));
+  else if (saved.only) { only = saved.only; applyOnlyUI(); paint(); renderFilters(); }
+  focusSync(true);
   buildTours();
-  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
+  if (PHONE.matches && !hashId && !saved.sel && !saved.fam && !saved.only && !saved.path) showOverview(true);   // a phone opens on the families, not on 1,100 tiny boxes
+  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
 }
 const hot = window.claude?.hot;
 if (hot?.ready) hot.ready(d => boot(d || {})); else boot(hot?.data ?? {});
@@ -2200,8 +2772,8 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
-<script type="text/plain" id="oflOverpass">
-Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
+<script type="text/plain" id="oflInter">
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -2221,7 +2793,102 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script>
+<script type="text/plain" id="oflSpaceGrotesk">
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

@@ -1,0 +1,219 @@
+OPERATING SYSTEM GENEALOGY - OWNER FIXES (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-19. Corrections from the owner's fix list: Feren OS was based on Linux Mint (2015 to 2019.12), then rebased onto Ubuntu (2020.11).
+"resolved_questions" lists open questions (section G of an earlier file) that these fixes answer; build4.py drops them by system id and text prefix.
+Source URLs are empty where the page could not be looked up; the publisher and date are given instead.
+================================================================================
+"owner_overrides" sets fields on existing records (audit field names) and adds sources; owner_high keeps "high" even where the 2-source rule would lower it.
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [
+  {
+   "t": "mint",
+   "h": "feren",
+   "k": "based",
+   "l": "based on, 2015 to 2019.12",
+   "origin": "owner-fix",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://medium.com/feren-os/introducing-the-feren-os-april-2020-snapshot-ec1dc850cb92",
+     "title": "Introducing the Feren OS April 2020 Snapshot",
+     "publisher": "Feren OS blog (Medium)",
+     "date": "fetched 2026-12-19 (search snippet)",
+     "supports": "Snippet of the Feren OS Medium post: switching to Mint restores the Linux Mint packages, repositories and configurations to a Feren OS install (so the 2020 Snapshot still sat on a Mint-derived base); the Medium tag page medium.com/feren-os/tagged/linux-mint collects the team's Mint posts"
+    },
+    {
+     "url": "https://www.computerbase.de/2020-11/feren-os-2020-11-carbon-ubuntu-linux-kde-plasma-5/",
+     "title": "Feren OS 2020.11 (Carbon): Ubuntu-Derivat mit KDE Plasma 5 und Cinnamon",
+     "publisher": "ComputerBase",
+     "date": "2020-11",
+     "supports": "Fetched 2026-12-19 (search result text): Feren OS 2020.11 is no longer based on Linux Mint but directly on Ubuntu 20.04 LTS; Feren OS 2019.12 (Yttrium) had been built on Linux Mint 19.3 (Tricia)"
+    },
+    {
+     "url": "https://ferenos.weebly.com/news/archives/08-2016",
+     "title": "feren OS 2016.2 is now available for download",
+     "publisher": "Feren OS official blog (weebly)",
+     "date": "2016-08",
+     "supports": "Fetched 2026-12-19 (search result text): feren OS 2016.2 (27 Aug 2016) sports a new base, Linux Mint 18.0, an LTS base from this release onwards. The linuxtoday.com 2017 article about the Mint 18.2 rebase could not be found by search; it is not cited. Note: the July 2015 blog post (ferenos.weebly.com/news/archives/07-2015) says the first 2015 release installed on the same PCs as Ubuntu and mentions Ubuntu 15.04, so the 2015 start of the Mint base is not supported by a source"
+    }
+   ],
+   "notes": "Mint based from the first releases until 2019.12, then rebased onto Ubuntu (2020.11). The 2015 start is medium confidence: the 2017 article shows a Mint base by Mint 18.2, but the very first 2015 editions are not independently sourced.",
+   "confidence": "medium"
+  },
+  {
+   "t": "ubuntu",
+   "h": "feren",
+   "k": "based",
+   "l": "rebased onto, since 2020.11",
+   "origin": "baseline",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://ferenos.weebly.com/",
+     "title": "Feren OS",
+     "publisher": "Feren OS official site",
+     "date": "fetched 2026-12",
+     "supports": "British Ubuntu-based distro; latest 2025.03 (Ubuntu 22.04 base); site says Feren OS turned 10 on 29 July 2025 (so first release July 2015); lists Linux Mint and Debian among base projects"
+    },
+    {
+     "url": "https://www.computerbase.de/2020-11/feren-os-2020-11-carbon-ubuntu-linux-kde-plasma-5/",
+     "title": "Feren OS 2020.11 (Carbon): Ubuntu-Derivat mit KDE Plasma 5 und Cinnamon",
+     "publisher": "ComputerBase",
+     "date": "2020-11",
+     "supports": "Fetched 2026-12-19: Feren OS 2020.11 is based directly on Ubuntu 20.04.1 LTS, no longer on Linux Mint"
+    }
+   ],
+   "notes": "Ubuntu base since 2020.11 (rebased from Linux Mint). Earlier editions were Mint based: see the mint -> feren link.",
+   "confidence": "medium"
+  },
+  {
+   "t": "arch",
+   "h": "wernix",
+   "k": "based",
+   "l": "",
+   "origin": "baseline",
+   "verdict": "verified",
+   "sources": [
+    {
+     "title": "Wernix OS",
+     "url": "",
+     "publisher": "Aion (project owner)",
+     "date": "2026-12",
+     "supports": "Wernix OS is based on Arch Linux"
+    }
+   ],
+   "notes": "Confirmed by the owner, who develops Wernix OS: it is based on Arch Linux.",
+   "confidence": "high"
+  }
+ ],
+ "removed_edges": [],
+ "resolved_questions": [
+  {
+   "ids": [
+    "feren",
+    "mint"
+   ],
+   "prefix": "Should a mint->feren edge exist",
+   "why": "Answered by the owner: Mint was the base from 2015 to 2019.12; the link is now drawn."
+  },
+  {
+   "ids": [
+    "arch",
+    "wernix"
+   ],
+   "prefix": "Relationship arch -[based]-> wernix",
+   "why": "Answered by the owner: Wernix OS is based on Arch Linux."
+  },
+  {
+   "ids": [
+    "wernix"
+   ],
+   "prefix": "Prompt mentioned a 'wernix' node",
+   "why": "Internal note from the audit's batch files, not a question about Wernix OS."
+  },
+  {
+   "ids": [
+    "wernix"
+   ],
+   "prefix": "Owner's project not audited",
+   "why": "Now verified by the owner."
+  },
+  {
+   "ids": [
+    "wernix"
+   ],
+   "prefix": "Record not verified against any source",
+   "why": "Verified by the project's own developer (owner source added)."
+  }
+ ],
+ "owner_overrides": [
+  {
+   "id": "arch",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "manjaro",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "arcolinux",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "cachy",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "artix",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "parabola",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "hyperbola",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "holoiso",
+   "set": {
+    "confidence": "high"
+   },
+   "owner_high": true,
+   "why": "Owner: verified Arch family systems are High."
+  },
+  {
+   "id": "wernix",
+   "set": {
+    "confidence": "high",
+    "audit": "verified",
+    "notes": "Wernix OS (earlier dotsOS, then VexilionOS) is the project owner's own Arch-based distribution, verified by its developer in December 2026. It is in this tree because the owner made it; it is based on Arch Linux."
+   },
+   "add_sources": [
+    {
+     "title": "Wernix OS",
+     "url": "",
+     "publisher": "Aion (project owner)",
+     "date": "2026-12",
+     "supports": "Verified by the project's own developer"
+    }
+   ],
+   "owner_high": true,
+   "why": "Owner: Wernix OS verified by its own developer."
+  }
+ ]
+}
+=====

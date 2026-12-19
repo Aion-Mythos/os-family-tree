@@ -1,6 +1,7 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Keeps a copy of the page so it opens without internet.
-const C = 'os-tree-wiki-v3';
-const FILES = ['./', 'index.html', 'data.json', 'tree.svg', 'fonts/arimo.woff2', 'fonts/overpass.woff2', 'manifest.webmanifest', 'icon.svg'];
+const C = 'os-tree-wiki-v4';
+const FILES = ['./', 'index.html', 'data.json', 'tree.svg', 'fonts/arimo.woff2', 'fonts/inter.woff2', 'fonts/space-grotesk.woff2', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
