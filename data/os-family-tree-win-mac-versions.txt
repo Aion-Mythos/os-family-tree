@@ -1,0 +1,2071 @@
+OPERATING SYSTEM GENEALOGY - WINDOWS AND MAC ARCHITECTURE VERSIONS (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-19. Adds Windows and Apple versions that changed the architecture, not feature refreshes.
+Sources were recalled from named Wikipedia articles and Apple pages; they could not be fetched in this run, so confidence is medium or low.
+================================================================================
+A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [
+  {
+   "id": "n_vWin286",
+   "lines": [
+    "Windows/286 2.1 (1988)",
+    "real mode + HMA"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 1988,
+   "ys": 1,
+   "e": 1990,
+   "es": 1,
+   "k": "s",
+   "name": "Windows/286 2.1",
+   "aliases": [
+    "Windows 2.1x (286 edition)"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "simple_executive",
+   "first_year": 1988,
+   "first_year_kind": "release",
+   "end_year": 1990,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Windows 2.1 shipped in two builds in 1988: Windows/286 stayed in real mode and used the 286 high memory area (HMA) to free conventional memory, while Windows/386 ran Windows in protected mode with DOS programs in V86 virtual machines. Windows 3.0 later folded the 286 build into Standard mode.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_2.0",
+     "title": "Windows 2.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows 2.1x split into Windows/286 (real mode, HMA use) and Windows/386 (V86 multitasking) [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vNTRisc",
+   "lines": [
+    "Windows NT on RISC",
+    "MIPS, Alpha, PowerPC (1993-99)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 1993,
+   "ys": 1,
+   "e": 1999,
+   "es": 0,
+   "k": "h",
+   "name": "Windows NT RISC ports",
+   "aliases": [
+    "NT for MIPS",
+    "NT for Alpha AXP",
+    "NT for PowerPC"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 1993,
+   "first_year_kind": "release",
+   "end_year": 1999,
+   "end_year_kind": "end_of_support",
+   "status": "discontinued",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "NT's portable design (hardware abstraction layer plus C code) let Microsoft ship the same system on MIPS R4000 and DEC Alpha with NT 3.1 (1993), and on PowerPC with NT 3.51 (1995), alongside x86. PowerPC and MIPS support faded after NT 4.0 and Alpha was dropped in 1999 before Windows 2000 shipped, leaving x86 until the 64-bit ports.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_NT",
+     "title": "Windows NT",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "NT 3.1 supported x86, MIPS and Alpha; 3.51 added PowerPC; later releases dropped the RISC ports [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Architecture_of_Windows_NT",
+     "title": "Architecture of Windows NT",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Hardware abstraction layer makes the kernel portable across processor architectures [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vWin95OSR2",
+   "lines": [
+    "Windows 95 OSR2",
+    "FAT32 (1996)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 1996,
+   "ys": 1,
+   "e": 2001,
+   "es": 1,
+   "k": "s",
+   "name": "Windows 95 OSR2",
+   "aliases": [
+    "Windows 95 B",
+    "OEM Service Release 2"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "n/a",
+   "first_year": 1996,
+   "first_year_kind": "release",
+   "end_year": 2001,
+   "end_year_kind": "end_of_support",
+   "status": "discontinued",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "OEM Service Release 2 (Aug 1996, OEM-only) added the FAT32 file system, lifting the 2 GB FAT16 volume limit, and later builds (OSR2.1) added USB support. It is the first DOS-based Windows with a new on-disk file system.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_95",
+     "title": "Windows 95",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "OSR2 introduced FAT32; OSR2.1 added USB support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vXPIA64",
+   "lines": [
+    "Windows XP 64-Bit Edition",
+    "Itanium / IA-64 (2001)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2001,
+   "ys": 1,
+   "e": 2005,
+   "es": 0,
+   "k": "h",
+   "name": "Windows XP 64-Bit Edition",
+   "aliases": [
+    "Windows XP 64-bit for Itanium",
+    "Windows XP 64-Bit Edition Version 2003"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2001,
+   "first_year_kind": "release",
+   "end_year": 2005,
+   "end_year_kind": "discontinued",
+   "status": "discontinued",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "The first 64-bit Windows client, built for Intel Itanium (IA-64). 32-bit x86 programs ran through the Itanium's x86 compatibility and the WoW64 layer, with native Win64 programs alongside; the 2003 version moved to the Server 2003 codebase.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_XP_64-bit_Edition",
+     "title": "Windows XP 64-bit Edition",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows XP 64-Bit Edition for IA-64 (2001); Version 2003 based on Server 2003; discontinued [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vXPx64",
+   "lines": [
+    "Windows XP Professional x64",
+    "first x86-64 Windows (2005)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2005,
+   "ys": 1,
+   "e": 2014,
+   "es": 1,
+   "k": "h",
+   "name": "Windows XP Professional x64 Edition",
+   "aliases": [
+    "Windows XP x64",
+    "Windows Server 2003 x64 Edition"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2005,
+   "first_year_kind": "release",
+   "end_year": 2014,
+   "end_year_kind": "end_of_support",
+   "status": "discontinued",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Released Apr 2005 on the Windows Server 2003 SP1 codebase (NT 5.2), it is the first Windows for AMD64/Intel 64 (x86-64). It runs 32-bit programs under WoW64, drops 16-bit and DOS support, requires signed kernel-mode drivers and introduced PatchGuard (Kernel Patch Protection).",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_XP_Professional_x64_Edition",
+     "title": "Windows XP Professional x64 Edition",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Based on Server 2003 SP1, x86-64, WoW64, PatchGuard, driver signing, no 16-bit support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vCE6",
+   "lines": [
+    "Windows Embedded CE 6.0",
+    "rewritten kernel (2006)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2006,
+   "ys": 1,
+   "e": 2018,
+   "es": 0,
+   "k": "h",
+   "name": "Windows Embedded CE 6.0",
+   "aliases": [
+    "Windows CE 6.0",
+    "Yamazaki"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2006,
+   "first_year_kind": "release",
+   "end_year": 2018,
+   "end_year_kind": "end_of_support",
+   "status": "discontinued",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "CE 6.0 rewrote the kernel: the 32-process limit became 32,768, each process gets a 2 GB virtual address space instead of a 32 MB slot, and the kernel, file system and device drivers moved into kernel mode. It is the kernel under Windows Phone 7.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Embedded_CE_6.0",
+     "title": "Windows Embedded CE 6.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Kernel redesign: 2 GB per-process address space, 32,768 processes, drivers in kernel mode [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vWP8",
+   "lines": [
+    "Windows Phone 8",
+    "NT kernel replaces CE (2012)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2012,
+   "ys": 1,
+   "e": 2016,
+   "es": 0,
+   "k": "h",
+   "name": "Windows Phone 8",
+   "aliases": [
+    "WP8",
+    "Apollo"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2012,
+   "first_year_kind": "release",
+   "end_year": 2016,
+   "end_year_kind": "end_of_support",
+   "status": "discontinued",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Windows Phone 8 dropped the Windows CE kernel used by Windows Phone 7 and shares the Windows NT kernel and core components with Windows 8 (ARM). This allowed native C/C++ code, multi-core CPUs and more screen resolutions, but old WP7 apps needed a compatibility layer.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Phone_8",
+     "title": "Windows Phone 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Replaced the Windows CE based kernel with the Windows NT kernel shared with Windows 8 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vServerCore",
+   "lines": [
+    "Windows Server Core",
+    "no Explorer shell (2008)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2008,
+   "ys": 1,
+   "e": 0,
+   "es": 1,
+   "k": "h",
+   "name": "Windows Server Core",
+   "aliases": [
+    "Server Core installation"
+   ],
+   "developer": "Microsoft",
+   "category": "other",
+   "kernel_type": "hybrid",
+   "first_year": 2008,
+   "first_year_kind": "release",
+   "end_year": null,
+   "end_year_kind": "ongoing",
+   "status": "active_development",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Introduced with Windows Server 2008: an installation option that removes the Explorer shell and most GUI components, leaving a command-line server that runs a limited set of roles. It cuts attack surface and patching, and Server 2012 let administrators switch between Core and full installs.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2008",
+     "title": "Windows Server 2008",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Server Core installation option without the Windows shell [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2012",
+     "title": "Windows Server 2012",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Convert between Server Core and full installation [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vNano",
+   "lines": [
+    "Windows Nano Server",
+    "headless 64-bit only (2016)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2016,
+   "ys": 1,
+   "e": 0,
+   "es": 1,
+   "k": "h",
+   "name": "Nano Server",
+   "aliases": [
+    "Nano Server"
+   ],
+   "developer": "Microsoft",
+   "category": "other",
+   "kernel_type": "hybrid",
+   "first_year": 2016,
+   "first_year_kind": "release",
+   "end_year": null,
+   "end_year_kind": "ongoing",
+   "status": "maintained",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Introduced with Windows Server 2016: a headless, 64-bit-only, no-local-logon variant of Server Core without WoW64 or the full .NET Framework, built to host containers and Hyper-V containers. Since version 1709 it is available only as a container base image, not as a host OS.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nano_Server",
+     "title": "Nano Server",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Headless 64-bit-only minimal Windows Server; container base image from 1709 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2016",
+     "title": "Windows Server 2016",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Nano Server, Windows containers and Hyper-V containers introduced [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vWin10ARM",
+   "lines": [
+    "Windows 10 on ARM",
+    "ARM64 + x86 emulation (2017)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2017,
+   "ys": 1,
+   "e": 2025,
+   "es": 0,
+   "k": "h",
+   "name": "Windows 10 on ARM",
+   "aliases": [
+    "Windows 10 ARM64"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2017,
+   "first_year_kind": "release",
+   "end_year": 2025,
+   "end_year_kind": "end_of_support",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "ARM64 build of Windows 10, shipped on the first Snapdragon laptops in late 2017. Unlike Windows RT (32-bit ARM, Store apps only) it runs ordinary 32-bit x86 desktop programs through binary translation, with x64 emulation added later.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_on_ARM",
+     "title": "Windows on ARM",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows 10 on ARM64 with x86 emulation; x64 emulation added later; contrast with Windows RT [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vWin1124H2",
+   "lines": [
+    "Windows 11 24H2",
+    "Germanium platform (2024)"
+   ],
+   "fam": "other",
+   "group": "Microsoft",
+   "indep": false,
+   "url": "",
+   "y": 2024,
+   "ys": 1,
+   "e": 0,
+   "es": 0,
+   "k": "h",
+   "name": "Windows 11, version 24H2",
+   "aliases": [
+    "Windows 11 build 26100",
+    "Germanium"
+   ],
+   "developer": "Microsoft",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2024,
+   "first_year_kind": "release",
+   "end_year": null,
+   "end_year_kind": "ongoing",
+   "status": "active_development",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Version 24H2 is built on the 'Germanium' platform (build 26100), a rebased core OS shared with Windows Server 2025 rather than an enablement package over 23H2 ('Nickel'). On Arm64 it adds the Prism x64 emulator.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_11,_version_24H2",
+     "title": "Windows 11, version 24H2",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Germanium platform, build 26100, shared with Windows Server 2025; Prism emulator on Arm64 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vSys7",
+   "lines": [
+    "System 7 (1991)",
+    "32-bit addressing, virtual memory"
+   ],
+   "fam": "other",
+   "group": "Apple, before Mac OS X",
+   "indep": false,
+   "url": "",
+   "y": 1991,
+   "ys": 1,
+   "e": 1997,
+   "es": 1,
+   "k": "s",
+   "name": "System 7",
+   "aliases": [
+    "Mac OS 7"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "simple_executive",
+   "first_year": 1991,
+   "first_year_kind": "release",
+   "end_year": 1997,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "System 7.0 (May 1991) was the first Mac OS with 32-bit addressing support (32-bit clean ROMs and the Mode32 add-on) and added virtual memory for 68030 and 68851 PMMU machines, with built-in cooperative multitasking. It remained a 68k system without protected memory.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/System_7",
+     "title": "System 7",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "32-bit addressing and virtual memory introduced; cooperative multitasking [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vSys7PPC",
+   "lines": [
+    "System 7.1.2 / 7.5",
+    "PowerPC, 68k emulator (1994)"
+   ],
+   "fam": "other",
+   "group": "Apple, before Mac OS X",
+   "indep": false,
+   "url": "",
+   "y": 1994,
+   "ys": 1,
+   "e": 1997,
+   "es": 1,
+   "k": "s",
+   "name": "System 7.1.2 / 7.5 for PowerPC",
+   "aliases": [
+    "Mac OS 7.5",
+    "System 7.5 PowerPC"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "simple_executive",
+   "first_year": 1994,
+   "first_year_kind": "release",
+   "end_year": 1997,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "System 7.1.2 (Mar 1994) was the first Mac OS for PowerPC (Power Macintosh). Most of the system remained 68k code, run by a built-in 68k emulator with a Mixed Mode Manager and a nanokernel; System 7.5 converted more parts to native PowerPC.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Classic_Mac_OS",
+     "title": "Classic Mac OS",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "PowerPC transition 1994: 68k emulator, Mixed Mode Manager, nanokernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/System_7",
+     "title": "System 7",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "System 7.1.2 and 7.5 on Power Macintosh [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vMacOS81",
+   "lines": [
+    "Mac OS 8.1 (1998)",
+    "HFS+ file system"
+   ],
+   "fam": "other",
+   "group": "Apple, before Mac OS X",
+   "indep": false,
+   "url": "",
+   "y": 1998,
+   "ys": 1,
+   "e": 1998,
+   "es": 1,
+   "k": "s",
+   "name": "Mac OS 8.1",
+   "aliases": [
+    "Mac OS 8.1"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "simple_executive",
+   "first_year": 1998,
+   "first_year_kind": "release",
+   "end_year": 1998,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Mac OS 8.1 (Jan 1998) introduced HFS+ (Mac OS Extended), allowing much smaller allocation blocks on large disks. It was the last Mac OS release to run on 68040 Macs.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
+     "title": "Mac OS 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "8.1 added HFS+; last version for 68k Macs [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vMacOS85",
+   "lines": [
+    "Mac OS 8.5 (1998)",
+    "PowerPC only; 68k dropped"
+   ],
+   "fam": "other",
+   "group": "Apple, before Mac OS X",
+   "indep": false,
+   "url": "",
+   "y": 1998,
+   "ys": 1,
+   "e": 1999,
+   "es": 1,
+   "k": "s",
+   "name": "Mac OS 8.5",
+   "aliases": [
+    "Mac OS 8.5"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "simple_executive",
+   "first_year": 1998,
+   "first_year_kind": "release",
+   "end_year": 1999,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Mac OS 8.5 (Oct 1998) requires a PowerPC processor, dropping 68k Macs, and the system relies on the Appearance Manager and more native PowerPC code. It is the point where the 68k emulator-based heritage stops being a requirement.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
+     "title": "Mac OS 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "8.5 is the first version requiring PowerPC [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vMacOSXServer1",
+   "lines": [
+    "Mac OS X Server 1.0",
+    "Rhapsody release (1999)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 1999,
+   "ys": 1,
+   "e": 2001,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X Server 1.0",
+   "aliases": [
+    "Rhapsody",
+    "Mac OS X Server 1.x"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 1999,
+   "first_year_kind": "release",
+   "end_year": 2001,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Released Mar 1999 as the commercial Rhapsody: the first Apple OS on a Mach plus BSD kernel, with the 'Blue Box' environment to run Mac OS apps. It kept an OPENSTEP-style interface, not Aqua.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Server_1.0",
+     "title": "Mac OS X Server 1.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "First Mach/BSD based Apple OS, derived from Rhapsody, Blue Box compatibility [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vOSXPB",
+   "lines": [
+    "Mac OS X Public Beta",
+    "Aqua + Quartz (2000)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2000,
+   "ys": 1,
+   "e": 2001,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X Public Beta",
+   "aliases": [
+    "Kodiak"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2000,
+   "first_year_kind": "release",
+   "end_year": 2001,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Sept 2000 public preview that introduced the Aqua interface and Quartz PDF-based compositing on the Darwin (XNU) kernel. It also introduced the Carbon, Cocoa and Classic environments, though many features were incomplete.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Public_Beta",
+     "title": "Mac OS X Public Beta",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Aqua, Quartz, Darwin kernel, Classic environment in the Sept 2000 beta [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vCheetah",
+   "lines": [
+    "Mac OS X 10.0 Cheetah",
+    "first retail release (2001)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2001,
+   "ys": 1,
+   "e": 2002,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X 10.0 Cheetah",
+   "aliases": [
+    "Cheetah",
+    "Mac OS X 10.0"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2001,
+   "first_year_kind": "release",
+   "end_year": 2002,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "high",
+   "notes": "On sale 24 Mar 2001 as the first retail Mac OS X, on the 32-bit PowerPC-only XNU/Darwin kernel with protected memory and preemptive multitasking for the whole system. It runs old software in the Classic environment hosting Mac OS 9.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.0",
+     "title": "Mac OS X 10.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "First retail release Mar 24 2001; Classic environment; Darwin kernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://www.apple.com/newsroom/2001/03/21Mac-OS-X-Hits-Stores-This-Weekend/",
+     "title": "Mac OS X Hits Stores This Weekend",
+     "publisher": "Apple",
+     "date": "2001-03-21",
+     "supports": "Mac OS X on sale Mar 24 2001; built on Darwin; Classic for Mac OS 9 software (source already cited for the macos node)"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vJaguar",
+   "lines": [
+    "Mac OS X 10.2 Jaguar",
+    "Quartz Extreme (2002)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2002,
+   "ys": 1,
+   "e": 2003,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X 10.2 Jaguar",
+   "aliases": [
+    "Jaguar"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2002,
+   "first_year_kind": "release",
+   "end_year": 2003,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Aug 2002 release that added Quartz Extreme, which composites windows on the GPU through OpenGL instead of in software. It marks the graphics stack becoming GPU-based.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.2",
+     "title": "Mac OS X 10.2 Jaguar",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Quartz Extreme hardware-accelerated compositing [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vTiger",
+   "lines": [
+    "Mac OS X 10.4 Tiger",
+    "Intel transition (2005)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2005,
+   "ys": 1,
+   "e": 2007,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X 10.4 Tiger",
+   "aliases": [
+    "Tiger",
+    "Mac OS X 10.4"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2005,
+   "first_year_kind": "release",
+   "end_year": 2007,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "high",
+   "notes": "Tiger replaced init and cron-style startup with launchd, and from 10.4.4 (Jan 2006) is the first release for Intel Macs, running PowerPC programs through the Rosetta translator. It started 64-bit support with a 64-bit libSystem for command-line programs.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Tiger",
+     "title": "Mac OS X Tiger",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "launchd; first Intel release 10.4.4; Rosetta; 64-bit command-line support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vLeopard",
+   "lines": [
+    "Mac OS X 10.5 Leopard",
+    "64-bit apps, UNIX 03 (2007)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2007,
+   "ys": 1,
+   "e": 2009,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X 10.5 Leopard",
+   "aliases": [
+    "Leopard",
+    "Mac OS X 10.5"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2007,
+   "first_year_kind": "release",
+   "end_year": 2009,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Leopard allowed 64-bit graphical applications on both PowerPC and Intel, while the kernel stayed 32-bit, and the Intel release gained UNIX 03 certification. It dropped the Classic environment for good.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Leopard",
+     "title": "Mac OS X Leopard",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "64-bit applications; UNIX 03 certification; Classic removed [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vSnowLeopard",
+   "lines": [
+    "Mac OS X 10.6 Snow Leopard",
+    "Intel only, 64-bit kernel (2009)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2009,
+   "ys": 1,
+   "e": 2011,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X 10.6 Snow Leopard",
+   "aliases": [
+    "Snow Leopard"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2009,
+   "first_year_kind": "release",
+   "end_year": 2011,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Snow Leopard is the first Mac OS X release that runs only on Intel Macs (PowerPC dropped, Rosetta optional). It introduced Grand Central Dispatch and a 64-bit kernel (K64) that is the default on some models.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Snow_Leopard",
+     "title": "Mac OS X Snow Leopard",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Intel-only; 64-bit kernel; Grand Central Dispatch; Rosetta optional [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vLion",
+   "lines": [
+    "Mac OS X 10.7 Lion",
+    "Rosetta + 32-bit Intel dropped (2011)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2011,
+   "ys": 1,
+   "e": 2012,
+   "es": 1,
+   "k": "h",
+   "name": "Mac OS X 10.7 Lion",
+   "aliases": [
+    "Lion",
+    "OS X Lion"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2011,
+   "first_year_kind": "release",
+   "end_year": 2012,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Lion removed Rosetta, so PowerPC applications no longer run, and requires a 64-bit Intel processor, dropping 32-bit-only Intel Macs. It also added application sandboxing.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Lion",
+     "title": "Mac OS X Lion",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Rosetta removed; requires 64-bit Intel; sandboxing [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vElCapitan",
+   "lines": [
+    "OS X 10.11 El Capitan",
+    "System Integrity Protection (2015)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2015,
+   "ys": 1,
+   "e": 2018,
+   "es": 0,
+   "k": "h",
+   "name": "OS X 10.11 El Capitan",
+   "aliases": [
+    "El Capitan",
+    "SIP / rootless"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2015,
+   "first_year_kind": "release",
+   "end_year": 2018,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Introduced System Integrity Protection (rootless), which stops even root from modifying protected system locations and processes. It also introduced the Metal graphics API.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/OS_X_El_Capitan",
+     "title": "OS X El Capitan",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "System Integrity Protection; Metal [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vHighSierra",
+   "lines": [
+    "macOS 10.13 High Sierra",
+    "APFS (2017)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2017,
+   "ys": 1,
+   "e": 2020,
+   "es": 0,
+   "k": "h",
+   "name": "macOS 10.13 High Sierra",
+   "aliases": [
+    "High Sierra",
+    "APFS"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2017,
+   "first_year_kind": "release",
+   "end_year": 2020,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Replaced HFS+ with the Apple File System (APFS) as the default for SSD Macs, converting volumes at upgrade. It also required user approval for kernel extensions.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_High_Sierra",
+     "title": "macOS High Sierra",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "APFS conversion; Metal 2; user-approved kernel extensions [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vCatalina",
+   "lines": [
+    "macOS 10.15 Catalina",
+    "64-bit only, read-only system volume (2019)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2019,
+   "ys": 1,
+   "e": 2022,
+   "es": 0,
+   "k": "h",
+   "name": "macOS 10.15 Catalina",
+   "aliases": [
+    "Catalina"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2019,
+   "first_year_kind": "release",
+   "end_year": 2022,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Catalina can no longer run 32-bit applications. It splits the disk into a read-only system volume and a writable data volume joined by firmlinks, and adds DriverKit/system extensions as the replacement for kernel extensions.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_Catalina",
+     "title": "macOS Catalina",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "64-bit only; read-only system volume with separate data volume; DriverKit [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vBigSur",
+   "lines": [
+    "macOS 11 Big Sur",
+    "Apple silicon, Rosetta 2, signed volume (2020)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2020,
+   "ys": 1,
+   "e": 2023,
+   "es": 0,
+   "k": "h",
+   "name": "macOS 11 Big Sur",
+   "aliases": [
+    "Big Sur"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2020,
+   "first_year_kind": "release",
+   "end_year": 2023,
+   "end_year_kind": "superseded",
+   "status": "superseded",
+   "audit": "new",
+   "confidence": "medium",
+   "notes": "Big Sur is the first macOS for Apple silicon (ARM64), shipping Universal 2 binaries and Rosetta 2 to translate x86-64 programs. It also made the system volume a cryptographically sealed Signed System Volume.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_Big_Sur",
+     "title": "macOS Big Sur",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Apple silicon support; Rosetta 2; Universal 2; Signed System Volume [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "id": "n_vTahoe",
+   "lines": [
+    "macOS 26 Tahoe",
+    "last Intel release (2025)"
+   ],
+   "fam": "bsd",
+   "group": "",
+   "indep": false,
+   "url": "",
+   "y": 2025,
+   "ys": 1,
+   "e": 0,
+   "es": 0,
+   "k": "h",
+   "name": "macOS 26 Tahoe",
+   "aliases": [
+    "Tahoe",
+    "macOS 26"
+   ],
+   "developer": "Apple",
+   "category": "operating_system",
+   "kernel_type": "hybrid",
+   "first_year": 2025,
+   "first_year_kind": "release",
+   "end_year": null,
+   "end_year_kind": "ongoing",
+   "status": "maintained",
+   "audit": "new",
+   "confidence": "low",
+   "notes": "Apple said at WWDC 2025 that Tahoe is the final macOS release to support Intel-based Macs, and later versions are planned for Apple silicon only. Rosetta 2 is planned to be limited after macOS 27.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
+     "title": "macOS Tahoe",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Last macOS release for Intel Macs; Rosetta 2 phase-out plan [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "corrections": []
+  }
+ ],
+ "edges": [
+  {
+   "t": "win2",
+   "h": "n_vWin286",
+   "k": "based",
+   "l": "Windows 2.1 real-mode build",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_2.0",
+     "title": "Windows 2.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows 2.1x split into Windows/286 (real mode, HMA use) and Windows/386 (V86 multitasking) [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vWin286",
+   "h": "win3",
+   "k": "based",
+   "l": "became Standard mode",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_3.0",
+     "title": "Windows 3.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows 3.0 Standard mode (286) and 386 Enhanced mode [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "nt31",
+   "h": "n_vNTRisc",
+   "k": "based",
+   "l": "ports to MIPS / Alpha / PowerPC",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_NT",
+     "title": "Windows NT",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "NT 3.1 supported x86, MIPS and Alpha; 3.51 added PowerPC; later releases dropped the RISC ports [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Architecture_of_Windows_NT",
+     "title": "Architecture of Windows NT",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Hardware abstraction layer makes the kernel portable across processor architectures [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "win95",
+   "h": "n_vWin95OSR2",
+   "k": "based",
+   "l": "OEM release with FAT32",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_95",
+     "title": "Windows 95",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "OSR2 introduced FAT32; OSR2.1 added USB support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vWin95OSR2",
+   "h": "win98",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_95",
+     "title": "Windows 95",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "OSR2 introduced FAT32; OSR2.1 added USB support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "winxp",
+   "h": "n_vXPIA64",
+   "k": "based",
+   "l": "Itanium edition",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_XP_64-bit_Edition",
+     "title": "Windows XP 64-bit Edition",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows XP 64-Bit Edition for IA-64 (2001); Version 2003 based on Server 2003; discontinued [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "srv2003",
+   "h": "n_vXPx64",
+   "k": "based",
+   "l": "SP1 codebase, x64 editions",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_XP_Professional_x64_Edition",
+     "title": "Windows XP Professional x64 Edition",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Based on Server 2003 SP1, x86-64, WoW64, PatchGuard, driver signing, no 16-bit support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "wince",
+   "h": "n_vCE6",
+   "k": "based",
+   "l": "CE 6.0 kernel rewrite",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Embedded_CE_6.0",
+     "title": "Windows Embedded CE 6.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Kernel redesign: 2 GB per-process address space, 32,768 processes, drivers in kernel mode [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vCE6",
+   "h": "winphone",
+   "k": "shared",
+   "l": "WP7 runs on the CE 6.0 kernel",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Embedded_CE_6.0",
+     "title": "Windows Embedded CE 6.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Kernel redesign: 2 GB per-process address space, 32,768 processes, drivers in kernel mode [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "winphone",
+   "h": "n_vWP8",
+   "k": "succeeded",
+   "l": "CE kernel replaced by NT",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Phone_8",
+     "title": "Windows Phone 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Replaced the Windows CE based kernel with the Windows NT kernel shared with Windows 8 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Windows Phone 8 keeps the product but changes the kernel; WP7 apps need a compatibility layer.",
+   "confidence": "medium"
+  },
+  {
+   "t": "win8",
+   "h": "n_vWP8",
+   "k": "shared",
+   "l": "NT kernel shared with Windows 8",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Phone_8",
+     "title": "Windows Phone 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Replaced the Windows CE based kernel with the Windows NT kernel shared with Windows 8 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vWP8",
+   "h": "n_win10mobile",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Phone_8",
+     "title": "Windows Phone 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Replaced the Windows CE based kernel with the Windows NT kernel shared with Windows 8 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "srv2008",
+   "h": "n_vServerCore",
+   "k": "based",
+   "l": "install option",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2008",
+     "title": "Windows Server 2008",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Server Core installation option without the Windows shell [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2012",
+     "title": "Windows Server 2012",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Convert between Server Core and full installation [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vServerCore",
+   "h": "n_vNano",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nano_Server",
+     "title": "Nano Server",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Headless 64-bit-only minimal Windows Server; container base image from 1709 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2016",
+     "title": "Windows Server 2016",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Nano Server, Windows containers and Hyper-V containers introduced [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "srv2016",
+   "h": "n_vNano",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nano_Server",
+     "title": "Nano Server",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Headless 64-bit-only minimal Windows Server; container base image from 1709 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_Server_2016",
+     "title": "Windows Server 2016",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Nano Server, Windows containers and Hyper-V containers introduced [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "win10",
+   "h": "n_vWin10ARM",
+   "k": "based",
+   "l": "ARM64 build",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_on_ARM",
+     "title": "Windows on ARM",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows 10 on ARM64 with x86 emulation; x64 emulation added later; contrast with Windows RT [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_winrt",
+   "h": "n_vWin10ARM",
+   "k": "succeeded",
+   "l": "adds x86 desktop app emulation",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_on_ARM",
+     "title": "Windows on ARM",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Windows 10 on ARM64 with x86 emulation; x64 emulation added later; contrast with Windows RT [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Windows RT could not run third-party desktop programs; Windows 10 on ARM can, via emulation.",
+   "confidence": "medium"
+  },
+  {
+   "t": "win11",
+   "h": "n_vWin1124H2",
+   "k": "based",
+   "l": "Germanium platform",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_11,_version_24H2",
+     "title": "Windows 11, version 24H2",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Germanium platform, build 26100, shared with Windows Server 2025; Prism emulator on Arm64 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vWin1124H2",
+   "h": "srv2025",
+   "k": "shared",
+   "l": "same Germanium core",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windows_11,_version_24H2",
+     "title": "Windows 11, version 24H2",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Germanium platform, build 26100, shared with Windows Server 2025; Prism emulator on Arm64 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "macsys",
+   "h": "n_vSys7",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/System_7",
+     "title": "System 7",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "32-bit addressing and virtual memory introduced; cooperative multitasking [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vSys7",
+   "h": "n_vSys7PPC",
+   "k": "based",
+   "l": "PowerPC port",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Classic_Mac_OS",
+     "title": "Classic Mac OS",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "PowerPC transition 1994: 68k emulator, Mixed Mode Manager, nanokernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/System_7",
+     "title": "System 7",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "System 7.1.2 and 7.5 on Power Macintosh [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vSys7PPC",
+   "h": "macos8",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Classic_Mac_OS",
+     "title": "Classic Mac OS",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "PowerPC transition 1994: 68k emulator, Mixed Mode Manager, nanokernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/System_7",
+     "title": "System 7",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "System 7.1.2 and 7.5 on Power Macintosh [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "macos8",
+   "h": "n_vMacOS81",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
+     "title": "Mac OS 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "8.1 added HFS+; last version for 68k Macs [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vMacOS81",
+   "h": "n_vMacOS85",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
+     "title": "Mac OS 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "8.5 is the first version requiring PowerPC [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vMacOS85",
+   "h": "macos9",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
+     "title": "Mac OS 8",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "8.5 is the first version requiring PowerPC [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "rhapsody",
+   "h": "n_vMacOSXServer1",
+   "k": "based",
+   "l": "commercial release",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Server_1.0",
+     "title": "Mac OS X Server 1.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "First Mach/BSD based Apple OS, derived from Rhapsody, Blue Box compatibility [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vMacOSXServer1",
+   "h": "n_vOSXPB",
+   "k": "based",
+   "l": "Aqua replaces OPENSTEP UI",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Public_Beta",
+     "title": "Mac OS X Public Beta",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Aqua, Quartz, Darwin kernel, Classic environment in the Sept 2000 beta [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "darwin",
+   "h": "n_vOSXPB",
+   "k": "based",
+   "l": "XNU kernel",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Public_Beta",
+     "title": "Mac OS X Public Beta",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Aqua, Quartz, Darwin kernel, Classic environment in the Sept 2000 beta [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vOSXPB",
+   "h": "n_vCheetah",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.0",
+     "title": "Mac OS X 10.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "First retail release Mar 24 2001; Classic environment; Darwin kernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://www.apple.com/newsroom/2001/03/21Mac-OS-X-Hits-Stores-This-Weekend/",
+     "title": "Mac OS X Hits Stores This Weekend",
+     "publisher": "Apple",
+     "date": "2001-03-21",
+     "supports": "Mac OS X on sale Mar 24 2001; built on Darwin; Classic for Mac OS 9 software (source already cited for the macos node)"
+    }
+   ],
+   "notes": "",
+   "confidence": "medium"
+  },
+  {
+   "t": "macos9",
+   "h": "n_vCheetah",
+   "k": "eco",
+   "l": "Classic environment",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.0",
+     "title": "Mac OS X 10.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "First retail release Mar 24 2001; Classic environment; Darwin kernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://www.apple.com/newsroom/2001/03/21Mac-OS-X-Hits-Stores-This-Weekend/",
+     "title": "Mac OS X Hits Stores This Weekend",
+     "publisher": "Apple",
+     "date": "2001-03-21",
+     "supports": "Mac OS X on sale Mar 24 2001; built on Darwin; Classic for Mac OS 9 software (source already cited for the macos node)"
+    }
+   ],
+   "notes": "Mac OS 9 runs inside the Classic environment.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vCheetah",
+   "h": "macos",
+   "k": "same",
+   "l": "10.0 starts the macOS line",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.0",
+     "title": "Mac OS X 10.0",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "First retail release Mar 24 2001; Classic environment; Darwin kernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    },
+    {
+     "url": "https://www.apple.com/newsroom/2001/03/21Mac-OS-X-Hits-Stores-This-Weekend/",
+     "title": "Mac OS X Hits Stores This Weekend",
+     "publisher": "Apple",
+     "date": "2001-03-21",
+     "supports": "Mac OS X on sale Mar 24 2001; built on Darwin; Classic for Mac OS 9 software (source already cited for the macos node)"
+    }
+   ],
+   "notes": "The macos node covers every release; the chain n_vCheetah ... n_vTahoe shows the architecture changes inside it.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vCheetah",
+   "h": "n_vJaguar",
+   "k": "based",
+   "l": "10.1 not shown",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.2",
+     "title": "Mac OS X 10.2 Jaguar",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Quartz Extreme hardware-accelerated compositing [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vJaguar",
+   "h": "n_vTiger",
+   "k": "based",
+   "l": "10.3 not shown",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Tiger",
+     "title": "Mac OS X Tiger",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "launchd; first Intel release 10.4.4; Rosetta; 64-bit command-line support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vTiger",
+   "h": "n_vLeopard",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Leopard",
+     "title": "Mac OS X Leopard",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "64-bit applications; UNIX 03 certification; Classic removed [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vLeopard",
+   "h": "n_vSnowLeopard",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Snow_Leopard",
+     "title": "Mac OS X Snow Leopard",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Intel-only; 64-bit kernel; Grand Central Dispatch; Rosetta optional [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vSnowLeopard",
+   "h": "n_vLion",
+   "k": "based",
+   "l": "",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Lion",
+     "title": "Mac OS X Lion",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Rosetta removed; requires 64-bit Intel; sandboxing [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vLion",
+   "h": "n_vElCapitan",
+   "k": "based",
+   "l": "10.8-10.10 not shown",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/OS_X_El_Capitan",
+     "title": "OS X El Capitan",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "System Integrity Protection; Metal [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vElCapitan",
+   "h": "n_vHighSierra",
+   "k": "based",
+   "l": "10.12 not shown",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_High_Sierra",
+     "title": "macOS High Sierra",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "APFS conversion; Metal 2; user-approved kernel extensions [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vHighSierra",
+   "h": "n_vCatalina",
+   "k": "based",
+   "l": "10.14 not shown",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_Catalina",
+     "title": "macOS Catalina",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "64-bit only; read-only system volume with separate data volume; DriverKit [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vCatalina",
+   "h": "n_vBigSur",
+   "k": "based",
+   "l": "last Intel-only generation to Apple silicon",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_Big_Sur",
+     "title": "macOS Big Sur",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Apple silicon support; Rosetta 2; Universal 2; Signed System Volume [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  },
+  {
+   "t": "n_vBigSur",
+   "h": "n_vTahoe",
+   "k": "based",
+   "l": "12-15 not shown",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
+     "title": "macOS Tahoe",
+     "publisher": "Wikipedia",
+     "date": "unknown",
+     "supports": "Last macOS release for Intel Macs; Rosetta 2 phase-out plan [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+    }
+   ],
+   "notes": "Intermediate point releases are omitted because they did not change the architecture.",
+   "confidence": "medium"
+  }
+ ],
+ "removed_edges": []
+}
+=====
+G. UNRESOLVED AND LOW-CONFIDENCE CLAIMS (11)
+  G1. [n_vWin286] Was Windows/286 2.10 the real-mode-only build and did it use the 286 HMA, as the Windows 2.x article describes? Evidence: Recalled from Windows 2.0 article; not fetched.
+  G2. [n_vNTRisc] When exactly were MIPS, PowerPC and Alpha support dropped, and is one combined node acceptable instead of three ports? Evidence: Alpha reportedly dropped around Windows 2000 RC1 (1999); MIPS and PowerPC after NT 4.0; unverified.
+  G3. [n_vCE6] What was the end of support year for Windows Embedded CE 6.0 (2018 used; R3 extended to 2023)? Evidence: Not fetched.
+  G4. [n_vWP8] What was the exact end-of-support date for Windows Phone 8.0 (2016 used)? Evidence: Existing winphone note only gives WP8.1 support end 11 Jul 2017.
+  G5. [n_vWin10ARM] When did x64 emulation reach Windows 10 on ARM64 (Insider Dec 2020, release with Windows 11 in 2021)? Evidence: Recalled; not fetched.
+  G6. [n_vWin1124H2] Does 24H2 add the Prism x64 emulator on Arm64, and is Germanium the platform name shared with Server 2025? Evidence: Recalled from Windows 11 24H2 article; not fetched.
+  G7. [n_vTahoe] Is macOS 26 Tahoe confirmed as the last Intel release, and what changed in macOS 27 (released after this audit's knowledge cutoff)? Evidence: Based on the WWDC 2025 announcement as remembered; not fetched.
+  G8. [n_vLeopard] Did Leopard remove Classic on PowerPC as well as Intel, and when did UNIX 03 certification apply (Leopard on Intel)? Evidence: Recalled from the Leopard article; not fetched.
+  G9. [n_vSys7PPC] Is the nanokernel present from System 7.1.2 or only System 7.5? Evidence: Classic Mac OS article says the PowerPC system used a nanokernel and a 68k emulator; version boundary not confirmed.
+  G10. [n_vXPx64,n_vXPIA64] Should XP x64 and Server 2003 x64 be separate nodes, and should the IA-64 edition link to srv2003 as well as winxp? Evidence: XP 64-bit Edition Version 2003 reportedly shares the Server 2003 codebase.
+  G11. [win11,n_srv2008r2] Windows 11 (21H2) is 64-bit only (IA-32 dropped) and Server 2008 R2 was the first 64-bit-only Windows Server, but both belong to existing nodes (win11, n_srv2008r2), so no new record was added. Evidence: Existing nodes could get these in notes.
+=====
