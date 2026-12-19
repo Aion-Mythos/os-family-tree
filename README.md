@@ -1,6 +1,6 @@
 # OS family tree
 
-An interactive family tree of operating systems by Aion: 935 systems and 994 links, drawn with WebGL. Every system and link was checked against published sources in a December 2026 audit, and the page shows Wikidata facts too.
+An interactive family tree of operating systems by Aion: 1,101 systems and 1,099 links, drawn with WebGL. The first 828 systems and their links were checked against published sources in a December 2026 audit. The later additions in `data/os-family-tree-linux-more.txt` and `data/os-family-tree-bsd-other-more.txt` were mostly written without fetching their sources, so most carry low or medium confidence and open questions until they are checked. The page shows Wikidata facts too.
 
 Open `web3/index.html` through a local web server (for example `python3 -m http.server` inside `web3/`), or open `web3/os-family-tree-wikipedia-offline.html` straight from disk. The offline file holds the whole page, its data and its fonts.
 
