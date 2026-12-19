@@ -374,7 +374,7 @@ body.panel-open #tour{display:none}
   <h3>Groups in the tree</h3>
   <div class="chipset" id="groupList"></div>
   <div class="row"><button id="showAll">Show everything</button></div>
-  <p class="note">Years, status and confidence come from the December 2026 audit of Aion's tree, which checked each system and link against sources. Developers, licences and languages come from Wikidata (CC0). The licence groups are a sorting of Wikidata's licence names.</p>
+  <p class="note">Years, status and confidence come from the December 2026 audit of this tree, which checked each system and link against sources. Developers, licences and languages come from Wikidata (CC0). The licence groups are a sorting of Wikidata's licence names.</p>
 </aside>
 
 <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="box" id="modalBox"></div></div>
@@ -1377,8 +1377,8 @@ function auditTrail(n, parents, kids, removed) {
   const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length;
   const src = n.src || [], lsrc = all.reduce((a, e) => a + (e.src ? e.src.length : 0), 0);
   const why = n.new
-    ? `Added by the December 2026 audit: it was missing from Aion's original tree.`
-    : `Part of Aion's original tree. The audit marked it ${(AUDIT[n.au] || ['not audited'])[0].toLowerCase()}.`;
+    ? `Added by the December 2026 audit.`
+    : `Part of this tree before the December 2026 audit. The audit marked it ${(AUDIT[n.au] || ['not audited'])[0].toLowerCase()}.`;
   const step = (i, title, count, body, openIt) => `<details${openIt ? ' open' : ''}><summary><i>${i}</i>${title}<em>${count}</em></summary><div>${body}</div></details>`;
   const none = t => `<p>${t}</p>`;
   return `<section class="trail" aria-label="Audit trail">
@@ -1393,7 +1393,7 @@ function auditTrail(n, parents, kids, removed) {
     ${step(3, 'Sources used to verify it', `${src.length}${lsrc ? ` + ${lsrc} for links` : ''}`,
       src.length ? `<ul class="srcs">${srcList(src)}</ul>` : none('The audit cited no source for this system itself.') , false)}
     ${step(4, 'Relationships the audit changed', nRel ? `${added.length} added · ${changed.length} changed · ${removed.length} removed` : 'None',
-      nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were in the original tree.'), false)}
+      nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were before the December 2026 audit.'), false)}
     ${step(5, 'Still uncertain', nOpen ? nOpen + '' : 'Nothing',
       nOpen ? `<ul class="rel">${open.map(([q, ev]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
   </section>`;
@@ -1453,7 +1453,7 @@ function renderPanel(t) {
     <ul class="links">${linkList(parents, 't')}</ul>
     <h3>Led to (${kids.length})</h3>
     <ul class="links">${linkList(kids, 'h')}</ul>
-    <p class="note">${esc(sourceNote(n))} Systems, links and families come from Aion's tree, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
+    <p class="note">${esc(sourceNote(n))} Systems, links and families come from this database, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
   panel.hidden = false;
   document.body.classList.add('panel-open');
 }
@@ -1945,7 +1945,7 @@ function openStats() {
     ${bars('Families in this tree', FAMS.map(f => [f.name, fm.get(f.f) || 0]))}
     ${bars('Biggest groups in this tree', top(count(real, n => n.group || []), 10))}
     ${bars('Link kinds', KINDS.map(x => [x.name, kd.get(x.k) || 0]))}
-    <p class="note">Status, years, kernel types and confidence from the December 2026 audit; developers, licences and languages from Wikidata (CC0). Systems, links, families and groups come from Aion's tree data.</p>`);
+    <p class="note">Status, years, kernel types and confidence from the December 2026 audit; developers, licences and languages from Wikidata (CC0). Systems, links, families and groups come from this database.</p>`);
 }
 
 /* ================= data downloads ================= */
@@ -1973,10 +1973,10 @@ function openData() {
       <div><b>Spreadsheet (CSV)</b><span>One row per system: name, aliases, kernel, year and end year (with whether each is sourced), status, audit result and confidence, developer, licence, language, Wikidata ID, Wikipedia link, source links, and the ids of its parents and children.</span><button id="dlCsv">Download the CSV</button><div class="dlmsg" id="dlCsvMsg"></div></div>
       <div><b>Data (JSON)</b><span>The same systems, plus every link with its kind, confidence and sources, the links the audit removed, and every correction it made.</span><button id="dlJson">Download the JSON</button><div class="dlmsg" id="dlJsonMsg"></div></div>
     </div>
-    <p class="note">Audit data from Aion's December 2026 review; facts from Wikidata (CC0). Systems and links from Aion's tree data.</p>`);
+    <p class="note">Audit data from the December 2026 review; facts from Wikidata (CC0). Systems and links from this database.</p>`);
   $('dlCsv').addEventListener('click', () => saveFile('os-family-tree.csv', async () => new Blob([toCSV(dataRows())], {type: 'text/csv'}), $('dlCsvMsg')));
   $('dlJson').addEventListener('click', () => saveFile('os-family-tree.json', async () => new Blob([JSON.stringify({
-    about: "Operating system family tree by Aion. Systems, links, families and groups from Aion's tree data; facts from Wikidata (CC0), read December 2026.",
+    about: "Operating system family tree by Aion. Systems, links, families and groups from this database; facts from Wikidata (CC0), read December 2026.",
     systems: dataRows(), links: edges.filter(e => !e.lg).map(e => ({from: e.t, to: e.h, kind: KIND[e.k].name, label: e.l || '', confidence: e.cf || '', verdict: e.vd || '', note: e.no || '', sources: (e.src || []).map(x => ({title: x[0], url: x[1], publisher: x[2], date: x[3], supports: x[4]}))})),
     removed_links: (DATA.removed || []).map(([t, h, k, why]) => ({from: t, to: h, kind: k, why})),
     corrections: nodes.filter(n => n.cor).flatMap(n => n.cor.map(([field, was, now, why]) => ({system: n.id, field, was, now, why})))
@@ -2043,7 +2043,7 @@ function openAbout() {
   openModal(`<h2 id="modalTitle">About and sources</h2>
     <p>An operating system family tree by Aion, with ${real.length} systems and ${edges.filter(e => !e.lg).length} links.</p>
     <div class="opt">
-      <div><b>The tree</b><span>The systems, the links between them, their families and their groups come from Aion's own tree data.</span></div>
+      <div><b>The tree</b><span>The systems, the links between them, their families and their groups come from this database.</span></div>
       <div><b>The audit</b><span>In December 2026 every system and link was checked against published sources. The audit corrected ${real.filter(n => n.au === 'corrected').length} systems, added ${real.filter(n => n.new).length} systems and ${edges.filter(e => !e.lg && e.vd === 'new').length || 'many'} links, and removed ${(DATA.removed || []).length} links it found wrong. Each card shows the audit's result, its confidence, its notes and the sources it used. To add more systems, drop another audited .txt file into the data folder and rebuild.</span></div>
       <div><b>The facts</b><span>Developers, licences and languages also come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, read in December 2026. Wikidata's data is free to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Years and status come from the audit; ${noYear} systems have no year on record.</span></div>
       <div><b>Look</b><span>The Carbon theme from the Leix design system: near-black ash grey with one soft lilac light, and a paper-white light twin. Switch with ☀ / ☾ in the top bar.</span></div>

@@ -1,6 +1,6 @@
 # OS family tree
 
-An interactive family tree of operating systems by Aion: 828 systems and 878 links, drawn with WebGL. Every system and link was checked against published sources in a December 2026 audit, and the page shows Wikidata facts too.
+An interactive family tree of operating systems by Aion: 935 systems and 994 links, drawn with WebGL. Every system and link was checked against published sources in a December 2026 audit, and the page shows Wikidata facts too.
 
 Open `web3/index.html` through a local web server (for example `python3 -m http.server` inside `web3/`), or open `web3/os-family-tree-wikipedia-offline.html` straight from disk. The offline file holds the whole page, its data and its fonts.
 
@@ -25,7 +25,7 @@ python3 build_offline3.py                                # the single-file offli
 
 ## Files
 
-- `os-family-tree.dot`: the original tree
+- `os-family-tree.dot`: the hand-made layout (groups, legend and layout hints)
 - `os-family-tree-extended.dot`: the tree with more systems added, with groups, legend and layout hints
 - `data/`: the audited datasets
 - `build4.py`: builds `web3/data.json`, `web3/tree.svg` and `os-family-tree-carbon.dot` from the extended tree, the audited data and the facts in `facts/`
@@ -37,7 +37,7 @@ python3 build_offline3.py                                # the single-file offli
 
 ## Sources and credits
 
-- Tree, systems, links, families and groups: Aion.
+- Systems, links, families and groups: this database.
 - Years, status, kernel types, confidence, notes and sources: the December 2026 audit of the tree (`data/`).
 - Developers, licences and languages: [Wikidata](https://www.wikidata.org/), read in December 2026, used under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Wikipedia buttons only link to Wikipedia. No Wikipedia text is copied.
