@@ -20,25 +20,25 @@ A-E. COMPLETE DATASET (JSON).
    "verdict": "verified",
    "sources": [
     {
-     "url": "",
-     "title": "Feren OS blog",
+     "url": "https://medium.com/feren-os/introducing-the-feren-os-april-2020-snapshot-ec1dc850cb92",
+     "title": "Introducing the Feren OS April 2020 Snapshot",
      "publisher": "Feren OS blog (Medium)",
-     "date": "",
-     "supports": "Feren OS was based on Linux Mint before its move to Ubuntu (URL not yet recorded)"
+     "date": "fetched 2026-12-19 (search snippet)",
+     "supports": "Snippet of the Feren OS Medium post: switching to Mint restores the Linux Mint packages, repositories and configurations to a Feren OS install (so the 2020 Snapshot still sat on a Mint-derived base); the Medium tag page medium.com/feren-os/tagged/linux-mint collects the team's Mint posts"
     },
     {
-     "url": "",
-     "title": "Feren OS moves its base from Linux Mint to Ubuntu",
-     "publisher": "computerbase.de",
+     "url": "https://www.computerbase.de/2020-11/feren-os-2020-11-carbon-ubuntu-linux-kde-plasma-5/",
+     "title": "Feren OS 2020.11 (Carbon): Ubuntu-Derivat mit KDE Plasma 5 und Cinnamon",
+     "publisher": "ComputerBase",
      "date": "2020-11",
-     "supports": "Feren OS drops its Linux Mint base for Ubuntu (URL not yet recorded)"
+     "supports": "Fetched 2026-12-19 (search result text): Feren OS 2020.11 is no longer based on Linux Mint but directly on Ubuntu 20.04 LTS; Feren OS 2019.12 (Yttrium) had been built on Linux Mint 19.3 (Tricia)"
     },
     {
-     "url": "",
-     "title": "Feren OS rebased on Linux Mint 18.2",
-     "publisher": "linuxtoday.com",
-     "date": "2017",
-     "supports": "2017 rebase of Feren OS on Linux Mint 18.2 (URL not yet recorded)"
+     "url": "https://ferenos.weebly.com/news/archives/08-2016",
+     "title": "feren OS 2016.2 is now available for download",
+     "publisher": "Feren OS official blog (weebly)",
+     "date": "2016-08",
+     "supports": "Fetched 2026-12-19 (search result text): feren OS 2016.2 (27 Aug 2016) sports a new base, Linux Mint 18.0, an LTS base from this release onwards. The linuxtoday.com 2017 article about the Mint 18.2 rebase could not be found by search; it is not cited. Note: the July 2015 blog post (ferenos.weebly.com/news/archives/07-2015) says the first 2015 release installed on the same PCs as Ubuntu and mentions Ubuntu 15.04, so the 2015 start of the Mint base is not supported by a source"
     }
    ],
    "notes": "Mint based from the first releases until 2019.12, then rebased onto Ubuntu (2020.11). The 2015 start is medium confidence: the 2017 article shows a Mint base by Mint 18.2, but the very first 2015 editions are not independently sourced.",
@@ -60,11 +60,11 @@ A-E. COMPLETE DATASET (JSON).
      "supports": "British Ubuntu-based distro; latest 2025.03 (Ubuntu 22.04 base); site says Feren OS turned 10 on 29 July 2025 (so first release July 2015); lists Linux Mint and Debian among base projects"
     },
     {
-     "url": "",
-     "title": "Feren OS moves its base from Linux Mint to Ubuntu",
-     "publisher": "computerbase.de",
+     "url": "https://www.computerbase.de/2020-11/feren-os-2020-11-carbon-ubuntu-linux-kde-plasma-5/",
+     "title": "Feren OS 2020.11 (Carbon): Ubuntu-Derivat mit KDE Plasma 5 und Cinnamon",
+     "publisher": "ComputerBase",
      "date": "2020-11",
-     "supports": "Feren OS rebased onto Ubuntu from November 2020 (cited from the owner's notes; URL not yet recorded)"
+     "supports": "Fetched 2026-12-19: Feren OS 2020.11 is based directly on Ubuntu 20.04.1 LTS, no longer on Linux Mint"
     }
    ],
    "notes": "Ubuntu base since 2020.11 (rebased from Linux Mint). Earlier editions were Mint based: see the mint -> feren link.",

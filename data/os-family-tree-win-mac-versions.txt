@@ -1,7 +1,7 @@
 OPERATING SYSTEM GENEALOGY - WINDOWS AND MAC ARCHITECTURE VERSIONS (SUPPLEMENT)
 Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
 Produced: 2026-12-19. Adds Windows and Apple versions that changed the architecture, not feature refreshes.
-Sources were recalled from named Wikipedia articles and Apple pages; they could not be fetched in this run, so confidence is medium or low.
+Second pass 2026-12-19: 25 Wikipedia article abstracts were read through the Wikimedia Enterprise lookup and the records cite them. Dates are confirmed where the abstract states them; details the abstract does not state stay in section G. Records whose pages were not found (Windows Server, Nano Server, 24H2, Jaguar and the XP 64-bit Edition) keep the earlier recalled sources, so confidence stays medium.
 ================================================================================
 A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
 {
@@ -43,8 +43,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Windows_2.0",
      "title": "Windows 2.0",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Windows 2.1x split into Windows/286 (real mode, HMA use) and Windows/386 (V86 multitasking) [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Windows 2.0 had a base edition for 8086 real mode and Windows/386 for i386 protected mode; Windows 2.1 succeeded 2.0 on 27 May 1988; Microsoft ended support on 31 December 2001. The use of the 286 high memory area is not in the fetched abstract"
     }
    ],
    "corrections": []
@@ -135,8 +135,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Windows_95",
      "title": "Windows 95",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "OSR2 introduced FAT32; OSR2.1 added USB support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Windows 95 was released to manufacturing 14 July 1995 and to retail 24 August 1995, moving to a 32-bit preemptive multitasking architecture; mainstream support ended 31 December 2000 and extended support 31 December 2001. OSR2 specifics are not in the fetched abstract"
     }
    ],
    "corrections": []
@@ -213,14 +213,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
    "status": "discontinued",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Released Apr 2005 on the Windows Server 2003 SP1 codebase (NT 5.2), it is the first Windows for AMD64/Intel 64 (x86-64). It runs 32-bit programs under WoW64, drops 16-bit and DOS support, requires signed kernel-mode drivers and introduced PatchGuard (Kernel Patch Protection).",
+   "notes": "Released Apr 2005 on the Windows Server 2003 SP1 codebase (NT 5.2), it is the first Windows for AMD64/Intel 64 (x86-64). It runs 32-bit programs under WoW64, drops 16-bit and DOS support, requires signed kernel-mode drivers and introduced PatchGuard (Kernel Patch Protection). Wikipedia confirms the shared Server 2003 code tree, so the srv2003 link is right.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Windows_XP_Professional_x64_Edition",
      "title": "Windows XP Professional x64 Edition",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Based on Server 2003 SP1, x86-64, WoW64, PatchGuard, driver signing, no 16-bit support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "XP Professional x64 Edition was released 25 April 2005 with the x86-64 Windows Server 2003; it uses the same kernel and code tree as Windows Server 2003 and the same service packs"
     }
    ],
    "corrections": []
@@ -261,8 +261,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Windows_Embedded_CE_6.0",
      "title": "Windows Embedded CE 6.0",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Kernel redesign: 2 GB per-process address space, 32,768 processes, drivers in kernel mode [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Windows Embedded CE 6.0 was released on 1 November 2006; kernel supports 32,768 processes with 2 GB each; Windows Phone 7 is based on CE 6.0 R3"
     }
    ],
    "corrections": []
@@ -280,7 +280,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
    "y": 2012,
    "ys": 1,
    "e": 2016,
-   "es": 0,
+   "es": 1,
    "k": "h",
    "name": "Windows Phone 8",
    "aliases": [
@@ -303,8 +303,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Windows_Phone_8",
      "title": "Windows Phone 8",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Replaced the Windows CE based kernel with the Windows NT kernel shared with Windows 8 [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Windows Phone 8 was released 29 October 2012, replaced the Windows CE kernel with the Windows NT kernel, was succeeded by Windows Phone 8.1 (April 2014); support ended January 2016"
     }
    ],
    "corrections": []
@@ -434,14 +434,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
    "status": "superseded",
    "audit": "new",
    "confidence": "medium",
-   "notes": "ARM64 build of Windows 10, shipped on the first Snapdragon laptops in late 2017. Unlike Windows RT (32-bit ARM, Store apps only) it runs ordinary 32-bit x86 desktop programs through binary translation, with x64 emulation added later.",
+   "notes": "ARM64 build of Windows 10, shipped on the first Snapdragon laptops in late 2017. Unlike Windows RT (32-bit ARM, Store apps only) it runs ordinary 32-bit x86 desktop programs through binary translation, with x64 emulation added later. Wikipedia dates Windows 10 on ARM to 2018 (this record says 2017, the first announced devices); 64-bit x86 emulation is credited to Windows 11, not Windows 10.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Windows_on_ARM",
      "title": "Windows on ARM",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Windows 10 on ARM64 with x86 emulation; x64 emulation added later; contrast with Windows RT [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Windows RT shipped 26 October 2012 (32-bit ARMv7); Windows 10 on ARM followed in 2018 with an x86 emulator for 32-bit apps; Windows 11 introduced the Prism emulator for 32-bit and 64-bit x86 apps in 2024"
     }
    ],
    "corrections": []
@@ -523,8 +523,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/System_7",
      "title": "System 7",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "32-bit addressing and virtual memory introduced; cooperative multitasking [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "System 7 was released 13 May 1991, renamed Mac OS from version 7.6 in 1997; it stayed Apple's system for nearly six years until Mac OS 8 (1997)"
     }
    ],
    "corrections": []
@@ -613,8 +613,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
      "title": "Mac OS 8",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "8.1 added HFS+; last version for 68k Macs [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS 8 was released 26 July 1997; Mac OS 8.1 introduced HFS Plus; Mac OS 9 followed on 23 October 1999"
     }
    ],
    "corrections": []
@@ -654,8 +654,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_8",
      "title": "Mac OS 8",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "8.5 is the first version requiring PowerPC [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS 8.5 is the first Mac OS version to require a PowerPC processor, with PowerPC-native QuickDraw, AppleScript and Sherlock; Mac OS 9 followed on 23 October 1999"
     }
    ],
    "corrections": []
@@ -696,8 +696,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Server_1.0",
      "title": "Mac OS X Server 1.0",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "First Mach/BSD based Apple OS, derived from Rhapsody, Blue Box compatibility [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS X Server 1.0 was released 16 March 1999, was the first commercial NeXTSTEP-derived Apple system (based on Rhapsody), and was succeeded by Mac OS X Server 10.0 in May 2001"
     }
    ],
    "corrections": []
@@ -737,8 +737,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Public_Beta",
      "title": "Mac OS X Public Beta",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Aqua, Quartz, Darwin kernel, Classic environment in the Sept 2000 beta [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS X Public Beta was released on 13 September 2000 for US$29.95 and was the first public Mac OS X with the Aqua interface"
     }
    ],
    "corrections": []
@@ -779,8 +779,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.0",
      "title": "Mac OS X 10.0",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "First retail release Mar 24 2001; Classic environment; Darwin kernel [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS X 10.0 Cheetah, the first major Mac OS X release, was released on 24 March 2001 with a Unix-like architecture derived from BSD and NeXTSTEP"
     },
     {
      "url": "https://www.apple.com/newsroom/2001/03/21Mac-OS-X-Hits-Stores-This-Weekend/",
@@ -869,8 +869,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Tiger",
      "title": "Mac OS X Tiger",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "launchd; first Intel release 10.4.4; Rosetta; 64-bit command-line support [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS X Tiger was released 29 April 2005, was the first Apple system to run on Intel Macs, was succeeded by Leopard on 26 October 2007 after 30 months, and is the last version with the Classic Environment and PowerPC G3 support"
     }
    ],
    "corrections": []
@@ -911,8 +911,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Leopard",
      "title": "Mac OS X Leopard",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "64-bit applications; UNIX 03 certification; Classic removed [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS X Leopard was released 26 October 2007 and is the last macOS version supporting the PowerPC architecture; Snow Leopard runs only on Intel Macs. The Classic and UNIX 03 details are not in the fetched abstract"
     }
    ],
    "corrections": []
@@ -952,8 +952,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Snow_Leopard",
      "title": "Mac OS X Snow Leopard",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Intel-only; 64-bit kernel; Grand Central Dispatch; Rosetta optional [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mac OS X Snow Leopard was released 28 August 2009, was the first Mac OS release since System 7.1.1 without PowerPC support (but still runs PowerPC apps through Rosetta), and was succeeded by OS X Lion on 20 July 2011"
     }
    ],
    "corrections": []
@@ -1036,8 +1036,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/OS_X_El_Capitan",
      "title": "OS X El Capitan",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "System Integrity Protection; Metal [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "OS X El Capitan was released to end users on 30 September 2015; it is the last release named OS X and supports the 2008-2009 aluminium MacBook; its successor is macOS Sierra"
     }
    ],
    "corrections": []
@@ -1078,8 +1078,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/MacOS_High_Sierra",
      "title": "macOS High Sierra",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "APFS conversion; Metal 2; user-approved kernel extensions [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "macOS High Sierra was announced 5 June 2017 and released 25 September 2017; last version supporting the Unibody iMac and polycarbonate MacBook; first to run on a Mac with a T2 Security chip"
     }
    ],
    "corrections": []
@@ -1119,8 +1119,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/MacOS_Catalina",
      "title": "macOS Catalina",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "64-bit only; read-only system volume with separate data volume; DriverKit [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "macOS Catalina was released 7 October 2019, is the first macOS supporting only 64-bit applications and the last 10.x version; Big Sur (11) followed on 12 November 2020"
     }
    ],
    "corrections": []
@@ -1160,8 +1160,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
      "url": "https://en.wikipedia.org/wiki/MacOS_Big_Sur",
      "title": "macOS Big Sur",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Apple silicon support; Rosetta 2; Universal 2; Signed System Volume [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "macOS Big Sur was released 12 November 2020, is the first macOS to support Apple silicon (ARM) Macs and raised the major version from 10.15 to 11; Monterey succeeded it on 25 October 2021"
     }
    ],
    "corrections": []
@@ -1196,14 +1196,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
    "status": "maintained",
    "audit": "new",
    "confidence": "low",
-   "notes": "Apple said at WWDC 2025 that Tahoe is the final macOS release to support Intel-based Macs, and later versions are planned for Apple silicon only. Rosetta 2 is planned to be limited after macOS 27.",
+   "notes": "Apple said at WWDC 2025 that Tahoe is the final macOS release to support Intel-based Macs, and later versions are planned for Apple silicon only. Rosetta 2 is planned to be limited after macOS 27. Wikipedia: succeeded by macOS Golden Gate on 14 September 2026 (Apple silicon only); this tree has no Golden Gate record yet.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
      "title": "macOS Tahoe",
      "publisher": "Wikipedia",
-     "date": "unknown",
-     "supports": "Last macOS release for Intel Macs; Rosetta 2 phase-out plan [Recalled from the named Wikipedia article; the page could not be fetched this run (en.wikipedia.org blocked by the proxy, Firecrawl out of credits).]"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "macOS Tahoe was announced at WWDC on 9 June 2025 and released 15 September 2025; it is the final macOS that supports Intel Macs; macOS Golden Gate succeeded it on 14 September 2026 and only runs on Apple silicon"
     }
    ],
    "corrections": []
@@ -2056,16 +2056,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_v".
  "removed_edges": []
 }
 =====
-G. UNRESOLVED AND LOW-CONFIDENCE CLAIMS (11)
-  G1. [n_vWin286] Was Windows/286 2.10 the real-mode-only build and did it use the 286 HMA, as the Windows 2.x article describes? Evidence: Recalled from Windows 2.0 article; not fetched.
+G. UNRESOLVED AND LOW-CONFIDENCE CLAIMS (9)
+  G1. [n_vWin286] Did Windows/286 2.1 use the 286 high memory area (HMA)? Evidence: Wikipedia confirms the real-mode base edition and the Windows/386 protected-mode edition and the 27 May 1988 release of 2.1; HMA use is not in the fetched abstract.
   G2. [n_vNTRisc] When exactly were MIPS, PowerPC and Alpha support dropped, and is one combined node acceptable instead of three ports? Evidence: Alpha reportedly dropped around Windows 2000 RC1 (1999); MIPS and PowerPC after NT 4.0; unverified.
-  G3. [n_vCE6] What was the end of support year for Windows Embedded CE 6.0 (2018 used; R3 extended to 2023)? Evidence: Not fetched.
-  G4. [n_vWP8] What was the exact end-of-support date for Windows Phone 8.0 (2016 used)? Evidence: Existing winphone note only gives WP8.1 support end 11 Jul 2017.
-  G5. [n_vWin10ARM] When did x64 emulation reach Windows 10 on ARM64 (Insider Dec 2020, release with Windows 11 in 2021)? Evidence: Recalled; not fetched.
-  G6. [n_vWin1124H2] Does 24H2 add the Prism x64 emulator on Arm64, and is Germanium the platform name shared with Server 2025? Evidence: Recalled from Windows 11 24H2 article; not fetched.
-  G7. [n_vTahoe] Is macOS 26 Tahoe confirmed as the last Intel release, and what changed in macOS 27 (released after this audit's knowledge cutoff)? Evidence: Based on the WWDC 2025 announcement as remembered; not fetched.
-  G8. [n_vLeopard] Did Leopard remove Classic on PowerPC as well as Intel, and when did UNIX 03 certification apply (Leopard on Intel)? Evidence: Recalled from the Leopard article; not fetched.
-  G9. [n_vSys7PPC] Is the nanokernel present from System 7.1.2 or only System 7.5? Evidence: Classic Mac OS article says the PowerPC system used a nanokernel and a 68k emulator; version boundary not confirmed.
-  G10. [n_vXPx64,n_vXPIA64] Should XP x64 and Server 2003 x64 be separate nodes, and should the IA-64 edition link to srv2003 as well as winxp? Evidence: XP 64-bit Edition Version 2003 reportedly shares the Server 2003 codebase.
-  G11. [win11,n_srv2008r2] Windows 11 (21H2) is 64-bit only (IA-32 dropped) and Server 2008 R2 was the first 64-bit-only Windows Server, but both belong to existing nodes (win11, n_srv2008r2), so no new record was added. Evidence: Existing nodes could get these in notes.
+  G3. [n_vCE6] What was the end of support year for Windows Embedded CE 6.0 (2018 used; R3 extended to 2023)? Evidence: Wikipedia confirms the 1 November 2006 release; the end of support is not in the fetched abstract.
+  G4. [n_vWin10ARM] When did x64 emulation reach Windows on ARM, and was Windows 10 on ARM first shipped in 2017 or 2018? Evidence: Wikipedia says Windows 10 on ARM arrived in 2018 with 32-bit x86 emulation and that Windows 11 introduced Prism for 32-bit and 64-bit x86 in 2024; this record says 2017.
+  G5. [n_vWin1124H2] Does 24H2 add the Prism x64 emulator on Arm64, and is Germanium the platform name shared with Server 2025? Evidence: Recalled from Windows 11 24H2 article; not fetched.
+  G6. [n_vTahoe] What changed in macOS Golden Gate (the Tahoe successor, released 14 September 2026, Apple silicon only) and should it be added? Evidence: Wikipedia Tahoe abstract confirms Tahoe is the last Intel release and names Golden Gate as its successor; Golden Gate itself was not fetched.
+  G7. [n_vLeopard] Did Leopard remove Classic on PowerPC as well as Intel, and when did UNIX 03 certification apply? Evidence: Wikipedia confirms Leopard (26 October 2007) is the last macOS supporting PowerPC; Classic and UNIX 03 details are not in the fetched abstract.
+  G8. [n_vSys7PPC] Is the nanokernel present from System 7.1.2 or only System 7.5? Evidence: Classic Mac OS article says the PowerPC system used a nanokernel and a 68k emulator; version boundary not confirmed.
+  G9. [win11,n_srv2008r2] Windows 11 (21H2) is 64-bit only (IA-32 dropped) and Server 2008 R2 was the first 64-bit-only Windows Server, but both belong to existing nodes (win11, n_srv2008r2), so no new record was added. Evidence: Existing nodes could get these in notes.
 =====

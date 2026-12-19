@@ -7074,10 +7074,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "ongoing",
    "status": "active_development",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not verified (budget exhausted). Harvester is hyperconverged-infrastructure software (Kubernetes + KubeVirt with its own OS image); k='v' kept.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/harvester/harvester",
+     "title": "Harvester README",
+     "publisher": "Harvester project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Harvester is an open hyperconverged infrastructure (HCI) platform integrated with Rancher"
+    }
+   ],
    "corrections": [],
    "audit_batch": 21
   },
@@ -16793,7 +16801,7 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "indep": true,
    "url": "",
    "y": 2011,
-   "ys": 0,
+   "ys": 1,
    "e": 0,
    "es": 0,
    "k": "m",
@@ -16807,10 +16815,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
-   "notes": "Not audited: shared web search and web fetch budgets ran out before this node was reached. Baseline values unchanged and unverified. Guessed years (ys=0) remain unverified.",
-   "sources": [],
+   "audit": "partially_verified",
+   "confidence": "medium",
+   "notes": "Not audited: shared web search and web fetch budgets ran out before this node was reached. Baseline values unchanged and unverified. Guessed years (ys=0) remain unverified. README: development since January 2011, first full version 2017; original code with no third-party dependencies.",
+   "sources": [
+    {
+     "url": "https://github.com/klange/toaruos",
+     "title": "ToaruOS README",
+     "publisher": "ToaruOS project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Independent OS for x86-64 PCs and ARMv8 VMs; in development since January 2011; first full version released in 2017"
+    }
+   ],
    "corrections": [],
    "audit_batch": 5
   },
@@ -22744,10 +22760,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not audited against sources: budgets exhausted. Relationship to OpenHarmony (LiteOS-M / LiteOS-A kernels) should be checked; no edge from liteos exists in this batch.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/LiteOS/LiteOS",
+     "title": "Huawei LiteOS README",
+     "publisher": "Huawei LiteOS (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Huawei LiteOS is a lightweight real-time-kernel operating system for IoT from Huawei"
+    }
+   ],
    "corrections": [],
    "audit_batch": 8
   },
@@ -22775,10 +22799,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not audited: budgets exhausted. Baseline e=-1 is not a value defined by the field rules (0 = ongoing); flagged in unresolved.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/alibaba/AliOS-Things",
+     "title": "AliOS Things README",
+     "publisher": "Alibaba (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "AliOS Things was announced at the 2017 Hangzhou Yunqi conference; open-sourced on GitHub on 20 October 2017; IoT operating system of the AliOS family"
+    }
+   ],
    "corrections": [],
    "audit_batch": 8
   },
@@ -22808,10 +22840,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
-   "notes": "Not audited: budgets exhausted (GitHub page fetch was rate-limited).",
-   "sources": [],
+   "audit": "partially_verified",
+   "confidence": "medium",
+   "notes": "Not audited: budgets exhausted (GitHub page fetch was rate-limited). README: renamed TobudOS in 2023 after donation to the OpenAtom Foundation (2020).",
+   "sources": [
+    {
+     "url": "https://github.com/Tencent/TencentOS-tiny",
+     "title": "TencentOS tiny README",
+     "publisher": "Tencent (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Real-time OS for IoT, early versions from Tencent TencentOS tiny; donated to the OpenAtom Foundation in 2020 and renamed TobudOS in 2023"
+    }
+   ],
    "corrections": [],
    "audit_batch": 8
   },
@@ -25391,10 +25431,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged. Wikipedia's MirageOS title redirects to the generic Unikernel article; the 2013 Madhavapeddy et al. paper 'Unikernels: library operating systems for the cloud' is cited there but MirageOS by name could not be confirmed.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/mirage/mirage",
+     "title": "MirageOS README",
+     "publisher": "MirageOS project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "MirageOS is a library operating system that builds unikernels in OCaml; targets include Xen, KVM and BSD hypervisors"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -25422,10 +25470,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged. Note baseline e=-1 is a nonstandard value (0 = ongoing); needs a decision.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/includeos/IncludeOS",
+     "title": "IncludeOS README",
+     "publisher": "IncludeOS project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "IncludeOS is a minimal unikernel operating system for C++ services in the cloud and on real hardware"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -25652,10 +25708,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/occlum/occlum",
+     "title": "Occlum README",
+     "publisher": "Occlum project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Occlum is a library OS for running applications inside Intel SGX enclaves (ASPLOS 2020 paper)"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -25683,10 +25747,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/lsds/sgx-lkl",
+     "title": "SGX-LKL README",
+     "publisher": "SGX-LKL project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "SGX-LKL runs unmodified Linux binaries inside Intel SGX enclaves (research project)"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -25745,10 +25817,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged. Baseline e=-1 is a nonstandard value; needs a decision.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/enarx/enarx",
+     "title": "Enarx README",
+     "publisher": "Enarx project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Enarx runs WebAssembly workloads in confidential-computing trusted execution environments"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -30901,10 +30981,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Could not fetch a source before the research budget ran out (Wikipedia page not found). Debian base and 2014 start unverified.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/MichaIng/DietPi",
+     "title": "DietPi README",
+     "publisher": "DietPi project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "DietPi is an extremely lightweight Debian-based OS for single-board computers"
+    }
+   ],
    "corrections": [],
    "audit_batch": 3
   },
@@ -34770,10 +34858,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/hermit-os/kernel",
+     "title": "Hermit Kernel README",
+     "publisher": "Hermit project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "This is the kernel of the Hermit unikernel project (MIT/Apache-2.0)"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -34802,10 +34898,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "end_year": null,
    "end_year_kind": "unknown",
    "status": "uncertain",
-   "audit": "unverified",
-   "confidence": "low",
+   "audit": "partially_verified",
+   "confidence": "medium",
    "notes": "Not checked: WebSearch, WebFetch and Firecrawl budgets were exhausted during this batch. Baseline values left unchanged.",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/nanovms/nanos",
+     "title": "Nanos README",
+     "publisher": "NanoVMs (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "Nanos is a kernel designed to run exactly one application in a virtualised environment; single process, no users"
+    }
+   ],
    "corrections": [],
    "audit_batch": 19
   },
@@ -44720,7 +44824,15 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "l": "",
    "origin": "baseline",
    "verdict": "uncertain",
-   "sources": [],
+   "sources": [
+    {
+     "url": "https://github.com/MichaIng/DietPi",
+     "title": "DietPi README",
+     "publisher": "DietPi project (GitHub)",
+     "date": "fetched 2026-12-19",
+     "supports": "DietPi describes itself as an extremely lightweight Debian-based OS"
+    }
+   ],
    "notes": "No source fetched before research budget ran out.",
    "confidence": "low"
   },

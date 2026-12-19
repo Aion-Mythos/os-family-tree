@@ -6,8 +6,9 @@ SUMMARY
 - Adds 107 Linux distributions (meme and themed distros, remasters and respins, security and rescue live systems,
   regional and national distros, router and media-centre systems, and hobby distros) with 116 links to existing systems.
 - Verified by web search in this run: Omarchy, Hannah Montana Linux, Ubuntu Satanic Edition, Justin Bieber Linux, UwUntu, Wubuntu.
-- All other records come from general distribution knowledge: reference pages are cited but were not re-fetched (Wikipedia and DistroWatch
-  were unreachable from this environment). Those records carry confidence medium or low, and years are marked as unconfirmed (ys=0).
+- Second pass 2026-12-19: 52 Wikipedia article abstracts were read through the Wikimedia Enterprise lookup; 29 records now cite the fetched abstract and
+  some years, end dates and statuses were corrected (see each record's notes). 18 Wikipedia titles returned no article and stay unverified.
+  The DistroWatch pages and the remaining records were not re-fetched and still carry confidence medium or low with years unconfirmed (ys=0).
 ================================================================================
 A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
 {
@@ -278,31 +279,31 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "group": "Debian family",
    "indep": false,
    "url": "",
-   "y": 2008,
-   "ys": 0,
+   "y": 2007,
+   "ys": 1,
    "e": 2011,
-   "es": 0,
+   "es": 1,
    "k": "m",
    "name": "Sabily (Ubuntu Muslim Edition)",
    "aliases": [],
    "developer": "Sabily community",
    "category": "distribution",
    "kernel_type": "monolithic",
-   "first_year": 2008,
+   "first_year": 2007,
    "first_year_kind": "release",
    "end_year": 2011,
    "end_year_kind": "last_release",
    "status": "discontinued",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Ubuntu remaster for Muslim users with Islamic software and prayer-time tools. [themed]",
+   "notes": "Ubuntu remaster for Muslim users with Islamic software and prayer-time tools. [themed] Wikipedia: active 2007 to 2011, first named Ubuntu Muslim Edition.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Sabily",
      "title": "Sabily (Ubuntu Muslim Edition) (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Sabily (Ubuntu Muslim Edition) exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Sabily (originally Ubuntu Muslim Edition) is a discontinued Ubuntu-based Linux distribution for Muslim users; development was active from 2007 to 2011"
     },
     {
      "url": "https://distrowatch.com/sabily",
@@ -515,8 +516,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Athena_OS",
      "title": "Athena OS (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Athena OS exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     },
     {
      "url": "https://distrowatch.com/athena",
@@ -702,7 +703,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "y": 2008,
    "ys": 1,
    "e": 2015,
-   "es": 0,
+   "es": 1,
    "k": "m",
    "name": "CrunchBang Linux",
    "aliases": [],
@@ -722,8 +723,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/CrunchBang_Linux",
      "title": "CrunchBang Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "CrunchBang Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "CrunchBang Linux is an unmaintained Debian-derived distribution by Philip Newborough (Openbox); he announced on 6 February 2015 that he had stopped developing it; BunsenLabs and CrunchBang++ continue it"
     },
     {
      "url": "https://distrowatch.com/crunchbang",
@@ -809,8 +810,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Netrunner_(operating_system)",
      "title": "Netrunner (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Netrunner exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Netrunner is a Debian-based open source Linux distribution (Desktop and Core editions)"
     },
     {
      "url": "https://distrowatch.com/netrunner",
@@ -896,8 +897,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Emmab%C3%BCntus",
      "title": "Emmabuntus (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Emmabuntus exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     },
     {
      "url": "https://distrowatch.com/emmabuntus",
@@ -983,8 +984,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/BackBox",
      "title": "BackBox (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "BackBox exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "BackBox is a penetration-test oriented Ubuntu-based Linux distribution"
     },
     {
      "url": "https://distrowatch.com/backbox",
@@ -1008,7 +1009,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "indep": false,
    "url": "",
    "y": 2008,
-   "ys": 0,
+   "ys": 1,
    "e": 0,
    "es": 0,
    "k": "m",
@@ -1030,8 +1031,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/CAINE_Linux",
      "title": "CAINE (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "CAINE exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "CAINE Linux is an Italian live distribution for digital forensics; the project began in 2008 (managed by Giovanni Bassetti)"
     },
     {
      "url": "https://distrowatch.com/caine",
@@ -1136,7 +1137,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "url": "",
    "y": 2016,
    "ys": 0,
-   "e": 2019,
+   "e": 0,
    "es": 0,
    "k": "m",
    "name": "Subgraph OS",
@@ -1146,19 +1147,19 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "kernel_type": "monolithic",
    "first_year": 2016,
    "first_year_kind": "release",
-   "end_year": 2019,
+   "end_year": null,
    "end_year_kind": "unknown",
    "status": "dormant",
    "audit": "new",
    "confidence": "low",
-   "notes": "Security-hardened Debian desktop with sandboxed apps; development stopped. [security]",
+   "notes": "Security-hardened Debian desktop with sandboxed apps; development stopped. [security] Wikipedia: no blog or GitHub updates after September 2017, a new Citadel-based release was announced January 2025, so the earlier 2019 end year was not supported.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Subgraph_(operating_system)",
      "title": "Subgraph OS (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Subgraph OS exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Subgraph OS is a security-oriented distribution; initial version based on Debian; blog and GitHub quiet since September 2017, but a new release built on the Citadel base system was announced in January 2025"
     }
    ],
    "audit_batch": 3,
@@ -1174,8 +1175,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "group": "Debian family",
    "indep": false,
    "url": "",
-   "y": 2008,
-   "ys": 0,
+   "y": 2009,
+   "ys": 1,
    "e": 0,
    "es": 0,
    "k": "m",
@@ -1184,21 +1185,21 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "developer": "Security Onion Solutions",
    "category": "distribution",
    "kernel_type": "monolithic",
-   "first_year": 2008,
+   "first_year": 2009,
    "first_year_kind": "release",
    "end_year": null,
    "end_year_kind": "ongoing",
    "status": "active_development",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Network security monitoring distribution, originally Ubuntu based. [security]",
+   "notes": "Network security monitoring distribution, originally Ubuntu based. [security] Wikipedia: first release 2009 (development began 2008).",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Security_Onion",
      "title": "Security Onion (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Security Onion exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Security Onion: developed by Doug Burks in 2008, first release in 2009, originally based on Xubuntu 10.04; still released (2.4.140 in March 2025)"
     },
     {
      "url": "https://distrowatch.com/securityonion",
@@ -1244,8 +1245,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/REMnux",
      "title": "REMnux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "REMnux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -1870,7 +1871,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "first_year_kind": "release",
    "end_year": null,
    "end_year_kind": "unknown",
-   "status": "dormant",
+   "status": "discontinued",
    "audit": "new",
    "confidence": "low",
    "notes": "Free-software-only Debian-derived live distro for musicians. [multimedia]",
@@ -1879,8 +1880,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Musix_GNU%2BLinux",
      "title": "Musix GNU+Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Musix GNU+Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Musix GNU+Linux is a discontinued Debian-based live CD/DVD distribution for audio, graphics and video work, recognised by the FSF as fully free; development discussion mainly in Spanish"
     }
    ],
    "audit_batch": 3,
@@ -1919,8 +1920,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/64_Studio",
      "title": "64 Studio (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "64 Studio exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -1938,8 +1939,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "url": "",
    "y": 2007,
    "ys": 0,
-   "e": 2014,
-   "es": 0,
+   "e": 2016,
+   "es": 1,
    "k": "m",
    "name": "Mythbuntu",
    "aliases": [],
@@ -1948,19 +1949,19 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "kernel_type": "monolithic",
    "first_year": 2007,
    "first_year_kind": "release",
-   "end_year": 2014,
+   "end_year": 2016,
    "end_year_kind": "discontinued",
    "status": "discontinued",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Official Ubuntu derivative for MythTV media centres, discontinued mid-2010s. [multimedia]",
+   "notes": "Official Ubuntu derivative for MythTV media centres, discontinued mid-2010s. [multimedia] Wikipedia: end announced 4 November 2016 (earlier 2014 end year corrected).",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Mythbuntu",
      "title": "Mythbuntu (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Mythbuntu exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Mythbuntu was a discontinued Ubuntu-based MythTV media-centre distribution; on 4 November 2016 the team announced its end as a separate distribution"
     },
     {
      "url": "https://distrowatch.com/mythbuntu",
@@ -2006,8 +2007,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Qimo_4_Kids",
      "title": "Qimo 4 Kids (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Qimo 4 Kids exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2046,8 +2047,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Debian_Edu",
      "title": "Debian Edu (Skolelinux) (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Debian Edu (Skolelinux) exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2166,8 +2167,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Zentyal",
      "title": "Zentyal (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Zentyal exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Zentyal is an open source email and groupware server based on Ubuntu Linux; latest release 26 February 2024"
     }
    ],
    "audit_batch": 3,
@@ -2206,8 +2207,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Univention_Corporate_Server",
      "title": "Univention Corporate Server (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Univention Corporate Server exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Univention Corporate Server (UCS) is a server operating system derived from Debian with integrated management and Samba 4 support"
     }
    ],
    "audit_batch": 3,
@@ -2224,7 +2225,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "indep": false,
    "url": "",
    "y": 2009,
-   "ys": 0,
+   "ys": 1,
    "e": 0,
    "es": 0,
    "k": "m",
@@ -2246,8 +2247,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/OpenMediaVault",
      "title": "OpenMediaVault (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "OpenMediaVault exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "OpenMediaVault is a Debian-based NAS distribution; lead developer Volker Theile started it in 2009"
     }
    ],
    "audit_batch": 3,
@@ -2286,8 +2287,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/GOS_(operating_system)",
      "title": "gOS (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "gOS exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "gOS was an Ubuntu-based distribution by Good OS LLC (Los Angeles), now defunct"
     }
    ],
    "audit_batch": 3,
@@ -2326,8 +2327,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Jolicloud",
      "title": "Jolicloud (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Jolicloud exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2366,8 +2367,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Easy_Peasy_(operating_system)",
      "title": "Easy Peasy (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Easy Peasy exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2406,8 +2407,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Linpus_Linux",
      "title": "Linpus Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Linpus Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2560,14 +2561,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "status": "uncertain",
    "audit": "new",
    "confidence": "medium",
-   "notes": "North Korean state operating system with a Mac OS-like desktop; version 3.0 appeared around 2013. [national]",
+   "notes": "North Korean state operating system with a Mac OS-like desktop; version 3.0 appeared around 2013. [national] Wikipedia: development began in 1998 at the Korea Computer Center; the first release year 2002 and the Fedora base of version 3 are not in the fetched abstract.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Red_Star_OS",
      "title": "Red Star OS (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Red Star OS exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Red Star OS is a North Korean Linux distribution whose development started in 1998 at the Korea Computer Center"
     }
    ],
    "audit_batch": 3,
@@ -2584,7 +2585,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "indep": false,
    "url": "",
    "y": 2009,
-   "ys": 0,
+   "ys": 1,
    "e": 0,
    "es": 0,
    "k": "m",
@@ -2597,17 +2598,17 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "first_year_kind": "release",
    "end_year": null,
    "end_year_kind": "unknown",
-   "status": "discontinued",
+   "status": "dormant",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Cuban national distribution; first Gentoo-based, later Ubuntu-based. [national]",
+   "notes": "Cuban national distribution; first Gentoo-based, later Ubuntu-based. [national] Wikipedia: launched February 2009; Gentoo first, Ubuntu from 2.1; version 8.0 in 2022; website abandoned by February 2026.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Nova_(operating_system)",
      "title": "Nova (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Nova exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Nova is a Cuban state-sponsored distribution launched February 2009 at the University of Information Science (UCI); first Gentoo-based, Ubuntu-based from version 2.1; version 8.0 released early 2022; website appears abandoned as of February 2026"
     }
    ],
    "audit_batch": 3,
@@ -2646,8 +2647,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Huayra_GNU/Linux",
      "title": "Huayra GNU/Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Huayra GNU/Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Huayra GNU/Linux is an Argentine government distribution based on Debian, installed on netbooks of the Connect Equality programme from 2013"
     }
    ],
    "audit_batch": 3,
@@ -2686,8 +2687,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Canaima_(operating_system)",
      "title": "Canaima GNU/Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Canaima GNU/Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Canaima GNU/Linux is a Venezuelan government distribution based on Debian; official default for public administration from 14 March 2011"
     }
    ],
    "audit_batch": 3,
@@ -2705,8 +2706,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "url": "",
    "y": 2004,
    "ys": 0,
-   "e": 2012,
-   "es": 0,
+   "e": 2018,
+   "es": 1,
    "k": "m",
    "name": "Guadalinex",
    "aliases": [],
@@ -2715,19 +2716,19 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "kernel_type": "monolithic",
    "first_year": 2004,
    "first_year_kind": "release",
-   "end_year": 2012,
+   "end_year": 2018,
    "end_year_kind": "discontinued",
    "status": "discontinued",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Regional government distribution, Debian-based at first and Ubuntu-based later; discontinued. [national]",
+   "notes": "Regional government distribution, Debian-based at first and Ubuntu-based later; discontinued. [national] Wikipedia: discontinued 2018 (earlier 2012 end year corrected). It describes Guadalinex as Ubuntu-based; the Debian start in this record is unconfirmed.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Guadalinex",
      "title": "Guadalinex (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Guadalinex exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Guadalinex was an Ubuntu-based distribution of the Andalusian government; discontinued in 2018 (EducaAndOS succeeded the education edition around 2021)"
     }
    ],
    "audit_batch": 3,
@@ -2766,8 +2767,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/LinEx",
      "title": "LinEx (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "LinEx exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2800,14 +2801,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "status": "maintained",
    "audit": "new",
    "confidence": "low",
-   "notes": "Education distribution of the Valencian regional government, Ubuntu-based. [national]",
+   "notes": "Education distribution of the Valencian regional government, Ubuntu-based. [national] Wikipedia: Debian first, Ubuntu from 7.09, KDE neon from version 19 (this record draws only the Ubuntu link).",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/LliureX",
      "title": "LliureX (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "LliureX exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "LliureX is a Valencian regional government education distribution: first Debian, Ubuntu-based since 7.09, KDE neon based since version 19; used on over 110,000 PCs"
     }
    ],
    "audit_batch": 3,
@@ -2846,8 +2847,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Tuquito",
      "title": "Tuquito (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Tuquito exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2886,8 +2887,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/OpenEuler",
      "title": "openEuler (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "openEuler exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -2966,8 +2967,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Asahi_Linux",
      "title": "Fedora Asahi Remix (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Fedora Asahi Remix exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Asahi Linux ports the Linux kernel to Apple Silicon Macs (project started by Hector Martin); the Fedora Asahi Remix details are not in the fetched abstract"
     }
    ],
    "audit_batch": 3,
@@ -3064,9 +3065,9 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "indep": false,
    "url": "",
    "y": 2010,
-   "ys": 0,
+   "ys": 1,
    "e": 2013,
-   "es": 0,
+   "es": 1,
    "k": "m",
    "name": "Fuduntu",
    "aliases": [],
@@ -3086,8 +3087,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Fuduntu",
      "title": "Fuduntu (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Fuduntu exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Fuduntu was a Fedora-based distribution by Andrew Wyatt, actively developed between 2010 and 2013"
     }
    ],
    "audit_batch": 3,
@@ -3126,8 +3127,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/BLAG_Linux_and_GNU",
      "title": "BLAG Linux and GNU (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "BLAG Linux and GNU exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "BLAG Linux and GNU is a discontinued distribution by the Brixton Linux Action Group, based on Fedora plus extra repositories, FSF-listed as completely free"
     }
    ],
    "audit_batch": 3,
@@ -3144,7 +3145,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "indep": false,
    "url": "",
    "y": 2000,
-   "ys": 0,
+   "ys": 1,
    "e": 0,
    "es": 0,
    "k": "m",
@@ -3166,8 +3167,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Rocks_Cluster_Distribution",
      "title": "Rocks Cluster Distribution (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Rocks Cluster Distribution exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Rocks Cluster Distribution is an HPC cluster Linux distribution started by NPACI and the San Diego Supercomputer Center in 2000"
     }
    ],
    "audit_batch": 3,
@@ -3206,8 +3207,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/ClearOS",
      "title": "ClearOS (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "ClearOS exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "ClearOS was a Linux distribution by ClearFoundation with gateway, file, print, mail and messaging services (past tense in the article)"
     }
    ],
    "audit_batch": 3,
@@ -3240,14 +3241,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "status": "active_development",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Commercial RHEL-compatible OS for shared hosting servers. [server]",
+   "notes": "Commercial RHEL-compatible OS for shared hosting servers. [server] Wikipedia: current base is AlmaLinux (itself RHEL-based).",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/CloudLinux_OS",
      "title": "CloudLinux OS (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "CloudLinux OS exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "CloudLinux OS is a commercial distribution for shared-hosting providers by CloudLinux Inc.; now based on AlmaLinux, which is based on RHEL"
     }
    ],
    "audit_batch": 3,
@@ -3264,9 +3265,9 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "indep": false,
    "url": "",
    "y": 1998,
-   "ys": 0,
-   "e": 0,
-   "es": 0,
+   "ys": 1,
+   "e": 2021,
+   "es": 1,
    "k": "m",
    "name": "Vine Linux",
    "aliases": [],
@@ -3275,19 +3276,19 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "kernel_type": "monolithic",
    "first_year": 1998,
    "first_year_kind": "release",
-   "end_year": null,
+   "end_year": 2021,
    "end_year_kind": "unknown",
-   "status": "uncertain",
+   "status": "discontinued",
    "audit": "new",
-   "confidence": "low",
+   "confidence": "medium",
    "notes": "Japanese desktop-oriented distribution derived from Red Hat Linux. [national]",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Vine_Linux",
      "title": "Vine Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Vine Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Vine Linux was a Japanese distribution; work started in 1998; a fork of Red Hat Linux 7.2 since version 3.0; all versions except Vine Seed discontinued from 4 May 2021"
     }
    ],
    "audit_batch": 3,
@@ -3326,8 +3327,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Ark_Linux",
      "title": "Ark Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Ark Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -3366,8 +3367,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Unity_Linux",
      "title": "Unity Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Unity Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -3385,8 +3386,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "url": "",
    "y": 2003,
    "ys": 0,
-   "e": 0,
-   "es": 0,
+   "e": 2005,
+   "es": 1,
    "k": "m",
    "name": "Sun Java Desktop System",
    "aliases": [],
@@ -3395,7 +3396,7 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "kernel_type": "monolithic",
    "first_year": 2003,
    "first_year_kind": "release",
-   "end_year": null,
+   "end_year": 2005,
    "end_year_kind": "unknown",
    "status": "discontinued",
    "audit": "new",
@@ -3406,8 +3407,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Java_Desktop_System",
      "title": "Sun Java Desktop System (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Sun Java Desktop System exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Java Desktop System (briefly OpenSolaris Desktop) by Sun, later Oracle; built on modified GNOME; the Linux version was discontinued after Solaris was open-sourced in 2005"
     }
    ],
    "audit_batch": 3,
@@ -3446,8 +3447,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Novell_Linux_Desktop",
      "title": "Novell Linux Desktop (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Novell Linux Desktop exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -3486,8 +3487,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Unraid",
      "title": "Unraid (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Unraid exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Unraid is a proprietary Linux-based NAS, application and virtualisation server OS by Lime Technology; the Slackware base is not in the fetched abstract"
     }
    ],
    "audit_batch": 3,
@@ -3526,8 +3527,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Slamd64",
      "title": "Slamd64 (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Slamd64 exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -3646,8 +3647,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Plamo_Linux",
      "title": "Plamo Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Plamo Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -3792,8 +3793,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "url": "",
    "y": 2005,
    "ys": 0,
-   "e": 2012,
-   "es": 0,
+   "e": 2015,
+   "es": 1,
    "k": "m",
    "name": "Foresight Linux",
    "aliases": [],
@@ -3802,19 +3803,19 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
    "kernel_type": "monolithic",
    "first_year": 2005,
    "first_year_kind": "release",
-   "end_year": 2012,
+   "end_year": 2015,
    "end_year_kind": "discontinued",
    "status": "discontinued",
    "audit": "new",
    "confidence": "medium",
-   "notes": "Rolling GNOME desktop distro using the Conary package manager; discontinued ~2012. [hobby]",
+   "notes": "Rolling GNOME desktop distro using the Conary package manager; discontinued ~2012. [hobby] Wikipedia: based on rPath, shut down end of May 2015 (earlier 2012 end year corrected).",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Foresight_Linux",
      "title": "Foresight Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "Foresight Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Foresight Linux was a rolling-release desktop distribution based on rPath (Conary); the project announced it was shutting down at the end of May 2015"
     }
    ],
    "audit_batch": 3,
@@ -3853,8 +3854,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/KISS_Linux",
      "title": "KISS Linux (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "KISS Linux exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -3933,8 +3934,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/IPFire",
      "title": "IPFire (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "IPFire exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "IPFire is a hardened firewall/router distribution; it started as a fork of IPCop and since version 2 is built on Linux From Scratch"
     }
    ],
    "audit_batch": 3,
@@ -3973,8 +3974,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/IPCop",
      "title": "IPCop (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "IPCop exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "checked 2026-12-19 (title not found)",
+     "supports": "Checked 2026-12-19: a lookup by this exact title returned no Wikipedia article (it may be a redirect or the page may not exist), so the record is still unverified."
     }
    ],
    "audit_batch": 3,
@@ -4013,8 +4014,8 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
      "url": "https://en.wikipedia.org/wiki/Smoothwall",
      "title": "SmoothWall (reference page)",
      "publisher": "Wikipedia",
-     "date": "consulted 2026-12 (page not re-fetched; fetch tools were blocked)",
-     "supports": "SmoothWall exists as a Linux distribution/derivative; base and approximate dates as stated in the record notes"
+     "date": "fetched 2026-12-19 (Wikipedia abstract via Wikimedia Enterprise)",
+     "supports": "Smoothwall is a Linux firewall distribution with a web GUI, also a UK company"
     }
    ],
    "audit_batch": 3,
@@ -6886,14 +6887,14 @@ A-E. COMPLETE DATASET (JSON). New nodes have ids starting "n_".
  "removed_edges": []
 }
 ================================================================================
-G. UNRESOLVED AND LOW-CONFIDENCE CLAIMS (18)
+G. UNRESOLVED AND LOW-CONFIDENCE CLAIMS (16)
   G1. [n_hannahMontana] Was the original Hannah Montana Linux first released in 2008 or 2009, and is the 2026 v26 Debian-based revival the same project? Evidence: Search results disagree: LinuxReviews/others say 2009, Tom's Hardware reports the 2026 remaster is Debian-based.
   G2. [n_biebian] Is the first Biebian release dated 2011 or later? Evidence: Project page lists 1.0 in 2011 but sources disagree on dates.
   G3. [n_uwuntu] When did UwUntu start and is it still maintained? Evidence: Only Launchpad and aggregator pages were found; no release dates.
   G4. [n_wubuntu] Is Wubuntu still maintained and is it a serious distro or a joke? Evidence: Covered by The Register Dec 2024; no later status found.
   G5. [n_nyarch] Exact first release year of Nyarch Linux? Evidence: Not confirmed; 2023 is an estimate.
-  G6. [n_redstar] Is Red Star OS 3.0 based on Fedora or on another RPM distro, and when was 1.0? Evidence: Public reports differ on base; first year 2002 is an estimate.
-  G7. [n_nova] Which years did Nova (Cuba) use Gentoo versus Ubuntu? Evidence: Sources describe both bases without exact dates.
+  G6. [n_redstar] Is Red Star OS 3.0 based on Fedora or another RPM distro, and when was 1.0 released? Evidence: Wikipedia says development began in 1998 at the Korea Computer Center; base and first release year are not stated in the fetched abstract.
+  G7. [n_nova] Which exact years did Nova (Cuba) use Gentoo versus Ubuntu? Evidence: Wikipedia confirms Gentoo for the first version and Ubuntu from version 2.1; the release years of 2.1 are not stated.
   G8. [n_sidux] Is sidux derived from Kanotix and when did it end exactly? Evidence: Dates from memory; not re-fetched.
   G9. [n_plamo] Is Plamo Linux derived from Slackware or only inspired by it? Evidence: Origins uncertain; drawn as inspired.
   G10. [n_ark] Was Ark Linux originally derived from Red Hat Linux? Evidence: Early roots recalled from memory; not re-fetched.
@@ -6901,8 +6902,6 @@ G. UNRESOLVED AND LOW-CONFIDENCE CLAIMS (18)
   G12. [n_suicidelinux] Is Suicide Linux a distro or only a shell package that deletes the system on a typo? Evidence: Sources describe it as an installable package, so it was not added as a distribution.
   G13. [n_rebeccablackos] Does RebeccaBlackOS (Rebecca Black themed Wayland live ISO) count as a distro, and what is its base? Evidence: Not verified; not added.
   G14. [n_mabox] Is Mabox Linux still developed and what is its first release year? Evidence: Year from memory.
-  G15. [n_vine] Is Vine Linux still maintained? Evidence: Last known status unclear.
-  G16. [n_subgraph] Was Subgraph OS ever released as stable and when did development stop? Evidence: Dates approximate.
-  G17. [n_jelos] Which exact year did JELOS start and how is it related to ROCKNIX? Evidence: Retro-handheld projects with sparse documentation.
-  G18. [n_openeuler] Should openEuler be linked to RHEL or treated as independent? Evidence: Drawn as independent RPM distro with Linux kernel as parent.
+  G15. [n_jelos] Which exact year did JELOS start and how is it related to ROCKNIX? Evidence: Retro-handheld projects with sparse documentation.
+  G16. [n_openeuler] Should openEuler be linked to RHEL or treated as independent? Evidence: Drawn as independent RPM distro with Linux kernel as parent.
 ================================================================================
