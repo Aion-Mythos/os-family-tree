@@ -1,0 +1,3726 @@
+{
+ "checked": "2026-12-20",
+ "how": "tools/levenez.py (lists + 0 text strings from redirect_indexunix_a4_pdf.html)",
+ "entries": {
+  "1bsd": {
+   "name": "1BSD",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bsd"
+  },
+  "2bsd": {
+   "name": "2BSD",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bsd"
+  },
+  "386-bsd": {
+   "name": "386 BSD",
+   "url": "http://en.wikipedia.org/wiki/386BSD",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bsd386"
+  },
+  "3bsd": {
+   "name": "3BSD",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bsd3"
+  },
+  "4-4bsd-lite-1": {
+   "name": "4.4BSD Lite 1",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "4-4bsd-lite-2": {
+   "name": "4.4BSD Lite 2",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "4bsd": {
+   "name": "4BSD",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "<!--": {
+   "name": "<!--",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "a-ux": {
+   "name": "A/UX",
+   "url": "http://en.wikipedia.org/wiki/A/UX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "aux"
+  },
+  "abcenix": {
+   "name": "ABCenix",
+   "url": "http://www.abc80.net/Utstallningen/Luxor/body_luxor.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "acix": {
+   "name": "ACIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "acorn-risc-ix": {
+   "name": "Acorn RISC iX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "acorn-risc-unix": {
+   "name": "Acorn RISC Unix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ad": {
+   "name": "AD",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aix": {
+   "name": "AIX",
+   "url": "http://www-03.ibm.com/systems/power/software/aix/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "aix"
+  },
+  "aix-370": {
+   "name": "AIX/370",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aix-6000": {
+   "name": "AIX/6000",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aix-esa": {
+   "name": "AIX/ESA",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aix-ps-2": {
+   "name": "AIX PS/2",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aix-rt": {
+   "name": "AIX/RT",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "aix"
+  },
+  "altos-system-v": {
+   "name": "Altos System V",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "amix": {
+   "name": "AMiX",
+   "url": "http://en.wikipedia.org/wiki/Amiga_Unix",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "analix": {
+   "name": "ANALIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "android": {
+   "name": "Android",
+   "url": "http://www.android.com/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aos-lite": {
+   "name": "AOS Lite",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "aos-reno": {
+   "name": "AOS Reno",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "appletv": {
+   "name": "AppleTV",
+   "url": "http://www.apple.com/appletv/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "archbsd": {
+   "name": "ArchBSD",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xPacBSD"
+  },
+  "arix": {
+   "name": "ARIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "asv": {
+   "name": "ASV",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "atari-unix": {
+   "name": "Atari Unix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "auros": {
+   "name": "AurOS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bbx": {
+   "name": "BBX",
+   "url": "http://blogs.blackberry.com/2011/10/bbx-blackberry/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bitrig": {
+   "name": "Bitrig",
+   "url": "http://www.bitrig.org/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bitrig"
+  },
+  "bkunix": {
+   "name": "BKUNIX",
+   "url": "http://en.wikipedia.org/wiki/BKUNIX",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bos": {
+   "name": "BOS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xBOS360"
+  },
+  "bos-x": {
+   "name": "BOS/X",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "brl-unix": {
+   "name": "BRL Unix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bs2000-osd-bc": {
+   "name": "BS2000/OSD-BC",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bsd-386": {
+   "name": "BSD/386",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bsdi"
+  },
+  "bsd-net-1": {
+   "name": "BSD Net/1",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bsd-net-2": {
+   "name": "BSD Net/2",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "bsd-os": {
+   "name": "BSD/OS",
+   "url": "http://www.windriver.com/news/press/pr.html?ID=436",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "bsdi"
+  },
+  "c-executive": {
+   "name": "C Executive",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "cb-unix": {
+   "name": "CB Unix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "chorus": {
+   "name": "Chorus",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "chorus"
+  },
+  "chorus-mix": {
+   "name": "Chorus/MiX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "clix": {
+   "name": "CLIX",
+   "url": "http://personal.nbnet.nb.ca/mclays/clix.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xCLIX"
+  },
+  "coherent": {
+   "name": "Coherent",
+   "url": "http://en.wikipedia.org/wiki/Coherent_(operating_system)",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "coherent"
+  },
+  "concentrix": {
+   "name": "Concentrix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "consensys-unix": {
+   "name": "Consensys Unix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "convexos": {
+   "name": "ConvexOS",
+   "url": "http://en.wikipedia.org/wiki/Convex_Computer",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "convexos"
+  },
+  "cosix": {
+   "name": "COSIX",
+   "url": "https://en.wikipedia.org/wiki/COSIX",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "cpix": {
+   "name": "CPIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "cromix": {
+   "name": "Cromix",
+   "url": "http://www.cromemco.com/EN/HistoryE/historye.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xCromix"
+  },
+  "ctix": {
+   "name": "CTIX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "cx-ux": {
+   "name": "CX/UX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xCXUX"
+  },
+  "cxos": {
+   "name": "CXOs",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "darwin": {
+   "name": "Darwin",
+   "url": "http://developer.apple.com/darwin/projects/darwin/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "darwin"
+  },
+  "dc-osx": {
+   "name": "DC/OSx",
+   "url": "http://en.wikipedia.org/wiki/DC/OSx",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xOSx"
+  },
+  "dcc-ix": {
+   "name": "DCC-IX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "debian-gnu-hurd": {
+   "name": "Debian GNU/Hurd",
+   "url": "http://www.debian.org/ports/hurd/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "debHurd"
+  },
+  "dec-osf-1-acp": {
+   "name": "DEC OSF/1 ACP",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "dell-unix": {
+   "name": "Dell Unix",
+   "url": "http://technologists.com/notes/2008/01/10/a-brief-history-of-dell-unix//",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "desktopbsd": {
+   "name": "DesktopBSD",
+   "url": "http://www.desktopbsd.net/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "desktopbsd"
+  },
+  "dg-ux": {
+   "name": "DG/UX",
+   "url": "http://en.wikipedia.org/wiki/DG/UX",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "dgux"
+  },
+  "digital-unix": {
+   "name": "Digital Unix",
+   "url": "https://en.wikipedia.org/wiki/Tru64_UNIX#Digital_UNIX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "tru64"
+  },
+  "distrix": {
+   "name": "DISTRIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "dnix": {
+   "name": "DNIX",
+   "url": "http://en.wikipedia.org/wiki/DNIX",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "domain-os": {
+   "name": "Domain/OS",
+   "url": "http://en.wikipedia.org/wiki/Domain/OS",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "domain"
+  },
+  "dragonfly-bsd": {
+   "name": "DragonFly BSD",
+   "url": "http://www.dragonflybsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "dragonfly"
+  },
+  "drm-system": {
+   "name": "DRM System",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "dtix": {
+   "name": "DTIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "dvix": {
+   "name": "DVIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "dynix": {
+   "name": "Dynix",
+   "url": "http://en.wikipedia.org/wiki/Dynix",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "dynix"
+  },
+  "dynix-ptx": {
+   "name": "Dynix/ptx",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_dynixptx"
+  },
+  "edix": {
+   "name": "EDIX",
+   "url": "https://books.google.co.nz/books/about/EDIX.html?id=WbooygAACAAJ&amp;redir_esc=y",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ekkobsd": {
+   "name": "ekkoBSD",
+   "url": "http://en.wikipedia.org/wiki/EkkoBSD",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xekkoBSD"
+  },
+  "enix": {
+   "name": "ENIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ep-ix": {
+   "name": "EP/IX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "esix-svr4": {
+   "name": "Esix SVR4",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "eunice": {
+   "name": "Eunice",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "eurix": {
+   "name": "Eurix",
+   "url": "http://de.pluspedia.org/wiki/Eurix",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "firefly-bsd": {
+   "name": "FireFly BSD",
+   "url": "http://www.crescentanchor.com/products/FireFly/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "for-pro": {
+   "name": "FOR:PRO",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "freebsd": {
+   "name": "FreeBSD",
+   "url": "http://www.freebsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "freebsd"
+  },
+  "freedarwin": {
+   "name": "FreeDarwin",
+   "url": "http://web.archive.org/web/20070527210950/http://freedarwin.foxybanana.com/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "freemint": {
+   "name": "FreeMiNT",
+   "url": "http://freemint.de/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ftx": {
+   "name": "FTX",
+   "url": "http://en.wikipedia.org/wiki/Stratus_Technologies",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xFTX"
+  },
+  "genix": {
+   "name": "Genix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "gnu": {
+   "name": "GNU",
+   "url": "http://www.gnu.org/software/hurd/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "gnu"
+  },
+  "gnu-darwin": {
+   "name": "GNU-Darwin",
+   "url": "http://www.gnu-darwin.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xGNUDarwin"
+  },
+  "gnu-hurd-l4": {
+   "name": "GNU/Hurd-L4",
+   "url": "http://www.gnu.org/software/hurd/hurd-l4.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "gnuppix": {
+   "name": "Gnuppix",
+   "url": "http://gnuppix.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "haiku": {
+   "name": "Haiku",
+   "url": "https://www.haiku-os.org",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "haiku"
+  },
+  "hcr": {
+   "name": "HCR",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "helios": {
+   "name": "Helios",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xHelios"
+  },
+  "hep-upx": {
+   "name": "HEP-UPX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "hi-ux": {
+   "name": "HI-UX",
+   "url": "http://en.wikipedia.org/wiki/HI-UX#OSF.2F1_AD",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "hp-ux": {
+   "name": "HP-UX",
+   "url": "http://www.hp.com/go/hpux",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "hpux"
+  },
+  "hp-ux-bls": {
+   "name": "HP-UX BLS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "hpbsd": {
+   "name": "HPBSD",
+   "url": "http://en.wikipedia.org/wiki/HPBSD",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ibm-aos": {
+   "name": "IBM AOS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xAOS"
+  },
+  "ibm-ix-370": {
+   "name": "IBM IX/370",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "idris": {
+   "name": "IDRIS",
+   "url": "http://en.wikipedia.org/wiki/Idris_(operating_system)",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xIdris"
+  },
+  "illumos": {
+   "name": "Illumos",
+   "url": "http://www.illumos.org",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "illumos"
+  },
+  "inferno": {
+   "name": "Inferno",
+   "url": "http://www.vitanuova.com/inferno/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "inferno"
+  },
+  "inos": {
+   "name": "INOS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "interactive-386-ix": {
+   "name": "Interactive 386/ix",
+   "url": "http://en.wikipedia.org/wiki/INTERACTIVE_Systems_Corporation",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "interactive-is": {
+   "name": "Interactive IS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ios": {
+   "name": "iOS",
+   "url": "http://www.apple.com/iphone/ios4/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "ios"
+  },
+  "iphone-os": {
+   "name": "iPhone OS",
+   "url": "http://www.apple.com/iphone/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "ios"
+  },
+  "ipod-os": {
+   "name": "iPod OS",
+   "url": "http://www.apple.com/ipodtouch/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "ipodos"
+  },
+  "iris-gl2": {
+   "name": "IRIS GL2",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "irix": {
+   "name": "IRIX",
+   "url": "http://www.sgi.com/developers/technology/irix/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "irix"
+  },
+  "junos-os": {
+   "name": "Junos OS",
+   "url": "http://www.juniper.net/us/en/products-services/nos/junos/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "junos"
+  },
+  "linux": {
+   "name": "Linux",
+   "url": "http://www.linux.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "linux"
+  },
+  "lites": {
+   "name": "Lites",
+   "url": "http://en.wikipedia.org/wiki/Lites",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xLites"
+  },
+  "lsx": {
+   "name": "LSX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xMiniUNIX"
+  },
+  "lynxos": {
+   "name": "LynxOS",
+   "url": "http://www.lynuxworks.com/rtos/lynxos.php3",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "lynxos"
+  },
+  "mach": {
+   "name": "Mach",
+   "url": "http://www.cs.cmu.edu/afs/cs.cmu.edu/project/mach/public/www/mach.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "machten": {
+   "name": "MachTen",
+   "url": "http://www.tenon.com/products/machten/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "macmach": {
+   "name": "MacMach",
+   "url": "http://en.wikipedia.org/wiki/MacMach",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "macos": {
+   "name": "macOS",
+   "url": "https://www.apple.com/macos/",
+   "in_chart": true,
+   "aka": [
+    "Mac OS X"
+   ],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "macos"
+  },
+  "maxion-os": {
+   "name": "MAXION/OS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mcs": {
+   "name": "MCS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mert": {
+   "name": "MERT",
+   "url": "http://en.wikipedia.org/wiki/DMERT",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "microbsd": {
+   "name": "MicroBSD",
+   "url": "http://web.archive.org/web/20140517191440/http://microbsd.net/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xMicroBSD"
+  },
+  "micronix": {
+   "name": "Micronix",
+   "url": "http://www.retrotechnology.com/herbs_stuff/mnix_micronix.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "microport-svr4": {
+   "name": "Microport SVR4",
+   "url": "http://en.wikipedia.org/wiki/Microport",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "microport-unix": {
+   "name": "MicroPort Unix",
+   "url": "http://members.cruzio.com/~bluejay/main.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xMicroport"
+  },
+  "midnightbsd": {
+   "name": "MidnightBSD",
+   "url": "http://www.midnightbsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "midnight"
+  },
+  "mimos": {
+   "name": "Mimos",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mini-unix": {
+   "name": "Mini Unix",
+   "url": "https://www.msu.edu/~mrr/mycomp/terak/termubel.htm",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xMiniUNIX"
+  },
+  "minix": {
+   "name": "Minix",
+   "url": "http://www.minix3.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "minix"
+  },
+  "minix-vmd": {
+   "name": "Minix-VMD",
+   "url": "http://www.minix-vmd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mips-os-risc-os": {
+   "name": "MIPS OS RISC/os",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mirbsd": {
+   "name": "MirBSD",
+   "url": "http://mirbsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "mirbsd"
+  },
+  "mk-linux": {
+   "name": "Mk Linux",
+   "url": "http://www.mklinux.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mmos": {
+   "name": "MMOS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "monterey": {
+   "name": "Monterey",
+   "url": "http://www.cs.umbc.edu/help/architecture/idfmontereylab.pdf",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "more-bsd": {
+   "name": "more/BSD",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mos": {
+   "name": "MOS",
+   "url": "https://martin.hinner.info/iccmap/en/info/mos.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "mosix"
+  },
+  "mp-ras-unix": {
+   "name": "MP-RAS UNIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mst-unix": {
+   "name": "MST UNIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mt-xinu": {
+   "name": "mt Xinu",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mulplix": {
+   "name": "Mulplix",
+   "url": "http://www.lac.inpe.br/~celso/pad/multi.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "munix": {
+   "name": "Munix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "mvs-esa-openedition": {
+   "name": "MVS/ESA OpenEdition",
+   "url": "http://www-1.ibm.com/servers/eserver/zseries/zos/support/zos_eos_dates.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "nachos": {
+   "name": "NachOS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "nachos"
+  },
+  "ncr-unix-ns": {
+   "name": "NCR Unix/NS",
+   "url": "https://en.wikipedia.org/wiki/Unix/NS",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ndix": {
+   "name": "NDIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "netbsd": {
+   "name": "NetBSD",
+   "url": "http://www.netbsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "netbsd"
+  },
+  "news-os": {
+   "name": "News-OS",
+   "url": "http://en.wikipedia.org/wiki/Sony_NEWS",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xNEWSOS"
+  },
+  "nextstep": {
+   "name": "NeXTSTEP",
+   "url": "http://docs.info.apple.com/article.html?artnum=70038",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "nextstep"
+  },
+  "nonstop-ux": {
+   "name": "NonStop-UX",
+   "url": "https://web.archive.org/web/20070625200631/http://support.nonstop.compaq.com/tools.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "nuxi": {
+   "name": "NUXI",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "oasis": {
+   "name": "Oasis",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "onix": {
+   "name": "ONIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "open-desktop": {
+   "name": "Open Desktop",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "open-unix": {
+   "name": "Open UNIX",
+   "url": "http://www.caldera.com/products/openunix/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "openbsd": {
+   "name": "OpenBSD",
+   "url": "http://www.openbsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "openbsd"
+  },
+  "opendarwin": {
+   "name": "OpenDarwin",
+   "url": "http://web.archive.org/web/20070228004320/http://www.opendarwin.org:80/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "opendarwin"
+  },
+  "openindiana": {
+   "name": "OpenIndiana",
+   "url": "http://openindiana.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "openIndiana"
+  },
+  "openserver": {
+   "name": "OpenServer",
+   "url": "http://www.sco.com/products/openserver507/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "opensolaris": {
+   "name": "OpenSolaris",
+   "url": "https://web.archive.org/web/20130302151556/http://hub.opensolaris.org/bin/view/Main/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "openSol"
+  },
+  "openstep": {
+   "name": "OPENSTEP",
+   "url": "http://docs.info.apple.com/article.html?artnum=72504",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "openstep"
+  },
+  "opus": {
+   "name": "OPUS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "os-390-openedition": {
+   "name": "OS/390 OpenEdition",
+   "url": "http://www-1.ibm.com/servers/s390/os390/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "os-390-unix": {
+   "name": "OS/390 Unix",
+   "url": "http://www-1.ibm.com/servers/s390/os390/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "os-9": {
+   "name": "OS 9",
+   "url": "http://www.radisys.com/oem_products/os_software_os9.cfm?MS=Microware%20OS-9",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xOS9"
+  },
+  "os-mp": {
+   "name": "OS/MP",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "os-x": {
+   "name": "OS X",
+   "url": "http://www.apple.com/macosx/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "macos"
+  },
+  "osf-1": {
+   "name": "OSF/1",
+   "url": "http://en.wikipedia.org/wiki/Tru64_UNIX#OSF.2F1",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "osf1"
+  },
+  "osx": {
+   "name": "OSx",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xOSx"
+  },
+  "pacbsd": {
+   "name": "PacBSD",
+   "url": "https://pacbsd.org",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xPacBSD"
+  },
+  "pc-bsd": {
+   "name": "PC-BSD",
+   "url": "http://www.pcbsd.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "trueos"
+  },
+  "pc-ix": {
+   "name": "PC/IX",
+   "url": "http://en.wikipedia.org/wiki/PC/IX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_pcix"
+  },
+  "pcunix": {
+   "name": "PCUNIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "plan-9": {
+   "name": "Plan 9",
+   "url": "http://www.cs.bell-labs.com/plan9dist/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "plan9"
+  },
+  "plurix": {
+   "name": "Plurix",
+   "url": "http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?isnumber=3322&amp;arnumber=109264&amp;count=26&amp;index=7",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "pnx": {
+   "name": "PNX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "punix": {
+   "name": "Punix",
+   "url": "http://punix-os.blogspot.fr/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "puredarwin": {
+   "name": "PureDarwin",
+   "url": "http://www.puredarwin.org/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "pureDarwin"
+  },
+  "pwb": {
+   "name": "PWB",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "pwb-unix": {
+   "name": "PWB/UNIX",
+   "url": "http://en.wikipedia.org/wiki/PWB/UNIX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "pwb"
+  },
+  "qnix": {
+   "name": "QNIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "qnx": {
+   "name": "QNX",
+   "url": "http://www.qnx.com/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "qnx"
+  },
+  "qnx-neutrino": {
+   "name": "QNX/Neutrino",
+   "url": "http://www.qnx.com/products/ps_neutrino/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "neutrino"
+  },
+  "qnx-rtos": {
+   "name": "QNX RTOS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "qunix": {
+   "name": "QUNIX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "qnx"
+  },
+  "real": {
+   "name": "REAL",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "redox": {
+   "name": "Redox",
+   "url": "https://www.redox-os.org",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "redox"
+  },
+  "regulus": {
+   "name": "Regulus",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xRegulus"
+  },
+  "reliantunix": {
+   "name": "ReliantUnix",
+   "url": "http://en.wikipedia.org/wiki/SINIX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "retrobsd": {
+   "name": "RetroBSD",
+   "url": "http://retrobsd.org/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xRetroBSD"
+  },
+  "rhapsody": {
+   "name": "Rhapsody",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "rhapsody"
+  },
+  "riebsd": {
+   "name": "ÆrieBSD",
+   "url": "http://aeriebsd.org/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "risc-ix": {
+   "name": "RISC iX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "riscix"
+  },
+  "rt": {
+   "name": "RT",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "rt-emt": {
+   "name": "RT/EMT",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "rtux": {
+   "name": "RTUX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "sco-unix": {
+   "name": "SCO UNIX",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "scoOS"
+  },
+  "sco-unixware": {
+   "name": "SCO UnixWare",
+   "url": "http://www.sco.com/products/unixware713/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "unixware"
+  },
+  "sco-xenix": {
+   "name": "SCO Xenix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "xenix"
+  },
+  "sco-xenix-system-v-386": {
+   "name": "SCO Xenix System V/386",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "security-enhanced-linux": {
+   "name": "Security-Enhanced Linux",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "serenityos": {
+   "name": "SerenityOS",
+   "url": "https://serenityos.org",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "serenity"
+  },
+  "silver-os": {
+   "name": "Silver OS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "sinix": {
+   "name": "Sinix",
+   "url": "http://en.wikipedia.org/wiki/SINIX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "sinix"
+  },
+  "sinix-reliantunix": {
+   "name": "Sinix ReliantUnix",
+   "url": "http://en.wikipedia.org/wiki/SINIX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "solaris": {
+   "name": "Solaris",
+   "url": "http://wwws.sun.com/software/solaris/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "solaris"
+  },
+  "sorix": {
+   "name": "SORIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "sortix": {
+   "name": "Sortix",
+   "url": "https://sortix.org",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "sortix"
+  },
+  "sox": {
+   "name": "SOX",
+   "url": "http://en.wikipedia.org/wiki/SOX_Unix",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "sphinx": {
+   "name": "Sphinx",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "spix": {
+   "name": "SPIX",
+   "url": "http://www.bull.com/servers/year2000/spix/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "spp-ux": {
+   "name": "SPP-UX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "stellix": {
+   "name": "Stellix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "sunix": {
+   "name": "SUNIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "sunos": {
+   "name": "SunOS",
+   "url": "http://wwws.sun.com/software/solaris/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "sunos"
+  },
+  "super-ux": {
+   "name": "Super-UX",
+   "url": "http://jpn.nec.com/hpc/sxace/software_s01.html",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "superux"
+  },
+  "system-b": {
+   "name": "System B",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "thix": {
+   "name": "Thix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ti-system-v": {
+   "name": "TI System V",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "tnix": {
+   "name": "TNIX",
+   "url": "http://en.wikipedia.org/wiki/Tektronix",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "topix": {
+   "name": "Topix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "tos": {
+   "name": "TOS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xTOS360"
+  },
+  "triance-os": {
+   "name": "Triance OS",
+   "url": "http://wwws.trianceware.com/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "tribblix": {
+   "name": "Tribblix",
+   "url": "http://www.tribblix.org/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "tribblix"
+  },
+  "tropix": {
+   "name": "Tropix",
+   "url": "http://www.tropix.nce.ufrj.br",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "tru64-unix": {
+   "name": "Tru64 Unix",
+   "url": "http://h30097.www3.hp.com/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "tru64"
+  },
+  "trusted-irix-b": {
+   "name": "Trusted IRIX/B",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "trusted-solaris": {
+   "name": "Trusted Solaris",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "trusted-xenix": {
+   "name": "Trusted Xenix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_trustedXenix"
+  },
+  "ts": {
+   "name": "TS",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "tunis": {
+   "name": "Tunis",
+   "url": "http://portal.acm.org/citation.cfm?id=1041466.1041467",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ucla-locus": {
+   "name": "UCLA Locus",
+   "url": "http://en.wikipedia.org/wiki/LOCUS_(operating_system)",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ucla-secure-unix": {
+   "name": "UCLA Secure Unix",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "uhc-unix": {
+   "name": "UHC Unix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ultrix": {
+   "name": "Ultrix",
+   "url": "http://en.wikipedia.org/wiki/Ultrix",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "ultrix"
+  },
+  "ultrix-11": {
+   "name": "Ultrix-11",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "ultrix"
+  },
+  "ultrix-32m": {
+   "name": "Ultrix 32M",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "umax": {
+   "name": "Umax",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unicos": {
+   "name": "Unicos",
+   "url": "http://docs.cray.com/cgi-bin/craydoc.cgi?mode=Show;q=UNICOS%2010.0.1.1;f=books/S-5000-10011/html-S-5000-10011/S-5000-10011-toc.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "unicos"
+  },
+  "unicos-mk": {
+   "name": "Unicos/mk",
+   "url": "http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2600-206;idx=books_search;this_sort=;q=;type=books;title=UNICOS/mk%20Release%20Overview",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unicos-mp": {
+   "name": "Unicos/mp",
+   "url": "http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2336-30;idx=books_search;this_sort=;q=;type=books;title=UNICOS/mp%20Release%20Overview",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "unicosmp"
+  },
+  "unicox-max": {
+   "name": "Unicox-max",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unics": {
+   "name": "UNICS",
+   "url": "http://www.unix-systems.org/what_is_unix/history_timeline.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "unix"
+  },
+  "uniflex": {
+   "name": "UniFLEX",
+   "url": "http://en.wikipedia.org/wiki/UniFLEX",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xUniFLEX"
+  },
+  "uniq": {
+   "name": "Uniq",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unisis": {
+   "name": "Unisis",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unisoft-uniplus": {
+   "name": "UniSoft UniPlus",
+   "url": "http://www.unisoft.com/history.html",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unity": {
+   "name": "Unity",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_unitylinux"
+  },
+  "unix-32v": {
+   "name": "UNIX 32V",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "unix32v"
+  },
+  "unix-interactive": {
+   "name": "UNIX Interactive",
+   "url": "http://en.wikipedia.org/wiki/INTERACTIVE_UNIX",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unix-system-iii": {
+   "name": "UNIX System III",
+   "url": "http://en.wikipedia.org/wiki/UNIX_System_III",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "sys3"
+  },
+  "unix-system-iv": {
+   "name": "UNIX System IV",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unix-system-v": {
+   "name": "UNIX System V",
+   "url": "http://en.wikipedia.org/wiki/UNIX_System_V",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "sysv"
+  },
+  "unix-system-v-286": {
+   "name": "UNIX System V/286",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unix-system-v-386": {
+   "name": "UNIX System V/386",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unix-system-v-release-2": {
+   "name": "UNIX System V Release 2",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unix-system-v-release-3": {
+   "name": "UNIX System V Release 3",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unix-system-v-release-4": {
+   "name": "UNIX System V Release 4",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "svr4"
+  },
+  "unix-time-sharing-system": {
+   "name": "UNIX Time-Sharing System",
+   "url": "http://www.cs.berkeley.edu/~brewer/cs262/unix.pdf",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "unixware": {
+   "name": "UnixWare",
+   "url": "http://www.sco.com/products/unixware714/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "unixware"
+  },
+  "unos": {
+   "name": "UNOS",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xUNOS"
+  },
+  "unsw": {
+   "name": "UNSW",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "usg": {
+   "name": "USG",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "usix": {
+   "name": "USIX",
+   "url": "https://en.wikipedia.org/wiki/USIX",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "utek": {
+   "name": "UTEK",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xUTek"
+  },
+  "uts": {
+   "name": "UTS",
+   "url": "http://en.wikipedia.org/wiki/UTS_(Mainframe_UNIX)",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "utx-32s": {
+   "name": "UTX/32S",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "ux": {
+   "name": "UX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "uxp-ds": {
+   "name": "UXP/DS",
+   "url": "https://en.wikipedia.org/wiki/UXP/DS",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "uzix": {
+   "name": "UZIX",
+   "url": "http://uzix.sourceforge.net/",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "venix": {
+   "name": "Venix",
+   "url": "http://en.wikipedia.org/wiki/Venix",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xVenix"
+  },
+  "vm-ix": {
+   "name": "VM/IX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_vmix"
+  },
+  "volvix": {
+   "name": "VOLVIX",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "xenix-os": {
+   "name": "Xenix OS",
+   "url": "http://en.wikipedia.org/wiki/Xenix",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "xenix"
+  },
+  "xinu": {
+   "name": "Xinu",
+   "url": "http://en.wikipedia.org/wiki/Xinu",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "xinu"
+  },
+  "xmach": {
+   "name": "xMach",
+   "url": "",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "xoftnix": {
+   "name": "Xoftnix",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "z-os-unix-system-services": {
+   "name": "z/OS Unix System Services",
+   "url": "http://www-1.ibm.com/servers/eserver/zseries/zos/unix/",
+   "in_chart": true,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  },
+  "zeus": {
+   "name": "Zeus",
+   "url": "",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": "n_xZEUS"
+  },
+  "Ð”Ð•ÐœÐžÐ¡": {
+   "name": "Ð”Ð•ÐœÐžÐ¡",
+   "url": "https://en.wikipedia.org/wiki/DEMOS",
+   "in_chart": false,
+   "aka": [],
+   "years_seen": [],
+   "dates": [
+    null,
+    null
+   ],
+   "parents": [],
+   "tree_id": null
+  }
+ }
+}
