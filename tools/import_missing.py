@@ -84,6 +84,7 @@ def year_of(date): return int(date[:4]) if date and re.match(r"\d{4}", date) els
 D = json.loads((ROOT / "web3" / "data.json").read_text())
 # Running again after a build must give the same answer: systems this script imported earlier are not "in the tree" yet.
 MINE = set(re.findall(r'"id": "(n_i[^"]+)"', OUT.read_text())) if OUT.exists() else set()
+MINE |= {n["id"] for n in D["nodes"] if (n.get("no") or "").startswith("Imported from")}   # also from an older build of this file
 D["nodes"] = [n for n in D["nodes"] if n["id"] not in MINE]
 D["edges"] = [e for e in D["edges"] if e["t"] not in MINE and e["h"] not in MINE]
 tree_nodes = [n for n in D["nodes"] if not n.get("legend") and n.get("lines")]
@@ -107,6 +108,11 @@ def name_index2(nodes):
 idx = name_index2(tree_nodes)
 DW = json.loads((ROOT / "data/distrowatch.json").read_text())["entries"]
 EP = json.loads((ROOT / "data/epocalc.json").read_text())["entries"]
+COUNTRIES = {v["country"] for v in EP.values() if v.get("country")}
+for v in EP.values():      # the scraper splits "company, country" at the last comma; a bare country ends up in "developer"
+    if v.get("developer") in COUNTRIES:
+        if not v.get("country"): v["country"] = v["developer"]
+        v["developer"] = ""
 LV = json.loads((ROOT / "data/levenez.json").read_text())["entries"]
 skipped = Counter()
 skip_examples = defaultdict(list)
@@ -131,7 +137,7 @@ for slug, v in DW.items():
     if v.get("tree_id"): skip("DistroWatch: already in the tree (tree_id)", name); continue
     if v.get("os_type") not in ("Linux", "BSD", "BSD , Linux", "Solaris"): skip(f"DistroWatch: not an operating system (os_type {v.get('os_type')})", name); continue
     if in_tree(name): skip("DistroWatch: whole-name match to a system in the tree", name); continue
-    cands.append({"src": "dw", "key": slug, "name": name, "aliases": [], "e": v})
+    cands.append({"src": "dw", "key": slug, "name": name, "disp": name, "aliases": [], "e": v})
 
 EP_BASE_VER = re.compile(r"\s+v?\d+(?:\.\d+)*[a-z]?$")
 ep_names = {norm(v["name"]) for v in EP.values()}
@@ -151,7 +157,7 @@ for key, v in EP.items():
     vm = EP_BASE_VER.search(name)
     if vm and len(name[:vm.start()]) >= 3 and (in_tree(name[:vm.start()]) or norm(name[:vm.start()]) in ep_names - {norm(name)}):
         skip("Epocalc: version of a system (name ends in a version number)", name); continue
-    cands.append({"src": "ep", "key": key, "name": name, "aliases": [], "e": v})
+    cands.append({"src": "ep", "key": key, "name": name, "disp": re.sub(r"\s+\(\d+\)$", "", name), "aliases": [], "e": v})
 
 for key, v in LV.items():
     name = fix_mojibake(html.unescape(v["name"])).strip()
@@ -159,7 +165,39 @@ for key, v in LV.items():
     if NOISE.match(name) or not re.match(r"^[A-Za-z0-9]", name) or len(name) < 2 or "Ð" in name: skip("Lévénez: malformed name", name); continue
     al = [fix_mojibake(a) for a in v.get("aka") or []]
     if in_tree(name, al): skip("Lévénez: whole-name match to a system in the tree", name); continue
-    cands.append({"src": "lv", "key": key, "name": name, "aliases": al, "e": v})
+    cands.append({"src": "lv", "key": key, "name": name, "disp": name, "aliases": al, "e": v})
+
+# ---------------------------------------------------------------- umbrella names: the tree splits some lines by version
+GENERIC = {"inc", "corp", "systems", "system", "computer", "computers", "university", "software", "corporation", "company", "group", "labs", "research"}
+def words(s): return {w for w in re.findall(r"[a-z]{3,}", (s or "").lower())} - GENERIC
+prefixed = defaultdict(list)       # first-token prefixes of the tree's names -> nodes
+for n in tree_nodes:
+    toks = norm(n["lines"][0]).split()
+    for L in range(1, len(toks)): prefixed[" ".join(toks[:L])].append(n)
+umbrella_dropped = []
+keep = []
+for c in cands:
+    k = norm(c["disp"])
+    fam = defaultdict(list)
+    for n in prefixed.get(k, []): fam[n["fam"]].append(n)
+    hit = next((v for v in fam.values() if len(v) >= 2), None)
+    if not hit and len(k.split()) >= 2 and c["src"] != "dw":    # "Windows Server": a product line inside a family the tree already splits by version (10+ systems under its first word)
+        big = [v for v in ((prefixed.get(k.split()[0]) or []),) if len(v) >= 10 and len({n["fam"] for n in v}) == 1]
+        hit = big[0] if big else None
+    if hit and c["src"] == "lv" and len(k) < 3: hit = None
+    if hit and c["disp"] != c["name"]:      # "DOS (3)" is a homonym, not an umbrella: drop it only if the tree already has numbered homonyms of the same name
+        hit = [n for n in hit if re.match(re.escape(k) + r" \d+$", norm(n["lines"][0]))]
+        hit = hit if len(hit) >= 1 and norm(c["name"]) in {norm(n["lines"][0]) for n in hit} else None
+    if hit and c["src"] != "dw":
+        cdev = words(c["e"].get("developer"))
+        tdev = [words(n.get("dv")) for n in hit]
+        if cdev and all(td and not (td & cdev) for td in tdev):     # a different company's system with the same name
+            hit = None
+    if hit and c["src"] != "dw":
+        umbrella_dropped.append((c["name"], c["src"], len(hit), hit[0]["lines"][0]))
+        skip("umbrella name: the tree already has the versions of this system (name is the common prefix of 2+ tree systems)", c["name"]); continue
+    keep.append(c)
+cands = keep
 
 # ---------------------------------------------------------------- merge the same system across sources
 parent_of = list(range(len(cands)))
@@ -186,20 +224,21 @@ systems = []
 for members in groups.values():
     members.sort(key=lambda c: ("dw", "ep", "lv").index(c["src"]))
     s = {"members": members, "src": {c["src"]: c for c in members}}
-    s["name"] = members[0]["name"]
+    s["name"] = members[0]["disp"]; s["raw"] = members[0]["name"]     # ids keep the "(2)" so they stay unique and stable
+    s["homonym"] = any(c["disp"] != c["name"] for c in members)
     s["aliases"] = []
     for c in members:
-        for a in [c["name"], *c["aliases"]]:
-            if a != s["name"] and a not in s["aliases"]: s["aliases"].append(a)
+        for a in [c["disp"], *c["aliases"]]:
+            if a.lower() != s["name"].lower() and a not in s["aliases"]: s["aliases"].append(a)
     systems.append(s)
 
 used_ids = set(tree_ids)
 for f in (ROOT / "data").glob("*.txt"):
     if f.resolve() == OUT.resolve(): continue
     used_ids.update(re.findall(r'"id": "([^"]+)"', f.read_text()))
-systems.sort(key=lambda s: norm(s["name"]))
+systems.sort(key=lambda s: norm(s["raw"]))
 for s in systems:
-    base = "n_i" + (ascii_slug(s["name"]) or "System")
+    base = "n_i" + (ascii_slug(s["raw"]) or "System")
     i, n = base, 2
     while i in used_ids or i.lower() in {u.lower() for u in ()}: i = f"{base}{n}"; n += 1
     used_ids.add(i); s["id"] = i
@@ -261,10 +300,14 @@ for s in systems:
 by_new = {s["id"]: s for s in systems}
 
 
+REPOINT = {"android": "android"}     # dropped umbrella name -> the tree system that stands for it
+
+
 def resolve(phrase, self_id):
     """Phrase -> id of a system in the tree or in this import (whole-name match only)."""
     p = phrase.strip().strip(".")
     tries = [p, DW_BASE_ALIAS.get(p), re.sub(r"(?i)^(?:an?|the|some)\s+", "", p)]
+    if norm(p) in REPOINT and REPOINT[norm(p)] in tree_ids: return REPOINT[norm(p)]   # an umbrella name that was dropped as a duplicate
     q = tries[2]
     tries += [re.sub(r"(?i)\s+(operating system|os|kernel|core|distribution|distro)$", "", q), q + " Linux", re.sub(r"\s+v?\d+(?:\.\d+)*$", "", q)]
     for t in tries:
@@ -338,6 +381,7 @@ PLACE = [  # (regex on description, group, fam, why)
     (r"real[- ]?time|rtos|embedded|microcontroller|automotive|avionic|firmware|\bcortex\b|\barm\d", "Real-time and embedded", "other", "real-time or embedded"),
     (r"network operating|distributed|router|switch|cluster|grid", "Network and distributed", "other", "network or distributed"),
 ]
+COMPANY = {"IBM": r"\bibm\b|international business machines", "DEC": r"\bdec\b|digital equipment", "Microsoft": r"microsoft", "Apple, before Mac OS X": r"\bapple\b"}
 EARLY = "Early operating systems (1950s-60s)"
 PLACE2 = [
     (r"mainframe|minicomputer|burroughs|univac|control data|\bcdc\b|honeywell|general electric|fujitsu|hitachi|\bnec\b|\bicl\b|siemens|tandem|data general|unisys|soviet|ussr|sperry|\bbull\b|\bprime\b|\bwang\b|hewlett|\bhp-?\d|batch|timesharing|time-sharing|\bhitac\b|toshiba|olivetti|ferranti|elliott|english electric",
@@ -368,18 +412,19 @@ def place(s):
         if re.search(r"bsd", n, re.I): return UNIX_GROUP, "bsd", "Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group"
         return UNIX_GROUP, "otherunix", "Unix History lists it as a Unix system; no parent known, placed in the closest Unix group"
     text = (ep["e"]["description"] + " " + ep["e"]["platform"] + " " + ep["e"]["developer"] + " " + ep["e"]["name"]).lower() if ep else ""
+    devtext = (ep["e"]["developer"] + " " + ep["e"]["name"]).lower() if ep else ""
     for p in ids:
         if p in by_id:
             g, f = by_id[p]["group"], by_id[p]["fam"]
         else:
             g, f = by_new[p].get("group"), by_new[p].get("fam")
         if g is None or g in NO_INHERIT: continue
+        if g in COMPANY and not re.search(COMPANY[g], devtext): continue    # a Microsoft-based system is not a Microsoft system
         if g == "" and f in ("genetic", "otherunix"): return UNIX_GROUP, "otherunix", f"based on {s['_pn'][p]}; placed in the closest Unix group"
         if f == "yours": continue
         return g, f, f"based on {s['_pn'][p]} (its group)"
     if re.search(r"linux", text) and ep and re.search(r"distribution|based on|linux-based", text): return "Independent Linux", "linux", "Linux system with no known base; placed in the independent-Linux group"
     if ep and norm(ep["name"]) == "versados": return "Real-time and embedded", "other", "Motorola real-time system (checked by hand); closest existing group"
-    devtext = (ep["e"]["developer"] + " " + ep["e"]["name"]).lower() if ep else ""
     for rx, g, f, why, *need in PLACE:
         if need and not re.search(need[0], devtext): continue      # a company group needs the company as developer, not just a mention
         if re.search(rx, text): return g, f, f"{why}; closest existing group"
@@ -406,6 +451,30 @@ for s in order:
         s["group"] = UNIX_GROUP; s["why"] += "; no sub-family box to join, so placed in the closest Unix group"
 
 # ---------------------------------------------------------------- records
+GENERIC_DESC = re.compile(r"^(?:(?:real[- ]time|disk|batch|timesharing|time-sharing|multi\w*|general[- ]purpose|network|distributed|mobile|embedded|small|simple|early)\s+)*(?:operating system|os|rtos|kernel|system)\.?$", re.I)
+def sub_line(s, limit=40):
+    """Short second line that tells same-name systems apart: the name's expansion, then platform, then company."""
+    ep = s["src"].get("ep")
+    if not ep: return ""
+    e = ep["e"]; parts = []
+    first = re.split(r"(?<=[a-z0-9)])\.\s", e["description"].strip())[0].rstrip(".")
+    if 0 < len(first) <= limit and re.match(r"^[A-Z]", first) and len(first.split()) >= 2 and all(w[:1].isupper() or w.lower() in ("of", "and", "for", "the", "a", "in", "on", "to") for w in first.split()) and not GENERIC_DESC.match(first):
+        parts.append(first)
+    plat = e["platform"].split(",")[0].strip()
+    if plat: parts.append(plat)
+    if e["developer"]: parts.append(e["developer"])
+    out = ""
+    for x in parts:
+        cand = f"{out}, {x}" if out else x
+        if len(cand) <= limit: out = cand
+        elif not out: out = x[:limit - 1].rstrip() + "…"
+    return out or first[:limit - 1].rstrip() + ("…" if len(first) >= limit else "")
+
+
+_cnt = Counter(norm(s["name"]) for s in systems)
+DUP_NAMES = {s["name"] for s in systems if s["homonym"] or _cnt[norm(s["name"])] > 1 or match_exact(s["name"], idx)}
+
+
 def record(s):
     dw, ep, lv = (s["src"].get(k) for k in ("dw", "ep", "lv"))
     used = [SRCNAME[k] for k in ("dw", "ep", "lv") if k in s["src"]]
@@ -419,8 +488,8 @@ def record(s):
         e = ep["e"]
         yr = f"{e['dates'][0]}" + (f" ({e['year_note']})" if e.get("year_note") else "") if e["dates"] and e["dates"][0] else "year unknown"
         src.append({"url": e["url"], "title": f"Epocalc: {ep['name']}", "publisher": "Epocalc", "date": TODAY,
-                    "supports": f"listed in the Epocalc Operating Systems Database; {yr}; platform {e['platform'] or 'not stated'}; developer {e['developer'] or 'not stated'}; \"{e['description'][:200]}\""})
-        notes.append(f"Epocalc: {e['description'][:240]}")
+                    "supports": f"listed in the Epocalc Operating Systems Database; {yr}; platform {e['platform'] or 'not stated'}; developer {e['developer'] or 'not stated'}" + (f"; country {e['country']}" if e.get("country") else "") + f"; \"{e['description'][:200]}\""})
+        notes.append(f"Epocalc: {e['description'][:240]}" + (f" Country: {e['country']}." if e.get("country") else ""))
     if lv:
         src.append({"url": lv["e"].get("url") or LEV_URL, "title": f"Unix History: {lv['name']}", "publisher": "Éric Lévénez, Unix History", "date": TODAY,
                     "supports": "named in the Unix history chart or its lists; the chart gives no dates or parents here"})
@@ -430,6 +499,7 @@ def record(s):
     if s["yextra"]: extra.append("Other first-year claim: " + s["yextra"] + ".")
     if s["y"]: extra.append(f"First year {s['y']} is from {s['ysrc']}" + (" (the earliest date on its DistroWatch page, not necessarily its first release)." if s["ykind"] == "first_seen" else "."))
     label = [f"{s['name']} ({s['y']})" if s["y"] else s["name"]]
+    if s["name"] in DUP_NAMES and sub_line(s): label.append(sub_line(s))
     return {
         "id": s["id"], "lines": label, "fam": s["fam"], "group": s["group"], "indep": s["indep"], "url": "",
         "y": s["y"], "ys": 0, "e": 0, "es": 0, "k": s["k"],
@@ -483,3 +553,5 @@ print("edges added:", len(elist), "· from DistroWatch", sum(1 for e in elist if
 print("systems with unresolved bases:", len(G), "· description fragments ignored as bases:", len(noise))
 print("skipped:", sum(skipped.values()))
 for k, v in skipped.most_common(): print(f"  {v:5d}  {k}   e.g. {skip_examples[k][:4]}")
+print("umbrella names dropped:", len(umbrella_dropped))
+for nm, src_, n_, ex in umbrella_dropped: print(f"  {nm} ({src_}): prefix of {n_}+ tree systems, e.g. {ex}")
