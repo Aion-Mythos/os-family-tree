@@ -44,7 +44,7 @@ h1,h2,h3,h4{font-family:var(--hd);font-weight:500;letter-spacing:-.01em}
 
 .bar{position:fixed;inset:0 0 auto 0;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:40}
 .bar h1{margin:0;font-size:21px;line-height:1.05;white-space:nowrap;display:flex;align-items:center;gap:10px}
-.bar h1 .mk{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:var(--on-acc);font:600 15px var(--hd)}
+.bar h1 .home{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 4px;margin-left:-4px;border-radius:12px;color:var(--ink);text-decoration:none}.bar h1 .home:hover{background:var(--hover)}.bar h1 .mk{width:28px;height:28px;flex:none;display:block}.mk .t{fill:var(--acc)}.mk .g{fill:var(--on-acc)}.mk .g path{fill:none;stroke:var(--on-acc);stroke-width:2;stroke-linejoin:round}
 .bar h1 small{display:block;font:400 12px Inter,sans-serif;color:var(--mute);letter-spacing:0}
 .search{position:relative;flex:1;max-width:520px;margin-left:auto}
 #q{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);padding:0 16px;font-size:15px}
@@ -59,7 +59,8 @@ h1,h2,h3,h4{font-family:var(--hd);font-weight:500;letter-spacing:-.01em}
 #moreBtn{font-size:22px;line-height:1;padding:0}
 #themeBtn,#randBtn{padding:0;width:44px;font-size:18px}
 #randBtn{font-size:22px}
-@media(max-width:600px){.bar h1{display:none}.search{margin-left:0}#filtersBtn{padding:0 10px}}
+@media(max-width:600px){.bar h1 .hw{display:none}.bar h1 .home{padding:0 4px;margin-left:-4px}.search{margin-left:0}#filtersBtn{padding:0 10px}}
+@media(max-width:480px){#themeBtn{display:none}}
 
 #stage{position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top)) 0 0 0;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--bg)}
 #stage.drag{cursor:grabbing}
@@ -426,7 +427,7 @@ body.panel-open #tour{display:none}
 </head>
 <body>
 <header class="bar">
-  <h1><span class="mk" aria-hidden="true">◆</span><span>OS family tree<small>Audited links · Wikipedia · Wikidata</small></span></h1>
+  <h1><a class="home" href="index.html" aria-label="OS family tree, home page" title="Home page"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="t" width="24" height="24" rx="5.5"/><g class="g" transform="translate(3.6 3.6) scale(.7)"><rect x="7" y="2.5" width="10" height="5.5" rx="1.6"/><path d="M12 8v4M6.5 16v-4h11v4"/><rect x="3" y="16" width="7" height="5.5" rx="1.6"/><rect x="14" y="16" width="7" height="5.5" rx="1.6"/></g></svg><span class="hw">OS family tree<small>Audited links · Wikipedia · Wikidata</small></span></a></h1>
   <div class="search">
     <input id="q" type="search" placeholder="Search systems, aliases or a year" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-label="Search for an operating system or a year">
     <ul id="sugg" role="listbox" hidden></ul>

@@ -41,7 +41,8 @@ h2{font-size:clamp(32px,4.6vw,44px);line-height:1.05;letter-spacing:-.025em;max-
 nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.top .in{max-width:1240px;margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:8px;min-height:60px}
 .mark{font:700 19px/1 var(--hd);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;white-space:nowrap}
-.mark svg{width:22px;height:22px;flex:none}
+.mark svg{width:26px;height:26px;flex:none}
+.mk .t{fill:var(--acc)}.mk .g{fill:var(--on-acc)}.mk .g path{fill:none;stroke:var(--on-acc);stroke-width:2;stroke-linejoin:round}
 nav.top a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;border-radius:var(--r)}
 nav.top a.l:hover{color:var(--ink)}
 .tg{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);border-radius:var(--r);color:var(--ink);cursor:pointer}
@@ -141,7 +142,7 @@ footer a{color:var(--ink);text-underline-offset:3px;display:inline-flex;align-it
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <div class="in">
-    <a class="mark" href="#top" aria-label="OS family tree, top of page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 6v5M12 11H5v6M12 11h7v6"/></svg>OS family tree</a>
+    <a class="mark" href="#top" aria-label="OS family tree, top of page"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="t" width="24" height="24" rx="5.5"/><g class="g" transform="translate(3.6 3.6) scale(.7)"><rect x="7" y="2.5" width="10" height="5.5" rx="1.6"/><path d="M12 8v4M6.5 16v-4h11v4"/><rect x="3" y="16" width="7" height="5.5" rx="1.6"/><rect x="14" y="16" width="7" height="5.5" rx="1.6"/></g></svg>OS family tree</a>
     <a class="l h" href="#explore">Explore</a>
     <a class="l h" href="#data">Data</a>
     <a class="l h" href="#downloads">Downloads</a>
