@@ -18,7 +18,11 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OURS = ("Official website", "DistroWatch page check")
+LV_PUB = "Lévénez Unix History check"
+EP_PUB = "Epocalc check"
+OURS = ("Official website", "DistroWatch page check", LV_PUB, EP_PUB)
+PUB = {"DistroWatch": "DistroWatch page check", "Lévénez Unix History": LV_PUB, "Epocalc": EP_PUB}
+UA_FMT = "os-family-tree-{}-check/1.0 (+https://aion-mythos.github.io/os-family-tree/)"
 REL = re.compile(r"Relationship (\S+) -\[(\w+)\]-> (\S+) is uncertain")
 STATUS = re.compile(r"activ|discontinu|dormant|maintain|abandon|still|end year|ended|last release|dead|status", re.I)
 FIRST = re.compile(r"first|start|found|began|release year|launch|years", re.I)
@@ -54,6 +58,29 @@ def match_name(phrase, idx):
     return None
 
 
+def match_exact(phrase, idx):
+    """Whole-name match only (for the big lists, where a prefix match would be too loose)."""
+    k = norm(phrase)
+    if k in idx: return idx[k]
+    s = " ".join(w for w in k.split() if w not in DROP)
+    return idx.get(s) if s and len(s) > 2 else None
+
+
+def fetch(url, source, binary=False, tries=3, limit=8_000_000):
+    """One GET with a generic User-Agent; retries connection resets. Shared by the tools/ readers."""
+    import time, urllib.request
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA_FMT.format(source), "Accept-Language": "en"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                b = r.read(limit)
+                return b if binary else b.decode(r.headers.get_content_charset() or "cp1252", "replace")
+        except Exception as e:
+            last = e; time.sleep(5 * (i + 1))
+    raise last
+
+
 def recheck(x):
     """The owner's confidence rule, run again after sources were added or questions answered."""
     if x.get("cf0") != "high": return False
@@ -76,14 +103,14 @@ def reset(D):
         if x.get("cfs"): x["cf0"], x["cf"], x["cfw"] = "high", x["cfs"][0], x["cfs"][1]; x.pop("cfs")
         if x.get("vds"): x["vd"] = x.pop("vds")
         if x.get("cfl"): x["cf"] = x.pop("cfl")
-        x.pop("site", None); x.pop("dw", None)
+        x.pop("site", None); x.pop("dw", None); x.pop("lv", None); x.pop("ep", None)
         back = [[i[0], i[3] if len(i) > 3 else ""] for i in x.pop("sa", [])]
         un = [i[:2] for i in x.get("un") or []] + back
         if un: x["un"] = un
         else: x.pop("un", None)
 
 
-def apply(D, checks, dw=None):
+def apply(D, checks, dw=None, levenez=None, epocalc=None):
     """Mutates the data.json dict D. Returns a summary for the report."""
     reset(D)
     sites = checks.get("sites", {}) if checks else {}
@@ -141,6 +168,28 @@ def apply(D, checks, dw=None):
         for b in r.get("based_on") or []:
             pid = match_name(b, idx)
             if pid and pid != n["id"]: says.setdefault(n["id"], []).append((pid, f"Based on: {b}", "DistroWatch", r["url"], dw.get("checked", "")))
+    # Lévénez's Unix History (tools/levenez.py) and the Epocalc OS database (tools/epocalc.py)
+    for key, data, pub, who, tag in (("lv", levenez, LV_PUB, "Lévénez Unix History", "Lévénez"), ("ep", epocalc, EP_PUB, "Epocalc", "Epocalc")):
+        S[key] = 0
+        for k, r in ((data or {}).get("entries") or {}).items():
+            n = by.get(r.get("tree_id") or "")
+            if not n: continue
+            S[key] += 1
+            dates = r.get("dates") or []
+            fd = str(dates[0]) if dates and dates[0] else ""
+            parents = r.get("parents") or r.get("based_on") or []
+            u = r.get("url") or ""
+            if not u: continue
+            ck = data.get("checked", "")
+            n[key] = {"u": u, "fy": fd, "bo": parents, "ck": ck}
+            src = n.setdefault("src", [])
+            if not any(s[1].rstrip("/") == u.rstrip("/") for s in src):
+                bits = [parents and ("derived from " if key == "ep" else "from ") + ", ".join(parents), fd and "first date " + fd + (r.get("year_note") and f" ({r['year_note']})" or "")]
+                src.append([f"{tag}: {r.get('name', k)}", u, pub, ck, "; ".join(x for x in bits if x) or "listed"])
+                S["sources_added"] += 1
+            for b in parents:
+                pid = match_exact(b, idx)
+                if pid and pid != n["id"]: says.setdefault(n["id"], []).append((pid, f"{'Based on' if key == 'ep' else 'Parent'}: {b}", who, u, ck))
     # answer the open questions, wherever they are filed
     for n in nodes:
         if not n.get("un"): continue
@@ -162,7 +211,7 @@ def apply(D, checks, dw=None):
                         if e is not None:
                             es = e.setdefault("src", [])
                             if not any(s[1] == hu for s in es):
-                                es.append([who_t, hu, "Official website" if who != "DistroWatch" else "DistroWatch page check", hd, qq[:200]])
+                                es.append([who_t, hu, PUB.get(who, "Official website"), hd, qq[:200]])
                             if e.get("vd") == "uncertain": e["vds"], e["vd"] = "uncertain", "verified"
                             if e.get("cf") == "low": e["cfl"], e["cf"] = "low", "medium"   # its own site or DistroWatch confirms it
                             if recheck(e): S["restored_high"] += 1
@@ -186,7 +235,14 @@ def apply(D, checks, dw=None):
                 keep.append([q, ev, f"DistroWatch lists it as {d['st'].lower()}.", d["u"]]); S["hints"] += 1; continue
             if d and FIRST.search(q) and d.get("fd"):
                 keep.append([q, ev, f"The earliest date on its DistroWatch page is {d['fd']}.", d["u"]]); S["hints"] += 1; continue
-            keep.append(item)
+            for key, label in (("lv", "Lévénez's Unix History"), ("ep", "The Epocalc OS database")):
+                d = n.get(key)
+                if d and FIRST.search(q) and d.get("fy"):
+                    y = n.get("y")
+                    diff = f" (the tree has {y})" if y and str(y) != d["fy"][:4] else ""
+                    keep.append([q, ev, f"{label} shows it from {d['fy']}{diff}.", d["u"]]); S["hints"] += 1; break
+            else:
+                keep.append(item)
         if done: n["sa"] = done
         if keep: n["un"] = keep
         else: n.pop("un", None)
@@ -207,6 +263,7 @@ def report(S, checks):
          f"- Questions given a hint (left open for a person): {S['hints']}",
          f"- Sites naming a different parent than the tree: {len(S['conflicts'])}",
          f"- Systems matched to a DistroWatch page: {S.get('dw', 0)}",
+         f"- Systems matched to Lévénez's Unix History: {S.get('lv', 0)} · to the Epocalc database: {S.get('ep', 0)}",
          f"- Systems back to high confidence: {S['restored_high']}", ""]
     if S["answered"]:
         L += ["### Answered", ""] + [f"- `{i}`: {q} — {w}" for i, q, w in S["answered"][:150]] + [""]
@@ -221,10 +278,11 @@ def report(S, checks):
 
 def main():
     W = ROOT / "web3"; cpath = ROOT / "data" / "site-checks.json"
-    dpath = ROOT / "data" / "distrowatch.json"
-    if not cpath.exists() and not dpath.exists(): sys.exit("no data/site-checks.json or data/distrowatch.json yet")
+    dpath = ROOT / "data" / "distrowatch.json"; lpath = ROOT / "data" / "levenez.json"; epath = ROOT / "data" / "epocalc.json"
+    if not any(p.exists() for p in (cpath, dpath, lpath, epath)): sys.exit("no data/site-checks.json, distrowatch.json, levenez.json or epocalc.json yet")
+    load = lambda p: json.loads(p.read_text()) if p.exists() else None
     D = json.loads((W / "data.json").read_text())
-    S = apply(D, json.loads(cpath.read_text()) if cpath.exists() else {}, json.loads(dpath.read_text()) if dpath.exists() else None)
+    S = apply(D, json.loads(cpath.read_text()) if cpath.exists() else {}, load(dpath), load(lpath), load(epath))
     (W / "data.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":")))
     st = json.loads((W / "stats.json").read_text())
     real = [n for n in D["nodes"] if not n.get("legend") and n.get("lines")]

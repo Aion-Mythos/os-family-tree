@@ -54,7 +54,7 @@ python3 build_offline3.py                                # the single-file offli
 - `facts/`: the Wikidata queries and their answers
 - `web3/`: the site: `index.html` (landing page, its figures are rewritten from `stats.json` by `build4.py`), `app.html` (the tree), `stats.json`, `data.json`
 
-## Checking official websites and DistroWatch
+## Checking official websites, DistroWatch, Lévénez and Epocalc
 
 A system's own website answers many open questions: is it still active, what is it based on, when did it start.
 `.github/workflows/verify-sites.yml` runs on GitHub Actions (it needs open internet access) on the 1st of each month,
@@ -65,10 +65,19 @@ or by hand from the Actions tab, and opens a pull request with what it found. No
   about, history, download or news pages. It writes `data/site-checks.json`.
 - `tools/distrowatch.py` reads DistroWatch's list of active, dormant and discontinued distributions and each one's
   page. It writes `data/distrowatch.json`, and `reports/distrowatch.md` lists the ones the tree is missing.
-- `tools/site_checks.py` turns that evidence into the cards: the website and the DistroWatch page become sources;
-  "A -[based]-> B is uncertain" is answered when B's own site or DistroWatch says it is based on A (or on a later
+- `tools/levenez.py` reads Éric Lévénez's [Unix History](https://www.levenez.com/unix/). The history itself is a picture and
+  PDF charts; the only machine-readable part of the page is its two lists of Unixes (in his chart, and "not yet" in it),
+  so the tool reads those names and links, and best-effort the text of the index PDF for release labels and years.
+  It writes `data/levenez.json`; `reports/levenez.md` lists the systems the tree is missing. His arrows (which system
+  came from which) are only in the chart, so no parent links are read from it yet.
+- `tools/epocalc.py` reads the [Epocalc Operating Systems Database](http://www.epocalc.net/php/liste_os2.php), about 2,700
+  systems and versions on one page: name, first year (marked circa, decade, before or after), description, platform,
+  company and country, and a link. Where the description says "Based on X", "Derived from X" or "See X" that is kept as
+  the base system. It writes `data/epocalc.json` and `reports/epocalc.md` (missing systems by year, first-year differences).
+- `tools/site_checks.py` turns that evidence into the cards: the website, the DistroWatch page, the Lévénez entry and the Epocalc entry become sources;
+  "A -[based]-> B is uncertain" is answered when B's own site, DistroWatch, Lévénez or Epocalc says it is based on A (or on a later
   system in A's line); questions about status and first years get a hint with what the site shows, but stay open.
-  The build runs it, and it can also patch `web3/data.json` on its own. Both readers respect robots.txt.
+  The build runs it, and it can also patch `web3/data.json` on its own. All the readers respect robots.txt.
 
 ## Hosting on GitHub Pages
 

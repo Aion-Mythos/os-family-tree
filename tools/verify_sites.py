@@ -196,7 +196,8 @@ def main():
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     # what the build will make of it, as a report for the pull request
     dwp = ROOT / "data" / "distrowatch.json"
-    summary = site_checks.apply(json.loads(Path(a.data).read_text()), out, json.loads(dwp.read_text()) if dwp.exists() else None)
+    load = lambda p: json.loads(p.read_text()) if p.exists() else None
+    summary = site_checks.apply(json.loads(Path(a.data).read_text()), out, load(dwp), load(dwp.with_name("levenez.json")), load(dwp.with_name("epocalc.json")))
     rep = ROOT / "reports" / "site-checks.md"; rep.parent.mkdir(exist_ok=True)
     rep.write_text(site_checks.report(summary, out))
     print(rep.read_text()[:1500])
