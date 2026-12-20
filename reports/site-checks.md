@@ -1,20 +1,24 @@
 ## Official website check, 2026-12-20
 
-- Websites found: 399 · up: 312 · not working: 87
-- Added as a source: 589
-- Open questions answered: 8
-- Questions given a hint (left open for a person): 117
-- Sites naming a different parent than the tree: 10
-- Systems matched to a DistroWatch page: 297
-- Systems matched to Lévénez's Unix History: 0 · to the Epocalc database: 0
-- Systems back to high confidence: 56
+- Websites found: 1211 · up: 824 · not working: 387
+- Added as a source: 1630
+- Open questions answered: 12
+- Questions given a hint (left open for a person): 201
+- Sites naming a different parent than the tree: 6
+- Systems matched to a DistroWatch page: 1278
+- Systems matched to Lévénez's Unix History: 282 · to the Epocalc database: 540
+- Systems back to high confidence: 80
 
 ### Answered
 
+- `freebsd`: Relationship freebsd -[based]-> kylin is uncertain. — Answered by Epocalc (2026-12-20): “Based on: FreeBSD”
 - `debian`: Relationship debian -[based]-> dietpi is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: Debian”
 - `mx`: Relationship mepis -[based]-> mx is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: antiX”
 - `redhat`: Relationship redhat -[based]-> redflag is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: Asianux”
 - `chromiumos`: Relationship chromiumos -[based]-> fydeos is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: ChromeOS”
+- `mpm`: Relationship cpm -[based]-> mpm is uncertain. — Answered by Epocalc (2026-12-20): “Based on: CP/M-86”
+- `cpm`: Relationship cpm -[based]-> mpm is uncertain. — Answered by Epocalc (2026-12-20): “Based on: CP/M-86”
+- `kylin`: Relationship freebsd -[based]-> kylin is uncertain. — Answered by Epocalc (2026-12-20): “Based on: FreeBSD”
 - `dietpi`: Relationship debian -[based]-> dietpi is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: Debian”
 - `mepis`: Relationship mepis -[based]-> mx is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: antiX”
 - `redflag`: Relationship redhat -[based]-> redflag is uncertain. — Answered by DistroWatch (2026-12-20): “Based on: Asianux”
@@ -22,105 +26,214 @@
 
 ### To look at: the site names another parent
 
-- `hurd`: Relationship hurd -[based]-> debHurd is uncertain. — Its official website names GNU Project / GNU operating system instead: “t ] Debian GNU/Hurd Introduction The Hurd is a set of servers running on top of the GNU Mach microkernel. Together they build the base for the GNU operating sys”
-- `debHurd`: Relationship hurd -[based]-> debHurd is uncertain. — Its official website names GNU Project / GNU operating system instead: “t ] Debian GNU/Hurd Introduction The Hurd is a set of servers running on top of the GNU Mach microkernel. Together they build the base for the GNU operating sys”
-- `debHurd`: Relationship debian -[based]-> debHurd is uncertain. — Its official website names GNU Project / GNU operating system instead: “t ] Debian GNU/Hurd Introduction The Hurd is a set of servers running on top of the GNU Mach microkernel. Together they build the base for the GNU operating sys”
-- `slackware`: Relationship slackware -[based]-> kwort is uncertain. — DistroWatch names CRUX instead: “Based on: CRUX”
-- `debian`: Relationship debian -[based]-> debHurd is uncertain. — Its official website names GNU Project / GNU operating system instead: “t ] Debian GNU/Hurd Introduction The Hurd is a set of servers running on top of the GNU Mach microkernel. Together they build the base for the GNU operating sys”
 - `slemicro`: Relationship sles -[based]-> slemicro is uncertain. — DistroWatch names openSUSE MicroOS instead: “Based on: openSUSE”
 - `sles`: Relationship sles -[based]-> slemicro is uncertain. — DistroWatch names openSUSE MicroOS instead: “Based on: openSUSE”
 - `copperhead`: Relationship copperhead -[based]-> grapheneos is uncertain. — Its official website names Android / Android Open Source Project instead: “RAPHENEOS_TAG NEW_AOSP_TAG..NEW_GRAPHENEOS_TAG to see how our changes on top of AOSP have changed between releases without looking at the upstream AOSP ch”
 - `grapheneos`: Relationship copperhead -[based]-> grapheneos is uncertain. — Its official website names Android / Android Open Source Project instead: “RAPHENEOS_TAG NEW_AOSP_TAG..NEW_GRAPHENEOS_TAG to see how our changes on top of AOSP have changed between releases without looking at the upstream AOSP ch”
-- `kwort`: Relationship slackware -[based]-> kwort is uncertain. — DistroWatch names CRUX instead: “Based on: CRUX”
+- `win98`: Relationship memphis -[same]-> win98 is uncertain. — Epocalc names MS-DOS instead: “Based on: MS-DOS”
+- `memphis`: Relationship memphis -[same]-> win98 is uncertain. — Epocalc names MS-DOS instead: “Based on: MS-DOS”
 
 ### Sites not working
 
 - `a2` http://www.ocp.inf.ethz.ch/wiki/OCP/Home: domain does not resolve
 - `alios` https://www.alios.cn/: None
+- `alt` http://www.altlinux.ru/: None
 - `anbox` https://anbox.io: None
-- `antergos` https://antergos.com/: HTTP 526
+- `antergos` https://antergos.com/: OSError: [Errno 101] Network is unreachable
+- `appledos` https://www.apple2history.org/: TimeoutError: timed out
+- `applesos` https://www.apple2history.org/: TimeoutError: timed out
+- `archbang` https://archbang.org/: None
+- `archlabs` https://archlabslinux.com/: TimeoutError: The read operation timed out
+- `arcolinux` https://arcolinux.info/: domain does not resolve
+- `arthur` https://www.riscosopen.org/: robots.txt does not allow reading it
 - `astra` https://astralinux.ru/: TimeoutError: timed out
 - `atheos` http://atheos.syllable.org/index.html: domain does not resolve
 - `bada` http://www.bada.com/: TimeoutError: timed out
 - `bb10` http://www.blackberry.com/BlackBerry10: HTTP 404
 - `bbtablet` http://blackberry.com/playbook-tablet: HTTP 404
 - `belenix` http://www.belenix.org/: TimeoutError: timed out
+- `bluefin` https://projectbluefin.io/: None
 - `boss` https://bosslinux.in/: TimeoutError: timed out
 - `bsd386` http://www.386bsd.org: None
+- `caldera` http://www.sco.com/: None
+- `chibios` http://www.chibios.org: None
 - `clearlinux` https://clearlinux.org: domain does not resolve
-- `contiki` http://www.contiki-os.org/: None
+- `contiki` http://www.contiki-os.org/: OSError: [Errno 101] Network is unreachable
+- `cpm` http://www.digitalresearch.biz/CPM.HTM: None
+- `crux` https://crux.nu: TimeoutError: timed out
 - `cyanogenmod` http://www.cyanogenmod.org/: domain does not resolve
 - `desktopbsd` http://desktopbsd.net/: HTTP 403
 - `devuan` https://devuan.org/: robots.txt does not allow reading it
 - `divestos` https://www.divestos.org/: domain does not resolve
 - `ecomstation` http://www.ecomstation.com: HTTP 403
+- `epoc` http://www.epocalc.net/: TimeoutError: timed out
+- `freedos` https://freedos.org: TimeoutError: timed out
+- `freespire` https://www.freespire.net/: HTTP 429
 - `frugalware` https://frugalware.org/: domain does not resolve
 - `garuda` https://garudalinux.org: None
 - `gcos` https://atos.net/en/products/enterprise-servers/bullsequana-m: HTTP 404
 - `gnewsense` http://www.gnewsense.org/: domain does not resolve
 - `gnu` https://gnu.org: OSError: [Errno 101] Network is unreachable
+- `gobolinux` http://gobolinux.org/: TimeoutError: timed out
 - `hatari` http://hatari.tuxfamily.org: None
 - `hpux` http://www.hpe.com/info/hpux: TimeoutError: timed out
 - `hurd` https://www.gnu.org/software/hurd/: OSError: [Errno 101] Network is unreachable
 - `junos` https://www.juniper.net/us/en/products/network-operating-system.html: robots.txt does not allow reading it
+- `kaios` https://www.kaiostech.com/: None
 - `kolibri` https://kolibrios.org: robots.txt does not allow reading it
+- `kvm` https://www.linux-kvm.org/: OSError: [Errno 101] Network is unreachable
 - `kylin` https://www.kylinos.cn: None
 - `l4` http://www.l4hq.org: TimeoutError: timed out
 - `liteos` http://lanterns.eecs.utk.edu/software/liteos/: domain does not resolve
 - `lubuntu` https://lubuntu.me/: robots.txt does not allow reading it
 - `m0n0wall` http://m0n0.ch/wall/: None
 - `mach` http://www.cs.cmu.edu/afs/cs/project/mach/public/www/mach.html: TimeoutError: timed out
-- `meego` http://meego.com/: HTTP 403
+- `maemo` http://www.maemo.org/: HTTP 403
+- `midnight` http://www.midnightbsd.org/: OSError: [Errno 101] Network is unreachable
 - `minix` https://minix3.org: TimeoutError: timed out
 - `minix3` https://blog.minix3.org/: TimeoutError: timed out
 - `mirbsd` http://www.mirbsd.org/: OSError: [Errno 101] Network is unreachable
+- `mosix` http://www.mosix.cs.huji.ac.il/index.html: TimeoutError: timed out
+- `mpm` http://www.cpm.z80.de/: None
 - `msdos` https://www.microsoft.com/resources/documentation/windows/xp/all/proddocs/en-us/windows_dos_overview.mspx: HTTP 403
 - `mx` https://mxlinux.org: HTTP 403
-- `n_xCollapseOS` https://collapseos.org/: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'collapseos.org'. (_ssl.c:
-- `n_xDuskOS` https://duskos.org/: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'duskos.org'. (_ssl.c:1011
-- `n_xEspressoBSD` https://espressobsd.org/: domain does not resolve
-- `n_xWindows93` https://www.windows93.net/: None
-- `n_xadJ` https://adj.pasosdeJesus.org/: None
-- `netware` http://www.novell.com/products/netware/: HTTP 444
-- `nexenta` https://nexenta.org: TimeoutError: timed out
-- `nt4` http://www.microsoft.com/windows/WinHistoryDesktop.mspx: HTTP 403
-- `oberon` http://www.oberon.ethz.ch/: domain does not resolve
-- `openIndiana` https://munnadasgupta1.org: domain does not resolve
-- `openSol` https://opensolaris.org/: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'opensolaris.org'. (_ssl.c
-- `openharmony` https://www.openharmony.cn/: None
-- `os2` http://www.ecomstation.com: HTTP 403
-- `os2200` http://www.unisys.com/unisys/theme/index.jsp?id=1120000970018210161: HTTP 404
-- `palmos` http://www.access-company.com/products/platforms/garnet/index.html: TimeoutError: timed out
-- `paranoid` https://www.paranoidandroid.co/: None
-- `pclinuxos` https://pclinuxos.com/: HTTP 403
-- `puppy` https://puppylinux.com/: HTTP 409
-- `rancheros` https://rancher.github.io/os2/: None
-- `redflag` https://www.chinaredflag.cn/: TimeoutError: timed out
-- `redos` https://redos.red-soft.ru/: TimeoutError: timed out
-- `remixos` http://www.jide.com/en/remixos: None
-- `riscos` https://www.riscosopen.org: robots.txt does not allow reading it
-- `rpios` https://raspberrypi.com/software/operating-systems/: HTTP 403
-- `sinix` http://manuals.fujitsu-siemens.com/index.php?id=9301-9311: None
-- `skyos` https://web.archive.org/web/20130901090439/http://www.skyos.org/: TimeoutError: timed out
-- `slitaz` https://slitaz.org: None
-- `sprite` http://www.cs.berkeley.edu/projects/sprite/sprite.html: HTTP 404
-- `srv2003` http://www.microsoft.com/windowsserver2003/: HTTP 404
-- `srv2008` https://www.microsoft.com/windowsserver2008/default.mspx: HTTP 403
-- `superux` http://www.nec.de/hpc/software/super-ux/index.html: None
-- `switchos` https://support.nintendo.com/jp/switch/system_update/index.html: HTTP 403
-- `tinyos` http://www.tinyos.net/: TimeoutError: timed out
-- `tomato` https://www.polarcloud.com/tomato: HTTP 403
-- `tru64` http://h30097.www3.hp.com/: domain does not resolve
-- `tumbleweed` https://en.opensuse.org/: HTTP 403
-- `uos` https://www.chinauos.com/: None
-- `visopsys` http://visopsys.org: HTTP 301
-- `win2000` http://www.microsoft.com/windows2000/default.asp: HTTP 404
-- `wine` https://www.winehq.org/: HTTP 403
-- `winme` http://microsoft.com/windowsMe/: HTTP 404
-- `winphone` http://www.microsoft.com/windowsphone/: HTTP 404
-- `x360os` https://support.xbox.com/help/xbox-360/console/system-update-operating-system: None
-- `xandros` http://www.xandros.com: HTTP 403
-- `yellowdog` https://web.archive.org/web/20051202085444/http://www.yellowdoglinux.com/: TimeoutError: timed out
-- `zenwalk` https://www.zenwalk.org/: HTTP 403
+- `n_adelie` https://www.adelielinux.org/: OSError: [Errno 101] Network is unreachable
+- `n_aptosid` http://aptosid.com/: TimeoutError: timed out
+- `n_austrumi` http://cyti.latgola.lv/ruuni/: None
+- `n_blag` http://www.blagblagblag.org/: domain does not resolve
+- `n_canaima` https://canaima.softwarelibre.gob.ve/: TimeoutError: timed out
+- `n_clonezilla` https://clonezilla.org/: OSError: [Errno 101] Network is unreachable
+- `n_foresight` http://www.foresightlinux.org/: HTTP 403
+- `n_guadalinex` http://www.guadalinex.org/: ConnectionResetError: [Errno 104] Connection reset by peer
+- `n_huayra` https://huayra.educar.gob.ar/: TimeoutError: timed out
+- `n_i4MLinux` https://4mlinux.com/: None
+- `n_iATmission` http://www.atconsultancy.nl/atmission/: TimeoutError: timed out
+- `n_iAVLinux` https://www.bandshed.net/avlinux/: HTTP 429
+- `n_iAbalinux` https://espazoabalar.edu.xunta.gal/maqueta-abalar-libre: TimeoutError: timed out
+- `n_iAlterOS` https://alter-os.ru/: robots.txt does not allow reading it
+- `n_iAmarokLive` http://amaroklive.com/: None
+- `n_iAnarchyInstaller` https://gitlab.com/anarchyinstaller: None
+- `n_iAnonymOSLiveCD` http://kaos.to/blog/?s=anonym.os: TimeoutError: timed out
+- `n_iApertis` https://www.apertis.org/: robots.txt does not allow reading it
+- `n_iArcheOS` http://www.archeos.eu/: RemoteDisconnected: Remote end closed connection without response
+- `n_iArchiveOS` https://archive-os.github.io/: None
+- `n_iArkOS` https://arkos.io/: None
+- `n_iAsianLinux` http://www.asianlinux.net/: OSError: [Errno 113] No route to host
+- `n_iAudiophileLinux` http://www.ap-linux.com/: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+- `n_iAuroraSPARCLinux` http://auroralinux.org/: None
+- `n_iB1ackOS` https://os.b1ack.net/: None
+- `n_iBEEFree` https://www.beefree.tech/: None
+- `n_iBOSNET` http://www.epocalc.net/: TimeoutError: timed out
+- `n_iBackSlashLinux` https://backslashlinux.com/: HTTP 403
+- `n_iBardinux` http://bardinux.ull.es/: domain does not resolve
+- `n_iBayanihanLinux` http://www.bayanihan.gov.ph/: domain does not resolve
+- `n_iBeakOS` http://www.beakos.com.mx/: domain does not resolve
+- `n_iBigLinux` https://www.biglinux.com.br/: None
+- `n_iBioBrewLinuxDistribution` http://bioinformatics.org/biobrew/: HTTP 404
+- `n_iBioknoppix` http://bioknoppix.hpcf.upr.edu/: TimeoutError: timed out
+- `n_iBlackLabLinux` http://www.blacklablinux.org/: None
+- `n_iBlackPantherOS` http://www.blackpantheros.eu/: ConnectionRefusedError: [Errno 111] Connection refused
+- `n_iBladeOS` https://bladeos.xyz/: None
+- `n_iBlinLinux` http://blin.zp.ua/: HTTP 403
+- `n_iBluewhiteLinux` http://www.bluewhite-linux.com/: domain does not resolve
+- `n_iBlunux` https://blunux.com/: None
+- `n_iBrOS` https://br-os.com/: OSError: [Errno 101] Network is unreachable
+- `n_iCAELinux` https://www.caelinux.com/: OSError: [Errno 101] Network is unreachable
+- `n_iCAL` http://www.epocalc.net/: TimeoutError: timed out
+- `n_iCPNET` http://www.epocalc.net/: TimeoutError: timed out
+- `n_iCapivaraOS` https://www.capivaraos.org/: None
+- `n_iCensorNet` http://www.censornet.com/: None
+- `n_iCentrychOS` http://www.centrych.org/: robots.txt does not allow reading it
+- `n_iChineseLinuxExtension` http://cle.linux.org.tw/: HTTP 429
+- `n_iChitwanixOS` http://chitwanix.com/: None
+- `n_iCircleLinux` https://cclinux.org/: None
+- `n_iClearNDR` https://www.stamus-networks.com/clear-ndr-community: None
+- `n_iCoCreateLinux` http://www.opendesktop.net/: domain does not resolve
+- `n_iCondorux` http://ourproject.org/cgi-bin/moin.cgi/Condorux: HTTP 404
+- `n_iConnochaetOS` http://www.connochaetos.org/: RemoteDisconnected: Remote end closed connection without response
+- `n_iCookieOS` https://gaja-team.github.io/CookieOS/: None
+- `n_iCyrethium` https://cyrethium.org/: domain does not resolve
+- `n_iDNALinux` http://dnalinux.com/: None
+- `n_iDRBLLive` http://drbl.org/: OSError: [Errno 101] Network is unreachable
+- `n_iDaphile` https://www.daphile.com/: TimeoutError: timed out
+- `n_iDebLightOS` https://deblight.infos.st/: TimeoutError: timed out
+- `n_iDebXPde` http://debxpde.sourceforge.net/debxpde/: HTTP 404
+- `n_iDescentOS` http://www.descentos.org/: HTTP 403
+- `n_iDharmaLinux` http://dharmalinux.com.ar/: HTTP 502
+- `n_iDrPartedLive` https://dr-parted-live.sourceforge.io/: None
+- `n_iDracoGNULinux` http://www.dracolinux.org/: HTTP 503
+- `n_iDreamlinux` http://www.dreamlinuxblog.blogspot.com/: HTTP 404
+- `n_iDynFiFirewall` https://dynfi.com/en/dynfi-firewall/: None
+- `n_iDzongkhaLinux` http://dzongkha.sourceforge.net/: None
+- `n_iENOS` https://en-os.ru/: SSLError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)
+- `n_iENux` https://www.emirpasha.com/: HTTP 403
+- `n_iERPOSS` http://www.bsi.bund.de/produkte/erposs/: HTTP 404
+- `n_iEagleLinux` http://www.safedesksolutions.com/eaglelinux/: domain does not resolve
+- `n_iEasyOS` https://easyos.org/: None
+- `n_iElastix` http://www.elastix.org/: domain does not resolve
+- `n_iElement` http://www.elementmypc.com/: HTTP 403
+- `n_iElizaLinux` https://eliza-linux.org/: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)
+- `n_iElysiaOS` https://elysiaos.vercel.app/: None
+- `n_iEnGardeSecureLinux` http://www.engardelinux.org/: HTTP 410
+- `n_iEnigmarsOS` https://enigmarsos.rishispace.dev/: None
+- `n_iEraseStation` https://erasestation.com: None
+- `n_iEzPlanetOneLinux` http://www.ezplanetone.com/: domain does not resolve
+- `n_iFeatherweightLinux` http://www.featherweightlinux.org/: HTTP 403
+- `n_iFlashLinux` http://www.flashlinux.org.uk/: domain does not resolve
+- `n_iFluxLinux` https://fluxlinux.xyz/: TimeoutError: timed out
+- `n_iFluxbuntuLinux` http://fluxbuntu.org/: TimeoutError: timed out
+- `n_iFluxuanLinux` https://fluxuan.org/: None
+- `n_iFreePBX` https://www.freepbx.org/: HTTP 403
+- `n_iFreeloaderLinux` http://freeloaderlinux.live/: None
+- `n_iFreepia` http://www.freepia.org/: domain does not resolve
+- `n_iGALPonMiniNo` http://minino.galpon.org/: None
+- `n_iGLFOS` https://glfos.org/: TimeoutError: timed out
+- `n_iGNOX` http://www.gnox.org/: None
+- `n_iGNUHurdL4` http://www.gnu.org/: OSError: [Errno 101] Network is unreachable
+- `n_iGNULinuxKinneret` http://kinneret.berlios.de/: domain does not resolve
+- `n_iGNUstepLiveCD` http://livecd.gnustep.org/: domain does not resolve
+- `n_iGalacticMandateLinux` https://mr-richardson.com/galactic-mandate-linux/: None
+- `n_iGentooTHLiveCDUSBLinux` http://www.gentooth.org.ua/: domain does not resolve
+- `n_iGibraltarFirewall` http://www.gibraltar.at/: HTTP 404
+- `n_iGnuppix` http://gnuppix.org/: HTTP 522
+- `n_iGooroomPlatform` https://gooroom.kr/: robots.txt does not allow reading it
+- `n_iGuideOS` https://guideos.de/: None
+- `n_iHaansoftLinux` http://www.haansoftlinux.com/: TimeoutError: timed out
+- `n_iHacaoLinux` http://hacao.com/: None
+- `n_iHackerOS` https://hackeros-linux-system.github.io/HackerOS-Website/Home-page.html: None
+- `n_iHandyLinux` https://handylinux.org/: domain does not resolve
+- `n_iHikarunix` http://www.assembla.com/wiki/show/Hikarunix: HTTP 500
+- `n_iHoneywallCDROM` https://projects.honeynet.org/honeywall/: HTTP 523
+- `n_iHowTux` http://www.how-tux.org/: domain does not resolve
+- `n_iIBox` http://gentoo.linuxsir.org/proj/ibox.xml: RemoteDisconnected: Remote end closed connection without response
+- `n_iIDealOS` https://ideal-os.xyz/: OSError: [Errno 101] Network is unreachable
+- `n_iJBLinux` http://www.jblinux.net/: RemoteDisconnected: Remote end closed connection without response
+- `n_iJackLabAudioDistribution` http://www.jacklab.org/: TimeoutError: timed out
+- `n_iJingOS` https://jingos.com/: ConnectionRefusedError: [Errno 111] Connection refused
+- `n_iK12Linux` http://k12linux.org/: HTTP 403
+- `n_iKRUD` http://www.tummy.com/krud/: HTTP 403
+- `n_iKamurikiLGX` https://w.atwiki.jp/kamurikilinux/: HTTP 404
+- `n_iKaramadLinux` http://portal.dpilinux.com/: domain does not resolve
+- `n_iKlaxLiveCD` http://developer.kde.org/~binner/klax/: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)
+- `n_iKlusTriX` http://klustrix.ghuug.org/: domain does not resolve
+- `n_iKmLinux` http://www.lernnetz-sh.de/kmLinux/: HTTP 404
+- `n_iKnopILS` http://knopils.linux.it/: domain does not resolve
+- `n_iKnopperdisk` http://knopperdisk.knopper.tk/: domain does not resolve
+- `n_iKoozaliSMEServer` https://www.koozali.org/: TimeoutError: timed out
+- `n_iLASER5Linux` http://www.laser5.co.jp/: domain does not resolve
+- `n_iLBALinux` http://www.sotlinux.org/: domain does not resolve
+- `n_iLG3DLiveCD` https://lg3d-livecd.dev.java.net/: TimeoutError: timed out
+- `n_iLIISLinux` http://apg.liis.lv/: domain does not resolve
+- `n_iLRsGNULinux` http://www.lrs-linux.org/: domain does not resolve
+- `n_iLangitKetujuhOS` https://langitketujuh.id/: domain does not resolve
+- `n_iLankeOS` https://lankeos.wtada233.top/: domain does not resolve
+- `n_iLegacyOS` https://legacyoslinux.net/: OSError: [Errno 101] Network is unreachable
+- `n_iLernstick` https://www.lernstick.ch/: RemoteDisconnected: Remote end closed connection without response
+- `n_iLiberteLinux` http://dee.su/liberte: domain does not resolve
+- `n_iLineoxEnterpriseLinux` http://www.lineox.com/: None
+- `n_iLinguasOS` http://www.linguasos.org/: HTTP 522
+- `n_iLinuXGamersLiveDVD` http://live.linux-gamers.net/: TimeoutError: timed out
+- `n_iLinux4allLiveCd` http://www.linux4all.de/livecd/basilisk/1.3/: domain does not resolve
+- `n_iLinuxCNC` https://www.linuxcnc.org/: TimeoutError: timed out
 
 Nothing is changed in the data files. The build reads data/site-checks.json and shows this on the cards.
