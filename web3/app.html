@@ -175,6 +175,8 @@ body.panel-open .zoom{display:none}
 .trail summary::-webkit-details-marker{display:none}
 .trail summary i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
 .trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint)}
+.trail small.hint{color:var(--ink);border-left:2px solid var(--acc);padding-left:8px;margin-top:6px}
+.trail small.hint a{color:inherit}
 .trail summary::after{content:'›';color:var(--faint);transition:transform .15s}
 .trail details[open] summary::after{transform:rotate(90deg)}
 .trail details>div{padding:0 0 14px 34px;display:grid;gap:8px;font-size:14px}
@@ -1467,7 +1469,7 @@ function auditTrail(n, parents, kids, removed) {
     n.eyk && n.eyk !== 'unknown' && ['How it ended', pretty(EK, n.eyk)],
     n.cf && ['Confidence', CF[n.cf].name]
   ].filter(Boolean);
-  const open = [...(n.un || [])];
+  const open = [...(n.un || [])], sa = n.sa || [];
   if (n.y && n.ys !== 1) open.push([`The first year (${n.y}) is not confirmed by a source.`, '']);
   if (n.e > 0 && n.es !== 1) open.push([`The end year (${n.e}) is not confirmed by a source.`, '']);
   if (n.au === 'unverified') open.push(['No source could confirm this system in the audit.', '']);
@@ -1493,7 +1495,11 @@ function auditTrail(n, parents, kids, removed) {
     ${step(4, 'Relationships the audit changed', nRel ? `${added.length} added · ${changed.length} changed · ${removed.length} removed` : 'None',
       nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were before the December 2026 audit.'), false)}
     ${step(5, 'Still uncertain', nOpen ? nOpen + '' : 'Nothing',
-      nOpen ? `<ul class="rel">${open.map(([q, ev]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
+      nOpen ? `<ul class="rel">${open.map(([q, ev, hint, hu]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}${hint ? `<small class="hint">${esc(hint)}${hu ? ` <a href="${esc(hu)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
+    ${n.site || sa.length ? step(6, n.site ? 'Checked on its own website' : 'Checked on DistroWatch', !n.site || n.site.ok ? (sa.length ? sa.length + ' answered' : 'Site is up') : 'Not working',
+      (!n.site ? '' : n.site.ok ? `<p>Read <a href="${esc(n.site.u)}" target="_blank" rel="noopener">${esc(n.site.u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a> on ${esc(n.site.ck)}${n.site.ly ? `. The latest year it shows is ${esc(n.site.ly)}` : ''}.</p>` : `<p>Its website (${esc(n.site.u)}) did not work on ${esc(n.site.ck)}: ${esc(n.site.err || 'no answer')}.</p>`)
+      + (n.site && n.site.bo ? `<p>It says:</p><ul class="rel">${n.site.bo.map(([p, q]) => `<li class="add">“${esc(q)}”${byId.get(p) ? `<small>Names <button data-go="${esc(p)}">${esc(name(byId.get(p)))}</button></small>` : ''}</li>`).join('')}</ul>` : '')
+      + (sa.length ? `<p>Questions it answered:</p><ul class="rel">${sa.map(([q, w]) => `<li class="add">${esc(q)}<small>${esc(w)}</small></li>`).join('')}</ul>` : ''), sa.length > 0) : ''}
   </section>`;
 }
 function suggestURL(n, parents, kids) {
@@ -1527,7 +1533,7 @@ function renderPanel(t) {
       ${n.nm && !sameName(n.nm, [name(n), n.lines.join(' ')]) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
     </div>
     ${n.d ? `<p class="desc">${esc(cap(n.d))}<small>Wikidata description</small></p>` : ''}
-    ${wl || dl ? `<div class="row">${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}</div>` : ''}
+    ${wl || dl || (n.site && n.site.ok) ? `<div class="row">${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}${n.site && n.site.ok ? `<a class="btn" href="${esc(n.site.u)}" target="_blank" rel="noopener">Official website ↗</a>` : ''}</div>` : ''}
     <div class="cards">
       <div class="card acc"><span>First year</span><b class="big">${esc(n.y || '–')}</b><small>${esc(yearSrc(n) || 'Year not on record')}</small></div>
       <div class="card"><span>Status</span><b>${esc(statusText(n))}</b><small>${esc(statusSrc(n))}</small></div>

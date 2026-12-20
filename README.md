@@ -54,6 +54,22 @@ python3 build_offline3.py                                # the single-file offli
 - `facts/`: the Wikidata queries and their answers
 - `web3/`: the site: `index.html` (landing page, its figures are rewritten from `stats.json` by `build4.py`), `app.html` (the tree), `stats.json`, `data.json`
 
+## Checking official websites and DistroWatch
+
+A system's own website answers many open questions: is it still active, what is it based on, when did it start.
+`.github/workflows/verify-sites.yml` runs on GitHub Actions (it needs open internet access) on the 1st of each month,
+or by hand from the Actions tab, and opens a pull request with what it found. Nothing changes until a person merges it.
+
+- `tools/verify_sites.py` finds each system's official website (a `website` set in the data files, Wikidata's
+  "official website", or a cited source that is clearly the project's own) and reads the home page plus up to three
+  about, history, download or news pages. It writes `data/site-checks.json`.
+- `tools/distrowatch.py` reads DistroWatch's list of active, dormant and discontinued distributions and each one's
+  page. It writes `data/distrowatch.json`, and `reports/distrowatch.md` lists the ones the tree is missing.
+- `tools/site_checks.py` turns that evidence into the cards: the website and the DistroWatch page become sources;
+  "A -[based]-> B is uncertain" is answered when B's own site or DistroWatch says it is based on A (or on a later
+  system in A's line); questions about status and first years get a hint with what the site shows, but stay open.
+  The build runs it, and it can also patch `web3/data.json` on its own. Both readers respect robots.txt.
+
 ## Hosting on GitHub Pages
 
 `.github/workflows/pages.yml` publishes the `web3/` folder to GitHub Pages on every push to `main`. One-time setup: in the repository's Settings → Pages, set "Build and deployment" → Source to "GitHub Actions". The site is then at `https://aion-mythos.github.io/os-family-tree/`. A Pages site is public even when the repository is private, and GitHub Pages for a private repository needs a paid plan (GitHub Pro or higher).

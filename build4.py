@@ -508,6 +508,7 @@ for n in nodes:
     if a.get("aliases"): n["al"] = a["aliases"]
     if a.get("developer") and a["developer"] != "unknown": n["dv"] = a["developer"]
     if a.get("notes"): n["no"] = a["notes"]
+    if a.get("website"): n["web"] = a["website"]   # the official website, when the data files give one
     if a.get("sources"):
         n["src"] = [[s.get("title", ""), s.get("url", ""), s.get("publisher", ""), s.get("date", ""), s.get("supports", "")] for s in a["sources"]]
         stats["src"] += 1
@@ -524,6 +525,14 @@ for n in nodes:
 print("confidence rule: high lowered to medium on", LOWERED["nodes"], "systems (nodes) and", LOWERED["edges"], "links")
 print("facts", stats, "systems with open questions", sum(1 for n in nodes if n.get("un")))
 
+# ---------------------------------------------------------------- official-website evidence (tools/verify_sites.py)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
+import site_checks
+_sc = pathlib.Path(__file__).resolve().parent / "data" / "site-checks.json"
+_dw = _sc.with_name("distrowatch.json")
+if _sc.exists() or _dw.exists():
+    _S = site_checks.apply({"nodes": nodes, "edges": edges}, json.loads(_sc.read_text()) if _sc.exists() else {}, json.loads(_dw.read_text()) if _dw.exists() else None)
+    print("official websites up", _S["up"], "· DistroWatch matches", _S["dw"], "· questions answered", len(_S["answered"]))
 OUT.mkdir(exist_ok=True)
 data = {"W": r1(W), "H": r1(H), "bg": retheme("#0f1418")[0], "light": DARK2LIGHT,
         "subs": [[l, SUBINFO[l], c] for l, c in SUBCOUNT.items()], "graph": graph_draw, "clusters": clusters_draw, "nodes": nodes, "edges": edges,
