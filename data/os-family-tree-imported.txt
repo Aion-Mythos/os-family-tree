@@ -254,7 +254,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "4.4BSD Lite 1"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -274,7 +274,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "https://www.levenez.com/unix/",
@@ -293,7 +293,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "4.4BSD Lite 2"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -313,7 +313,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "https://www.levenez.com/unix/",
@@ -332,7 +332,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "4BSD"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -352,7 +352,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "https://www.levenez.com/unix/",
@@ -768,7 +768,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "ADOS (1980)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -788,7 +788,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Soviet MS-DOS equivalent. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Soviet MS-DOS equivalent. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -807,7 +807,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "AGAT DOS (1980)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -827,7 +827,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Analog to Apple-DOS fopr russian MS-DOS computers. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Analog to Apple-DOS fopr russian MS-DOS computers. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -1172,7 +1172,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "ALPHA-DOS (1980)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -1192,7 +1192,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: MS-DOS-like Soviet operating system. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: MS-DOS-like Soviet operating system. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -1445,7 +1445,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "AMS (2) (1980)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -1465,7 +1465,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating system for DEC minicomputers. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Operating system for DEC minicomputers. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -1757,7 +1757,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "AOS (3) (1980)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -1777,7 +1777,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group. Epocalc: BSD Unix version, not related to Data General AOS. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group; no sub-family box to join, so placed in the closest Unix group. Epocalc: BSD Unix version, not related to Data General AOS. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -7242,7 +7242,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "BAB - BABy (2000)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Microkernels and separation kernels",
    "indep": false,
    "url": "",
    "y": 2000,
@@ -7262,7 +7262,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Basic Abstraction Block. 50Kb IA-32 microkernel for DOS. It manages the x86 hardware interaction in a manner similar to Windows' HAL. BABy can be used to provide PMode services to our shareware multiuser O/S, VMiX x86 (listed velow). Distri First year 2000 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: microkernel; closest existing group. Epocalc: Basic Abstraction Block. 50Kb IA-32 microkernel for DOS. It manages the x86 hardware interaction in a manner similar to Windows' HAL. BABy can be used to provide PMode services to our shareware multiuser O/S, VMiX x86 (listed velow). Distri First year 2000 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -8263,7 +8263,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "BOS/5 (1980)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -8283,7 +8283,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Business Operating Software. Business oriented OS for Z80, PDP-11, 8086, and 68000. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Business Operating Software. Business oriented OS for Z80, PDP-11, 8086, and 68000. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -8458,7 +8458,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "BOSS-15 (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -8478,7 +8478,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Batch OS for the DEC PDP-15. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Batch OS for the DEC PDP-15. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -9043,7 +9043,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "BSD Net/1"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -9063,7 +9063,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "https://www.levenez.com/unix/",
@@ -9082,7 +9082,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "BSD Net/2"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -9102,7 +9102,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "https://www.levenez.com/unix/",
@@ -11431,7 +11431,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Business Operating System (1981)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1981,
@@ -11451,7 +11451,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating system initially developed as an early cross-platform operating system, originally produced for Intel 8080 and Motorola 6800 computers, then redeveloped for actual businesses and business models. First year 1981 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Operating system initially developed as an early cross-platform operating system, originally produced for Intel 8080 and Motorola 6800 computers, then redeveloped for actual businesses and business models. First year 1981 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -12420,7 +12420,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "COS (3) (1972)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1972,
@@ -12440,7 +12440,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Commercial Operating System. Early OS for the PDP. First year 1972 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Commercial Operating System. Early OS for the PDP. First year 1972 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -12810,7 +12810,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "CP (1970)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -12830,7 +12830,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Control Program. A component of VM/370 for the IBM/370. CP is the kernel which implements the virtual machine. First year 1970 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: research or experimental project; closest existing group. Epocalc: Control Program. A component of VM/370 for the IBM/370. CP is the kernel which implements the virtual machine. First year 1970 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -13083,7 +13083,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "CPS (1) (1960)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1960,
@@ -13103,7 +13103,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Early OS for DEC minicomputers. First year 1960 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Early OS for DEC minicomputers. First year 1960 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -15937,7 +15937,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Color BASIC (1980)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -15957,7 +15957,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: ROM-based OS created by Microsoft for the TRS-80 Color Computer. First year 1980 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: ROM-based OS created by Microsoft for the TRS-80 Color Computer. First year 1980 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -17419,7 +17419,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DCN (1975)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Network and distributed",
    "indep": false,
    "url": "",
    "y": 1975,
@@ -17439,7 +17439,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating system for a distributed network of PDP-11 virtual machines at the University of Maryland. First year 1975 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: network or distributed; closest existing group. Epocalc: Operating system for a distributed network of PDP-11 virtual machines at the University of Maryland. First year 1975 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -17575,7 +17575,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DEMOS (2) (1982)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1982,
@@ -17595,7 +17595,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Dialogovaya Edinaya Mobilnaya Operatsionnaya Sistema. MNOS alternative. First year 1982 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Dialogovaya Edinaya Mobilnaya Operatsionnaya Sistema. MNOS alternative. First year 1982 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -17653,7 +17653,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DESQview + (1980)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -17673,7 +17673,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: QEMM 386 multi-tasking user interface. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: QEMM 386 multi-tasking user interface. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -18486,7 +18486,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DOS-15 (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -18506,7 +18506,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Disk OS for DEC PDP-15. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Disk OS for DEC PDP-15. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -18525,7 +18525,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DOS-16 (1985)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1985,
@@ -18545,7 +18545,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: MS-DOS-like Soviet operating system for the ES-1840 computer. Commands are in English and Russian. First year 1985 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: MS-DOS-like Soviet operating system for the ES-1840 computer. Commands are in English and Russian. First year 1985 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -18642,7 +18642,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DOS (3) (1972)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1972,
@@ -18662,7 +18662,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Disk Operating System. First year 1972 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Disk Operating System. First year 1972 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -18681,7 +18681,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DOS (4) (1970)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -18701,7 +18701,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: DOS Intel 808x/80x86-based, Disk Operating Systems for desktop systems. Capable of up to 32 users per node. Supported a sophisticated network of nodes that were often purpose-built. The name DOS was used in these products login screens befo First year 1970 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: DOS Intel 808x/80x86-based, Disk Operating Systems for desktop systems. Capable of up to 32 users per node. Supported a sophisticated network of nodes that were often purpose-built. The name DOS was used in these products login screens befo First year 1970 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -18837,7 +18837,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DOS-C (2000)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 2000,
@@ -18857,7 +18857,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: MS-DOS compatible operating system with the original FreeDOS kernel. First year 2000 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: MS-DOS compatible operating system with the original FreeDOS kernel. First year 2000 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -19663,7 +19663,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "DX-DOS (1996)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1996,
@@ -19683,7 +19683,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Simplest operating system for the Soviet personal computers BK-0010. Very close to MS-DOS. First year 1996 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Simplest operating system for the Soviet personal computers BK-0010. Very close to MS-DOS. First year 1996 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -20131,7 +20131,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Dell Real Mode Kernel (DRMK) (2000)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 2000,
@@ -20151,7 +20151,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Dell Real Mode Kernel. close to MS-DOS and PC-DOS. OS used when booting to the Restore or Utility partitions on recent Dell systems. First year 2000 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Dell Real Mode Kernel. close to MS-DOS and PC-DOS. OS used when booting to the Restore or Utility partitions on recent Dell systems. First year 2000 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -20872,7 +20872,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Dolphin (1990)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1990,
@@ -20892,7 +20892,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Robust, reliable, fast multi-tasking operating system. Highly configurable to the user's needs. First year 1990 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Robust, reliable, fast multi-tasking operating system. Highly configurable to the user's needs. First year 1990 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -21925,7 +21925,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "ELF (1973)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1973,
@@ -21945,7 +21945,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Multiprogrammed OS for the PDP-11. First year 1973 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Multiprogrammed OS for the PDP-11. First year 1973 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -22198,7 +22198,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "ENOS (2) (2000)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Network and distributed",
    "indep": false,
    "url": "",
    "y": 2000,
@@ -22218,7 +22218,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Enterprise Networking Operating System. Data center-class network operating system. First year 2000 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: network or distributed; closest existing group. Epocalc: Enterprise Networking Operating System. Data center-class network operating system. First year 2000 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -22712,7 +22712,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "ETen Chinese System (1985)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1985,
@@ -22732,7 +22732,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Was the most popular DOS-compatible traditional Chinese operating system before Chinese Windows 95. First year 1985 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Was the most popular DOS-compatible traditional Chinese operating system before Chinese Windows 95. First year 1985 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -23336,7 +23336,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Edos (2) (1972)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1972,
@@ -23356,7 +23356,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Enhanced version of IBM's DOS/360 (and later DOS/VS and DOS/VSE) operating system for System/360 and System/370 IBM mainframes. First year 1972 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Enhanced version of IBM's DOS/360 (and later DOS/VS and DOS/VSE) operating system for System/360 and System/370 IBM mainframes. First year 1972 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -25091,7 +25091,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Executive II (1960)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Real-time and embedded",
    "indep": false,
    "url": "",
    "y": 1960,
@@ -25111,7 +25111,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Real-time disk operating system for the IBM 1710. First year 1960 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: real-time or embedded; closest existing group. Epocalc: Real-time disk operating system for the IBM 1710. First year 1960 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -25286,7 +25286,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Express OS (2004)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 2004,
@@ -25306,7 +25306,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Can execute DOS tasks. Runs from MS-DOS version 7 (Windows 95,98). First year 2004 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Can execute DOS tasks. Runs from MS-DOS version 7 (Windows 95,98). First year 2004 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -25910,7 +25910,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "FMS (1958)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1958,
@@ -25930,7 +25930,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: FORTRAN Monitor system. First year 1958 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: FORTRAN Monitor system. First year 1958 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -26612,7 +26612,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "FireFly BSD"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -26632,7 +26632,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "http://www.crescentanchor.com/products/FireFly/",
@@ -27197,7 +27197,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Foreground/Background/8 (1968)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1968,
@@ -27217,7 +27217,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Experimental Foreground/Background OS for the PDP-8. First year 1968 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Experimental Foreground/Background OS for the PDP-8. First year 1968 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -28037,7 +28037,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Fuzzball (1970)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -28057,7 +28057,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating system and applications library designed for the PDP-11 family of computers. It was intended as a development platform and research pipewrench for the DARPA/NSF Internet. First year 1970 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: research or experimental project; closest existing group. Epocalc: Operating system and applications library designed for the PDP-11 family of computers. It was intended as a development platform and research pipewrench for the DARPA/NSF Internet. First year 1970 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -29606,7 +29606,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "General Motors Operating System (GM OS) (1955)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1955,
@@ -29626,7 +29626,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: The General Motors Research Laboratories implemented an operating system for the IBM 701. Generally considered the first operating system. First year 1955 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: The General Motors Research Laboratories implemented an operating system for the IBM 701. Generally considered the first operating system. First year 1955 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -29801,7 +29801,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Gentoo/OpenBSD (2000)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 2000,
@@ -29821,7 +29821,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group. Epocalc: Gentoo BSD subproject to port Gentoo features such as Portage to the OpenBSD operating system. First year 2000 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group; no sub-family box to join, so placed in the closest Unix group. Epocalc: Gentoo BSD subproject to port Gentoo features such as Portage to the OpenBSD operating system. First year 2000 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -31017,7 +31017,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "HI-UX/M (1987)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 1987,
@@ -31037,7 +31037,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group. Epocalc: UNIX OS that ran on M series hardware. Hitachi developed HI-UX/M by transplanting IN/ix from INTERACTIVE Systems in the United States to the HITAC M series, and adding a number of new functions such as the 4.2 BSD function based on System V First year 1987 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group; no sub-family box to join, so placed in the closest Unix group. Epocalc: UNIX OS that ran on M series hardware. Hitachi developed HI-UX/M by transplanting IN/ix from INTERACTIVE Systems in the United States to the HITAC M series, and adding a number of new functions such as the 4.2 BSD function based on System V First year 1987 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -31134,7 +31134,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "HPBSD"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -31154,7 +31154,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "http://en.wikipedia.org/wiki/HPBSD",
@@ -32538,7 +32538,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "hybrid-d77 (2026)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 2026,
@@ -32558,7 +32558,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "active_development",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from DistroWatch on 2026-12-20; not yet checked by a person. Placement: BSD system, placed with the BSD family. DistroWatch: origin Portugal; Desktop , Live Medium. First year 2026 is from DistroWatch (the earliest date on its DistroWatch page, not necessarily its first release).",
+   "notes": "Imported from DistroWatch on 2026-12-20; not yet checked by a person. Placement: BSD system, placed with the BSD family; no sub-family box to join, so placed in the closest Unix group. DistroWatch: origin Portugal; Desktop , Live Medium. First year 2026 is from DistroWatch (the earliest date on its DistroWatch page, not necessarily its first release).",
    "sources": [
     {
      "url": "https://distrowatch.com/table.php?distribution=hybridd77",
@@ -35011,7 +35011,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Input Output System (1956)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1956,
@@ -35031,7 +35031,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Very early operating system developed by General Motors and North American Aviation for the IBM-704. First year 1956 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Very early operating system developed by General Motors and North American Aviation for the IBM-704. First year 1956 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -38216,7 +38216,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Kuo Chia (1990)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1990,
@@ -38236,7 +38236,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: IBM PC compatible traditional Chinese operating system running on DOS. First year 1990 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: IBM PC compatible traditional Chinese operating system running on DOS. First year 1990 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -38450,7 +38450,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "LANstatic (1987)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1987,
@@ -38470,7 +38470,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Peer-to-peer local area network (LAN) operating system for DOS, Microsoft Windows and OS/2. LANtastic supports Ethernet, ARCNET and Token Ring adapters. First year 1987 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Peer-to-peer local area network (LAN) operating system for DOS, Microsoft Windows and OS/2. LANtastic supports Ethernet, ARCNET and Token Ring adapters. First year 1987 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -43488,7 +43488,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MINOS (1) (1980)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -43508,7 +43508,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating system for DEC minicomputers. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Operating system for DEC minicomputers. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -44433,7 +44433,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MONECS (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Teaching operating systems",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -44453,7 +44453,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Monash University Educational Computing System. Was a computer operating system with BASIC, COBOL, FORTRAN, Pascal interpreters, plus machine language facility. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: teaching system; closest existing group. Epocalc: Monash University Educational Computing System. Was a computer operating system with BASIC, COBOL, FORTRAN, Pascal interpreters, plus machine language facility. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -45291,7 +45291,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MS/8 (1966)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1966,
@@ -45311,7 +45311,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Or The RL Monitor System. Discontinued operating system developed for the PDP-8. It was submitted to DECUS in 1970. First year 1966 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Or The RL Monitor System. Discontinued operating system developed for the PDP-8. It was submitted to DECUS in 1970. First year 1966 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -45447,7 +45447,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MSP/7 (1970)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Real-time and embedded",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -45467,7 +45467,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Modular System Program 7. Real-time OS for the IBM System/7. First year 1970 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: real-time or embedded; closest existing group. Epocalc: Modular System Program 7. Real-time OS for the IBM System/7. First year 1970 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -45837,7 +45837,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MUMPS (1970)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -45857,7 +45857,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Multi-user multiprogramming, database oriented OS for DEC computers. First year 1970 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Multi-user multiprogramming, database oriented OS for DEC computers. First year 1970 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -45915,7 +45915,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MUSIC (1972)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 1972,
@@ -45935,7 +45935,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: McGill University System for Interactive Computing. Operating system developed for the S/370, running normally under VM. First year 1972 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: research or experimental project; closest existing group. Epocalc: McGill University System for Interactive Computing. Operating system developed for the S/370, running normally under VM. First year 1972 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -45954,7 +45954,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MUSIC/SP (1985)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 1985,
@@ -45974,7 +45974,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Multi-User System for Interactive Computing/System Product. Operating system developed for the S/370, running normally under VM. First year 1985 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: research or experimental project; closest existing group. Epocalc: Multi-User System for Interactive Computing/System Product. Operating system developed for the S/370, running normally under VM. First year 1985 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -46592,7 +46592,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "MaheshaBSD (2010)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 2010,
@@ -46612,7 +46612,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group. Epocalc: Unix-like BSD based operating system. First year 2010 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group; no sub-family box to join, so placed in the closest Unix group. Epocalc: Unix-like BSD based operating system. First year 2010 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -47528,7 +47528,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Meglos (1985)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1985,
@@ -47548,7 +47548,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating system for a multiprocessor supercomputer, built from multiple 68000s and a VAX. Provides virtual circuits for two-way and broadcast messages. First year 1985 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Operating system for a multiprocessor supercomputer, built from multiple 68000s and a VAX. Provides virtual circuits for two-way and broadcast messages. First year 1985 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -49283,7 +49283,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "more/BSD"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 0,
@@ -49303,7 +49303,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name).",
+   "notes": "Imported from Lévénez on 2026-12-20; not yet checked by a person. Placement: Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group.",
    "sources": [
     {
      "url": "https://www.levenez.com/unix/",
@@ -50414,7 +50414,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "NEIRON-DOS1 (1980)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -50434,7 +50434,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Soviet MS-DOS 3.0 compatible operating system. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Soviet MS-DOS 3.0 compatible operating system. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -50804,7 +50804,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "NOWSMART 386-OS (2003)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 2003,
@@ -50824,7 +50824,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: DOS Like 32BIT \"GUI\" OS. First year 2003 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: DOS Like 32BIT \"GUI\" OS. First year 2003 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -52169,7 +52169,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Newark (1978)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1978,
@@ -52189,7 +52189,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Early version of Eden developed for the VAX environment. The name was chosen because it was \"far from Eden.\" First year 1978 is from Epocalc (or later).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Early version of Eden developed for the VAX environment. The name was chosen because it was \"far from Eden.\" First year 1978 is from Epocalc (or later).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -52285,7 +52285,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "lines": [
     "NexentaStor (2010)"
    ],
-   "fam": "otherunix",
+   "fam": "genetic",
    "group": "",
    "indep": false,
    "url": "",
@@ -53589,7 +53589,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "ORVYL (1967)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1967,
@@ -53609,7 +53609,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Timesharing monitor. First year 1967 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Timesharing monitor. First year 1967 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -53784,7 +53784,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "OS161 (1990)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 1990,
@@ -53804,7 +53804,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group. Epocalc: Instructional OS produced for an undergraduate introductory operating system concepts at Harvard, by the same group of VINO. Mainly inspired to BSD Unix. First year 1990 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group; no sub-family box to join, so placed in the closest Unix group. Epocalc: Instructional OS produced for an undergraduate introductory operating system concepts at Harvard, by the same group of VINO. Mainly inspired to BSD Unix. First year 1990 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -57464,7 +57464,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "PC/NOS (1980)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -57484,7 +57484,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Network OS for MS-DOS or CP/M. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Network OS for MS-DOS or CP/M. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -57705,7 +57705,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "PDP-10 (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -57725,7 +57725,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Virtual machine system for the PDP-10. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Virtual machine system for the PDP-10. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -57744,7 +57744,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "PDP-10/50 Swapping Monitor (1968)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1968,
@@ -57764,7 +57764,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: An early OS for the PDP-10. First year 1968 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: An early OS for the PDP-10. First year 1968 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -57861,7 +57861,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "PETROS (1990)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1990,
@@ -57881,7 +57881,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Microsoft Windows clone programmed in a proprietary Object Pascal, by Trumpet Software International (producer of the famous Trumpet Winsock). 32-bit operating system for the PC platform. First year 1990 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Microsoft Windows clone programmed in a proprietary Object Pascal, by Trumpet Software International (producer of the famous Trumpet Winsock). 32-bit operating system for the PC platform. First year 1990 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -58329,7 +58329,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "PRO/TSX-PLUS (1980)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -59148,7 +59148,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Paxym FreeBSD (2007)"
    ],
    "fam": "bsd",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 2007,
@@ -59168,7 +59168,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group. Epocalc: BSD based OS for Cavium Octeon MIPS architecture processors. First year 2007 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: BSD in the description; closest existing group; no sub-family box to join, so placed in the closest Unix group. Epocalc: BSD based OS for Cavium Octeon MIPS architecture processors. First year 2007 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -60279,7 +60279,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Pitt Time Sharing System (1968)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1968,
@@ -60299,7 +60299,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: An early Timesharing system developed for the IBM S/360. First year 1968 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: An early Timesharing system developed for the IBM S/360. First year 1968 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -60717,7 +60717,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "polyFORTH (1980)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -60737,7 +60737,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: FORTH environment for Z80, 8080, 8086, 6809, 68000, and PDP-11 families. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: FORTH environment for Z80, 8080, 8086, 6809, 68000, and PDP-11 families. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -62667,7 +62667,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "REPOS (1978)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1978,
@@ -62687,7 +62687,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Operating System for small PDP-11's attached to a host computer. First year 1978 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Operating System for small PDP-11's attached to a host computer. First year 1978 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -63330,7 +63330,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "RPS (1978)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Real-time and embedded",
    "indep": false,
    "url": "",
    "y": 1978,
@@ -64312,7 +64312,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "RTS/8 (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Real-time and embedded",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -64332,7 +64332,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Compact real-time operating system designed for the PDP-8 family of processors. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: real-time or embedded; closest existing group. Epocalc: Compact real-time operating system designed for the PDP-8 family of processors. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -64436,7 +64436,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "RTX (1995)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Real-time and embedded",
    "indep": false,
    "url": "",
    "y": 1995,
@@ -64456,7 +64456,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Line of real-time operating system (RTOS) extensions. They are a software extension or abstraction layer that converts Microsoft Windows operating system into a RTOS. It was the first Windows real-time solution on the market. First year 1995 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: real-time or embedded; closest existing group. Epocalc: Line of real-time operating system (RTOS) extensions. They are a software extension or abstraction layer that converts Microsoft Windows operating system into a RTOS. It was the first Windows real-time solution on the market. First year 1995 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -66308,7 +66308,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "RouterOS (1990)"
    ],
    "fam": "linux",
-   "group": "",
+   "group": "More Unix systems (commercial)",
    "indep": false,
    "url": "",
    "y": 1990,
@@ -66328,7 +66328,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: based on Linux kernel (its group). Epocalc: Operating system of MikroTik RouterBOARD hardware based on Linux kernel. First year 1990 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: based on Linux kernel (its group); no sub-family box to join, so placed in the closest Unix group. Epocalc: Operating system of MikroTik RouterBOARD hardware based on Linux kernel. First year 1990 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -66971,7 +66971,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SCP (1) (1964)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1964,
@@ -66991,7 +66991,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Supervisory Control Program. First year 1964 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Supervisory Control Program. First year 1964 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -67010,7 +67010,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SCP (2) (1973)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1973,
@@ -67030,7 +67030,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: System Control Program. Basic OS for the Burroughs B700 series. First year 1973 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: System Control Program. Basic OS for the Burroughs B700 series. First year 1973 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -67985,7 +67985,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SODS/OS (1970)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Network and distributed",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -68005,7 +68005,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Operating system for a Distributed System developed on the IBM Series/1. First year 1970 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: network or distributed; closest existing group. Epocalc: Operating system for a Distributed System developed on the IBM Series/1. First year 1970 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -68024,7 +68024,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SOLO (1975)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 1975,
@@ -68044,7 +68044,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Single-User Research Operating System. Written in Concurrent Pascal, to demonstrate its concurrency mechanism at the California Institute of Technology. First year 1975 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: research or experimental project; closest existing group. Epocalc: Single-User Research Operating System. Written in Concurrent Pascal, to demonstrate its concurrency mechanism at the California Institute of Technology. First year 1975 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -68219,7 +68219,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SOS (3) (1980)"
    ],
    "fam": "other",
-   "group": "Apple, before Mac OS X",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -68239,7 +68239,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Apple in the description; closest existing group. Epocalc: Sophisticated OS for the Apple III. First year 1980 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: Sophisticated OS for the Apple III. First year 1980 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -68804,7 +68804,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SUE (1968)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1968,
@@ -68824,7 +68824,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Experimental OS for the IBM S/360. First year 1968 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Experimental OS for the IBM S/360. First year 1968 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -68967,7 +68967,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SVM ES (1982)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1982,
@@ -68987,7 +68987,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Sistema Virtual'nykh Mashin. IBM VM/370 clone. First year 1982 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Sistema Virtual'nykh Mashin. IBM VM/370 clone. First year 1982 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -69045,7 +69045,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SYSEX (1972)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1972,
@@ -69065,7 +69065,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: System Executive. A time-sharing monitor for SIGMA/2 and small IBM S/360 computers. First year 1972 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: System Executive. A time-sharing monitor for SIGMA/2 and small IBM S/360 computers. First year 1972 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -73973,7 +73973,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "SysPak OS (2005)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microkernels and separation kernels",
    "indep": false,
    "url": "",
    "y": 2005,
@@ -73993,7 +73993,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Microkernel based multiprocessor, multitasking, multithreading operating system for the IBM-PC Intel i386 systems. It is developed in Department of Computer Science of Bahahuddin Zakariya University, Multan Pakistan. First year 2005 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: microkernel; closest existing group. Epocalc: Microkernel based multiprocessor, multitasking, multithreading operating system for the IBM-PC Intel i386 systems. It is developed in Department of Computer Science of Bahahuddin Zakariya University, Multan Pakistan. First year 2005 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -74675,7 +74675,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "TMaxOS (2009)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microsoft",
    "indep": false,
    "url": "",
    "y": 2009,
@@ -75182,7 +75182,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "TRIO (1970)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 1970,
@@ -75338,7 +75338,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "TS8/E (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -75358,7 +75358,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Timesharing OS for the DEC PDP-8. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: mainframe or minicomputer system; closest existing group. Epocalc: Timesharing OS for the DEC PDP-8. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -75650,7 +75650,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "TSX-PLUS (1984)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1984,
@@ -75670,7 +75670,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: RT-11 compatible multitasking, multiprocessing OS for PDP-11 family. First year 1984 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: RT-11 compatible multitasking, multiprocessing OS for PDP-11 family. First year 1984 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -78694,7 +78694,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "UCLA VM (1974)"
    ],
    "fam": "other",
-   "group": "DEC",
+   "group": "Mainframe and enterprise (non-IBM)",
    "indep": false,
    "url": "",
    "y": 1974,
@@ -78714,7 +78714,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: DEC in the description; closest existing group. Epocalc: Virtual machine system developed at UCLA for modified PDP-11/45 for data security studies. First year 1974 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Virtual machine system developed at UCLA for modified PDP-11/45 for data security studies. First year 1974 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -81360,7 +81360,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "vEOS (2010)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Research and experimental",
    "indep": false,
    "url": "",
    "y": 2010,
@@ -81380,7 +81380,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Platform release of EOS that is supported on Amazon Web Service (AWS), Microsoft Azure and other public clouds. First year 2010 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: nothing in the description points to a group; placed by era in the closest existing group. Epocalc: Platform release of EOS that is supported on Amazon Web Service (AWS), Microsoft Azure and other public clouds. First year 2010 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -81399,7 +81399,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "VERSAdos (1978)"
    ],
    "fam": "other",
-   "group": "Microsoft",
+   "group": "Real-time and embedded",
    "indep": false,
    "url": "",
    "y": 1978,
@@ -81419,7 +81419,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: MS-DOS compatible system for 68000. First year 1978 is from Epocalc (circa).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Motorola real-time system (checked by hand); closest existing group. Epocalc: MS-DOS compatible system for 68000. First year 1978 is from Epocalc (circa).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84246,7 +84246,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "WYLBUR (1967)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Early operating systems (1950s-60s)",
    "indep": false,
    "url": "",
    "y": 1967,
@@ -84266,7 +84266,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Operating system for the IBM System/360. First year 1967 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: first year 1969 or earlier; closest existing group. Epocalc: Operating system for the IBM System/360. First year 1967 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84324,7 +84324,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Waterloo Port (1980)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Other personal-computer systems",
    "indep": false,
    "url": "",
    "y": 1980,
@@ -84344,7 +84344,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: PC-DOS version. First year 1980 is from Epocalc (decade).",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: personal-computer system; closest existing group. Epocalc: PC-DOS version. First year 1980 is from Epocalc (decade).",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84636,7 +84636,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Windows (1985)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microsoft",
    "indep": false,
    "url": "",
    "y": 1985,
@@ -84656,7 +84656,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: 16-bit and 32-bit preemptive and cooperative multitasking, running atop MS-DOS. First year 1985 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: 16-bit and 32-bit preemptive and cooperative multitasking, running atop MS-DOS. First year 1985 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84675,7 +84675,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Windows Azure (2010)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microsoft",
    "indep": false,
    "url": "",
    "y": 2010,
@@ -84695,7 +84695,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Microsoft Azure (formerly Windows Azure). Cloud computing service created by Microsoft for building, testing, deploying, and managing applications and services through a global network of Microsoft-managed data centers. First year 2010 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Microsoft Azure (formerly Windows Azure). Cloud computing service created by Microsoft for building, testing, deploying, and managing applications and services through a global network of Microsoft-managed data centers. First year 2010 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84714,7 +84714,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Windows for Workgroups (1992)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microsoft",
    "indep": false,
    "url": "",
    "y": 1992,
@@ -84734,7 +84734,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Extension that allowed users to share their resources and to request those of others without a centralized authentication server. Originally codenamed Winball and later Sparta. First year 1992 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Extension that allowed users to share their resources and to request those of others without a centralized authentication server. Originally codenamed Winball and later Sparta. First year 1992 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84792,7 +84792,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Windows NT (1993)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microsoft",
    "indep": false,
    "url": "",
    "y": 1993,
@@ -84812,7 +84812,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Full 32-bit or 64-bit kernel, not dependent on MS-DOS. Part of Windows Server Family. First year 1993 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Full 32-bit or 64-bit kernel, not dependent on MS-DOS. Part of Windows Server Family. First year 1993 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -84831,7 +84831,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
     "Windows Server (2003)"
    ],
    "fam": "other",
-   "group": "IBM",
+   "group": "Microsoft",
    "indep": false,
    "url": "",
    "y": 2003,
@@ -84851,7 +84851,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "status": "uncertain",
    "audit": "new",
    "confidence": "low",
-   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: IBM in the description; closest existing group. Epocalc: Brand name for a group of server operating systems released by Microsoft. First year 2003 is from Epocalc.",
+   "notes": "Imported from Epocalc on 2026-12-20; not yet checked by a person. Placement: Microsoft in the description; closest existing group. Epocalc: Brand name for a group of server operating systems released by Microsoft. First year 2003 is from Epocalc.",
    "sources": [
     {
      "url": "http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC",
@@ -85454,7 +85454,7 @@ A-E. NEW NODES AND EDGES (JSON). New nodes have ids starting "n_i".
    "lines": [
     "XStreamOS (2015)"
    ],
-   "fam": "otherunix",
+   "fam": "genetic",
    "group": "",
    "indep": false,
    "url": "",

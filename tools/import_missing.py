@@ -325,10 +325,10 @@ for s in systems:
 PLACE = [  # (regex on description, group, fam, why)
     (r"\bbsd\b", "", "bsd", "BSD in the description"),
     (r"\bunix\b|unix-like|\bsystem v\b|posix|\bsvr4\b|\bxenix\b", UNIX_GROUP, "otherunix", "Unix in the description"),
-    (r"\bibm\b|system/3[67]|\bas/400\b|s/360|s/370|\bos/390\b", "IBM", "other", "IBM in the description"),
-    (r"\bdec\b|digital equipment|pdp-?\d|\bvax\b|alpha axp", "DEC", "other", "DEC in the description"),
-    (r"microsoft|\bwindows\b|ms-dos", "Microsoft", "other", "Microsoft in the description"),
-    (r"\bapple\b|macintosh|\blisa\b", "Apple, before Mac OS X", "other", "Apple in the description"),
+    (r"\bibm\b|system/3[67]|\bas/400\b|s/360|s/370|\bos/390\b", "IBM", "other", "IBM in the description", r"\bibm\b|international business machines"),
+    (r"\bdec\b|digital equipment|pdp-?\d|\bvax\b|alpha axp", "DEC", "other", "DEC in the description", r"\bdec\b|digital equipment"),
+    (r"microsoft|\bwindows\b|ms-dos", "Microsoft", "other", "Microsoft in the description", r"microsoft"),
+    (r"\bapple\b|macintosh|\blisa\b", "Apple, before Mac OS X", "other", "Apple in the description", r"\bapple\b"),
     (r"console|playstation|\bxbox\b|nintendo|\bsega\b", "Game consoles", "other", "game console"),
     (r"mobile|phone|smartphone|\bpda\b|tablet|handheld|symbian|\bpalm\b", "Mobile", "other", "mobile or handheld"),
     (r"hypervisor|virtual machine monitor", "Hypervisors and virtualization", "other", "hypervisor"),
@@ -362,10 +362,10 @@ def place(s):
             return "Independent Linux", "linux", ("no base listed by DistroWatch" if not dw["e"]["based_on"] else "its base is not in the tree yet") + "; placed in the independent-Linux group"
         if osn.startswith("BSD"):
             return "", "bsd", "BSD system, placed with the BSD family"
-        return "", "otherunix", "Solaris system, placed with the Unix family"
+        return "", next((by_id[p]["fam"] for p in pars if p in by_id and by_id[p].get("group") == ""), "otherunix"), "Solaris system, placed with the Unix family"
     if lv and not ep:
         n = lv["name"]
-        if re.search(r"bsd", n, re.I): return "", "bsd", "Unix History lists it among the BSD systems (name)"
+        if re.search(r"bsd", n, re.I): return UNIX_GROUP, "bsd", "Unix History lists it among the BSD systems (name); no parent known, placed in the closest Unix group"
         return UNIX_GROUP, "otherunix", "Unix History lists it as a Unix system; no parent known, placed in the closest Unix group"
     text = (ep["e"]["description"] + " " + ep["e"]["platform"] + " " + ep["e"]["developer"] + " " + ep["e"]["name"]).lower() if ep else ""
     for p in ids:
@@ -378,7 +378,10 @@ def place(s):
         if f == "yours": continue
         return g, f, f"based on {s['_pn'][p]} (its group)"
     if re.search(r"linux", text) and ep and re.search(r"distribution|based on|linux-based", text): return "Independent Linux", "linux", "Linux system with no known base; placed in the independent-Linux group"
-    for rx, g, f, why in PLACE:
+    if ep and norm(ep["name"]) == "versados": return "Real-time and embedded", "other", "Motorola real-time system (checked by hand); closest existing group"
+    devtext = (ep["e"]["developer"] + " " + ep["e"]["name"]).lower() if ep else ""
+    for rx, g, f, why, *need in PLACE:
+        if need and not re.search(need[0], devtext): continue      # a company group needs the company as developer, not just a mention
         if re.search(rx, text): return g, f, f"{why}; closest existing group"
     if s["y"] and s["y"] <= 1969: return EARLY, "other", "first year 1969 or earlier; closest existing group"
     for rx, g, f, why in PLACE2:
@@ -398,7 +401,9 @@ def visit(s, stack=()):
 for s in systems: visit(s)
 for s in order:
     s["group"], s["fam"], s["why"] = place(s)
-    if s["fam"] == "bsd" and s["group"] != "": s["fam"] = "bsd"
+    # a system with no group box stays in the top level only if it joins a sub-family box (a parent that has one); else the closest Unix group
+    if s["group"] == "" and not any(by_id.get(p, {}).get("sub") for p in s["parents"]):
+        s["group"] = UNIX_GROUP; s["why"] += "; no sub-family box to join, so placed in the closest Unix group"
 
 # ---------------------------------------------------------------- records
 def record(s):
