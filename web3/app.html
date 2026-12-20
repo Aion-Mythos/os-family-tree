@@ -1278,7 +1278,7 @@ function zoomAnim(sx, sy, f, T = 260) {          // zoom about a screen point, e
 }
 function zoomAt(sx, sy, f) { const px = vx + sx / k, py = vy + sy / k; k = clampK(k * f); vx = px - sx / k; vy = py - sy / k; requestDraw(); }
 function fitView(b = bounds()) { measure(); const kk = fitK(b); return {k: kk, vx: (b[0] + b[2]) / 2 - cw / kk / 2, vy: (b[1] + b[3]) / 2 - ch / kk / 2}; }
-function fit() { cancelAnimationFrame(anim); ({k, vx, vy} = fitView()); requestDraw(); }
+function fit() { LB.jump = -1; cancelAnimationFrame(anim); ({k, vx, vy} = fitView()); requestDraw(); }
 function sizeCanvas() {
   dpr = Math.min(devicePixelRatio || 1, 2);
   for (const c of [R.canvas, ov]) { c.width = Math.max(1, Math.round(cw * dpr)); c.height = Math.max(1, Math.round(ch * dpr)); }
@@ -1375,7 +1375,7 @@ function drawOverlay() {
 // the same way for both renderers: family and sub-family names (large when zoomed out, kept on screen while their box is), the
 // most important systems' names (inflated to a readable size while their boxes are still tiny) and link names. Every label has to
 // find free room on a coarse occupancy grid, tried in priority order, so none overlap and the busy ones simply wait for more zoom.
-const LB = {cl: [], sys: [], sw: null, ed: [], hl: [], mctx: null, crumbAt: 0, crumbKey: '', res: [], resAt: 0};
+const LB = {jump: -1, jumpT: 0, cl: [], sys: [], sw: null, ed: [], hl: [], mctx: null, crumbAt: 0, crumbKey: '', res: [], resAt: 0};
 const LBL_FONT = 'Inter, system-ui, sans-serif';
 function buildLabels(data) {
   const cl = [];
@@ -1455,6 +1455,12 @@ function drawLabels(c) {
   LH.n = 0;
   if (!LB.sw || !nodes.length) return;
   const fam0 = lt < 0.02, comp = 1 - lt;
+  // family and system names only show once a family is chosen: shown on its own, or picked from "Jump to a family"
+  let jc = LB.jump >= 0 && LB.byI ? LB.byI.get(LB.jump) : null;
+  if (jc && performance.now() - LB.jumpT > 900) { const gx = vx + cw / 2 / k, gy = vy + ch / 2 / k, b = jc.b; if (lt > 0.02 || gx < b[0] || gx > b[2] || gy < b[1] || gy > b[3]) { LB.jump = -1; jc = null; } }
+  const chosen = !!(famOnly || only || focusSet || jc);
+  const inJc = cr => { if (!jc) return true; for (let p = cr; p; p = p.par >= 0 ? LB.byI.get(p.par) : null) if (p.i === jc.i) return true; return false; };
+  const sysInJc = i => { if (!jc) return true; const b = nbA[i], x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; return x >= jc.b[0] && x <= jc.b[2] && y >= jc.b[1] && y <= jc.b[3]; };
   ogBegin(); refreshReserved();
   for (let j = 0; j < LB.res.length; j += 4) ogTake(LB.res[j], LB.res[j + 1], LB.res[j + 2], LB.res[j + 3]);
   c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.setLineDash([]);
@@ -1485,13 +1491,13 @@ function drawLabels(c) {
   // 1. the selected system, its ancestors and descendants (or the path), always named
   if (natA < 1) for (let j = 0; j < LB.hl.length && placed < maxN; j++) { const i = LB.hl[j]; if (visibleNow(i) && sysAt(i, nH[i] === 'sel' ? 13 : 12, 700, 1 - natA, nH[i] === 'sel' ? OVC.flash : colorOf(i))) placed++; }
   // 2. family and sub-family names
-  if (comp > 0.02) {
+  if (chosen && comp > 0.02) {
     const aBase = Math.max(clA, 0.5) * comp;
     for (const cr of LB.cl) {
       const b = cr.b, x0 = (b[0] - vx) * k, x1 = (b[2] - vx) * k, y0 = (b[1] - vy) * k, y1 = (b[3] - vy) * k;
       if (x1 < 0 || x0 > cw || y1 < 0 || y0 > ch) continue;
       const W = x1 - x0, Hh = y1 - y0, minW = cr.dep ? 80 : 44;
-      if (W < minW || Hh < 24) continue;
+      if (W < minW || Hh < 24 || !inJc(cr)) continue;
       if (tlOn && year < clY[cr.i]) continue;
       let a = aBase * Math.min(1, (W - minW) / 26);
       if (y0 < 4) a *= 1 - Math.max(0, Math.min(1, (cr.f * k - 12) / 8));   // a name pinned to the top of a big box fades out as the real text gets big; the family pill takes over
@@ -1516,10 +1522,10 @@ function drawLabels(c) {
     }
   }
   // 3. the systems that matter most, as many as fit
-  if (natA < 1 && placed < maxN) {
+  if (chosen && natA < 1 && placed < maxN) {
     const N = LB.sys.length, lim = Math.ceil(N * Math.max(0.012, Math.min(1, Math.pow(Math.max(0, k - 0.03) / 0.4, 1.3)))), fa = 1 - natA;
     for (let r = 0; r < lim && placed < maxN; r++) {
-      const i = LB.sys[r]; if (nH[i] || nA[i] < 0.5 || (tlOn && !visibleNow(i))) continue;
+      const i = LB.sys[r]; if (nH[i] || nA[i] < 0.5 || (tlOn && !visibleNow(i)) || !sysInJc(i)) continue;
       if (sysAt(i, 11.5, 600, fa * nA[i], colorOf(i))) placed++;
     }
   }
@@ -1586,9 +1592,11 @@ function flyToPath(ids) {
 async function flyToCluster(i) {          // zoom to a family or sub-family box
   const c = LB.byI && LB.byI.get(i); if (!c) return;
   closeJump();
+  LB.jump = i;               // the chosen family: its names show until the view leaves its box
   if (famOnly || only) clearNarrow();
   if (!panel.hidden && !sel) panel.hidden = true;
   if (ltTarget && lay) await setLayout(0);
+  LB.jumpT = performance.now();
   const b = c.b, fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 160), fa.h / (b[3] - b[1] + 160)));
   animateView({k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}, 700);
 }
