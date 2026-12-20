@@ -634,18 +634,19 @@ function moveEdge(e) {
 }
 
 /* ================= WebGL renderer ================= */
+const TEXT1 = 9.5, TEXT2 = 3;   // a system's name is drawn in its box from 9.5 px high, its second line from 12.5 px (CSS pixels); smaller than that the label engine names the important ones
 function makeGL(canvas) {
   const opts = {antialias: true, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance'};
   const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
   if (!gl) return null;
-  const STR = 11;               // x y  dx dy  nx ny  dist  year end layer kind
+  const STR = 12;               // x y  dx dy  nx ny  dist  year end layer kind  tier
   const ATLAS_F = 44, SDF_R = 8;
   let stat = new Float32Array(1 << 20), nV = 0, col = null, wid = null;
   let tstat = new Float32Array(1 << 19), nT = 0, nShape = 0, maxText = 0;
   let idx = new Uint32Array(1 << 19), nI = 0, tidx = new Uint32Array(1 << 17), nTI = 0, nIShape = 0, ibo = null, u32 = true;   // letters go in their own block so they can be skipped when too small to read
   let recs = [], glyphs = new Map(), atlas = null, atlasW = 1024, atlasH = 1024, ascent = 0;
   let prog, L = {}, U = {}, vbo, cbo, wbo, tex, lost = false;
-  let cur = {dx: 0, dy: 0, y: 0, e: 0, layer: 0}, atlasPad = 0;
+  let cur = {dx: 0, dy: 0, y: 0, e: 0, layer: 0, tier: 0}, atlasPad = 0;
 
   /* ---- signed distance field font atlas: crisp text at every zoom ---- */
   function edt1(f, n, d, v, z) {
@@ -705,7 +706,7 @@ function makeGL(canvas) {
     if (kind === 3) { if (nT * STR + STR > tstat.length) { const a = new Float32Array(tstat.length * 2); a.set(tstat); tstat = a; } A = tstat; o = nT++ * STR; }
     else { if (nV * STR + STR > stat.length) { const a = new Float32Array(stat.length * 2); a.set(stat); stat = a; } A = stat; o = nV++ * STR; }
     A[o] = x; A[o + 1] = y; A[o + 2] = cur.dx; A[o + 3] = cur.dy; A[o + 4] = nx; A[o + 5] = ny;
-    A[o + 6] = dist; A[o + 7] = cur.y; A[o + 8] = cur.e; A[o + 9] = cur.layer; A[o + 10] = kind;
+    A[o + 6] = dist; A[o + 7] = cur.y; A[o + 8] = cur.e; A[o + 9] = cur.layer; A[o + 10] = kind; A[o + 11] = cur.tier || 0;
     return o / STR;
   }
   function tri(a, b, c, text) {
@@ -771,11 +772,12 @@ function makeGL(canvas) {
   }
   function ellipse(x, y, rx, ry) { const p = [], n = 20; for (let s = 0; s < n; s++) { const a = 2 * Math.PI * s / n; p.push(x + Math.cos(a) * rx, y + Math.sin(a) * ry); } return p; }
   const clear = c => !c || cssColor(c)[3] === 0;
-  function addRec(type, color, hw, main, o, i, start) { if (nV > start) recs.push({s: start, c: nV - start, type, hex: color, col: cssColor(TC(color)), hw, main, o, i}); }
+  const rcol = (hex, tint) => { const c = cssColor(TC(hex)); return tint ? [c[0], c[1], c[2], tint * (THEME === 'light' ? 1.5 : 1)] : c; };
+  function addRec(type, color, hw, main, o, i, start, tint) { if (nV > start) recs.push({s: start, c: nV - start, type, hex: color, tint, col: rcol(color, tint), hw, main, o, i}); }
   function emit(d, o, i, isEdge, pad) {
     let w = 1, dash = 0, stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const shape = (pts, closed, filled, main) => {
-      if (filled && fill && !clear(fill)) { const s0 = nV; fan(pts); addRec(0, fill, 0, main, o, i, s0); }
+      if (filled && fill && !clear(fill)) { const s0 = nV; fan(pts); if (o === 1 && stroke && !clear(stroke)) addRec(0, stroke, 0, main, o, i, s0, dash === 2 ? 0.045 : 0.065); else addRec(0, fill, 0, main, o, i, s0); }   // a family box is washed with its own colour, not filled with the ground
       if (stroke && !clear(stroke)) { const s0 = nV; line(pts, closed, isEdge && main && o === 2 && edges[i].x && !dash ? 1 : dash); addRec(1, stroke, w / 2, main, o, i, s0); }   // a link between families is dashed
     };
     for (const op of d.s) {
@@ -791,10 +793,13 @@ function makeGL(canvas) {
         case 'E': shape(ellipse(op[2], op[3], op[4], op[5]), true, !!op[1], !isEdge); break;
       }
     }
+    // family names and link names are drawn by the label engine (kept apart, readable at every zoom); the legend keeps its own
+    const own = o === 1 || (o === 2 && !edges[i].lg);
+    let li = 0;
     for (const op of d.t) {
       if (op[0] === 'F') size = op[1];
       else if (op[0] === 's') color = op[1];
-      else if (op[0] === 'T') text(op, size, color, o, i, pad);
+      else if (op[0] === 'T') { if (!own) { cur.tier = li++ ? TEXT2 : 0; text(op, size, color, o, i, pad); cur.tier = 0; } }
     }
   }
   function text(op, size, color, o, i, pad) {
@@ -856,8 +861,8 @@ function makeGL(canvas) {
   /* ---- GPU side ---- */
   const VS = `
   precision highp float;
-  attribute vec2 aPos, aDelta, aNorm; attribute float aDist; attribute vec4 aMeta; attribute vec4 aColor; attribute float aHalf;
-  uniform vec2 uView, uSize; uniform float uScale, uT, uYear, uDead, uMinPx, uTextMin;
+  attribute vec2 aPos, aDelta, aNorm; attribute float aDist, aTier; attribute vec4 aMeta; attribute vec4 aColor; attribute float aHalf;
+  uniform vec2 uView, uSize; uniform float uScale, uT, uYear, uDead, uMinPx, uTextMin, uDpr;
   varying vec4 vColor; varying float vDist, vKind, vPx; varying vec2 vUV;
   void main(){
     float layer = aMeta.z, kind = aMeta.w;
@@ -870,7 +875,7 @@ function makeGL(canvas) {
     if (kind > 2.5) {
       float px = aDist * uScale;
       vPx = px / ${ATLAS_F.toFixed(1)};
-      a *= clamp((px - uTextMin) / 2.0, 0.0, 1.0);
+      a *= clamp((px - uTextMin - aTier * uDpr) / (1.5 * uDpr), 0.0, 1.0);
     } else if (aHalf > 0.0) {
       float wpx = 2.0 * aHalf * uScale, dw = max(wpx, uMinPx);
       a *= clamp(wpx / uMinPx, 0.5, 1.0);
@@ -908,8 +913,8 @@ function makeGL(canvas) {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     gl.useProgram(prog);
-    for (const a of ['aPos', 'aDelta', 'aNorm', 'aDist', 'aMeta', 'aColor', 'aHalf']) L[a] = gl.getAttribLocation(prog, a);
-    for (const u of ['uView', 'uSize', 'uScale', 'uT', 'uYear', 'uDead', 'uMinPx', 'uTextMin', 'uAtlas']) U[u] = gl.getUniformLocation(prog, u);
+    for (const a of ['aPos', 'aDelta', 'aNorm', 'aDist', 'aMeta', 'aColor', 'aHalf', 'aTier']) L[a] = gl.getAttribLocation(prog, a);
+    for (const u of ['uView', 'uSize', 'uScale', 'uT', 'uYear', 'uDead', 'uMinPx', 'uTextMin', 'uDpr', 'uAtlas']) U[u] = gl.getUniformLocation(prog, u);
     u32 = gl instanceof (window.WebGL2RenderingContext || class {}) || !!gl.getExtension('OES_element_index_uint');
     ibo = gl.createBuffer();
     vbo = gl.createBuffer(); cbo = gl.createBuffer(); wbo = gl.createBuffer(); tex = gl.createTexture();
@@ -929,7 +934,7 @@ function makeGL(canvas) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx.subarray(0, nI), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, stat.subarray(0, nV * STR), gl.STATIC_DRAW);
     const at = (name, n, off) => { gl.enableVertexAttribArray(L[name]); gl.vertexAttribPointer(L[name], n, gl.FLOAT, false, B, off * 4); };
-    at('aPos', 2, 0); at('aDelta', 2, 2); at('aNorm', 2, 4); at('aDist', 1, 6); at('aMeta', 4, 7);
+    at('aPos', 2, 0); at('aDelta', 2, 2); at('aNorm', 2, 4); at('aDist', 1, 6); at('aMeta', 4, 7); at('aTier', 1, 11);
     gl.bindBuffer(gl.ARRAY_BUFFER, cbo); gl.bufferData(gl.ARRAY_BUFFER, col, gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(L.aColor); gl.vertexAttribPointer(L.aColor, 4, gl.UNSIGNED_BYTE, true, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, wbo); gl.bufferData(gl.ARRAY_BUFFER, wid, gl.DYNAMIC_DRAW);
@@ -967,10 +972,10 @@ function makeGL(canvas) {
     gl.uniform2f(U.uView, view.vx, view.vy); gl.uniform2f(U.uSize, canvas.width, canvas.height);
     gl.uniform1f(U.uScale, view.s); gl.uniform1f(U.uT, view.t);
     gl.uniform1f(U.uYear, view.year); gl.uniform1f(U.uDead, view.dead ? 1 : 0);
-    gl.uniform1f(U.uMinPx, 0.8 * Math.max(1, view.dpr * 0.75)); gl.uniform1f(U.uTextMin, 4.5 * Math.max(1, view.dpr * 0.6));
+    gl.uniform1f(U.uMinPx, 0.8 * Math.max(1, view.dpr * 0.75)); gl.uniform1f(U.uTextMin, TEXT1 * view.dpr); gl.uniform1f(U.uDpr, view.dpr);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U.uAtlas, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    gl.drawElements(gl.TRIANGLES, maxText * view.s >= 4.5 ? nI : nIShape, gl.UNSIGNED_INT, 0);
+    gl.drawElements(gl.TRIANGLES, maxText * view.s >= TEXT1 * view.dpr ? nI : nIShape, gl.UNSIGNED_INT, 0);
   }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
   canvas.addEventListener('webglcontextrestored', () => {
@@ -978,7 +983,7 @@ function makeGL(canvas) {
     try { setup(); upload(); apply(); requestDraw(); } catch { location.reload(); }
   });
   try { setup(); } catch (err) { console.warn('WebGL setup failed', err); return null; }
-  function retheme() { for (const r of recs) r.col = cssColor(TC(r.hex)); apply(); }
+  function retheme() { for (const r of recs) r.col = rcol(r.hex, r.tint); apply(); }
   return {kind: 'webgl', supportsFocus: true, canvas, build, apply, retheme, draw, stats: () => ({vertices: nV, shapeVertices: nShape, indices: nI, glyphs: glyphs.size, webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext}), supportsLayout: true};
 }
 
@@ -988,11 +993,11 @@ function makeCanvas2D(canvas) {
   if (!ctx) return null;
   const FONT = 'Arimo, Helvetica, Arial, sans-serif', DASH = {dashed: [5, 2], dotted: [1, 5]}, KC = 0.12;
   let GI = null, CL = [], NI = [], EI = [], cache = null, mips = [], cacheOK = false;
-  function compile(d, box, edge, cross) {
+  function compile(d, box, edge, cross, own) {
     const shapes = [], texts = [];
     let w = 1, dash = '', stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const clear = c => !c || cssColor(c)[3] === 0;
-    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? fill : null, stroke: clear(stroke) ? null : stroke, w, dash: edge && main && cross && !dash ? 'dashed' : dash, main});
+    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? (own === 'c' && !clear(stroke) ? stroke : fill) : null, fa: own === 'c' ? (dash === 'dotted' ? 0.045 : 0.065) : 0, stroke: clear(stroke) ? null : stroke, w, dash: edge && main && cross && !dash ? 'dashed' : dash, main});
     for (const op of d.s) {
       switch (op[0]) {
         case 'w': w = op[1]; break;
@@ -1021,7 +1026,7 @@ function makeCanvas2D(canvas) {
     for (const op of d.t) {
       if (op[0] === 'F') size = op[1];
       else if (op[0] === 's') color = op[1];
-      else if (op[0] === 'T') { const [, x, y, al, , t] = op; texts.push({x, y, al: al === 'l' ? 'left' : al === 'r' ? 'right' : 'center', size, c: color, t}); }
+      else if (op[0] === 'T' && !own) { const [, x, y, al, , t] = op; texts.push({x, y, al: al === 'l' ? 'left' : al === 'r' ? 'right' : 'center', size, c: color, t, li: texts.length ? TEXT2 : 0}); }
     }
     return {shapes, texts, bb: box};
   }
@@ -1030,7 +1035,7 @@ function makeCanvas2D(canvas) {
     c.globalAlpha = a;
     const minW = 0.7 / s;
     for (const sh of it.shapes) {
-      if (sh.fill) { c.fillStyle = pc || TC(sh.fill); c.fill(sh.p); }
+      if (sh.fill) { c.fillStyle = pc || TC(sh.fill); if (sh.fa) c.globalAlpha = a * sh.fa * (THEME === 'light' ? 1.5 : 1); c.fill(sh.p); if (sh.fa) c.globalAlpha = a; }
       if (!sh.stroke) continue;
       let w = sh.w, colr = pc || TC(sh.stroke);
       if (hi && sh.main) { if (hi.c) colr = hi.c; w = hi.w; }
@@ -1040,10 +1045,13 @@ function makeCanvas2D(canvas) {
       c.globalAlpha = a;
     }
     for (const t of it.texts) {
-      if (t.size * s < 4.5) continue;
+      const need = (TEXT1 + t.li) * dpr, px = t.size * s;
+      if (px < need) continue;
       const f = t.size + 'px ' + FONT;
       if (c.__f !== f) { c.font = f; c.__f = f; }
+      const fade = Math.min(1, (px - need) / (1.5 * dpr)); if (fade < 1) c.globalAlpha = a * fade;
       c.fillStyle = TC(t.c); c.textAlign = t.al; c.fillText(t.t, t.x, t.y);
+      if (fade < 1) c.globalAlpha = a;
     }
   }
   const tAlpha = (y, e) => !tlOn ? 1 : y > year + 0.5 ? 0 : e > 0 && year > e + 1 ? 0.32 : 1;
@@ -1080,9 +1088,9 @@ function makeCanvas2D(canvas) {
   }
   function build(data) {
     GI = compile(data.graph, [0, 0, W, H]);
-    CL = data.clusters.map(c => compile(c, c.b));
+    CL = data.clusters.map(c => compile(c, c.b, false, false, 'c'));
     NI = nodes.map((n, i) => { const it = compile(n.draw, nbA[i]); it.y = n.legend ? 0 : n.y || 0; it.e = n.e > 0 ? n.e : 0; return it; });
-    EI = edges.map(e => { const it = compile(e.draw, e.bb, true, e.x); it.y = edgeYear(e); return it; });
+    EI = edges.map(e => { const it = compile(e.draw, e.bb, true, e.x, e.lg ? '' : 't'); it.y = edgeYear(e); return it; });
   }
   function ensureCache() {
     if (cacheOK) return;
@@ -1206,6 +1214,7 @@ function drawOverlay() {
     }
     c.globalAlpha = 1;
   }
+  drawLabels(c);
   if (flash) {
     const el = performance.now() - flash.t0, b = box(flash.i);
     if (el > 2400 || !b) flash = null;
@@ -1217,6 +1226,174 @@ function drawOverlay() {
       requestDraw();
     }
   }
+}
+
+/* ================= labels: family names, system names and link names, kept readable and apart ================= */
+// The boxes' own text is drawn by the renderer once it is big enough to read (7.5 px). Everything else is drawn here, on the overlay,
+// the same way for both renderers: family and sub-family names (large when zoomed out, kept on screen while their box is), the
+// most important systems' names (inflated to a readable size while their boxes are still tiny) and link names. Every label has to
+// find free room on a coarse occupancy grid, tried in priority order, so none overlap and the busy ones simply wait for more zoom.
+const LB = {cl: [], sys: [], sw: null, ed: [], hl: [], mctx: null, crumbAt: 0, crumbKey: '', res: [], resAt: 0};
+const LBL_FONT = 'Inter, system-ui, sans-serif';
+function buildLabels(data) {
+  const cl = [];
+  data.clusters.forEach((c, i) => {
+    let size = 15, text = '', stroke = '', ink = '#e8e9eb';
+    for (const op of c.t) { if (op[0] === 'F') size = op[1]; else if (op[0] === 's') ink = op[1]; else if (op[0] === 'T') text = op[5]; }
+    for (const op of c.s) if (op[0] === 's') { stroke = op[1]; break; }
+    if (!text) return;
+    const b = c.b;
+    cl.push({i, t: text, f: size, b, col: i === 0 ? ink : stroke || ink, area: (b[2] - b[0]) * (b[3] - b[1]), dep: 0, par: -1, cw: 0, n: 0});
+  });
+  for (const a of cl) {
+    let best = null;
+    for (const p of cl) if (p !== a && p.b[0] <= a.b[0] && p.b[1] <= a.b[1] && p.b[2] >= a.b[2] && p.b[3] >= a.b[3] && p.area > a.area && (!best || p.area < best.area)) best = p;
+    if (best) a.par = best.i;
+  }
+  const byI = new Map(cl.map(c => [c.i, c]));
+  for (const a of cl) { let d = 0, p = a; while (p.par >= 0 && d < 5) { p = byI.get(p.par); d++; } a.dep = d; }
+  nodes.forEach((n, i) => { if (n.legend || !n.lines.length) return; const b = nbA[i], x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; let best = null; for (const c of cl) if (x >= c.b[0] && x <= c.b[2] && y >= c.b[1] && y <= c.b[3] && (!best || c.area < best.area)) best = c; if (best) best.n++; });
+  cl.sort((a, b) => a.dep - b.dep || b.area - a.area);
+  LB.cl = cl; LB.byI = byI;
+  // how important is each system: roots of a family and well-connected hubs first, then active and documented ones
+  const head = new Map(), real = [], score = new Float32Array(nodes.length);
+  const deg = (n, m) => (m.get(n.id) ? m.get(n.id).length : 0);
+  nodes.forEach((n, i) => { if (n.legend || !n.lines.length) return; real.push(i); const key = n.group || n.fam, d = deg(n, inE) + deg(n, outE); if (!head.has(key) || d > head.get(key)[0]) head.set(key, [d, i]); });
+  for (const i of real) {
+    const n = nodes[i], ins = deg(n, inE), outs = deg(n, outE);
+    score[i] = ins + outs + (!ins && outs >= 2 ? 40 : 0) + (n.st === 'active_development' || n.st === 'maintained' ? 4 : 0) + (n.wk ? 2 : 0) + (n.q ? 1 : 0) + (n.sub ? 0 : 1);
+  }
+  for (const [, v] of head) score[v[1]] += 30;
+  LB.sys = real.sort((a, b) => score[b] - score[a] || a - b);
+  LB.sw = new Float32Array(nodes.length);
+  LB.ed = [];
+  edges.forEach((e, i) => { if (e.lg) return; let size = 13, text = '', x = 0, y = 0, col = '#b2b4b8'; for (const op of e.draw.t) { if (op[0] === 'F') size = op[1]; else if (op[0] === 's') col = op[1]; else if (op[0] === 'T') { text = op[5].trim(); x = op[1]; y = op[2]; } } if (text) LB.ed.push({i, t: text, x, y, f: size, col, w: 0}); });
+  LB.mctx = document.createElement('canvas').getContext('2d');
+}
+function remeasureLabels() { if (!LB.sw) return; LB.sw.fill(0); for (const c of LB.cl) c.cw = 0; for (const e of LB.ed) e.w = 0; requestDraw(); }
+const OG = {cell: 6, cols: 1, rows: 1, a: new Uint8Array(1)};
+function ogBegin() {
+  const cols = Math.ceil(cw / OG.cell) + 2, rows = Math.ceil(ch / OG.cell) + 2;
+  if (cols !== OG.cols || rows !== OG.rows) { OG.cols = cols; OG.rows = rows; OG.a = new Uint8Array(cols * rows); } else OG.a.fill(0);
+}
+function ogFree(x, y, w, h) {
+  const g = OG, c0 = Math.max(0, Math.floor((x - 2) / g.cell)), c1 = Math.min(g.cols - 1, Math.floor((x + w + 2) / g.cell)), r0 = Math.max(0, Math.floor((y - 2) / g.cell)), r1 = Math.min(g.rows - 1, Math.floor((y + h + 2) / g.cell));
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (g.a[r * g.cols + c]) return false;
+  return true;
+}
+function ogTake(x, y, w, h) {
+  const g = OG, c0 = Math.max(0, Math.floor((x - 2) / g.cell)), c1 = Math.min(g.cols - 1, Math.floor((x + w + 2) / g.cell)), r0 = Math.max(0, Math.floor((y - 2) / g.cell)), r1 = Math.min(g.rows - 1, Math.floor((y + h + 2) / g.cell));
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) g.a[r * g.cols + c] = 1;
+}
+const LH = {x: new Float32Array(600), y: new Float32Array(600), w: new Float32Array(600), h: new Float32Array(600), kind: new Uint8Array(600), id: new Int32Array(600), n: 0};   // where the labels were drawn last frame, for tapping
+function lhAdd(kind, id, x, y, w, h) { if (LH.n >= 600) return; const j = LH.n++; LH.x[j] = x; LH.y[j] = y; LH.w[j] = w; LH.h[j] = h; LH.kind[j] = kind; LH.id[j] = id; }
+function labelAt(p, pad) {   // the label under a tap: {kind: 1 system | 2 family, id}
+  let best = -1, bd = 1e9;
+  for (let j = LH.n - 1; j >= 0; j--) {
+    const dx = Math.max(LH.x[j] - pad - p.x, 0, p.x - (LH.x[j] + LH.w[j] + pad)), dy = Math.max(LH.y[j] - pad - p.y, 0, p.y - (LH.y[j] + LH.h[j] + pad)), d = Math.hypot(dx, dy);
+    if (pad === 0 ? d === 0 : d < bd) { best = j; bd = d; if (d === 0) break; }
+  }
+  return best < 0 ? null : {kind: LH.kind[best], id: LH.id[best]};
+}
+function haloText(c, text, x, y, size, weight, color, a, align) {
+  const D = dpr;
+  c.font = `${weight} ${size * D}px ${LBL_FONT}`; c.textAlign = align;
+  c.globalAlpha = a * 0.9; c.lineWidth = Math.max(2.5, size * 0.28) * D; c.strokeStyle = BG; c.strokeText(text, x * D, y * D);
+  c.globalAlpha = a; c.fillStyle = color; c.fillText(text, x * D, y * D);
+}
+function textW(text, weight) { const m = LB.mctx; m.font = `${weight} 100px ${LBL_FONT}`; return m.measureText(text).width / 100; }
+function refreshReserved() {          // screen boxes that labels keep out of (the zoom buttons, the family pill)
+  const now = performance.now(); if (now - LB.resAt < 350) return; LB.resAt = now;
+  const s = stage.getBoundingClientRect(); LB.res.length = 0;
+  for (const el of [document.querySelector('.zoom'), $('crumb')]) { if (!el || el.hidden || !el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (r.width) LB.res.push(r.left - s.left - 4, r.top - s.top - 4, r.width + 8, r.height + 8); }
+}
+function drawLabels(c) {
+  LH.n = 0;
+  if (!LB.sw || !nodes.length) return;
+  const fam0 = lt < 0.02, comp = 1 - lt;
+  ogBegin(); refreshReserved();
+  for (let j = 0; j < LB.res.length; j += 4) ogTake(LB.res[j], LB.res[j + 1], LB.res[j + 2], LB.res[j + 3]);
+  c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.setLineDash([]);
+  const base = Math.max(28, Math.min(170, cw * ch / 9000)), maxN = base + (400 - base) * Math.max(0, Math.min(1, (k - 0.2) / 0.15)), natA = Math.max(0, Math.min(1, (17 * k - TEXT1) / 1.5));
+  let placed = 0;
+  const sysAt = (i, fs, weight, a, color) => {       // a system's name, centred on its box (or just above or below it when that is taken)
+    const b = box(i); if (!b) return false;
+    const X0 = (b[0] - vx) * k, X1 = (b[2] - vx) * k, Y0 = (b[1] - vy) * k, Y1 = (b[3] - vy) * k;
+    if (X1 < -40 || X0 > cw + 40 || Y1 < -20 || Y0 > ch + 20) return false;
+    let t = name(nodes[i]);
+    if (!LB.sw[i]) LB.sw[i] = textW(t, 600);
+    let w = LB.sw[i] * fs;
+    if (w > 190) { t = t.slice(0, Math.max(4, Math.floor(t.length * 190 / w) - 1)) + '…'; w = 190; }
+    const cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2, hh = fs + 4;
+    const tries = Y1 - Y0 < 12 ? 3 : 1;   // a speck of a box may have its name just above or below it; a real box only its own
+    for (let tryN = 0; tryN < tries; tryN++) {
+      const ty = tryN === 0 ? cy + fs * 0.35 : tryN === 1 ? Y0 - 4 : Y1 + fs + 2;
+      const rx = cx - w / 2 - 2, ry = ty - fs;
+      if (rx < 2 || rx + w + 4 > cw - 2 || ry < 2 || ry + hh > ch - 2) continue;
+      if (!ogFree(rx, ry, w + 4, hh)) continue;
+      ogTake(rx, ry, w + 4, hh); lhAdd(1, i, rx, ry, w + 4, hh);
+      haloText(c, t, cx, ty, fs, weight, color, a, 'center');
+      return true;
+    }
+    return false;
+  };
+  const colorOf = i => TC(nodes[i].stroke) || OVC.lab;
+  // 1. the selected system, its ancestors and descendants (or the path), always named
+  if (natA < 1) for (let j = 0; j < LB.hl.length && placed < maxN; j++) { const i = LB.hl[j]; if (visibleNow(i) && sysAt(i, nH[i] === 'sel' ? 13 : 12, 700, 1 - natA, nH[i] === 'sel' ? OVC.flash : colorOf(i))) placed++; }
+  // 2. family and sub-family names
+  if (comp > 0.02) {
+    const aBase = Math.max(clA, 0.5) * comp;
+    for (const cr of LB.cl) {
+      const b = cr.b, x0 = (b[0] - vx) * k, x1 = (b[2] - vx) * k, y0 = (b[1] - vy) * k, y1 = (b[3] - vy) * k;
+      if (x1 < 0 || x0 > cw || y1 < 0 || y0 > ch) continue;
+      const W = x1 - x0, Hh = y1 - y0, minW = cr.dep ? 80 : 44;
+      if (W < minW || Hh < 24) continue;
+      if (tlOn && year < clY[cr.i]) continue;
+      let a = aBase * Math.min(1, (W - minW) / 26);
+      if (y0 < 4) a *= 1 - Math.max(0, Math.min(1, (cr.f * k - 12) / 8));   // a name pinned to the top of a big box fades out as the real text gets big; the family pill takes over
+      if (a < 0.03) continue;
+      if (!cr.cw) { cr.cw = textW(cr.t, 700); const sp = cr.t.lastIndexOf(' ', Math.ceil(cr.t.length / 2) + 3); if (sp > 2) { cr.l1 = cr.t.slice(0, sp); cr.l2 = cr.t.slice(sp + 1); cr.cw2 = Math.max(textW(cr.l1, 700), textW(cr.l2, 700)); } else cr.cw2 = 0; }
+      let fs = Math.max(cr.f * k, W * (cr.dep ? 0.1 : 0.15));
+      fs = Math.max(cr.dep ? 10.5 : 12, Math.min(fs, cr.dep ? 15 : 21));
+      let w = cr.cw * fs, two = false;
+      if (w > W - 14) {                       // too long for one line: a smaller one, or two lines
+        const f1 = (W - 14) / cr.cw, f2 = cr.cw2 ? Math.min(fs, (W - 14) / cr.cw2) : 0;
+        if (f1 >= 10.5 || (f1 >= 9 && f2 < 10.5)) { fs = f1; w = W - 14; } else if (f2 >= 9.5 && Hh > 2.6 * f2 + 16) { fs = f2; w = cr.cw2 * fs; two = true; } else continue;
+      }
+      const lo = Math.max(x0, 0) + w / 2 + 7, hi = Math.min(x1, cw) - w / 2 - 7;
+      const cx = lo <= hi ? Math.max(lo, Math.min(hi, (x0 + x1) / 2)) : (Math.max(x0, 0) + Math.min(x1, cw)) / 2;
+      const top = Math.max(y0, 4), ty = Math.min(top + fs + 6, y1 - 6 - (two ? fs * 1.15 : 0));
+      const rx = cx - w / 2 - 4, ry = ty - fs - 2, hh = fs + 8 + (two ? fs * 1.15 : 0);
+      if (!ogFree(rx, ry, w + 8, hh)) continue;
+      ogTake(rx, ry, w + 8, hh); lhAdd(2, cr.i, rx, ry, w + 8, hh);
+      if (two) { haloText(c, cr.l1, cx, ty, fs, 700, TC(cr.col), a, 'center'); haloText(c, cr.l2, cx, ty + fs * 1.15, fs, 700, TC(cr.col), a, 'center'); }
+      else haloText(c, cr.t, cx, ty, fs, 700, TC(cr.col), a, 'center');
+    }
+  }
+  // 3. the systems that matter most, as many as fit
+  if (natA < 1 && placed < maxN) {
+    const N = LB.sys.length, lim = Math.ceil(N * Math.max(0.012, Math.min(1, Math.pow(Math.max(0, k - 0.03) / 0.4, 1.3)))), fa = 1 - natA;
+    for (let r = 0; r < lim && placed < maxN; r++) {
+      const i = LB.sys[r]; if (nH[i] || nA[i] < 0.5 || (tlOn && !visibleNow(i))) continue;
+      if (sysAt(i, 11.5, 600, fa * nA[i], colorOf(i))) placed++;
+    }
+  }
+  // 4. link names, once zoomed in far enough that they are bigger than a speck; the selected links first
+  if (fam0 && k > 0.24) {
+    const ex = k * 13;
+    for (let pass = 0; pass < 2; pass++) for (const e of LB.ed) {
+      const i = e.i, on = eOn[i]; if ((pass === 0) !== on) continue;
+      if (eHide[i] || (!on && (ex < 8 || eA[i] < 0.3)) || (tlOn && edgeYear(edges[i]) > year + 0.5)) continue;
+      const sx = (e.x - vx) * k, sy = (e.y - vy) * k;
+      if (sx < -80 || sx > cw + 80 || sy < -10 || sy > ch + 10) continue;
+      if (!e.w) e.w = textW(e.t, 500);
+      const fs = Math.max(on ? 10 : 8, Math.min(ex, 15)), w = e.w * fs, rx = sx - w / 2 - 2, ry = sy - fs, hh = fs + 5;
+      if (rx < 2 || rx + w + 4 > cw - 2 || ry < 2 || ry + hh > ch - 2 || !ogFree(rx, ry, w + 4, hh)) continue;
+      ogTake(rx, ry, w + 4, hh);
+      haloText(c, e.t, sx, sy, fs, 500, on ? OVC.lab : TC(e.col), on ? 1 : Math.min(1, (ex - 7.5) / 2) * eA[i], 'center');
+    }
+  }
+  c.globalAlpha = 1;
 }
 
 /* ================= moving around ================= */
@@ -1358,6 +1535,7 @@ function paint() {
   const vs = visSet();
   const t = sel && !path ? trace(sel) : null;
   const pe = path ? new Set(path.steps) : null, pn = path ? new Set(path.ids) : null;
+  LB.hl.length = 0;
   for (let i = 0; i < nodes.length; i++) {
     const n = nodes[i];
     let a = isOff(i) ? .1 : 1, h = '';
@@ -1365,7 +1543,7 @@ function paint() {
     if (pn) { h = n.id === path.a || n.id === path.b ? 'sel' : pn.has(n.id) ? 'path' : ''; a = h ? 1 : .1; }
     if (tour && n.id === tour.ids[tour.i]) h = 'sel';
     if (vs && !n.legend && n.lines.length && !vs.has(n.id)) { a = 0; h = ''; }
-    nA[i] = a; nH[i] = h;
+    nA[i] = a; nH[i] = h; if (h) LB.hl.push(i);
   }
   edges.forEach((e, i) => {
     eOn[i] = (!!t && t.on.has(i)) || (!!pe && pe.has(i));
@@ -2622,6 +2800,8 @@ async function boot(saved) {
   });
   nbA = nodes.map(n => itemBox(n.draw));
   cA = new Float32Array(nodes.length * 2); nbA.forEach((b, i) => { cA[2 * i] = (b[0] + b[2]) / 2; cA[2 * i + 1] = (b[1] + b[3]) / 2; });
+  buildLabels(data);
+  document.fonts?.load?.('700 14px Inter').then(remeasureLabels, () => {});
 
   // worker: search index, links, and the by-year layout
   const S = nodes.filter(n => !n.legend && n.lines.length).map(n => {
@@ -2687,7 +2867,7 @@ async function boot(saved) {
   focusSync(true);
   buildTours();
   if (PHONE.matches && !hashId && !saved.sel && !saved.fam && !saved.only && !saved.path) showOverview(true);   // a phone opens on the families, not on 1,100 tiny boxes
-  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
+  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p), go: (x, y, kk) => { cancelAnimationFrame(anim); k = clampK(kk); vx = x - cw / k / 2; vy = y - ch / k / 2; drawNow(); }, get labels() { return {n: LH.n, cl: LB.cl.length}; }};
 }
 const hot = window.claude?.hot;
 if (hot?.ready) hot.ready(d => boot(d || {})); else boot(hot?.data ?? {});
