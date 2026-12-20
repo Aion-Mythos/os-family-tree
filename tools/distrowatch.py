@@ -95,10 +95,12 @@ def main():
     for i, s in enumerate(found):
         u = BASE + "table.php?distribution=" + s
         if not allowed(u): continue
-        try:
-            r = parse(s, get(u))
-        except Exception as e:
-            print("skip", s, e); time.sleep(2); continue
+        r = None
+        for attempt in range(3):
+            try:
+                r = parse(s, get(u)); break
+            except Exception as e:
+                print("retry" if attempt < 2 else "skip", s, e); time.sleep(10 * (attempt + 1))
         if r:
             r["tree_id"] = site_checks.match_name(r["name"], idx) or site_checks.match_name(s, idx)
             entries[s] = r

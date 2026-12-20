@@ -59,10 +59,10 @@ class Page(HTMLParser):
         self.text.append(d)
 
 
-def fetch(url):
+def fetch(url, limit=MAX_BYTES):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.5", "Accept-Language": "en"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        body = r.read(MAX_BYTES)
+        body = r.read(limit)
         cs = r.headers.get_content_charset() or "utf-8"
         return r.status, r.geturl(), body.decode(cs, "replace"), r.headers.get_content_type()
 
@@ -89,7 +89,7 @@ def wikidata_sites(qids):
             {"action": "wbgetentities", "ids": "|".join(qids[i:i + 50]), "props": "claims", "format": "json"})
         for attempt in range(3):
             try:
-                _, _, body, _ = fetch(u); break
+                _, _, body, _ = fetch(u, limit=50_000_000); json.loads(body); break
             except Exception as e:
                 print("wikidata retry", e, file=sys.stderr); time.sleep(5 * (attempt + 1))
         else:

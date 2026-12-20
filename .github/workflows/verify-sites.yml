@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Read DistroWatch
         if: github.event_name != 'workflow_dispatch' || inputs.what != 'websites'
@@ -39,6 +39,15 @@ jobs:
         run: |
           python3 tools/site_checks.py
           python3 build_offline3.py
+      - name: Keep a copy of the raw results
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks
+          path: |
+            data/site-checks.json
+            data/distrowatch.json
+            reports/
+          if-no-files-found: warn
       - name: Summary
         run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Save the results
@@ -47,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add data/site-checks.json data/distrowatch.json reports web3 2>/dev/null || true
+          for f in data/site-checks.json data/distrowatch.json reports web3; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           if [ "${{ github.event_name }}" = "push" ]; then
             git commit -m "Website and DistroWatch check $(date -u +%F)"
