@@ -65,6 +65,26 @@ h1,h2,h3,h4{font-family:var(--hd);font-weight:500;letter-spacing:-.01em}
 #stage.drag{cursor:grabbing}
 #stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #overlay{pointer-events:none}
+/* family pill and jump list */
+.crumb{position:fixed;z-index:14;left:max(12px,env(safe-area-inset-left));top:calc(var(--bar) + env(safe-area-inset-top) + 12px);max-width:min(340px,calc(100vw - 92px));display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:14px;font-weight:600}
+.crumb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb .sw{width:10px;height:10px;border-radius:3px;flex:none;background:var(--acc)}
+.crumb .car{color:var(--mute);font-size:11px;flex:none}
+body.fam-on .crumb,body.tour-on .crumb{display:none}
+#jump{position:fixed;z-index:27;left:0;right:0;bottom:0;max-height:72vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:var(--shadow)}
+#jump[hidden]{display:none}
+@media(min-width:700px){#jump{left:max(12px,env(safe-area-inset-left));right:auto;bottom:auto;top:calc(var(--bar) + env(safe-area-inset-top) + 64px);width:340px;max-height:calc(100vh - var(--bar) - 90px);border-radius:16px}}
+#jump .jh{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 18px}
+#jump .jh b{font:600 17px var(--hd)}
+#jump .jh button{background:transparent;border-color:transparent;font-size:22px;padding:0}
+#jumpList{overflow:auto;overscroll-behavior:contain;padding:0 10px calc(14px + env(safe-area-inset-bottom))}
+#jumpList button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;border-color:transparent;background:transparent;padding:0 10px;border-radius:10px}
+#jumpList button:hover{background:var(--panel2)}
+#jumpList .sw{width:12px;height:12px;border-radius:4px;flex:none}
+#jumpList .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#jumpList .top{font-weight:600}
+#jumpList .sub{padding-left:32px;font-size:14px;color:var(--mute);min-height:40px}
+#jumpList .n{color:var(--faint);font-size:13px;font-weight:400}
 #loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--mute);font-size:16px;padding:20px}
 #loading b{display:block;color:var(--ink);font:500 30px var(--hd);margin-bottom:6px}
 
@@ -352,6 +372,8 @@ body.panel-open #tour{display:none}
   <button id="fit" aria-label="Show the whole tree">Fit</button>
 </div>
 
+<button class="crumb" id="crumb" aria-haspopup="dialog" aria-expanded="false" aria-controls="jump"><span class="sw" id="crumbSw" aria-hidden="true"></span><span class="t" id="crumbT">Jump to a family</span><span class="car" aria-hidden="true">▾</span></button>
+<div id="jump" hidden role="dialog" aria-label="Jump to a family"><div class="jh"><b>Jump to a family</b><button id="jumpClose" aria-label="Close the list">×</button></div><div id="jumpList"></div></div>
 <div id="yearBadge" hidden><b id="ybYear">2026</b><span id="ybCount"></span></div>
 <aside id="overview" hidden aria-labelledby="ovTitle">
   <div class="ovin">
@@ -1134,6 +1156,14 @@ function measure() { cw = stage.clientWidth || 1; ch = stage.clientHeight || 1; 
 function fitK(b = bounds()) { return Math.min(cw / (b[2] - b[0]), ch / (b[3] - b[1])) * 0.97; }
 const kMin = () => Math.min(fitK(bA), fitK(bB)) * 0.6, kMax = 3.2;
 const clampK = x => Math.max(kMin(), Math.min(kMax, x));
+function zoomAnim(sx, sy, f, T = 260) {          // zoom about a screen point, easing there
+  const px = vx + sx / k, py = vy + sy / k, k0 = k, k1 = clampK(k * f);
+  cancelAnimationFrame(anim);
+  if (reduce || k1 === k0) { k = k1; vx = px - sx / k; vy = py - sy / k; requestDraw(); return; }
+  busy(); const t0 = performance.now();
+  const step = t => { const q = Math.min(1, (t - t0) / T), e = ease(q); k = Math.exp(Math.log(k0) + (Math.log(k1) - Math.log(k0)) * e); vx = px - sx / k; vy = py - sy / k; drawNow(); if (q < 1) anim = requestAnimationFrame(step); else idle(0); };
+  anim = requestAnimationFrame(step);
+}
 function zoomAt(sx, sy, f) { const px = vx + sx / k, py = vy + sy / k; k = clampK(k * f); vx = px - sx / k; vy = py - sy / k; requestDraw(); }
 function fitView(b = bounds()) { measure(); const kk = fitK(b); return {k: kk, vx: (b[0] + b[2]) / 2 - cw / kk / 2, vy: (b[1] + b[3]) / 2 - ch / kk / 2}; }
 function fit() { cancelAnimationFrame(anim); ({k, vx, vy} = fitView()); requestDraw(); }
@@ -1214,7 +1244,7 @@ function drawOverlay() {
     }
     c.globalAlpha = 1;
   }
-  drawLabels(c);
+  drawLabels(c); updateCrumb();
   if (flash) {
     const el = performance.now() - flash.t0, b = box(flash.i);
     if (el > 2400 || !b) flash = null;
@@ -1253,6 +1283,8 @@ function buildLabels(data) {
   const byI = new Map(cl.map(c => [c.i, c]));
   for (const a of cl) { let d = 0, p = a; while (p.par >= 0 && d < 5) { p = byI.get(p.par); d++; } a.dep = d; }
   nodes.forEach((n, i) => { if (n.legend || !n.lines.length) return; const b = nbA[i], x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; let best = null; for (const c of cl) if (x >= c.b[0] && x <= c.b[2] && y >= c.b[1] && y <= c.b[3] && (!best || c.area < best.area)) best = c; if (best) best.n++; });
+  for (const a of cl) a.tot = a.n;
+  for (const a of cl) { let p = a.par >= 0 ? byI.get(a.par) : null; while (p) { p.tot += a.n; p = p.par >= 0 ? byI.get(p.par) : null; } }
   cl.sort((a, b) => a.dep - b.dep || b.area - a.area);
   LB.cl = cl; LB.byI = byI;
   // how important is each system: roots of a family and well-connected hubs first, then active and documented ones
@@ -1355,10 +1387,11 @@ function drawLabels(c) {
       if (!cr.cw) { cr.cw = textW(cr.t, 700); const sp = cr.t.lastIndexOf(' ', Math.ceil(cr.t.length / 2) + 3); if (sp > 2) { cr.l1 = cr.t.slice(0, sp); cr.l2 = cr.t.slice(sp + 1); cr.cw2 = Math.max(textW(cr.l1, 700), textW(cr.l2, 700)); } else cr.cw2 = 0; }
       let fs = Math.max(cr.f * k, W * (cr.dep ? 0.1 : 0.15));
       fs = Math.max(cr.dep ? 10.5 : 12, Math.min(fs, cr.dep ? 15 : 21));
+      const Wv = Math.min(W, Math.min(x1, cw) - Math.max(x0, 0));      // the part of the box on screen
       let w = cr.cw * fs, two = false;
-      if (w > W - 14) {                       // too long for one line: a smaller one, or two lines
-        const f1 = (W - 14) / cr.cw, f2 = cr.cw2 ? Math.min(fs, (W - 14) / cr.cw2) : 0;
-        if (f1 >= 10.5 || (f1 >= 9 && f2 < 10.5)) { fs = f1; w = W - 14; } else if (f2 >= 9.5 && Hh > 2.6 * f2 + 16) { fs = f2; w = cr.cw2 * fs; two = true; } else continue;
+      if (w > Wv - 14) {                      // too long for one line: a smaller one, or two lines
+        const f1 = (Wv - 14) / cr.cw, f2 = cr.cw2 ? Math.min(fs, (Wv - 14) / cr.cw2) : 0;
+        if (f1 >= 10.5 || (f1 >= 9 && f2 < 10.5)) { fs = f1; w = Wv - 14; } else if (f2 >= 9.5 && Hh > 2.6 * f2 + 16) { fs = f2; w = cr.cw2 * fs; two = true; } else continue;
       }
       const lo = Math.max(x0, 0) + w / 2 + 7, hi = Math.min(x1, cw) - w / 2 - 7;
       const cx = lo <= hi ? Math.max(lo, Math.min(hi, (x0 + x1) / 2)) : (Math.max(x0, 0) + Math.min(x1, cw)) / 2;
@@ -1438,20 +1471,61 @@ function flyToPath(ids) {
   animateView({k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}, 700);
 }
 
+async function flyToCluster(i) {          // zoom to a family or sub-family box
+  const c = LB.byI && LB.byI.get(i); if (!c) return;
+  closeJump();
+  if (famOnly || only) clearNarrow();
+  if (!panel.hidden && !sel) panel.hidden = true;
+  if (ltTarget && lay) await setLayout(0);
+  const b = c.b, fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 160), fa.h / (b[3] - b[1] + 160)));
+  animateView({k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}, 700);
+}
+/* ---- the family pill: where you are, and a list to jump to any family ---- */
+const crumb = $('crumb'), jump = $('jump');
+function updateCrumb() {
+  const now = performance.now(); if (now - LB.crumbAt < 140) return; LB.crumbAt = now;
+  let text = 'Jump to a family', col = '';
+  if (lt < 0.02 && !famOnly && !only && LB.cl.length && k > fitK(bA) * 1.5) {
+    const gx = vx + cw / 2 / k, gy = vy + ch / 2 / k; let best = null;
+    for (const c of LB.cl) if (gx >= c.b[0] && gx <= c.b[2] && gy >= c.b[1] && gy <= c.b[3] && c.i && (!best || c.area < best.area)) best = c;
+    if (best) { const par = best.par >= 0 ? LB.byI.get(best.par) : null; text = par && par.i ? par.t + ' › ' + best.t : best.t; col = best.col; }
+  }
+  const key = text + col;
+  if (key === LB.crumbKey) return;
+  LB.crumbKey = key; $('crumbT').textContent = text; $('crumbSw').style.background = col ? TC(col) : '';
+}
+function openJump() {
+  if (!LB.cl.length) return;
+  {
+    const tops = LB.cl.filter(c => c.i && !c.dep && c.tot > 0).sort((a, b) => a.t.localeCompare(b.t));
+    $('jumpList').innerHTML = tops.map(c => `<button data-cl="${c.i}" class="top"><span class="sw" style="background:${esc(TC(c.col))}"></span><span class="nm">${esc(c.t)}</span><span class="n">${c.tot}</span></button>` + LB.cl.filter(s => s.par === c.i && s.n > 0).sort((a, b) => b.n - a.n).map(s => `<button data-cl="${s.i}" class="sub"><span class="nm">${esc(s.t)}</span><span class="n">${s.n}</span></button>`).join('')).join('');
+  }
+  closeMenu(); hideHint(); jump.hidden = false; crumb.setAttribute('aria-expanded', 'true');
+  $('jumpList').scrollTop = 0;
+}
+function closeJump() { if (jump.hidden) return; jump.hidden = true; crumb.setAttribute('aria-expanded', 'false'); }
+crumb.addEventListener('click', () => jump.hidden ? openJump() : closeJump());
+$('jumpClose').addEventListener('click', closeJump);
+$('jumpList').addEventListener('click', e => { const b = e.target.closest('button[data-cl]'); if (b) flyToCluster(+b.dataset.cl); });
+document.addEventListener('pointerdown', e => { if (!jump.hidden && !e.target.closest('#jump') && !e.target.closest('#crumb')) closeJump(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !jump.hidden) { closeJump(); crumb.focus(); e.stopImmediatePropagation(); } }, true);
+
 /* ================= gestures ================= */
 const ptrs = new Map();
-let start = null, moved = false, pinch = null, lastTap = 0;
+let start = null, moved = false, pinch = null, lastTap = 0, ptype = 'mouse', vel = [];
 function local(e) { const r = stage.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
 function pinchInfo() { const [a, b] = [...ptrs.values()]; return {d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2}; }
 const visibleNow = i => { const n = nodes[i]; return !(tlOn && n.y > year + 0.5); };
-function hit(p) {
-  const gx = vx + p.x / k, gy = vy + p.y / k, pad = 10 / k;
-  let best = -1, bd = Infinity;
+let hitN = 0;   // how many systems were inside the last hit() radius
+function hit(p, rad = 10) {       // the system nearest to a point, within rad screen pixels of its box
+  const gx = vx + p.x / k, gy = vy + p.y / k, pad = rad / k, vs = visSet();
+  let best = -1, bd = Infinity; hitN = 0;
   for (let i = 0; i < nodes.length; i++) {
-    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (visSet() && !visSet().has(n.id))) continue;
+    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (vs && !vs.has(n.id))) continue;
     const b = box(i);
+    if (b[0] - pad > gx || b[2] + pad < gx || b[1] - pad > gy || b[3] + pad < gy) continue;
     const d = Math.hypot(Math.max(b[0] - gx, 0, gx - b[2]), Math.max(b[1] - gy, 0, gy - b[3]));
-    if (d <= pad && d < bd) { bd = d; best = i; }
+    if (d <= pad) { hitN++; if (d < bd) { bd = d; best = i; } }
   }
   return best;
 }
@@ -1460,8 +1534,8 @@ function bindGestures() {
     if (e.button > 0) return;
     cancelAnimationFrame(anim); closeMenu();
     try { stage.setPointerCapture(e.pointerId); } catch {}
-    ptrs.set(e.pointerId, local(e)); busy();
-    if (ptrs.size === 1) { start = {...local(e), t: performance.now()}; moved = false; stage.classList.add('drag'); }
+    ptrs.set(e.pointerId, local(e)); busy(); ptype = e.pointerType || 'mouse';
+    if (ptrs.size === 1) { start = {...local(e), t: performance.now()}; moved = false; vel = []; stage.classList.add('drag'); }
     if (ptrs.size === 2) { pinch = pinchInfo(); moved = true; }
   });
   stage.addEventListener('pointermove', e => {
@@ -1470,7 +1544,7 @@ function bindGestures() {
     ptrs.set(e.pointerId, p);
     if (ptrs.size === 1) {
       if (!moved && Math.hypot(p.x - start.x, p.y - start.y) > 6) moved = true;
-      if (moved) { vx -= (p.x - last.x) / k; vy -= (p.y - last.y) / k; requestDraw(); }
+      if (moved) { vx -= (p.x - last.x) / k; vy -= (p.y - last.y) / k; requestDraw(); const tn = performance.now(); vel.push(tn, p.x - last.x, p.y - last.y); if (vel.length > 30) vel.splice(0, 3); }
     } else if (ptrs.size === 2 && pinch) {
       const now = pinchInfo();
       vx -= (now.x - pinch.x) / k; vy -= (now.y - pinch.y) / k;
@@ -1483,9 +1557,10 @@ function bindGestures() {
     if (ptrs.size < 2) pinch = null;
     if (ptrs.size === 1) { const [p] = ptrs.values(); start = {...p, t: 0}; }
     if (ptrs.size === 0) {
-      stage.classList.remove('drag'); idle();
+      stage.classList.remove('drag');
       if (!moved && start && e.type === 'pointerup' && performance.now() - start.t < 600) tap(local(e));
-      start = null; snap();
+      else if (moved && e.type === 'pointerup' && fling()) { start = null; return; }
+      idle(); start = null; snap();
     }
   };
   stage.addEventListener('pointerup', up);
@@ -1497,11 +1572,36 @@ function bindGestures() {
     else { vx += e.deltaX / k; vy += e.deltaY / k; requestDraw(); }
   }, {passive: false});
 }
+function fling() {      // let a quick drag glide on, slowing down
+  if (reduce) return false;
+  const tn = performance.now(); let sx = 0, sy = 0, t0 = tn;
+  for (let j = 0; j < vel.length; j += 3) if (tn - vel[j] < 150) { sx += vel[j + 1]; sy += vel[j + 2]; t0 = Math.min(t0, vel[j]); }
+  const dt = Math.max(16, tn - t0), ux = sx / dt, uy = sy / dt;       // CSS px per ms
+  if (Math.hypot(ux, uy) < 0.3 || tn - (vel[vel.length - 3] || 0) > 120) return false;
+  let vxp = ux, vyp = uy, last = tn;
+  cancelAnimationFrame(anim); busy();
+  const step = t => {
+    const d = Math.min(40, t - last); last = t;
+    vx -= vxp * d / k; vy -= vyp * d / k;
+    const f = Math.exp(-d / 320); vxp *= f; vyp *= f;
+    drawNow();
+    if (Math.hypot(vxp, vyp) > 0.03) anim = requestAnimationFrame(step); else { idle(0); snap(); }
+  };
+  anim = requestAnimationFrame(step);
+  return true;
+}
 function tap(p) {
-  const i = hit(p);
-  if (i >= 0) { choose(nodes[i].id, false); return; }
+  const touch = ptype !== 'mouse', rad = touch ? 26 : 10;
+  const lab = labelAt(p, touch ? 8 : 3);
+  if (lab && lab.kind === 2) { flyToCluster(lab.id); return; }
+  const i = hit(p, rad);
+  if (i >= 0) {
+    if (touch && hitN >= 3 && k < 0.3 && !relate) { zoomAnim(p.x, p.y, 2.6, 320); return; }   // a crowd under the finger: zoom in on it instead of guessing
+    choose(nodes[i].id, false); return;
+  }
+  if (lab && lab.kind === 1) { choose(nodes[lab.id].id, false); return; }
   const now = performance.now();
-  if (now - lastTap < 320) { zoomAt(p.x, p.y, 2); lastTap = 0; return; }
+  if (now - lastTap < 320) { zoomAnim(p.x, p.y, 2); lastTap = 0; return; }
   lastTap = now;
   if (relate) return;
   if (tour) return;
@@ -2694,15 +2794,15 @@ const HINT_KEY = 'osft.hintClosed';
 try { if (localStorage.getItem(HINT_KEY)) { hintGone = true; $('hint').hidden = true; } } catch {}
 $('hintClose').addEventListener('click', () => { hideHint(); try { localStorage.setItem(HINT_KEY, '1'); } catch {} });
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.go, true); });
-$('zin').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1.6));
-$('zout').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1 / 1.6));
+$('zin').addEventListener('click', () => zoomAnim(cw / 2, ch / 2, 1.6));
+$('zout').addEventListener('click', () => zoomAnim(cw / 2, ch / 2, 1 / 1.6));
 $('fit').addEventListener('click', fit);
 addEventListener('keydown', e => {
   if (e.target === q || e.target === yrIn) return;
   if (!modal.hidden) { if (e.key === 'Escape') closeModal(); return; }
   if (e.key === '/') { e.preventDefault(); q.focus(); }
-  else if (e.key === '+' || e.key === '=') zoomAt(cw / 2, ch / 2, 1.4);
-  else if (e.key === '-') zoomAt(cw / 2, ch / 2, 1 / 1.4);
+  else if (e.key === '+' || e.key === '=') zoomAnim(cw / 2, ch / 2, 1.4);
+  else if (e.key === '-') zoomAnim(cw / 2, ch / 2, 1 / 1.4);
   else if (e.key === '0') fit();
   else if (e.key === 't') setTimeline(!tlOn);
   else if (e.key === 'l') setLayout(ltTarget ? 0 : lay);
