@@ -175,16 +175,27 @@ def main():
     nodes = [n for n in D["nodes"] if not n.get("legend") and n.get("lines")]
     if a.only: nodes = [n for n in nodes if n["id"] in a.only.split(",")]
     wd = wikidata_sites([n.get("q") for n in nodes])
+    # DistroWatch lists each distribution's home page: by tree id, and by its page URL (cited by imported systems)
+    dw_home = {}
+    dwp = ROOT / "data" / "distrowatch.json"
+    if dwp.exists():
+        for r in json.loads(dwp.read_text()).get("entries", {}).values():
+            if r.get("home"):
+                dw_home[r["url"]] = r["home"]
+                if r.get("tree_id"): dw_home[r["tree_id"]] = r["home"]
     todo = {}
     for n in nodes:
         url, how = n.get("web") or "", "data file"
         if not url and n.get("q") in wd: url, how = wd[n["q"]], "Wikidata"
+        if not url:
+            h = dw_home.get(n["id"]) or next((dw_home[s[1]] for s in n.get("src") or [] if s[1] in dw_home), "")
+            if h: url, how = h, "DistroWatch"
         if not url: url, how = own_site_from_sources(n), "cited source"
         if url: todo[n["id"]] = (url, how)
     if a.limit: todo = dict(list(todo.items())[:a.limit])
     print(f"{len(nodes)} systems, {len(todo)} with an official website ({sum(1 for v in todo.values() if v[1] == 'Wikidata')} from Wikidata)")
     sites = {}
-    with cf.ThreadPoolExecutor(12) as ex:
+    with cf.ThreadPoolExecutor(24) as ex:
         for nid, rec in ex.map(lambda kv: read_site(kv[0], kv[1][0]), todo.items()):
             rec["from"] = todo[nid][1]; sites[nid] = rec
     old = {}

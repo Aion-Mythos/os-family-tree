@@ -1775,7 +1775,7 @@ function paint() {
 const yearText = n => n.y ? String(n.y) : 'Year not on record';
 const yearTag = n => !n.y || name(n).includes(String(n.y)) ? '' : `<span style="color:var(--mute);font-size:13px">${n.y}</span>`;
 const yearSrc = n => [n.fyk ? cap(pretty(YK, n.fyk)) : '', n.ys === 1 ? 'sourced' : n.y ? 'not confirmed by a source' : ''].filter(Boolean).join(', ') || (n.q ? 'From Wikidata' : '');
-const isEnded = n => n.e === -1 || (n.e > 0 && n.e <= Y1 && n.eyk !== 'ongoing');
+const isEnded = n => n.e === -1 || (n.e > 0 && n.e <= Y1 && n.eyk !== 'ongoing') || (!(n.e > 0) && (n.st === 'discontinued' || n.st === 'superseded'));   // discontinued with no end year on record: "end year unknown", not "today"
 const statusText = n => {
   const s = ST[statusOf(n)];
   if (n.e > 0 && n.e <= Y1) return `${s.name} · ${n.e}`;

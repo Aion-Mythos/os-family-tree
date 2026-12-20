@@ -13,7 +13,7 @@ the data files after review. tools/site_checks.py uses the matched entries as a 
 source and to answer "based on" questions.
 
 Needs open internet access, so it runs on GitHub Actions. robots.txt is respected and
-pages are read one at a time, two seconds apart.
+pages are read one at a time, a second apart.
 
   python3 tools/distrowatch.py [--limit 50]
 """
@@ -67,7 +67,9 @@ def parse(slug, page):
     based = [b.strip() for b in re.split(r",|\s+and\s+", re.sub(r"\([^)]*\)", "", f.get("Based on", ""))) if b.strip() and b.strip().lower() != "independent"]
     dates = sorted(d for d in re.findall(r"\b((?:19[89]|20[0-4])\d-[01]\d-[0-3]\d)\b", t) if d[:4] <= str(TODAY.year))
     st = f.get("Status", "").split()[0] if f.get("Status") else ""
-    return {"name": name, "url": BASE + "table.php?distribution=" + slug, "os_type": f.get("OS Type", ""),
+    hm = re.search(r'Home\s*Page\s*</t[hd]>\s*<td[^>]*>\s*<a[^>]+href="(https?://[^"]+)"', page, re.I)
+    home = hm.group(1) if hm and "distrowatch.com" not in hm.group(1) else ""
+    return {"name": name, "url": BASE + "table.php?distribution=" + slug, "home": home, "os_type": f.get("OS Type", ""),
             "based_on": based, "independent": "independent" in f.get("Based on", "").lower(), "origin": f.get("Origin", ""),
             "category": f.get("Category", ""), "status": st, "first_date": dates[0] if dates else ""}
 
@@ -103,7 +105,7 @@ def main():
                 if s not in found: found.append(s)
         except Exception as e:
             print("list failed", u, e)
-        time.sleep(2)
+        time.sleep(1)
     print(len(found), "candidate pages")
     if a.limit: found = found[:a.limit]
     entries = {}
@@ -119,7 +121,7 @@ def main():
         if r:
             entries[s] = r
         if i % 100 == 0: print(i, len(entries))
-        time.sleep(2)
+        time.sleep(1)
     rematch_and_report({"checked": TODAY.isoformat(), "how": "tools/distrowatch.py", "entries": dict(sorted(entries.items()))})
 
 
