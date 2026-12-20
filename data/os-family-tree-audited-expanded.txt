@@ -3318,14 +3318,22 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "category": "kernel",
    "kernel_type": "microkernel",
    "first_year": 1990,
-   "first_year_kind": "unknown",
+   "first_year_kind": "project_start",
    "end_year": null,
    "end_year_kind": "ongoing",
    "status": "active_development",
-   "audit": "unverified",
-   "confidence": "low",
-   "notes": "Not verified: search and fetch budgets ran out before this record. Note: the Hurd is a set of servers on the GNU Mach microkernel, not Linux; fam=linux looks wrong (see unresolved).",
-   "sources": [],
+   "audit": "partially_verified",
+   "confidence": "medium",
+   "notes": "Checked 2026-12-20 against Wikipedia: development since 1990 by the GNU Project, current, on the GNU Mach microkernel (microkernel type confirmed). It is not Linux; fam=linux is still an open question.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/GNU_Hurd",
+     "title": "GNU Hurd",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "GNU Hurd is a collection of microkernel servers for the GNU Mach microkernel, under development since 1990 by the GNU Project; working state Current; the Debian project, among others, produces Hurd-based distributions; Debian GNU/Hurd 2015, 2017, 2019, 2021, 2023 and 2025 releases are cited"
+    }
+   ],
    "corrections": [],
    "audit_batch": 14
   },
@@ -3358,8 +3366,16 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "status": "active_development",
    "audit": "unverified",
    "confidence": "low",
-   "notes": "Not verified: search and fetch budgets ran out before this record.",
-   "sources": [],
+   "notes": "Checked 2026-12-20: Wikipedia confirms Debian GNU/Hurd is a Hurd-based Debian distribution with releases through 2025. First year 1998 not re-checked.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/GNU_Hurd",
+     "title": "GNU Hurd (Debian GNU/Hurd section)",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "The Debian project produces Hurd-based GNU operating systems for IBM PC compatibles; Debian GNU/Hurd releases 2015 to 2025 are cited, so it is still active"
+    }
+   ],
    "corrections": [],
    "audit_batch": 14
   },
@@ -30439,7 +30455,7 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "status": "active_development",
    "audit": "corrected",
    "confidence": "medium",
-   "notes": "Currently CRUX-based. Claim that early versions were Slackware-based not verified here.",
+   "notes": "Slackware-based at launch (2006 Tux Machines review), CRUX-based now (Wikipedia, DistroWatch). The year of the switch is not stated.",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Kwort_Linux",
@@ -30447,6 +30463,13 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
      "publisher": "Wikipedia (read via Wikimedia Enterprise structured-contents API through Firecrawl Alexandria)",
      "date": "unknown",
      "supports": "Kwort is based on CRUX; initial release 22 January 2006; latest release 4.5 (22 June 2025); current"
+    },
+    {
+     "url": "http://www.tuxmachines.org/node/5551",
+     "title": "Introducing Kwort Linux",
+     "publisher": "Tux Machines (as quoted by Wikipedia)",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "March 2006 review: 'Kwort is based on Slackware', with a simplified Slackware installer; Wikipedia says current Kwort is based on CRUX"
     }
    ],
    "corrections": [
@@ -43826,10 +43849,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "k": "based",
    "l": "",
    "origin": "baseline",
-   "verdict": "uncertain",
-   "sources": [],
-   "notes": "Not sourced: budget ran out.",
-   "confidence": "low"
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/GNU_Hurd",
+     "title": "GNU Hurd",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "Debian GNU/Hurd is Debian's userland run on the GNU Hurd: the Debian project works on the Hurd to produce binary distributions; Hurd and Debian are both parents"
+    }
+   ],
+   "notes": "Confirmed 2026-12-20: Debian GNU/Hurd runs on the GNU Hurd (the site's 'GNU' parent is this same link).",
+   "confidence": "medium"
   },
   {
    "t": "hurd",
@@ -44007,7 +44038,7 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "k": "based",
    "l": "early versions",
    "origin": "baseline",
-   "verdict": "uncertain",
+   "verdict": "verified",
    "sources": [
     {
      "url": "https://en.wikipedia.org/wiki/Kwort_Linux",
@@ -44015,10 +44046,17 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
      "publisher": "Wikipedia (read via Wikimedia Enterprise structured-contents API through Firecrawl Alexandria)",
      "date": "unknown",
      "supports": "Kwort is based on CRUX; initial release 22 January 2006; latest release 4.5 (22 June 2025); current"
+    },
+    {
+     "url": "http://www.tuxmachines.org/node/5551",
+     "title": "Introducing Kwort Linux",
+     "publisher": "Tux Machines (as quoted by Wikipedia)",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "March 2006 review: 'Kwort is based on Slackware', with a simplified Slackware installer; Wikipedia says current Kwort is based on CRUX"
     }
    ],
-   "notes": "Current Kwort is CRUX-based; no fetched source confirms Slackware-based early versions.",
-   "confidence": "low"
+   "notes": "Confirmed 2026-12-20: the March 2006 Tux Machines review says Kwort was Slackware-based then; Wikipedia, Tux Machines (4.3.5 review) and DistroWatch say it is CRUX-based now. Date of the switch to CRUX is not stated by any source found.",
+   "confidence": "medium"
   },
   {
    "t": "slackware",
@@ -44161,10 +44199,18 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "k": "based",
    "l": "",
    "origin": "baseline",
-   "verdict": "uncertain",
-   "sources": [],
-   "notes": "Debian lists Hurd as an unofficial port (seen in another batch's Debian source, not re-read here).",
-   "confidence": "low"
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/GNU_Hurd",
+     "title": "GNU Hurd",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "Debian GNU/Hurd is Debian's userland run on the GNU Hurd: the Debian project works on the Hurd to produce binary distributions; Hurd and Debian are both parents"
+    }
+   ],
+   "notes": "Confirmed 2026-12-20: the Debian project produces Debian GNU/Hurd (Debian userland and archive on the Hurd).",
+   "confidence": "medium"
   },
   {
    "t": "debian",
@@ -46569,8 +46615,16 @@ A-E. COMPLETE DATASET (JSON). All original records retained; new nodes have ids 
    "l": "",
    "origin": "baseline",
    "verdict": "uncertain",
-   "sources": [],
-   "notes": "Not verified: budget exhausted.",
+   "sources": [
+    {
+     "url": "https://get.opensuse.org/leapmicro/5.2/",
+     "title": "openSUSE Leap Micro 5.2",
+     "publisher": "openSUSE (search result)",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "The community Leap Micro is based on SUSE Linux Micro, which leverages enterprise-hardened components of SUSE Linux Enterprise; DistroWatch names openSUSE (MicroOS) instead. The page does not say that SLE Micro itself is based on SLES"
+    }
+   ],
+   "notes": "Checked 2026-12-20: SUSE says SUSE Linux Micro uses SLE components; DistroWatch lists openSUSE as base. Left uncertain: no page found that states SLE Micro's own parent.",
    "confidence": "low"
   },
   {
