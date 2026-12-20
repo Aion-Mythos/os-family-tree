@@ -55,7 +55,8 @@ h1,h2,h3,h4{font-family:var(--hd);font-weight:500;letter-spacing:-.01em}
 #sugg span.g{color:var(--faint);font-size:13px;margin-left:auto;text-align:right;flex:none;max-width:40%}
 #sugg li.none{color:var(--mute);cursor:default}
 #moreBtn{font-size:22px;line-height:1;padding:0}
-#themeBtn{padding:0;width:44px;font-size:18px}
+#themeBtn,#randBtn{padding:0;width:44px;font-size:18px}
+#randBtn{font-size:22px}
 @media(max-width:600px){.bar h1{display:none}.search{margin-left:0}#filtersBtn{padding:0 10px}}
 
 #stage{position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top)) 0 0 0;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--bg)}
@@ -309,6 +310,7 @@ body.panel-open #tour{display:none}
     <ul id="sugg" role="listbox" hidden></ul>
   </div>
   <button id="filtersBtn" aria-controls="filters" aria-expanded="false">Filters</button>
+  <button id="randBtn" aria-label="Show a random operating system" title="Random system">⚄</button>
   <button id="themeBtn" aria-label="Switch to light theme" title="Light or dark">☀</button>
   <button id="moreBtn" aria-controls="menu" aria-expanded="false" aria-label="More tools">⋯</button>
 </header>
@@ -1689,7 +1691,15 @@ function setHash(id) {
   if ((location.hash || '') === h) return;
   try { history.replaceState(null, '', h || location.pathname + location.search); } catch { if (h) location.hash = h; }
 }
-addEventListener('hashchange', () => { const id = fromHash.get(location.hash.slice(1)); if (id && id !== sel) select(id, true); });
+// Random system: any system that is drawn and not hidden by the current filters or family view
+function pickRandom() {
+  const vs = visSet(), c = [];
+  nodes.forEach((n, i) => { if (!n.legend && n.lines.length && !isOff(i) && (!vs || vs.has(n.id)) && n.id !== sel) c.push(n.id); });
+  return c.length ? c[Math.floor(Math.random() * c.length)] : null;
+}
+function randomSystem() { const id = pickRandom(); if (id) select(id, true); }
+$('randBtn').addEventListener('click', randomSystem);
+addEventListener('hashchange', () => { if (location.hash === '#random') return randomSystem(); const id = fromHash.get(location.hash.slice(1)); if (id && id !== sel) select(id, true); });
 
 /* ================= search (runs in the worker) ================= */
 let hits = [], active = -1, qseq = 0;
@@ -2656,7 +2666,7 @@ async function boot(saved) {
   if (saved.tl) setTimeline(true);
   fit();
   if (saved.view) { [vx, vy, k] = saved.view; requestDraw(); }
-  const hashId = fromHash.get(location.hash.slice(1));
+  const hashId = location.hash === '#random' ? pickRandom() : fromHash.get(location.hash.slice(1));
   if (saved.path && !hashId) { const steps = await work({type: 'path', a: saved.path[0], b: saved.path[1], hidden: [...hiddenKinds]}); showPath(saved.path[0], saved.path[1], steps); if (saved.view) { cancelAnimationFrame(anim); [vx, vy, k] = saved.view; } }
   else {
     const first = hashId || saved.sel;
