@@ -3125,7 +3125,9 @@ async function boot(saved) {
   nodes.forEach((n, i) => { byId.set(n.id, n); ix.set(n.id, i); fromHash.set(toHash(n.id), n.id); });
   const boxOf = n => n.group || (n.sub && SUBP.get(n.sub)) || n.fam;      // the group box a system sits in
   for (const e of data.edges) if (!e.lg) e.x = boxOf(byId.get(e.t)) !== boxOf(byId.get(e.h));
-  $('q').placeholder = `Search ${nodes.filter(n => !n.legend && n.lines.length).length.toLocaleString('en-US')} systems, aliases or a year`;
+  { const nSys = nodes.filter(n => !n.legend && n.lines.length).length.toLocaleString('en-US');
+    const setPh = () => { $('q').placeholder = innerWidth < 600 ? 'Search' : `Search ${nSys} systems, aliases or a year`; };
+    setPh(); addEventListener('resize', setPh); }
   edges.forEach((e, i) => { (outE.get(e.t) || outE.set(e.t, []).get(e.t)).push(i); (inE.get(e.h) || inE.set(e.h, []).get(e.h)).push(i); e.bb = itemBox(e.draw); });
   nA = new Float32Array(nodes.length).fill(1); nH = new Array(nodes.length).fill('');
   eA = new Float32Array(edges.length).fill(1); eOn = new Array(edges.length).fill(false); eHide = new Array(edges.length).fill(false); eCol = new Array(edges.length).fill(false);
