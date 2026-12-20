@@ -1,8 +1,8 @@
 ## DistroWatch check, 2026-12-20
 
-- DistroWatch pages read: 1303 · already in the tree: 328 · missing: 975
+- DistroWatch pages read: 1303 · already in the tree: 297 · missing: 1006
 
-### Missing, active (376)
+### Missing, active (387)
 
 - [&lt;&lt;Hack|Track GNU/Linux](https://distrowatch.com/table.php?distribution=hacktrack) — Linux; based on Debian; Indonesia; Forensics , Live Medium Release Model: Init: -->; earliest date 2026-02-24
 - [3CX Phone System](https://distrowatch.com/table.php?distribution=3cx) — Linux; based on Debian; Cyprus; Telephony Release Model: Init: -->; earliest date 2016-12-12
@@ -74,6 +74,7 @@
 - [Chimo Linux](https://distrowatch.com/table.php?distribution=chimo) — Linux; based on Debian; Argentina; Beginners , Desktop , Live Medium Release Model: Init: -->; earliest date 2025-08-15
 - [ChurrOS](https://distrowatch.com/table.php?distribution=churros) — Linux; based on Arch; Colombia; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-10-07
 - [Circle Linux](https://distrowatch.com/table.php?distribution=circle) — Linux; based on CentOS; China; Desktop , Server Release Model: Init: -->; earliest date 2024-06-28
+- [Clear NDR](https://distrowatch.com/table.php?distribution=clearndr) — Linux; based on Debian; France, USA; Live Medium , Security Release Model: Init: -->; earliest date 2014-10-16
 - [CobaltX](https://distrowatch.com/table.php?distribution=cobaltx) — Linux; based on Arch; Russia; Desktop , Gaming , Live Medium Release Model: Init: -->; earliest date 2026-09-06
 - [Commodore OS Vision](https://distrowatch.com/table.php?distribution=commodore) — Linux; based on Debian, antiX; USA; Desktop , Gaming , Live Medium Release Model: Init: -->; earliest date 2011-11-12
 - [CookieOS](https://distrowatch.com/table.php?distribution=cookieos) — Linux; based on Debian; Poland; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-06-04
@@ -85,6 +86,7 @@
 - [d77void GNU/Linux](https://distrowatch.com/table.php?distribution=d77void) — Linux; based on Void; Portugal; Desktop , Live Medium Release Model: Init: -->; earliest date 2025-11-02
 - [Daphile](https://distrowatch.com/table.php?distribution=daphile) — Linux; based on Gentoo; Finland; Live Medium , Multimedia Release Model: Init: -->; earliest date 2017-09-21
 - [DAT Linux](https://distrowatch.com/table.php?distribution=datlinux) — Linux; based on Debian, Ubuntu; Australia; Desktop , Live Medium , Specialist Release Model: Init: -->; earliest date 2025-01-18
+- [Debian Edu](https://distrowatch.com/table.php?distribution=debianedu) — Linux; based on Debian; Norway; Desktop , Education , Thin Client Release Model: Init: -->; earliest date 2004-06-20
 - [DebLight OS](https://distrowatch.com/table.php?distribution=deblight) — Linux; based on Debian, Mint; France; Desktop , Live Medium , Multimedia Release Model: Init: -->; earliest date 2025-04-17
 - [Deblinux](https://distrowatch.com/table.php?distribution=deblinux) — Linux; based on Debian; Italy; Desktop , Live Medium Release Model: Init: -->; earliest date 2025-06-10
 - [DEKUVE](https://distrowatch.com/table.php?distribution=dekuve) — Linux; based on Debian; Ukraine; Dekstop , Live Medium Release Model: Init: -->; earliest date 2025-04-22
@@ -141,6 +143,7 @@
 - [GLF OS](https://distrowatch.com/table.php?distribution=glf) — Linux; based on NixOS; France; Declarative , Desktop , Gaming , Live Medium Release Model: Init: -->; earliest date 2025-06-04
 - [Gnomarchy](https://distrowatch.com/table.php?distribution=gnomarchy) — Linux; based on Arch; Hungary; Desktop , Gaming , Large Language Model Release Model: Init: -->; earliest date 2026-10-28
 - [GNOME OS](https://distrowatch.com/table.php?distribution=gnomeos) — Linux; based on nothing (independent); Global; Desktop , Immutable , Live Medium Release Model: Init: -->; earliest date 2025-07-23
+- [GNU/Linux KDu](https://distrowatch.com/table.php?distribution=kdu) — Linux; based on Debian, Ubuntu, KDE neon; Brazil; Desktop , Live Medium Release Model: Init: -->; earliest date 2022-07-31
 - [GNUSlashLinux](https://distrowatch.com/table.php?distribution=gnuslashlinux) — Linux; based on Arch; Germany; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-11-15
 - [GobLin GNU/Linux](https://distrowatch.com/table.php?distribution=goblin) — Linux; based on Debian, Devuan; Argentina; Desktop , Live Medium Release Model: Init: -->; earliest date 2024-05-29
 - [GobMis GNU/Linux](https://distrowatch.com/table.php?distribution=gobmis) — Linux; based on Debian, Devuan; Argentina; Desktop , Live Medium Release Model: Init: -->; earliest date 2024-05-29
@@ -153,6 +156,7 @@
 - [Hardenwing OS](https://distrowatch.com/table.php?distribution=hardenwing) — Linux; based on Debian; Türkiye; Desktop , Security Release Model: Init: -->; earliest date 2026-04-19
 - [HeliumOS](https://distrowatch.com/table.php?distribution=heliumos) — Linux; based on AlmaLinux; Global; Desktop , Immutable Release Model: Init: -->; earliest date 2025-07-28
 - [Helwan Linux](https://distrowatch.com/table.php?distribution=helwan) — Linux; based on Arch; Egypt; Desktop , Education , Live Medium Release Model: Init: -->; earliest date 2025-10-01
+- [Home Assistant OS (HAOS)](https://distrowatch.com/table.php?distribution=haos) — Linux; based on nothing (independent); USA; Container , Server Release Model: Init: -->; earliest date 2026-06-19
 - [HoopoeLinux](https://distrowatch.com/table.php?distribution=hoopoelinux) — Linux; based on Ubuntu; Belgium; Desktop , Live Medium , Privacy Release Model: Init: -->; earliest date 2026-10-15
 - [hybrid-d77](https://distrowatch.com/table.php?distribution=hybridd77) — BSD , Linux; based on Chimera; Portugal; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-11-13
 - [iDeal OS](https://distrowatch.com/table.php?distribution=ideal) — Linux; based on Debian, MX Linux; Switzerland; Desktop , Live Medium Release Model: Init: -->; earliest date 2025-08-07
@@ -186,6 +190,10 @@
 - [Lilidog](https://distrowatch.com/table.php?distribution=lilidog) — Linux; based on Debian; USA; Desktop , Live Medium , Old Computers Release Model: Init: -->; earliest date 2025-03-01
 - [Lingmo OS](https://distrowatch.com/table.php?distribution=lingmo) — Linux; based on Debian; China; Desktop , Live Medium Release Model: Init: -->; earliest date 2024-09-26
 - [Linkat](https://distrowatch.com/table.php?distribution=linkat) — Linux; based on Ubuntu; Spain; Desktop , Education , Live Medium Release Model: Init: -->; earliest date 2023-08-30
+- [Linux Engineer Toolkit Live (LengToolkit)](https://distrowatch.com/table.php?distribution=lengtoolkit) — Linux; based on Debian; Türkiye; Data Rescue , Disk Management , Live Medium Release Model: Init: -->; earliest date 2026-03-27
+- [Linux Kamarada](https://distrowatch.com/table.php?distribution=kamarada) — Linux; based on openSUSE; Brazil; Desktop , Live Medium , Server Release Model: Init: -->; earliest date 2025-07-04
+- [Linux Q83](https://distrowatch.com/table.php?distribution=q83) — Linux; based on Debian, Debian; Poland; Desktop , Live Medium , Raspberry Pi Release Model: Init: -->; earliest date 2026-10-10
+- [Linux Schools](https://distrowatch.com/table.php?distribution=linuxschools) — Linux; based on Debian, Ubuntu; United Kingdom; Education , Live Medium Release Model: Init: -->; earliest date 2007-06-11
 - [LinuxCNC](https://distrowatch.com/table.php?distribution=linuxcnc) — Linux; based on Debian; Germany; Live Medium , Raspberry Pi , Specialist Release Model: Init: -->; earliest date 2025-01-27
 - [LinuxConsole](https://distrowatch.com/table.php?distribution=linuxconsole) — Linux; based on nothing (independent); France; Desktop , Gaming , Live Medium , Old Computers Release Model: Init: -->; earliest date 2003-05-07
 - [LinuxHub Prime](https://distrowatch.com/table.php?distribution=linuxhub) — Linux; based on Arch; USA; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-03-11
@@ -264,6 +272,7 @@
 - [Plop Linux](https://distrowatch.com/table.php?distribution=plop) — Linux; based on nothing (independent); Austria; Data Rescue , Desktop , Live Medium , Raspberry Pi , Server Release Model: Init: -->; earliest date 2009-08-02
 - [PluriOS](https://distrowatch.com/table.php?distribution=plurios) — Linux; based on Debian, Ubuntu; Bolivia; Desktop , Live Medium Release Model: Init: -->; earliest date 2022-09-03
 - [PolonOS](https://distrowatch.com/table.php?distribution=polonos) — Linux; based on Debian; Poland; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-12-07
+- [Porteus Kiosk](https://distrowatch.com/table.php?distribution=porteuskiosk) — Linux; based on Gentoo; Ireland; Live Medium , Specialist Release Model: Init: -->; earliest date 2014-12-08
 - [PorteuX](https://distrowatch.com/table.php?distribution=porteux) — Linux; based on Slackware; Global; Desktop , Immutable , Live Medium Release Model: Init: -->; earliest date 2024-08-29
 - [Predator-OS](https://distrowatch.com/table.php?distribution=predator) — Linux; based on Debian; Iran; Desktop , Forensics , Live Medium , Privacy , Security Release Model: Init: -->; earliest date 2024-12-18
 - [PrimTux](https://distrowatch.com/table.php?distribution=primtux) — Linux; based on Debian, Mint; France; Desktop , Education , Raspberry Pi Release Model: Init: -->; earliest date 2016-04-02
@@ -337,6 +346,8 @@
 - [TurnKey Linux](https://distrowatch.com/table.php?distribution=turnkey) — Linux; based on Debian; USA; Server Release Model: Init: -->; earliest date 2011-12-06
 - [UBLinux](https://distrowatch.com/table.php?distribution=ublinux) — Linux; based on Arch; Russia; Desktop , Education , Live Medium , Server Release Model: Init: -->; earliest date 2024-12-17
 - [UBports](https://distrowatch.com/table.php?distribution=ubports) — Linux; based on Ubuntu; Norway; Immutable , Mobile Release Model: Init: -->; earliest date 2015-04-23
+- [Ubuntu Pack](https://distrowatch.com/table.php?distribution=ubuntudp) — Linux; based on Debian, Ubuntu; Ukraine; Beginners , Live Medium , Desktop Release Model: Init: -->; earliest date 2012-02-05
+- [Ubuntu Sway Remix](https://distrowatch.com/table.php?distribution=ubuntusway) — Linux; based on Debian, Ubuntu; Russia; Desktop , Live Medium , Raspberry Pi Release Model: Init: -->; earliest date 2024-10-19
 - [Ufficio Zero Linux OS](https://distrowatch.com/table.php?distribution=ufficiozero) — Linux; based on Debian, Devuan, Mint, PCLinuxOS; Italy; Data Rescue , Desktop , Education , Live Medium Release Model: Init: -->; earliest date 2005-06-16
 - [Umbra Linux](https://distrowatch.com/table.php?distribution=umbra) — Linux; based on LFS; Poland; Desktop , Live Medium Release Model: Init: -->; earliest date 2026-09-02
 - [umbrelOS](https://distrowatch.com/table.php?distribution=umbrelos) — Linux; based on Debian; USA; Server , Raspberry Pi Release Model: Init: -->; earliest date 2025-05-09
@@ -381,7 +392,7 @@
 - [ZEPHIX](https://distrowatch.com/table.php?distribution=zephix) — Linux; based on Debian; Malta; Desktop , Live Medium Release Model: Init: -->; earliest date 2022-05-01
 - [ZimaOS](https://distrowatch.com/table.php?distribution=zimaos) — Linux; based on nothing (independent); China; Server , NAS Release Model: Init: -->; earliest date 2025-09-26
 
-### Missing, discontinued (575)
+### Missing, discontinued (595)
 
 - [2XOS](https://distrowatch.com/table.php?distribution=2x) — Linux; based on Debian; Malta; Thin Client Release Model: Init: -->; earliest date 2005-11-10
 - [AbulÉdu](https://distrowatch.com/table.php?distribution=abuledu) — Linux; based on Debian, Ubuntu; France; Education , Live Medium , Server , Thin Client Release Model: Init: -->; earliest date 2008-10-15
@@ -400,6 +411,7 @@
 - [Ankur Bangla](https://distrowatch.com/table.php?distribution=ankur) — Linux; based on Debian, Ubuntu; Bangladesh; Desktop , Live Medium Release Model: Init: -->; earliest date 2003-12-19
 - [Annvix](https://distrowatch.com/table.php?distribution=annvix) — Linux; based on Mandriva; Canada; Server , Security Release Model: Init: -->; earliest date 2004-06-03
 - [AnNyung Linux](https://distrowatch.com/table.php?distribution=annyung) — Linux; based on Fedora; South Korea; Server Release Model: Init: -->; earliest date 2003-06-14
+- [Anonym.OS LiveCD](https://distrowatch.com/table.php?distribution=anonymos) — BSD; based on OpenBSD; USA; Live Medium , Privacy Release Model: Init: -->; earliest date 2006-01-14
 - [ANTEMIUM Linux](https://distrowatch.com/table.php?distribution=antemium) — Linux; based on Debian; France; Old Computers Release Model: Init: -->; earliest date 2004-04-20
 - [Antomic GNU/Linux](https://distrowatch.com/table.php?distribution=antomic) — Linux; based on LFS; India; Release Model: Init: -->; earliest date 2002-09-27
 - [APODIO](https://distrowatch.com/table.php?distribution=apodio) — Linux; based on Debian, Ubuntu; France; Multimedia , Live Medium Release Model: Init: -->; earliest date 2004-11-20
@@ -424,6 +436,7 @@
 - [Atomix](https://distrowatch.com/table.php?distribution=atomix) — Linux; based on Fedora; Serbia; Desktop , Server Release Model: Init: -->; earliest date 2005-06-20
 - [Audiophile Linux](https://distrowatch.com/table.php?distribution=audiophile) — Linux; based on Arch; Ireland; Live Medium , Multimedia Release Model: Init: -->; earliest date 2017-04-15
 - [Augustux](https://distrowatch.com/table.php?distribution=augustux) — Linux; based on Debian, KNOPPIX; Spain; Live Medium Release Model: Init: -->; earliest date 2003-05-20
+- [Aurora SPARC Linux](https://distrowatch.com/table.php?distribution=aurorasparc) — Linux; based on Fedora; USA; Desktop Release Model: Init: -->; earliest date 2003-01-18
 - [Aurox Linux](https://distrowatch.com/table.php?distribution=aurox) — Linux; based on Fedora; Poland; Desktop , Live Medium Release Model: Init: -->; earliest date 2002-11-13
 - [BackSlash Linux](https://distrowatch.com/table.php?distribution=backslash) — Linux; based on Debian, Ubuntu; India; Desktop , Live Medium Release Model: Init: -->; earliest date 2017-12-25
 - [Baltix GNU/Linux](https://distrowatch.com/table.php?distribution=baltix) — Linux; based on Debian, Ubuntu; Lithuania; Desktop , Live Medium Release Model: Init: -->; earliest date 2008-12-16
@@ -570,6 +583,7 @@
 - [GNIX-Vivo](https://distrowatch.com/table.php?distribution=gnix) — Linux; based on Debian, Ubuntu; Spain; Desktop , Live Medium Release Model: Init: -->; earliest date 2005-02-24
 - [GNOBSD](https://distrowatch.com/table.php?distribution=gnobsd) — BSD; based on OpenBSD; Germany; Desktop , Live Medium Release Model: Init: -->; earliest date 2010-01-19
 - [gNOX](https://distrowatch.com/table.php?distribution=gnox) — Linux; based on Slackware; United Kingdom; Live Medium Release Model: Init: -->; earliest date 2004-12-21
+- [GNU/Linux Kinneret](https://distrowatch.com/table.php?distribution=kinneret) — Linux; based on Debian; Israel; Live Medium Release Model: Init: -->; earliest date 2005-01-10
 - [GNUstep Live CD](https://distrowatch.com/table.php?distribution=gnustep) — Linux; based on Debian, Morphix; Switzerland; Free Software , Live Medium , Raspberry Pi Release Model: Init: -->; earliest date 2004-02-25
 - [Grafpup Linux](https://distrowatch.com/table.php?distribution=grafpup) — Linux; based on Puppy; USA; Multimedia , Live Medium Release Model: Init: -->; earliest date 2006-02-01
 - [Granular Linux](https://distrowatch.com/table.php?distribution=granular) — Linux; based on Mandriva, PCLinuxOS; India; Desktop , Live Medium Release Model: Init: -->; earliest date 2007-02-27
@@ -641,6 +655,7 @@
 - [knopILS](https://distrowatch.com/table.php?distribution=knopils) — Linux; based on Debian, KNOPPIX; Italy; Live Medium Release Model: Init: -->; earliest date 2004-02-01
 - [Knoppel](https://distrowatch.com/table.php?distribution=knoppel) — Linux; based on Debian; Greece; Live Medium Release Model: Init: -->; earliest date 2004-05-26
 - [Knopperdisk](https://distrowatch.com/table.php?distribution=knopperdisk) — Linux; based on Gentoo; Netherlands; Live Medium Release Model: Init: -->; earliest date 2004-12-29
+- [Knoppix 64](https://distrowatch.com/table.php?distribution=knoppix64) — Linux; based on Debian, KNOPPIX; France; Live Medium Release Model: Init: -->; earliest date 2004-05-31
 - [KnoppiXMAME](https://distrowatch.com/table.php?distribution=knoppixmame) — Linux; based on Debian, KNOPPIX; USA; Specialist Release Model: Init: -->; earliest date 2004-02-03
 - [KnoSciences](https://distrowatch.com/table.php?distribution=knosciences) — Linux; based on Debian, KNOPPIX; Réunion; Education , Live Medium Release Model: Init: -->; earliest date 2006-02-06
 - [Komodo Linux](https://distrowatch.com/table.php?distribution=komodo) — Linux; based on Mandriva, PCLinuxOS; Canada; Desktop , Live Medium Release Model: Init: -->; earliest date 2006-05-01
@@ -665,7 +680,18 @@
 - [Linguas OS](https://distrowatch.com/table.php?distribution=linguasos) — Linux; based on Mandriva, PCLinuxOS; USA; Specialist Release Model: Init: -->; earliest date 2008-03-19
 - [LinHES](https://distrowatch.com/table.php?distribution=linhes) — Linux; based on Arch; USA; Live Medium , MythTV Release Model: Init: -->; earliest date 2004-06-14
 - [LinnexOS](https://distrowatch.com/table.php?distribution=linnexos) — Linux; based on Mandriva, PCLinuxOS; Poland; Desktop , Live Medium Release Model: Init: -->; earliest date 2005-08-25
+- [Linux Bootable Business Card (LNX-BBC)](https://distrowatch.com/table.php?distribution=lnxbbc) — Linux; based on nothing (independent); USA; Data Rescue , Live Medium Release Model: Init: -->; earliest date 2001-08-16
+- [Linux Caixa Mágica](https://distrowatch.com/table.php?distribution=caixamagica) — Linux; based on Debian, Ubuntu; Portugal; Desktop Release Model: Init: -->; earliest date 2002-04-19
+- [Linux Live Game Project](https://distrowatch.com/table.php?distribution=llgp) — Linux; based on Debian, KNOPPIX; Italy; Live Medium , Specialist Release Model: Init: -->; earliest date 2004-06-23
+- [Linux LiveCD Router](https://distrowatch.com/table.php?distribution=livecdrouter) — Linux; based on Slackware; Argentina; Firewall Release Model: Init: -->; earliest date 2004-02-07
+- [Linux Loco](https://distrowatch.com/table.php?distribution=loco) — Linux; based on Debian, Progeny; Argentina; Desktop Release Model: Init: -->; earliest date 2004-04-17
+- [Linux Mangaka](https://distrowatch.com/table.php?distribution=mangaka) — Linux; based on Debian, Ubuntu; Austria; Desktop , Live Medium Release Model: Init: -->; earliest date 2009-06-16
+- [Linux Media Lab Distribution](https://distrowatch.com/table.php?distribution=medialab) — Linux; based on Red Hat; Japan; Desktop Release Model: Init: -->; earliest date 2002-02-22
+- [Linux Netwosix](https://distrowatch.com/table.php?distribution=netwosix) — Linux; based on Slackware; Italy; Data Rescue , Server , Security Release Model: Init: -->; earliest date 2004-01-31
+- [Linux XP](https://distrowatch.com/table.php?distribution=linuxxp) — Linux; based on Fedora; Russia; Desktop , Live Medium Release Model: Init: -->; earliest date 2004-11-29
 - [Linux+ Live](https://distrowatch.com/table.php?distribution=linuxplus) — Linux; based on Fedora, Aurox; Poland; Live Medium Release Model: Init: -->; earliest date 2005-01-31
+- [Linux-EduCD](https://distrowatch.com/table.php?distribution=linuxeducd) — Linux; based on PCLinuxOS; Poland; Education , Live Medium Release Model: Init: -->; earliest date 2005-08-26
+- [linuX-gamers Live DVD](https://distrowatch.com/table.php?distribution=linuxgamers) — Linux; based on Arch; Germany; Gaming , Live Medium Release Model: Init: -->; earliest date 2007-06-09
 - [Linux4all LiveCd](https://distrowatch.com/table.php?distribution=rpmlive) — Linux; based on Fedora; Germany; Live Medium Release Model: Init: -->; earliest date 2004-06-04
 - [LinuxBBQ](https://distrowatch.com/table.php?distribution=linuxbbq) — Linux; based on Debian; China; Live Medium Release Model: Init: -->; earliest date 2014-06-08
 - [LinuxDefender Live! CD](https://distrowatch.com/table.php?distribution=defender) — Linux; based on Debian, KNOPPIX; Romania; Live Medium Release Model: Init: -->; earliest date 2003-12-18
@@ -763,6 +789,7 @@
 - [P!tux Linux](https://distrowatch.com/table.php?distribution=drinou) — Linux; based on Slackware; France; Old Computers Release Model: Init: -->; earliest date 2005-01-05
 - [PAIPIX](https://distrowatch.com/table.php?distribution=paipix) — Linux; based on Debian; Portugal; Education , Live Medium Release Model: Init: -->; earliest date 2005-02-07
 - [PapugLinux](https://distrowatch.com/table.php?distribution=papug) — Linux; based on Gentoo; France; Live Medium , Old Computers Release Model: Init: -->; earliest date 2006-10-15
+- [Pardus Topluluk](https://distrowatch.com/table.php?distribution=pardustopluluk) — Linux; based on Debian; Türkiye; Desktop , Live Medium Release Model: Init: -->; earliest date 2013-04-13
 - [Parsix GNU/Linux](https://distrowatch.com/table.php?distribution=parsix) — Linux; based on Debian; Iran; Desktop , Live Medium Release Model: Init: -->; earliest date 2005-03-15
 - [Parslinux GNU/Linux](https://distrowatch.com/table.php?distribution=parslinux) — Linux; based on Slackware, Slax; Iran; Desktop , Live Medium Release Model: Init: -->; earliest date 2009-03-01
 - [Parted Magic](https://distrowatch.com/table.php?distribution=partedmagic) — Linux; based on Slackware; USA; Data Rescue , Disk Management , Load To RAM , Live Medium Release Model: Init: -->; earliest date 2007-10-26
@@ -802,6 +829,7 @@
 - [RasPlex](https://distrowatch.com/table.php?distribution=rasplex) — Linux; based on OpenELEC; USA; Multimedia , Raspberry Pi Release Model: Init: -->; earliest date 2021-10-02
 - [RAYS](https://distrowatch.com/table.php?distribution=sunwah) — Linux; based on Debian; China; Desktop Release Model: Init: -->; earliest date 2004-08-01
 - [Rebellin Linux](https://distrowatch.com/table.php?distribution=rebellin) — Linux; based on Debian; India; Beginners , Desktop , Live Medium Release Model: Init: -->; earliest date 2012-08-19
+- [Red Office Linux](https://distrowatch.com/table.php?distribution=redoffice) — Linux; based on Red Hat; China; Desktop Release Model: Init: -->; earliest date 2002-02-04
 - [Redo Rescue](https://distrowatch.com/table.php?distribution=redo) — Linux; based on Debian, Ubuntu; USA; Data Rescue , Live Medium Release Model: Init: -->; earliest date 2012-05-15
 - [redWall Firewall](https://distrowatch.com/table.php?distribution=redwall) — Linux; based on Gentoo; Switzerland; Firewall Release Model: Init: -->; earliest date 2004-07-01
 - [Resala Linux](https://distrowatch.com/table.php?distribution=resala) — Linux; based on Fedora; Egypt; Desktop Release Model: Init: -->; earliest date 2004-07-06
@@ -910,12 +938,15 @@
 - [tuxtrans](https://distrowatch.com/table.php?distribution=tuxtrans) — Linux; based on Debian, Xubuntu; Austria; Desktop , Live Medium , Specialist Release Model: Init: -->; earliest date 2016-11-12
 - [U-lite](https://distrowatch.com/table.php?distribution=ulite) — Linux; based on Debian, Ubuntu; USA; Desktop , Live Medium , Old Computers Release Model: Init: -->; earliest date 2008-08-27
 - [UberStudent](https://distrowatch.com/table.php?distribution=uberstudent) — Linux; based on Debian, Ubuntu; USA; Beginners , Desktop , Education , Live Medium Release Model: Init: -->; earliest date 2010-07-05
+- [Ubuntu GNOME](https://distrowatch.com/table.php?distribution=ubuntugnome) — Linux; based on Debian, Ubuntu; Isle of Man; Desktop , Live Medium Release Model: Init: -->; earliest date 2013-04-25
+- [Ubuntu Rescue Remix](https://distrowatch.com/table.php?distribution=ubunturescue) — Linux; based on Debian, Ubuntu; Canada; Data Rescue Release Model: Init: -->; earliest date 2009-04-28
 - [UHU-Linux](https://distrowatch.com/table.php?distribution=uhu) — Linux; based on nothing (independent); Hungary; Desktop , Live Medium Release Model: Init: -->; earliest date 2003-04-18
 - [Ulteo Open Virtual Desktop](https://distrowatch.com/table.php?distribution=ulteo) — Linux; based on Debian, Ubuntu; France; Server Release Model: Init: -->; earliest date 2006-12-07
 - [Ultima Linux](https://distrowatch.com/table.php?distribution=ultima) — Linux; based on Slackware; USA; Desktop , Live Medium Release Model: Init: -->; earliest date 2005-03-18
 - [Underground Desktop](https://distrowatch.com/table.php?distribution=underground) — Linux; based on Arch; Italy; Desktop Release Model: Init: -->; earliest date 2005-03-29
 - [United Linux](https://distrowatch.com/table.php?distribution=united) — Linux; based on openSUSE; USA; Desktop , Server Release Model: Init: -->; earliest date 2002-05-30
 - [Untangle NG Firewall](https://distrowatch.com/table.php?distribution=untangle) — Linux; based on Debian; USA; Firewall , Server Release Model: Init: -->; earliest date 2008-10-29
+- [uOS - The Micro Operating System](https://distrowatch.com/table.php?distribution=uosmicro) — Linux; based on nothing (independent); USA; Desktop Release Model: Init: -->; earliest date 2002-11-03
 - [URIX OS](https://distrowatch.com/table.php?distribution=urix) — Linux; based on openSUSE; Bulgaria; Forensics , Live DVD , Security Release Model: Init: -->; earliest date 2005-05-06
 - [Userful Desktop](https://distrowatch.com/table.php?distribution=userful) — Linux; based on Fedora, Red Hat; Canada; Education , Thin Client Release Model: Init: -->; earliest date 2008-08-11
 - [UserLinux](https://distrowatch.com/table.php?distribution=userlinux) — Linux; based on Debian; USA; Desktop , Server Release Model: Init: -->; earliest date 2004-09-09

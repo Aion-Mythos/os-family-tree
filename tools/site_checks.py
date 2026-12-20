@@ -120,8 +120,9 @@ def apply(D, checks, dw=None, levenez=None, epocalc=None):
     par = {}
     for e in D["edges"]:
         if not e.get("lg") and e["k"] in ("based", "same", "fork", "remaster"): par.setdefault(e["h"], set()).add(e["t"])
-    def descends(p, a, depth=4):   # is p the same as a, or a later system in a's line?
-        seen, front = {p}, {p}
+    def descends(p, a, depth=4, avoid=None):   # is p the same as a, or a later system in a's line (not via `avoid`)?
+        if p == avoid: return False
+        seen, front = {p, avoid}, {p}
         for _ in range(depth):
             if a in front: return True
             front = {t for x in front for t in par.get(x, ()) if t not in seen}; seen |= front
@@ -201,7 +202,7 @@ def apply(D, checks, dw=None, levenez=None, epocalc=None):
                 a, k, b = m.groups()
                 said = says.get(b)
                 if said is not None and k in ("based", "same", "fork", "remaster") :
-                    hit = [h for h in said if descends(h[0], a)]
+                    hit = [h for h in said if descends(h[0], a, avoid=b)]
                     if hit:
                         _, qq, who, hu, hd = hit[0]
                         who_t = f"{name_of(by.get(b))}'s official website" if who == "its official website" else who

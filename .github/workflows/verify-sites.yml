@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Reads each system's official website, DistroWatch, Lévénez's Unix History and the Epocalc OS database, then proposes the results as a pull request.
 # Runs here because it needs open internet access. Nothing is merged without a person.
+# A push to a claude/** branch only runs the readers whose results are not saved yet.
 name: Check official websites, DistroWatch, Levenez and Epocalc
 on:
   workflow_dispatch:
@@ -28,19 +29,19 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Read DistroWatch
-        if: github.event_name != 'workflow_dispatch' || inputs.what == 'both' || inputs.what == 'distrowatch'
+        if: (github.event_name == 'push' && hashFiles('data/distrowatch.json') == '') || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'distrowatch'))
         continue-on-error: true
         run: python3 tools/distrowatch.py
       - name: Read Levenez's Unix History
-        if: github.event_name != 'workflow_dispatch' || inputs.what == 'both' || inputs.what == 'levenez'
+        if: (github.event_name == 'push' && hashFiles('data/levenez.json') == '') || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'levenez'))
         continue-on-error: true
         run: python3 tools/levenez.py
       - name: Read the Epocalc OS database
-        if: github.event_name != 'workflow_dispatch' || inputs.what == 'both' || inputs.what == 'epocalc'
+        if: (github.event_name == 'push' && hashFiles('data/epocalc.json') == '') || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'epocalc'))
         continue-on-error: true
         run: python3 tools/epocalc.py
       - name: Read the official websites
-        if: github.event_name != 'workflow_dispatch' || inputs.what == 'both' || inputs.what == 'websites'
+        if: (github.event_name == 'push' && hashFiles('data/site-checks.json') == '') || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'websites'))
         continue-on-error: true
         run: python3 tools/verify_sites.py
       - name: Show the results on the cards (no Graphviz needed)

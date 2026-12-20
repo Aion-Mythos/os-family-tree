@@ -1,11 +1,12 @@
 ## Official website check, 2026-12-20
 
 - Websites found: 399 · up: 312 · not working: 87
-- Added as a source: 620
+- Added as a source: 589
 - Open questions answered: 8
-- Questions given a hint (left open for a person): 120
-- Sites naming a different parent than the tree: 12
-- Systems matched to a DistroWatch page: 328
+- Questions given a hint (left open for a person): 117
+- Sites naming a different parent than the tree: 10
+- Systems matched to a DistroWatch page: 297
+- Systems matched to Lévénez's Unix History: 0 · to the Epocalc database: 0
 - Systems back to high confidence: 56
 
 ### Answered
@@ -26,8 +27,6 @@
 - `debHurd`: Relationship debian -[based]-> debHurd is uncertain. — Its official website names GNU Project / GNU operating system instead: “t ] Debian GNU/Hurd Introduction The Hurd is a set of servers running on top of the GNU Mach microkernel. Together they build the base for the GNU operating sys”
 - `slackware`: Relationship slackware -[based]-> kwort is uncertain. — DistroWatch names CRUX instead: “Based on: CRUX”
 - `debian`: Relationship debian -[based]-> debHurd is uncertain. — Its official website names GNU Project / GNU operating system instead: “t ] Debian GNU/Hurd Introduction The Hurd is a set of servers running on top of the GNU Mach microkernel. Together they build the base for the GNU operating sys”
-- `redos`: Relationship rhel -[based]-> redos is uncertain. — DistroWatch names Red Hat Linux instead: “Based on: Red Hat”
-- `rhel`: Relationship rhel -[based]-> redos is uncertain. — DistroWatch names Red Hat Linux instead: “Based on: Red Hat”
 - `slemicro`: Relationship sles -[based]-> slemicro is uncertain. — DistroWatch names openSUSE MicroOS instead: “Based on: openSUSE”
 - `sles`: Relationship sles -[based]-> slemicro is uncertain. — DistroWatch names openSUSE MicroOS instead: “Based on: openSUSE”
 - `copperhead`: Relationship copperhead -[based]-> grapheneos is uncertain. — Its official website names Android / Android Open Source Project instead: “RAPHENEOS_TAG NEW_AOSP_TAG..NEW_GRAPHENEOS_TAG to see how our changes on top of AOSP have changed between releases without looking at the upstream AOSP ch”

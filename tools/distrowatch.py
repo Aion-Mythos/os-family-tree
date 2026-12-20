@@ -72,8 +72,25 @@ def parse(slug, page):
             "category": f.get("Category", ""), "status": st, "first_date": dates[0] if dates else ""}
 
 
+def match(r, slug, idx):
+    """Whole-name match only: a prefix match paired "Ubuntu Sway Remix" with Ubuntu."""
+    return site_checks.match_exact(r["name"], idx) or site_checks.match_exact(slug.replace("-", " "), idx)
+
+
+def rematch_and_report(out):
+    D = json.loads((ROOT / "web3" / "data.json").read_text())
+    idx = site_checks.name_index(D["nodes"])
+    for slug, r in out["entries"].items(): r["tree_id"] = match(r, slug, idx)
+    (ROOT / "data" / "distrowatch.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    _report(out, out["entries"])
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--rematch", action="store_true", help="match the saved data/distrowatch.json again, without reading DistroWatch")
+    a = ap.parse_args()
+    if a.rematch:
+        return rematch_and_report(json.loads((ROOT / "data" / "distrowatch.json").read_text()))
     rp = urllib.robotparser.RobotFileParser()
     try: rp.parse(get(BASE + "robots.txt").splitlines())
     except Exception: rp.parse([])
@@ -89,8 +106,6 @@ def main():
         time.sleep(2)
     print(len(found), "candidate pages")
     if a.limit: found = found[:a.limit]
-    D = json.loads((ROOT / "web3" / "data.json").read_text())
-    idx = site_checks.name_index(D["nodes"])
     entries = {}
     for i, s in enumerate(found):
         u = BASE + "table.php?distribution=" + s
@@ -102,12 +117,13 @@ def main():
             except Exception as e:
                 print("retry" if attempt < 2 else "skip", s, e); time.sleep(10 * (attempt + 1))
         if r:
-            r["tree_id"] = site_checks.match_name(r["name"], idx) or site_checks.match_name(s, idx)
             entries[s] = r
         if i % 100 == 0: print(i, len(entries))
         time.sleep(2)
-    out = {"checked": TODAY.isoformat(), "how": "tools/distrowatch.py", "entries": dict(sorted(entries.items()))}
-    (ROOT / "data" / "distrowatch.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    rematch_and_report({"checked": TODAY.isoformat(), "how": "tools/distrowatch.py", "entries": dict(sorted(entries.items()))})
+
+
+def _report(out, entries):
     miss = [r for r in entries.values() if not r["tree_id"]]
     by_st = {}
     for r in miss: by_st.setdefault(r["status"] or "Unknown", []).append(r)
