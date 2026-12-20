@@ -27,7 +27,7 @@
   --anc:#8a5601;--des:#006c93;--path:#5c5979;--ok:#05773b;--warn:#8a5601;--bad:#ac312a;
   --ok-wash:#dbf2e0;--warn-wash:#fbe8ce;--bad-wash:#fee4e0;--info-wash:#d8effc;
   --shadow:0 16px 40px rgba(20,22,34,.16);--scrim:rgba(24,26,36,.38);--glass:rgba(250,251,253,.92)}
-:root{--bar:60px;--tl:0px;--r:14px;--hd:'Space Grotesk',Inter,system-ui,sans-serif}
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--bar:60px;--tl:0px;--r:14px;--hd:'Space Grotesk',Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
@@ -113,84 +113,146 @@ body.panel-open .zoom{display:none}
 #overview .ovsubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:10px}
 #overview .ovsubs button{min-height:40px;border-radius:999px;font-size:14px;padding:0 12px}
 #overview .ovvirt{margin:2px 0 4px;color:var(--mute);font-size:13px}
-.sheet h2{margin:0;font-size:28px;line-height:1.08;padding-right:52px}
-.sheet h3{margin:22px 0 8px;font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
-.sheet .close{position:absolute;z-index:3;top:10px;right:10px;font-size:22px;padding:0;border-radius:50%;background:transparent;border-color:transparent}
-.sub{color:var(--mute);margin:4px 0 0}
-.hero{position:relative;margin:-18px -16px 0;padding:18px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
-.hero .kick{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding-right:44px;letter-spacing:.02em}
+.sheet h2{margin:0;font-size:28px;line-height:1.1;padding-right:48px;overflow-wrap:anywhere}
+.sheet h2.ph{font-size:22px;padding-right:0;margin-top:var(--s2)}
+.sheet h3{margin:var(--s5) 0 var(--s2);font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.sheet h4.sh{margin:var(--s4) 0 var(--s2);font:600 13px Inter,sans-serif;color:var(--mute)}
+.psec{margin-top:var(--s5)}.psec>h3:first-child{margin-top:0}.psec.first{margin-top:var(--s3)}
+.sheet .close{position:sticky;top:6px;float:right;z-index:6;width:44px;height:44px;margin:-10px -8px -34px var(--s2);font-size:22px;padding:0;border-radius:50%;background:var(--panel);border-color:var(--line)}
+.sub{color:var(--mute);margin:var(--s1) 0 0;overflow-wrap:anywhere}
+.hero{position:relative;margin:-18px -16px 0;padding:20px 16px var(--s4);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
+.hero .kick{font-size:12px;color:var(--mute);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;margin-bottom:var(--s2);padding-right:52px;letter-spacing:.02em}
+.hero .kind{font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:11px;color:var(--ink);opacity:.75}
+.hero .years{margin:var(--s2) 0 0;font:500 15px var(--hd);color:var(--mute)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap;background:var(--wash);color:var(--on-wash)}
 .badge.ok{background:var(--ok-wash);color:var(--ok)}.badge.warn{background:var(--warn-wash);color:var(--warn)}.badge.bad{background:var(--bad-wash);color:var(--bad)}.badge.info{background:var(--info-wash);color:var(--des)}
 .badge.new{background:var(--acc);color:var(--on-acc)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow-wrap:anywhere}
 .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;flex:none}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;position:relative}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);position:relative;min-width:0}
 .card.wide{grid-column:1/-1}
-.card>span{display:block;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
-.card b{display:block;font-weight:600;line-height:1.25;font-size:15px}
-.card small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:3px}
-.card .big{font:500 26px/1.05 var(--hd)}
-.card.acc{background:var(--wash);border-color:transparent}.card.acc b,.card.acc .big{color:var(--on-wash)}
+.card dt{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:var(--s1)}
+.card dd{margin:0;font-weight:600;line-height:1.3;font-size:15px;overflow-wrap:anywhere}
+.card dd small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:3px}
+.card .big{display:block;font:500 26px/1.05 var(--hd)}
+.card.acc{background:var(--wash);border-color:transparent}.card.acc dd,.card.acc .big{color:var(--on-wash)}
 .meter{display:flex;gap:3px;margin-top:6px}.meter i{flex:1;height:5px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--acc)}
-.life{margin-top:12px}
+.life{margin-top:var(--s3)}
 .life svg{display:block;width:100%;height:34px}
-.counts{display:flex;gap:8px;margin-top:12px}
-.counts div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;border-left:4px solid}
+.counts{display:flex;gap:var(--s2)}
+.counts div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);border-left:4px solid}
 .counts b{display:block;font:500 28px/1.05 var(--hd)}
 .counts span{font-size:13px;color:var(--mute)}
-.sheet .seg{margin-top:10px}
+.sheet .seg{margin-top:var(--s3)}
+.sheet .row{margin-top:var(--s3)}
+.sheet .linkrow{margin-top:0}
+.clist{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.clist:not(.open) .xtra,.links:not(.open) .xtra,.grp:not(.open) .xtra,.steps:not(.open) .xtra{display:none}
+button.more{min-height:36px;padding:0 12px;font-size:13px;font-weight:500;border-radius:99px;background:transparent;border:1px dashed var(--line2);color:var(--mute)}
+button.more:hover{color:var(--ink);border-color:var(--acc)}
+.xt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.xtw.open .xt{display:block}
+.desc .xt{-webkit-line-clamp:4}
+.xtw>button.more{min-height:32px;margin-top:2px;padding:0;border:0;border-radius:6px;text-decoration:underline;text-underline-offset:3px;color:var(--mute);background:transparent}
+.xtw>button.more[hidden]{display:none}
 .links{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .links li>button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px}
-.links button .t{display:block;font-weight:600;line-height:1.25}
+.links .lt{min-width:0}
+.links button .t{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .links button .l{display:block;font-size:13px;color:var(--mute);line-height:1.3}
 .links button.dim{opacity:.45}
 .links .none{color:var(--mute);font-size:14px}
-.links details{margin:2px 0 4px 12px;font-size:13px;color:var(--mute)}
-.links summary{cursor:pointer;color:var(--faint);font-size:12px}
+.links li.moreli{display:block}.links .moreli .more{width:100%}
+.links li{min-width:0}
+.links details{margin:var(--s1) 0 var(--s2) var(--s3);font-size:13px;color:var(--mute)}
+.links summary{cursor:pointer;color:var(--faint);font-size:12px;min-height:28px;display:flex;align-items:center}
+.links .evn{margin:var(--s1) 0 var(--s2)}
 .kline{flex:none}
-.note{font-size:13px;color:var(--mute);margin:14px 0 0}
-.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin:var(--s4) 0 0;overflow-wrap:anywhere}
+.row{display:flex;gap:var(--s2);margin-top:var(--s4);flex-wrap:wrap}
 .row a.btn,a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none}
 .row a.btn:hover,a.btn:hover{border-color:var(--line2)}
 .btn.pri,button.pri{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}
 .btn.pri:hover,button.pri:hover{background:var(--acc-press);border-color:var(--acc-press)}
+.lab{display:inline-block;font:600 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-right:6px}
+.lab.ok{color:var(--ok)}
+.host{overflow-wrap:anywhere;word-break:break-all}
 .srcs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.srcs li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.4}
-.srcs a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
-.srcs .pub{color:var(--faint);font-size:12px}
-.srcs q{display:block;color:var(--mute);margin-top:3px;quotes:none}
+.srcs li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:var(--s2) var(--s3);font-size:13px;line-height:1.4;min-width:0}
+.trail .srcs li{background:var(--panel)}
+.srcs .st a,.srcs .st b{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.srcs .pub{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.srcs .sup{margin-top:6px;color:var(--mute)}.srcs .sup .lab{display:block;margin:0 0 2px}
 .cor{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.trail{margin:18px 0 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);overflow:hidden}
-.trail>header{padding:14px 16px 10px}
-.trail>header h3{margin:0 0 8px}
+a,.sheet a{overflow-wrap:anywhere}
+
+/* audit trail */
+.trail{margin:var(--s5) 0 0;border:1px solid var(--line);border-radius:16px;background:var(--panel2);overflow:hidden}
+.trail>header{padding:var(--s3) var(--s4) var(--s3)}
+.trail .th{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.trail>header h3{margin:0}
+.trail .th .more{min-height:32px}
 .trail .sum{display:flex;flex-wrap:wrap;gap:6px}
-.trail .sum span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
-.trail .sum b{color:var(--ink);font-weight:600}
-.trail details{border-top:1px solid var(--line);padding:0 16px}
-.trail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}
+.trail .cb{min-height:36px;font-size:13px;padding:0 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.trail .cb b{color:var(--ink);font-weight:600}
+.trail .cb:hover{border-color:var(--acc)}
+.trail .cb.warn{background:var(--warn-wash);border-color:transparent;color:var(--warn)}.trail .cb.warn b{color:var(--warn)}
+.trail .cb.good{background:var(--ok-wash);border-color:transparent;color:var(--ok)}.trail .cb.good b{color:var(--ok)}
+.trail details{border-top:1px solid var(--line);padding:0 var(--s4)}
+.trail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;border-radius:8px}
+.trail summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .trail summary::-webkit-details-marker{display:none}
 .trail summary i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
-.trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint)}
-.trail small.hint{color:var(--ink);border-left:2px solid var(--acc);padding-left:8px;margin-top:6px}
-.trail small.hint a{color:inherit}
+.trail summary .ti{min-width:0}
+.trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint);text-align:right}
 .trail summary::after{content:'›';color:var(--faint);transition:transform .15s}
 .trail details[open] summary::after{transform:rotate(90deg)}
-.trail details>div{padding:0 0 14px 34px;display:grid;gap:8px;font-size:14px}
+.trail details>div{padding:0 0 var(--s4) 34px;display:grid;gap:var(--s2);font-size:14px;min-width:0}
 .trail details>div p{margin:0;color:var(--mute)}
+.trail details>div>*{min-width:0}
 .trail .fl{display:flex;flex-wrap:wrap;gap:6px}
-.trail .fl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acc-wash,var(--panel));border:1px solid var(--line)}
+.trail .fl span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.trail .fl small{color:var(--faint);font-size:11px;margin-right:3px}
+.trail .grp{display:grid;gap:6px}.trail .grp+.grp{margin-top:var(--s2)}
+.trail .grp h4{margin:0;font:600 12px Inter,sans-serif;color:var(--mute);display:flex;gap:6px;align-items:center}
+.trail .grp h4 span{font-weight:500;padding:0 7px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--faint)}
+.trail .grp>.more{justify-self:start}
+.trail .diffs,.trail .qs{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.trail .diffs li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:var(--s3)}
+.trail .dh{font:600 12px Inter,sans-serif;color:var(--mute);margin-bottom:6px}
+.trail .dd{display:flex;align-items:stretch;gap:var(--s2);flex-wrap:wrap}
+.trail .dd span.was,.trail .dd span.now{display:flex;flex-direction:column;padding:4px 10px;border-radius:8px;min-width:0}
+.trail .dd small{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.trail .dd del{text-decoration:line-through;text-decoration-thickness:1px;overflow-wrap:anywhere}.trail .dd ins{text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.trail .was{background:var(--bad-wash);color:var(--bad)}.trail .now{background:var(--ok-wash);color:var(--ok)}
+.trail .arr{align-self:center;color:var(--faint)}
+.trail .why{margin-top:var(--s2);font-size:13px;color:var(--mute)}
 .trail .rel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.trail .rel li{border-left:3px solid var(--line);background:var(--panel);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
-.trail .rel li.add{border-color:var(--ok)}.trail .rel li.chg{border-color:var(--warn)}.trail .rel li.del{border-color:var(--bad)}.trail .rel li.unc{border-color:var(--bad)}
-.trail .rel button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.trail .rel button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.trail .rel li,.trail .qs li{border-left:3px solid var(--line);background:var(--panel);border-radius:0 12px 12px 0;padding:var(--s2) var(--s3);font-size:13px;line-height:1.4;display:grid;gap:6px;min-width:0}
+.trail .rel li.add{border-color:var(--ok)}.trail .rel li.chg{border-color:var(--warn)}.trail .rel li.del{border-color:var(--bad)}.trail .rel li.unc,.trail .qs li.unc{border-color:var(--bad)}
+.trail .qs li.unc{border-color:var(--warn)}
+.trail .qs li.res{border-color:var(--ok);display:flex;gap:var(--s2);color:var(--mute)}
+.trail .qs li.res>div{display:grid;gap:4px;min-width:0}
+.trail .tick{color:var(--ok);font-weight:700}
+.trail .rl{overflow-wrap:anywhere}
+.trail .q{margin:0;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.trail .res .q{color:var(--mute)}
+.trail li .lab{margin:0}
+.trail .evid{color:var(--mute)}.trail .evid .lab{display:block;margin-bottom:2px}
+.trail .hintbox{border:1px solid var(--acc);border-left-width:4px;background:var(--wash);color:var(--on-wash);border-radius:8px;padding:var(--s2) var(--s3);display:grid;gap:4px}
+.trail .hintbox .lab{color:inherit;opacity:.8}
+.trail .hintbox a{color:inherit;font-weight:600}
+.trail a:not(.btn){text-underline-offset:3px}
+.trail button.go,.trail .anc-line button.go{justify-self:start;min-height:36px;font-size:13px;font-weight:600;padding:0 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink)}
+.trail button.go:hover{border-color:var(--acc)}
 .trail .rel small{display:block;color:var(--mute)}
 .trail .ok{color:var(--ok)}
+.trail q{quotes:none;font-style:italic;color:var(--ink)}.trail q::before{content:'“'}.trail q::after{content:'”'}
+.trail h4.sh{margin:var(--s2) 0 0}
 @media(prefers-reduced-motion:reduce){.trail summary::after{transition:none}}
-.cor li{border-left:3px solid var(--warn);background:var(--warn-wash);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
-.cor li b{color:var(--warn);font-weight:600}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .steps li{position:relative;padding:0 0 0 22px}
 .steps li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:2px solid var(--line2)}
@@ -198,7 +260,7 @@ body.panel-open .zoom{display:none}
 .steps .dot{position:absolute;left:0;top:16px;width:14px;height:14px;border-radius:50%;background:var(--path)}
 .steps button{width:100%;text-align:left;margin:4px 0;padding:8px 12px;border-radius:12px;display:block}
 .steps .rel{display:block;font-size:13px;color:var(--mute);padding:2px 12px 2px;line-height:1.3}
-.summary{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--wash);color:var(--on-wash);border:0}
+.summary{margin:var(--s2) 0 0;padding:10px 12px;font-weight:500;border-radius:12px;background:var(--wash);color:var(--on-wash);border:0}
 
 .toggles{display:grid;gap:6px}
 .toggles button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;border-radius:12px;width:100%}
@@ -283,13 +345,44 @@ body.panel-open #tour{display:none}
 .tours button{display:block;text-align:left;width:100%;padding:12px 14px;border-radius:16px}
 .tours b{display:block;font:500 17px var(--hd)}
 .tours span{display:block;font-size:13px;color:var(--mute)}
-.desc{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:var(--wash);color:var(--on-wash);border-radius:0 12px 12px 0;font-size:15px;line-height:1.4}
+.desc{margin:var(--s3) 0 0;padding:10px var(--s3);border-left:3px solid var(--acc);background:var(--wash);color:var(--on-wash);border-radius:0 12px 12px 0;font-size:15px;line-height:1.4}
 .desc small{display:block;font-size:12px;opacity:.7;margin-top:2px}
-.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;table-layout:fixed}
-.cmp th,.cmp td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
-.cmp th{color:var(--faint);font-weight:400;font-size:12px;width:27%}
-.cmp thead td{font:500 16px var(--hd)}
-.cmp td.same{color:var(--ok)}
+.desc .xtw>button.more{color:inherit;opacity:.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* compare */
+.cmpbar{position:sticky;top:-18px;z-index:5;display:flex;align-items:center;gap:var(--s2);margin:-18px -16px 0;padding:10px var(--s3) 10px var(--s4);background:var(--panel);border-bottom:1px solid var(--line)}
+.cmpbar .cn{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font:500 15px/1.2 var(--hd)}
+.cmpbar .cn span{overflow-wrap:anywhere}.cmpbar .cn em{font-style:normal;font-size:12px;color:var(--faint)}
+.cmpbar .close{position:static;float:none;margin:0;flex:none}
+.ab{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;font:700 11px Inter,sans-serif;font-style:normal;margin-right:6px;background:var(--anc);color:var(--bg)}
+.ab.b{background:var(--des)}
+.cmpbar .ab{margin:0}
+.pm{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px;background:var(--anc);color:var(--bg)}
+.pm.b{background:var(--des)}.pm.anc{background:var(--acc);color:var(--on-acc)}
+.anc-line{margin:var(--s2) 0 0}
+.anc-line button.go{min-height:40px;padding:0 14px;border-radius:99px;font-weight:600;background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.steps li.moreli button.more{margin:4px 0;width:100%}
+.cmptools{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s3) 0 var(--s2);flex-wrap:wrap}
+.cmptools .cnt{font-size:13px;color:var(--mute)}.cmptools .cnt b{color:var(--ink)}
+.cmptools button.more[aria-pressed=true]{background:var(--acc);border:1px solid var(--acc);color:var(--on-acc)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:var(--s2) 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
+.cmp thead th{font:500 15px/1.2 var(--hd);padding-bottom:var(--s3)}
+.cmp thead th .ab{margin-right:6px;vertical-align:-3px}
+.cmp tbody th[scope=row]{position:sticky;left:0;background:var(--panel);color:var(--mute);font-weight:500;font-size:12px;width:28%;z-index:1}
+.cmp thead td,.cmp thead th:first-child{width:28%}
+.cmp tr.grp th{padding:var(--s4) 6px var(--s1);font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line2)}
+.cmp tr.same td,.cmp tr.none td{color:var(--mute)}
+.cmp tr.same th,.cmp tr.none th{font-weight:400}
+.cmp .tagsame{display:inline-block;font:600 10px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:5px;margin-right:6px;background:var(--panel2);border:1px solid var(--line);color:var(--faint);vertical-align:1px}
+.cmp tr.diff td{background:var(--warn-wash);color:var(--ink);font-weight:500}
+.cmp tr.diff td+td{border-left:1px solid var(--panel)}
+.cmp tr.diff th[scope=row]{color:var(--warn);font-weight:700;box-shadow:inset 3px 0 0 var(--warn)}
+.cmp tr.diff th[scope=row]::before{content:'≠ ';}
+.cmp .dash{color:var(--faint);font-weight:400;font-style:italic}
+.cmp .chip{font-size:12.5px}.cmp .chip.sh{background:var(--ok-wash);border-color:transparent;color:var(--ok)}.cmp .chip.un{background:var(--panel);border-color:var(--warn)}
+.cmp.diffonly tr.same,.cmp.diffonly tr.none{display:none}
+.cmp tr.lnk a{display:inline-block;padding:4px 0}
 .stat{margin-top:18px}
 .stat h3{margin:0 0 8px;font:500 16px var(--hd);color:var(--ink)}
 .stat .bars{display:grid;grid-template-columns:minmax(110px,46%) 1fr auto;gap:4px 8px;align-items:center;font-size:13px}
@@ -1424,21 +1517,55 @@ function lifeBar(n) {
     <line x1="${x(n.y)}" y1="12" x2="${Math.max(x(end), x(n.y) + 3)}" y2="12" stroke="${color}" stroke-width="6" stroke-linecap="round"${!n.st || n.e === -1 ? ' stroke-dasharray="4 3"' : ''}/>
     ${ticks}</svg></div>`;
 }
-function srcList(src) {
-  return (src || []).map(([t, u, pub, d, sup]) => {
-    const url = safeURL(u);
-    return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t || url)}</a>` : `<b>${esc(t)}</b>`}
-      <div class="pub">${esc([pub, d && !/^unknown/.test(d) ? d : ''].filter(Boolean).join(' · '))}</div>${sup ? `<q>${esc(sup)}</q>` : ''}</li>`;
+/* ---- long content: "show all" lists and clamped text ---- */
+const moreBtn = n => `<button type="button" class="more" data-more data-n="${n}" aria-expanded="false">Show ${n} more</button>`;
+function chipList(arr, lim = 5) {
+  const cut = arr.length > lim + 1 ? lim : arr.length;
+  return `<span class="clist">${arr.map((x, i) => `<span class="chip${i >= cut ? ' xtra' : ''}">${esc(x)}</span>`).join('')}${arr.length > cut ? moreBtn(arr.length - cut) : ''}</span>`;
+}
+// html is already escaped; the "Show more" button only appears when the text really is cut off
+const xt = (html, cls = '') => `<div class="xtw ${cls}"><div class="xt">${html}</div><button type="button" class="more" data-xtog aria-expanded="false" hidden>Show more</button></div>`;
+function toggleMore(b) {
+  if (b.hasAttribute('data-xtog')) {
+    const w = b.closest('.xtw'), open = w.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show less' : 'Show more'; return;
+  }
+  const box = b.closest('.clist,.links,.grp,.steps'), open = box.classList.toggle('open');
+  b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show fewer' : `Show ${b.dataset.n} more`;
+}
+function measureXt(root) {
+  root.querySelectorAll('.xtw:not(.open)').forEach(w => { const x = w.firstElementChild; w.lastElementChild.hidden = !(x.scrollHeight > x.clientHeight + 1); });
+}
+const urlHost = u => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const evIsUrl = s => /^https?:\/\/\S+$/.test(s || '');
+function srcItem([t, u, pub, d, sup]) {
+  const url = safeURL(u), host = url ? urlHost(url) : '';
+  const meta = [pub, d && !/^unknown/.test(d) ? d : ''].filter(Boolean).join(' · ');
+  return `<li><div class="st">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t || host)}</a>` : `<b>${esc(t)}</b>`}</div>
+    <div class="pub">${esc(meta)}${host ? `${meta ? ' · ' : ''}<span class="host">${esc(host)}</span>` : ''}</div>${sup ? `<div class="sup"><span class="lab">Supports</span>${xt(esc(sup))}</div>` : ''}</li>`;
+}
+const srcList = src => (src || []).map(srcItem).join('');
+// sources grouped by who published them, each with the claim it supports
+const SRCK = ['Official website', 'Wikipedia and Wikidata', 'DistroWatch', 'Other sources'];
+const srcKind = ([t, u, pub]) => /official website/i.test(pub || '') ? 0 : /wikipedia|wikidata/i.test((pub || '') + ' ' + (u || '')) ? 1 : /distrowatch/i.test((pub || '') + ' ' + (t || '') + ' ' + (u || '')) ? 2 : 3;
+function srcGroups(src, lim = 3) {
+  const g = SRCK.map(() => []);
+  src.forEach(s => g[srcKind(s)].push(s));
+  return g.map((l, k) => {
+    if (!l.length) return '';
+    const cut = l.length > lim + 1 ? lim : l.length;
+    return `<div class="grp"><h4>${SRCK[k]} <span>${l.length}</span></h4><ul class="srcs">${l.map((s, i) => srcItem(s).replace('<li>', i >= cut ? '<li class="xtra">' : '<li>')).join('')}</ul>${l.length > cut ? moreBtn(l.length - cut) : ''}</div>`;
   }).join('');
 }
 function linkList(list, end) {
   if (!list.length) return `<li class="none">${end === 't' ? 'No parent in this map.' : 'Nothing after it in this map.'}</li>`;
-  return list.map(i => {
+  const cut = list.length > 8 ? 6 : list.length;
+  return list.map((i, idx) => {
     const e = edges[i], o = byId.get(e[end]), kd = KIND[e.k];
     const lbl = [o.y || '', kd.name, e.l, e.cf ? (CF[e.cf] || CF.none).name.toLowerCase() + ' confidence' : ''].filter(Boolean).join(' · ');
-    const ev = e.no || (e.src && e.src.length) ? `<details><summary>Evidence${e.vd ? ' · ' + esc(pretty({}, e.vd)) : ''}</summary>${e.no ? `<p style="margin:4px 0">${esc(e.no)}</p>` : ''}${e.src && e.src.length ? `<ul class="srcs">${srcList(e.src)}</ul>` : ''}</details>` : '';
-    return `<li><button data-go="${esc(o.id)}" class="${hiddenKinds.has(e.k) ? 'dim' : ''}">${kline(kd)}<span><span class="t">${esc(name(o))}</span><span class="l">${esc(lbl)}</span></span></button>${ev}</li>`;
-  }).join('');
+    const ev = e.no || (e.src && e.src.length) ? `<details><summary>Evidence${e.vd ? ' · ' + esc(pretty({}, e.vd)) : ''}</summary>${e.no ? `<div class="evn">${xt(esc(e.no))}</div>` : ''}${e.src && e.src.length ? `<ul class="srcs">${srcList(e.src)}</ul>` : ''}</details>` : '';
+    return `<li${idx >= cut ? ' class="xtra"' : ''}><button data-go="${esc(o.id)}" class="${hiddenKinds.has(e.k) ? 'dim' : ''}">${kline(kd)}<span class="lt"><span class="t">${esc(name(o))}</span><span class="l">${esc(lbl)}</span></span></button>${ev}</li>`;
+  }).join('') + (list.length > cut ? `<li class="moreli">${moreBtn(list.length - cut)}</li>` : '');
 }
 function sourceNote(n) {
   if (n.lo) return 'Wikipedia covers this inside a wider article, so the link goes there and no Wikidata facts are shown for this box.';
@@ -1448,16 +1575,20 @@ function sourceNote(n) {
 }
 /* the audit trail: why a system is here, what was checked and what is still open */
 const FIELD = {y: 'First year', e: 'End year', lines: 'Box label', k: 'Kernel', fam: 'Family', group: 'Group', st: 'Status', name: 'Name', status: 'Status'};
+const RELQ = /Relationship (\S+) -\[(\w+)\]-> (\S+) is uncertain/;
 const VD = {new: ['Added', 'add'], corrected: ['Corrected', 'chg'], reversed: ['Direction reversed', 'chg'], uncertain: ['Uncertain', 'unc']};
 function auditTrail(n, parents, kids, removed) {
   const val = v => v === '' || v == null ? '–' : Array.isArray(v) ? v.join(' / ') : String(v);
   const other = e => byId.get(e.t === n.id ? e.h : e.t) || {id: '', lines: ['?']};
-  const relLi = (e, cls, tag, note) => { const o = other(e), dir = e.t === n.id ? 'led to' : 'came from';
-    return `<li class="${cls}"><b>${esc(tag)}</b> · ${esc(dir)} ${o.id ? `<button data-go="${esc(o.id)}">${esc(name(o))}</button>` : esc(name(o))} (${esc((KIND[e.k] || {name: e.k}).name.toLowerCase())})${note ? `<small>${esc(note)}</small>` : ''}</li>`; };
+  const goBtn = o => o.id ? `<button type="button" class="go" data-go="${esc(o.id)}" aria-label="Go to ${esc(name(o))}">Go to ${esc(name(o))} →</button>` : '';
+  const relLi = (e, cls, tag, note, go) => { const o = other(e), dir = e.t === n.id ? 'led to' : 'came from';
+    return `<li class="${cls}"><span class="rl"><span class="lab">${esc(tag)}</span> ${esc(dir)} <b>${esc(name(o))}</b> (${esc((KIND[e.k] || {name: e.k}).name.toLowerCase())})</span>${note ? xt(esc(note)) : ''}${go ? goBtn(o) : o.id ? `<button type="button" class="go" data-go="${esc(o.id)}">Open ${esc(name(o))}</button>` : ''}</li>`; };
   const all = [...parents, ...kids].map(i => edges[i]);
   const added = all.filter(e => e.vd === 'new'), changed = all.filter(e => e.vd === 'corrected' || e.vd === 'reversed');
-  const unsure = all.filter(e => e.vd === 'uncertain' || e.cf === 'low');
-  // fields the audit filled in or checked, beyond the original box
+  const open = [...(n.un || [])], sa = n.sa || [];
+  // uncertain links that an open question already describes are shown once, as the question
+  const asked = new Set(open.map(u => RELQ.exec(u[0])).filter(Boolean).map(m => m[1] + '|' + m[3]));
+  const unsure = all.filter(e => (e.vd === 'uncertain' || e.cf === 'low') && !asked.has(e.t + '|' + e.h));
   const found = [
     n.st && ['Status', ST[statusOf(n)].name],
     n.kt && ['Kernel', pretty(KT, n.kt)],
@@ -1468,37 +1599,53 @@ function auditTrail(n, parents, kids, removed) {
     n.eyk && n.eyk !== 'unknown' && ['How it ended', pretty(EK, n.eyk)],
     n.cf && ['Confidence', CF[n.cf].name]
   ].filter(Boolean);
-  const open = [...(n.un || [])], sa = n.sa || [];
   if (n.y && n.ys !== 1) open.push([`The first year (${n.y}) is not confirmed by a source.`, '']);
   if (n.e > 0 && n.es !== 1) open.push([`The end year (${n.e}) is not confirmed by a source.`, '']);
   if (n.au === 'unverified') open.push(['No source could confirm this system in the audit.', '']);
   if (n.cf === 'low') open.push(['The audit has low confidence in this record.', '']);
-  const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length;
+  const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length, nCor = n.cor ? n.cor.length : 0;
   const src = n.src || [], lsrc = all.reduce((a, e) => a + (e.src ? e.src.length : 0), 0);
   const why = n.new
     ? `Added by the December 2026 audit.`
     : `Part of this tree before the December 2026 audit. The audit marked it ${(AUDIT[n.au] || ['not audited'])[0].toLowerCase()}.`;
-  const step = (i, title, count, body, openIt) => `<details${openIt ? ' open' : ''}><summary><i>${i}</i>${title}<em>${count}</em></summary><div>${body}</div></details>`;
+  const others = [n.dw && ['DistroWatch', n.dw.u, [n.dw.st && 'lists it as ' + n.dw.st.toLowerCase(), n.dw.bo && n.dw.bo.length && 'based on ' + n.dw.bo.join(', '), n.dw.fd && 'earliest date ' + n.dw.fd], n.dw.ck],
+    n.lv && ['Lévénez Unix History', n.lv.u, [n.lv.fy && 'shows it from ' + n.lv.fy, n.lv.bo && n.lv.bo.length && 'from ' + n.lv.bo.join(', ')], n.lv.ck],
+    n.ep && ['Epocalc OS database', n.ep.u, [n.ep.fy && 'first date ' + n.ep.fy, n.ep.bo && n.ep.bo.length && 'derived from ' + n.ep.bo.join(', ')], n.ep.ck]].filter(Boolean);
+  const step = (i, title, count, body, openIt) => `<details id="trail-s${i}"${openIt ? ' open' : ''}><summary><i aria-hidden="true">${i}</i><span class="ti">${title}</span><em>${count}</em></summary><div>${body}</div></details>`;
   const none = t => `<p>${t}</p>`;
+  const jump = (i, c, one, many, cls) => `<button type="button" class="cb ${cls || ''}" data-jump="${i}" aria-controls="trail-s${i}"><b>${c}</b> ${c === 1 ? one : many}</button>`;
+  const qCard = ([q, ev, hint, hu]) => {
+    const m = RELQ.exec(q), o = m && byId.get(m[1] === n.id ? m[3] : m[1]);
+    const kind = m ? 'Uncertain link' : /not confirmed|No source|low confidence/.test(q) ? 'Unconfirmed' : 'Open question';
+    return `<li class="unc"><span class="lab">${kind}</span><p class="q">${esc(q)}</p>
+      ${ev ? `<div class="evid"><span class="lab">Evidence</span>${evIsUrl(ev) ? `<a href="${esc(ev)}" target="_blank" rel="noopener">${esc(urlHost(ev))} ↗</a>` : xt(esc(ev))}</div>` : ''}
+      ${hint ? `<div class="hintbox"><span class="lab">Lead from its website or DistroWatch</span>${xt(esc(hint))}${safeURL(hu) ? `<a href="${esc(hu)}" target="_blank" rel="noopener">Check the source ↗</a>` : ''}</div>` : ''}
+      ${o ? goBtn(o) : ''}</li>`;
+  };
+  const resolved = sa.map(([q, w, u, nt]) => `<li class="res"><span class="tick" aria-hidden="true">✓</span><div><span class="lab ok">Resolved</span><p class="q">${esc(q)}</p>${w ? xt(esc(w)) : ''}${nt ? `<small>${esc(nt)}</small>` : ''}${safeURL(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">See the evidence ↗</a>` : ''}</div></li>`).join('');
   return `<section class="trail" aria-label="Audit trail">
-    <header><h3>Audit trail</h3><div class="sum">
-      ${[[n.cor ? n.cor.length : 0, 'field corrected', 'fields corrected'], [src.length, 'source', 'sources'], [added.length, 'link added', 'links added'], [nOpen, 'open question', 'open questions']]
-        .map(([c, one, many]) => `<span><b>${c}</b> ${c === 1 ? one : many}</span>`).join('')}</div></header>
+    <header><div class="th"><h3>Audit trail</h3><button type="button" class="more" data-trailall aria-pressed="false">Expand all</button></div>
+      <div class="sum" role="group" aria-label="Jump to a step of the audit trail">
+        ${nCor ? jump(2, nCor, 'field fixed', 'fields fixed') : ''}${jump(3, src.length, 'source', 'sources')}${nRel ? jump(4, nRel, 'link changed', 'links changed') : ''}
+        ${jump(5, nOpen, 'open question', 'open questions', nOpen ? 'warn' : 'good')}${sa.length ? jump(5, sa.length, 'resolved', 'resolved', 'good') : ''}
+        ${n.site ? `<button type="button" class="cb ${n.site.ok ? 'good' : 'warn'}" data-jump="6" aria-controls="trail-s6">${n.site.ok ? 'Website checked' : 'Website not working'}</button>` : others.length ? `<button type="button" class="cb" data-jump="6" aria-controls="trail-s6">${others.length} other ${others.length === 1 ? 'database' : 'databases'}</button>` : ''}
+      </div></header>
     ${step(1, n.new ? 'Why it was added' : 'Why it is here', n.new ? 'New' : (AUDIT[n.au] || ['–'])[0],
-      `<p>${esc(why)}</p>${n.no ? `<p>${esc(n.no)}</p>` : ''}`, true)}
-    ${step(2, 'What the audit found or fixed', `${n.cor ? n.cor.length : 0} fixed · ${found.length} found`,
-      (n.cor && n.cor.length ? `<ul class="cor">${n.cor.map(([fl, o, v, w]) => `<li><b>${esc(FIELD[fl] || pretty({}, fl))}</b>: ${esc(val(o))} → ${esc(val(v))}${w ? `<br>${esc(w)}` : ''}</li>`).join('')}</ul>` : none('No field needed correcting.'))
-      + (found.length ? `<p>${n.new ? 'Everything here comes from the audit:' : 'Filled in by the audit:'}</p><div class="fl">${found.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>` : ''), !!(n.cor && n.cor.length))}
+      `<p>${esc(why)}</p>${n.no ? xt(esc(n.no)) : ''}`, true)}
+    ${step(2, 'What the audit found or fixed', `${nCor} fixed · ${found.length} found`,
+      (nCor ? `<ul class="diffs">${n.cor.map(([fl, o, v, w]) => `<li><div class="dh">${esc(FIELD[fl] || pretty({}, fl))}</div><div class="dd"><span class="was"><small>Was</small><del>${esc(val(o))}</del></span><span class="arr" aria-hidden="true">→</span><span class="now"><small>Now</small><ins>${esc(val(v))}</ins></span></div>${w ? `<div class="why"><span class="lab">Why</span>${xt(esc(w))}</div>` : ''}</li>`).join('')}</ul>` : none('No field needed correcting.'))
+      + (found.length ? `<p>${n.new ? 'Everything here comes from the audit:' : 'Filled in by the audit:'}</p><div class="fl">${found.map(([k, v]) => `<span><small>${esc(k)}</small> ${esc(v)}</span>`).join('')}</div>` : ''), !!nCor)}
     ${step(3, 'Sources used to verify it', `${src.length}${lsrc ? ` + ${lsrc} for links` : ''}`,
-      src.length ? `<ul class="srcs">${srcList(src)}</ul>` : none('The audit cited no source for this system itself.') , false)}
+      src.length ? srcGroups(src) : none('The audit cited no source for this system itself.'), false)}
     ${step(4, 'Relationships the audit changed', nRel ? `${added.length} added · ${changed.length} changed · ${removed.length} removed` : 'None',
       nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were before the December 2026 audit.'), false)}
-    ${step(5, 'Still uncertain', nOpen ? nOpen + '' : 'Nothing',
-      nOpen ? `<ul class="rel">${open.map(([q, ev, hint, hu]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}${hint ? `<small class="hint">${esc(hint)}${hu ? ` <a href="${esc(hu)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
-    ${n.site || sa.length ? step(6, n.site ? 'Checked on its own website' : 'Checked on DistroWatch', !n.site || n.site.ok ? (sa.length ? sa.length + ' answered' : 'Site is up') : 'Not working',
-      (!n.site ? '' : n.site.ok ? `<p>Read <a href="${esc(n.site.u)}" target="_blank" rel="noopener">${esc(n.site.u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a> on ${esc(n.site.ck)}${n.site.ly ? `. The latest year it shows is ${esc(n.site.ly)}` : ''}.</p>` : `<p>Its website (${esc(n.site.u)}) did not work on ${esc(n.site.ck)}: ${esc(n.site.err || 'no answer')}.</p>`)
-      + (n.site && n.site.bo ? `<p>It says:</p><ul class="rel">${n.site.bo.map(([p, q]) => `<li class="add">“${esc(q)}”${byId.get(p) ? `<small>Names <button data-go="${esc(p)}">${esc(name(byId.get(p)))}</button></small>` : ''}</li>`).join('')}</ul>` : '')
-      + (sa.length ? `<p>Questions it answered:</p><ul class="rel">${sa.map(([q, w]) => `<li class="add">${esc(q)}<small>${esc(w)}</small></li>`).join('')}</ul>` : ''), sa.length > 0) : ''}
+    ${step(5, 'Still uncertain', (nOpen ? nOpen + ' open' : 'Nothing open') + (sa.length ? ` · ${sa.length} resolved` : ''),
+      (nOpen ? `<ul class="qs">${open.map(qCard).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no, true)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`)
+      + (sa.length ? `<h4 class="sh">Answered since</h4><ul class="qs">${resolved}</ul>` : ''), nOpen > 0 || sa.length > 0)}
+    ${n.site || others.length ? step(6, n.site ? 'Checked on its own website' : 'Checked in other databases', n.site ? (n.site.ok ? 'Site is up' : 'Not working') : others.length + '',
+      (!n.site ? '' : n.site.ok ? `<p>Read <a href="${esc(n.site.u)}" target="_blank" rel="noopener">${esc(urlHost(n.site.u))}</a> on ${esc(n.site.ck)}${n.site.ly ? `. The latest year it shows is ${esc(n.site.ly)}` : ''}.</p>` : `<p>Its website (<span class="host">${esc(n.site.u)}</span>) did not work on ${esc(n.site.ck)}: ${esc(n.site.err || 'no answer')}.</p>`)
+      + (n.site && n.site.bo ? `<p>It says:</p><ul class="rel">${n.site.bo.map(([p, q]) => `<li class="add"><q>${esc(q)}</q>${byId.get(p) ? `<button type="button" class="go" data-go="${esc(p)}">Names ${esc(name(byId.get(p)))} →</button>` : ''}</li>`).join('')}</ul>` : '')
+      + (others.length ? `<ul class="rel">${others.map(([t, u, bits, ck]) => `<li class="add"><b>${esc(t)}</b> ${esc(bits.filter(Boolean).join(', ') || 'lists it')}${ck ? ` <small>checked ${esc(ck)}</small>` : ''}${safeURL(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(urlHost(u))} ↗</a>` : ''}</li>`).join('')}</ul>` : ''), false) : ''}
   </section>`;
 }
 function suggestURL(n, parents, kids) {
@@ -1523,31 +1670,35 @@ function renderPanel(t) {
   const removed = (DATA.removed || []).filter(r => r[0] === sel || r[1] === sel);
   const wl = wikiURL(n), dl = wdURL(n);
   const dev = n.dv || listText(n.dev);
+  const span = !n.y ? '' : isEnded(n) ? `${n.y} – ${n.e > 0 ? n.e : 'end year unknown'}` : `${n.y} – today`;
+  const fact = (label, body, cls = '') => `<div class="card ${cls}"><dt>${label}</dt><dd>${body}</dd></div>`;
   panel.innerHTML = `
     <button class="close" id="panelClose" aria-label="Close details">×</button>
-    <div class="hero" style="--hero:${TC(n.fill)}">
-      <div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span>${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
+    <header class="hero" style="--hero:${TC(n.fill)}">
+      <div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span class="kind">${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
       <h2>${esc(name(n))}</h2>
       ${n.lines.length > 1 ? `<p class="sub">${n.lines.slice(1).map(esc).join(' · ')}</p>` : ''}
       ${n.nm && !sameName(n.nm, [name(n), n.lines.join(' ')]) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
-    </div>
-    ${n.d ? `<p class="desc">${esc(cap(n.d))}<small>Wikidata description</small></p>` : ''}
-    ${wl || dl || (n.site && n.site.ok) ? `<div class="row">${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}${n.site && n.site.ok ? `<a class="btn" href="${esc(n.site.u)}" target="_blank" rel="noopener">Official website ↗</a>` : ''}</div>` : ''}
-    <div class="cards">
-      <div class="card acc"><span>First year</span><b class="big">${esc(n.y || '–')}</b><small>${esc(yearSrc(n) || 'Year not on record')}</small></div>
-      <div class="card"><span>Status</span><b>${esc(statusText(n))}</b><small>${esc(statusSrc(n))}</small></div>
-      ${n.kt ? `<div class="card"><span>Kernel</span><b>${esc(pretty(KT, n.kt))}</b></div>` : ''}
-      ${n.cf ? `<div class="card"><span>Audit confidence</span><b>${esc(CF[n.cf].name)}</b>${meter(n.cf)}${cfNote(n) ? `<small class="cfnote">${esc(cfNote(n))}</small>` : ''}</div>` : ''}
-      ${dev ? `<div class="card wide"><span>Developer</span><b>${esc(dev)}</b>${n.dv && n.dev ? `<small>Wikidata: ${esc(listText(n.dev))}</small>` : ''}</div>` : ''}
-      ${n.al && n.al.length ? `<div class="card wide"><span>Also known as</span><b>${esc(n.al.join(' · '))}</b></div>` : ''}
-      ${n.lic ? `<div class="card wide"><span>Licence</span><b>${esc(listText(n.lic))}</b><small>Grouped as: ${esc(LT[licOf(n)].name)}</small></div>` : ''}
-      ${n.lang ? `<div class="card wide"><span>Written in</span><b>${esc(listText(n.lang))}</b></div>` : ''}
-      <div class="card"><span>Came from</span><b class="big">${parents.length}</b><small>direct parents</small></div>
-      <div class="card"><span>Led to</span><b class="big">${kids.length}</b><small>direct children</small></div>
-    </div>
+      ${span ? `<p class="years">${esc(span)}</p>` : ''}
+    </header>
+    ${n.d ? `<div class="desc">${xt(esc(cap(n.d)))}<small>Wikidata description</small></div>` : ''}
+    <section class="psec" aria-label="Key facts"><h3>Key facts</h3>
+    <dl class="cards">
+      ${fact('First year', `<span class="big">${esc(n.y || '–')}</span><small>${esc(yearSrc(n) || 'Year not on record')}</small>`, 'acc')}
+      ${fact('Status', `${esc(statusText(n))}${statusSrc(n) ? `<small>${esc(statusSrc(n))}</small>` : ''}`)}
+      ${n.kt ? fact('Kernel', esc(pretty(KT, n.kt))) : ''}
+      ${n.cf ? fact('Audit confidence', `${esc(CF[n.cf].name)}${meter(n.cf)}${cfNote(n) ? `<small class="cfnote">${esc(cfNote(n))}</small>` : ''}`) : ''}
+      ${dev ? fact('Developer', `${xt(esc(dev))}${n.dv && n.dev ? `<small>Wikidata: ${esc(listText(n.dev))}</small>` : ''}`, 'wide') : ''}
+      ${n.al && n.al.length ? fact('Also known as', chipList(n.al, 5), 'wide') : ''}
+      ${n.lic ? fact('Licence', `${chipList(n.lic, 4)}<small>Grouped as: ${esc(LT[licOf(n)].name)}</small>`, 'wide') : ''}
+      ${n.lang ? fact('Written in', chipList(n.lang, 5), 'wide') : ''}
+    </dl>
     ${lifeBar(n)}
-    <div class="tags">${tags}</div>
-    ${auditTrail(n, parents, kids, removed)}
+    <div class="tags">${tags}</div></section>
+    <section class="psec" aria-label="Links"><h3>Links</h3><div class="row linkrow">
+      ${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}${n.site && n.site.ok ? `<a class="btn" href="${esc(n.site.u)}" target="_blank" rel="noopener">Official website ↗</a>` : ''}
+      <a class="btn" href="${esc(suggestURL(n, parents, kids))}" target="_blank" rel="noopener" id="suggestBtn">Suggest a correction ↗</a></div></section>
+    <section class="psec" aria-label="Relationships"><h3>Relationships</h3>
     <div class="counts">
       <div style="border-color:var(--anc)"><b>${mode === 'des' ? '–' : t.anc.size}</b><span>came before it</span></div>
       <div style="border-color:var(--des)"><b>${mode === 'anc' ? '–' : t.des.size}</b><span>came after it</span></div>
@@ -1564,14 +1715,15 @@ function renderPanel(t) {
       <button id="relateBtn">Compare with…</button>
       <button id="centerBtn">Centre on it</button>
     </div>
-    <h3>Came from (${parents.length})</h3>
+    <h4 class="sh">Came from (${parents.length})</h4>
     <ul class="links">${linkList(parents, 't')}</ul>
-    <h3>Led to (${kids.length})</h3>
-    <ul class="links">${linkList(kids, 'h')}</ul>
-    <div class="row"><a class="btn" href="${esc(suggestURL(n, parents, kids))}" target="_blank" rel="noopener" id="suggestBtn">Suggest a correction ↗</a></div>
+    <h4 class="sh">Led to (${kids.length})</h4>
+    <ul class="links">${linkList(kids, 'h')}</ul></section>
+    ${auditTrail(n, parents, kids, removed)}
     <p class="note">${esc(sourceNote(n))} Systems, links and families come from this database, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
   panel.hidden = false;
   document.body.classList.add('panel-open');
+  measureXt(panel);
 }
 function choose(id, fly) {
   if (relate) { finishRelate(id); return; }
@@ -1599,6 +1751,10 @@ panel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) { $('q').value = ''; choose(b.dataset.go, true); }
   else if (b.dataset.mode) { mode = b.dataset.mode; select(sel, false, true); }
+  else if (b.hasAttribute('data-more') || b.hasAttribute('data-xtog')) toggleMore(b);
+  else if (b.dataset.jump) jumpTrail(+b.dataset.jump);
+  else if (b.hasAttribute('data-trailall')) trailAll(b);
+  else if (b.hasAttribute('data-cmpdiff')) { cmpDiffOnly = !cmpDiffOnly; panel.querySelector('.cmp').classList.toggle('diffonly', cmpDiffOnly); b.setAttribute('aria-pressed', cmpDiffOnly); }
   else if (b.id === 'panelClose') clearSel();
   else if (b.id === 'centerBtn') flyTo(sel);
   else if (b.id === 'onlySubBtn') setOnly({kind: 'sub', v: byId.get(sel).sub});
@@ -1608,6 +1764,21 @@ panel.addEventListener('click', e => {
   else if (b.id === 'pathFit') flyToPath(path.ids);
   else if (b.id === 'pathSwap') startRelate(path.a);
 });
+
+function jumpTrail(i) {
+  const d = panel.querySelector('#trail-s' + i); if (!d) return;
+  d.open = true; measureXt(d);
+  d.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  d.querySelector('summary').focus({preventScroll: true});
+}
+function trailAll(b) {
+  const open = b.getAttribute('aria-pressed') !== 'true';
+  panel.querySelectorAll('.trail details').forEach(d => { d.open = open; });
+  b.setAttribute('aria-pressed', open); b.textContent = open ? 'Collapse all' : 'Expand all';
+  if (open) measureXt(panel);
+}
+// text inside a closed step has no size to measure until the step opens
+panel.addEventListener('toggle', e => { if (e.target.open) measureXt(e.target); }, true);
 
 /* ================= how two systems are related ================= */
 function startRelate(a) {
@@ -1627,31 +1798,69 @@ async function finishRelate(id) {
   const steps = await work({type: 'path', a, b: id, hidden: [...hiddenKinds]});
   showPath(a, id, steps);
 }
+let cmpDiffOnly = false;
+const KEYOF = x => String(x).toLowerCase().trim();
 function cmpTable(a, b) {
   const A = byId.get(a), B = byId.get(b);
-  const rows = [
-    ['Year', n => yearText(n)],
-    ['Status', n => statusText(n)],
-    ['Developer', n => listText(n.dev) || '–'],
-    ['Licence', n => n.lic ? LT[licOf(n)].name : '–'],
-    ['Written in', n => listText(n.lang) || '–'],
-    ['Family', n => FAM[n.fam].name],
-    ['Group in this tree', n => n.group || '–'],
-    ['Links in this tree', n => `${(inE.get(n.id) || []).length} parents, ${(outE.get(n.id) || []).length} children`]
+  const years = n => n.y ? (isEnded(n) ? (n.e > 0 ? n.e - n.y : null) : Y1 - n.y) : null;
+  const L = x => (Array.isArray(x) ? x : x ? [x] : []);
+  // each field gives text, or a list of values (lists show which values are shared)
+  const groups = [
+    ['Identity', [
+      ['Full name', n => n.nm || name(n)],
+      ['Kind', n => n.cat ? pretty(CAT, n.cat) : ''],
+      ['Family', n => FAM[n.fam].name],
+      ['Group in this tree', n => [n.group, n.sub].filter(Boolean).join(' › ')]]],
+    ['Dates', [
+      ['First year', n => n.y ? String(n.y) : ''],
+      ['Status', n => ST[statusOf(n)].name],
+      ['End year', n => n.e > 0 ? String(n.e) : isEnded(n) ? 'Ended, year unknown' : ''],
+      ['Years in existence', n => { const y = years(n); return y == null ? '' : y + (y === 1 ? ' year' : ' years'); }]]],
+    ['Technical', [
+      ['Kernel', n => n.kt ? pretty(KT, n.kt) : ''],
+      ['Developer', n => n.dev && n.dev.length ? n.dev : n.dv || '', 1],
+      ['Licence', n => n.lic || [], 1],
+      ['Licence group', n => n.lic ? LT[licOf(n)].name : ''],
+      ['Written in', n => n.lang || [], 1]]],
+    ['Provenance and confidence', [
+      ['Audit result', n => (AUDIT[n.au] || [''])[0]],
+      ['Confidence', n => n.cf ? CF[n.cf].name : ''],
+      ['First year sourced', n => n.y ? (n.ys === 1 ? 'Yes' : 'No') : ''],
+      ['Sources', n => String((n.src || []).length)],
+      ['Open questions', n => String((n.un || []).length)],
+      ['Official website', n => n.site ? (n.site.ok ? 'Working' : 'Not working') : 'Not checked'],
+      ['Links in this tree', n => `${(inE.get(n.id) || []).length} parents, ${(outE.get(n.id) || []).length} children`]]]
   ];
-  const link = n => { const u = wikiURL(n); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search ↗'}</a>` : '–'; };
-  return `<table class="cmp"><thead><tr><th></th><td>${esc(name(A))}</td><td>${esc(name(B))}</td></tr></thead><tbody>
-    ${rows.map(([h, f]) => { const x = f(A), y = f(B), same = x === y && x !== '–' && h !== 'Links in this tree'; return `<tr><th>${h}</th><td class="${same ? 'same' : ''}">${esc(x)}</td><td class="${same ? 'same' : ''}">${esc(y)}</td></tr>`; }).join('')}
-    <tr><th>Article</th><td>${link(A)}</td><td>${link(B)}</td></tr></tbody></table>`;
+  let nd = 0, ns = 0;
+  const cellList = (mine, theirs) => `<span class="clist">${mine.map(v => `<span class="chip ${theirs.some(t => KEYOF(t) === KEYOF(v)) ? 'sh' : 'un'}">${esc(v)}</span>`).join('')}</span>`;
+  const body = groups.map(([g, rows], gi) => `<tbody><tr class="grp"><th colspan="3" scope="colgroup">${g}</th></tr>${rows.map(([h, f, isList]) => {
+    const x = f(A), y = f(B), xs = L(x), ys = L(y);
+    const eq = xs.length === ys.length && xs.every(v => ys.some(w => KEYOF(w) === KEYOF(v)));
+    if (!xs.length && !ys.length) return `<tr class="none"><th scope="row">${h}</th><td colspan="2"><span class="tagsame">No data</span> Not on record for either</td></tr>`;
+    if (eq) { ns++; return `<tr class="same"><th scope="row">${h}</th><td colspan="2"><span class="tagsame">Same</span> ${isList ? cellList(xs, ys) : esc(xs[0])}</td></tr>`; }
+    nd++;
+    const cell = (mine, theirs) => !mine.length ? '<span class="dash">Not on record</span>' : isList ? cellList(mine, theirs) : esc(mine[0]);
+    return `<tr class="diff"><th scope="row">${h}<span class="sr"> (differs)</span></th><td>${cell(xs, ys)}</td><td>${cell(ys, xs)}</td></tr>`;
+  }).join('')}</tbody>`).join('');
+  const link = n => { const u = wikiURL(n), w = wdURL(n); return [u && `<a href="${esc(u)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search ↗'}</a>`, w && `<a href="${esc(w)}" target="_blank" rel="noopener">Wikidata ↗</a>`, n.site && n.site.ok && `<a href="${esc(n.site.u)}" target="_blank" rel="noopener">Website ↗</a>`].filter(Boolean).join(' · ') || '–'; };
+  return `<div class="cmptools"><span class="cnt"><b>${nd}</b> differ · <b>${ns}</b> same</span><button type="button" class="more" data-cmpdiff aria-pressed="${cmpDiffOnly}">Show only differences</button></div>
+    <table class="cmp${cmpDiffOnly ? ' diffonly' : ''}"><caption class="sr">Facts for ${esc(name(A))} and ${esc(name(B))}</caption>
+    <thead><tr><td></td><th scope="col"><i class="ab a" aria-hidden="true">A</i>${esc(name(A))}</th><th scope="col"><i class="ab b" aria-hidden="true">B</i>${esc(name(B))}</th></tr></thead>
+    ${body}<tbody><tr class="grp"><th colspan="3" scope="colgroup">Read more</th></tr><tr class="lnk"><th scope="row">Links</th><td>${link(A)}</td><td>${link(B)}</td></tr></tbody></table>`;
+}
+function cmpBar(a, b) {
+  return `<div class="cmpbar"><div class="cn"><i class="ab a" aria-hidden="true">A</i><span>${esc(name(byId.get(a)))}</span><em>vs</em><i class="ab b" aria-hidden="true">B</i><span>${esc(name(byId.get(b)))}</span></div>
+    <button class="close" id="panelClose" aria-label="Close comparison">×</button></div>`;
 }
 function showPath(a, b, steps) {
   sel = null;
+  const A = name(byId.get(a)), B = name(byId.get(b));
   if (!steps) {
     path = null; paint();
-    panel.innerHTML = `<button class="close" id="panelClose" aria-label="Close">×</button><h2>${esc(name(byId.get(a)))} and ${esc(name(byId.get(b)))}</h2>
+    panel.innerHTML = `${cmpBar(a, b)}<h2 class="ph">${esc(A)} and ${esc(B)}</h2>
       <p class="summary">They aren't connected in this map${hiddenKinds.size ? ' with the link kinds that are on in Filters' : ''}.</p>
       ${cmpTable(a, b)}
-      <div class="row"><button id="pathSwap" style="display:none"></button><button data-go="${esc(a)}">Open ${esc(name(byId.get(a)))}</button><button data-go="${esc(b)}">Open ${esc(name(byId.get(b)))}</button></div>`;
+      <div class="row"><button id="pathSwap" style="display:none"></button><button data-go="${esc(a)}">Open ${esc(A)}</button><button data-go="${esc(b)}">Open ${esc(B)}</button></div>`;
     panel.hidden = false; document.body.classList.add('panel-open'); return;
   }
   const ids = [a];
@@ -1661,29 +1870,39 @@ function showPath(a, b, steps) {
   // describe each step, and find the shared ancestor when the path goes up and then down
   let html = '', ups = 0, downs = 0, top = null, shape = '';
   steps.forEach((i, s) => {
-    const e = edges[i], from = ids[s], to = ids[s + 1], kd = KIND[e.k];
-    const down = e.t === from;           // following the arrow: "to" came from "from"
+    const e = edges[i], from = ids[s], to = ids[s + 1];
+    const down = e.t === from;
     if (down) { downs++; if (!shape.endsWith('d')) shape += 'd'; } else { ups++; if (!shape.endsWith('u')) shape += 'u'; }
     if (!down) top = to;
-    const rel = down ? `${name(byId.get(to))} came from ${name(byId.get(from))}` : `${name(byId.get(from))} came from ${name(byId.get(to))}`;
-    html += `<li><span class="rel">${kline(kd, PATHC)} ${esc(rel)} · ${esc(kd.name)}${e.l ? ' (' + esc(e.l) + ')' : ''}</span></li>`;
-    html += `<li><span class="dot"></span><button data-go="${esc(to)}"><b>${esc(name(byId.get(to)))}</b> ${yearTag(byId.get(to))}</button></li>`;
   });
-  const A = name(byId.get(a)), B = name(byId.get(b));
+  const ancestor = shape === 'ud' && top ? top : shape === 'd' ? a : shape === 'u' ? b : null;
+  const mark = id => id === a ? '<span class="pm a">A</span>' : id === b ? '<span class="pm b">B</span>' : '';
+  const tagFor = id => id === ancestor ? `<span class="pm anc">${shape === 'ud' ? 'Common ancestor' : 'Ancestor'}</span>` : id === a || id === b ? '' : '';
+  const items = [];
+  steps.forEach((i, s) => {
+    const e = edges[i], from = ids[s], to = ids[s + 1], kd = KIND[e.k], down = e.t === from;
+    const rel = down ? `${name(byId.get(to))} came from ${name(byId.get(from))}` : `${name(byId.get(from))} came from ${name(byId.get(to))}`;
+    items.push(`<span class="rel">${kline(kd, PATHC)} ${esc(rel)} · ${esc(kd.name)}${e.l ? ' (' + esc(e.l) + ')' : ''}</span>`);
+    items.push(`<span class="dot"></span><button data-go="${esc(to)}"><b>${esc(name(byId.get(to)))}</b> ${yearTag(byId.get(to))}${mark(to)}${tagFor(to)}</button>`);
+  });
+  const cut = items.length > 10 ? 4 : items.length;   // very long paths: first and last steps, the middle behind "show"
+  const tail = items.length - 4;
+  html = items.map((x, k) => `${k === tail && cut < tail ? `<li class="moreli">${moreBtn(Math.floor((tail - cut) / 2))}</li>` : ''}<li${k >= cut && k < tail ? ' class="xtra"' : ''}>${x}</li>`).join('');
   let sum;
   if (shape === 'd') sum = `${B} descends from ${A}, ${steps.length} step${steps.length > 1 ? 's' : ''} down the tree.`;
   else if (shape === 'u') sum = `${A} descends from ${B}, ${steps.length} step${steps.length > 1 ? 's' : ''} up the tree.`;
   else if (shape === 'ud' && top) sum = `Both come from ${name(byId.get(top))}: ${A} is ${ups} step${ups > 1 ? 's' : ''} below it and ${B} is ${downs} below it.`;
   else sum = `They're linked through ${steps.length} steps that go up and down the tree.`;
-  panel.innerHTML = `<button class="close" id="panelClose" aria-label="Close">×</button>
-    <h2>${esc(A)} and ${esc(B)}</h2>
+  panel.innerHTML = `${cmpBar(a, b)}
+    <section class="psec first" aria-label="How they are related"><h3>How they're related</h3>
     <p class="summary">${esc(sum)}</p>
-    ${cmpTable(a, b)}
-    <p class="note">Green values are the same for both. Facts from Wikidata (CC0).</p>
-    <h3>How they're related</h3>
-    <ol class="steps"><li><span class="dot"></span><button data-go="${esc(a)}"><b>${esc(A)}</b> ${yearTag(byId.get(a))}</button></li>${html}</ol>
+    ${ancestor ? `<p class="anc-line"><span class="lab">${shape === 'ud' ? 'Common ancestor' : 'Ancestor'}</span> <button type="button" class="go" data-go="${esc(ancestor)}">${esc(name(byId.get(ancestor)))}</button></p>` : ''}
+    <ol class="steps"><li><span class="dot"></span><button data-go="${esc(a)}"><b>${esc(A)}</b> ${yearTag(byId.get(a))}${mark(a)}</button></li>${html}</ol>
     <div class="row"><button id="pathFit">Show the whole path</button><button id="pathSwap">Compare ${esc(A)} with another</button></div>
-    <p class="note">The shortest route through the links that are on in Filters. Code links (based on, same product) count as closer than looser links like inspired or ecosystem.</p>`;
+    <p class="note">The shortest route through the links that are on in Filters. Code links (based on, same product) count as closer than looser links like inspired or ecosystem.</p></section>
+    <section class="psec" aria-label="Facts side by side"><h3>Side by side</h3>
+    ${cmpTable(a, b)}
+    <p class="note">Same values are merged into one cell and muted. Different values are highlighted; in lists, a green chip is shared. Facts from Wikidata (CC0) and the December 2026 audit.</p></section>`;
   panel.hidden = false; document.body.classList.add('panel-open');
   setHash(''); flyToPath(ids); snap();
 }
