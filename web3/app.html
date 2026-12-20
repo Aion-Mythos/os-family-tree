@@ -122,9 +122,12 @@ body.panel-open .zoom{display:none}
 .psec{margin-top:var(--s5)}.psec>h3:first-child{margin-top:0}.psec.first{margin-top:var(--s3)}
 .sheet .close{position:sticky;top:6px;float:right;z-index:6;width:44px;height:44px;margin:-10px -8px -34px var(--s2);font-size:22px;padding:0;border-radius:50%;background:var(--panel);border-color:var(--line)}
 .sub{color:var(--mute);margin:var(--s1) 0 0;overflow-wrap:anywhere}
-.hero{position:relative;margin:-18px -16px 0;padding:20px 16px var(--s4);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
-.hero .kick{font-size:12px;color:var(--mute);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;margin-bottom:var(--s2);padding-right:52px;letter-spacing:.02em}
-.hero .kind{font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:11px;color:var(--ink);opacity:.75}
+.pbar{position:sticky;top:-18px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:-18px -16px 0;padding:8px var(--s3) 0 var(--s4);min-height:52px;background:linear-gradient(var(--hero,var(--panel2)),var(--hero,var(--panel2))),var(--panel)}
+.pbar .kick{margin:0;padding:0}
+.pbar .close{position:static;float:none;margin:0;flex:none}
+.hero{position:relative;margin:0 -16px 0;padding:0 16px var(--s4);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
+.kick{font-size:12px;color:var(--mute);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;letter-spacing:.02em}
+.pbar .kind{font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:11px;color:var(--ink);opacity:.75}
 .hero .years{margin:var(--s2) 0 0;font:500 15px var(--hd);color:var(--mute)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap;background:var(--wash);color:var(--on-wash)}
 .badge.ok{background:var(--ok-wash);color:var(--ok)}.badge.warn{background:var(--warn-wash);color:var(--warn)}.badge.bad{background:var(--bad-wash);color:var(--bad)}.badge.info{background:var(--info-wash);color:var(--des)}
@@ -369,7 +372,9 @@ body.panel-open #tour{display:none}
 .cmptools button.more[aria-pressed=true]{background:var(--acc);border:1px solid var(--acc);color:var(--on-acc)}
 .cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed}
 .cmp th,.cmp td{text-align:left;vertical-align:top;padding:var(--s2) 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
-.cmp thead th{font:500 15px/1.2 var(--hd);padding-bottom:var(--s3)}
+.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp tr.diff td::before{content:attr(data-ab);display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;margin-right:6px;font:700 10px Inter,sans-serif;background:var(--anc);color:var(--bg);vertical-align:1px}
+.cmp tr.diff td+td::before{background:var(--des)}
 .cmp thead th .ab{margin-right:6px;vertical-align:-3px}
 .cmp tbody th[scope=row]{position:sticky;left:0;background:var(--panel);color:var(--mute);font-weight:500;font-size:12px;width:28%;z-index:1}
 .cmp thead td,.cmp thead th:first-child{width:28%}
@@ -1674,9 +1679,9 @@ function renderPanel(t) {
   const span = !n.y ? '' : isEnded(n) ? `${n.y} – ${n.e > 0 ? n.e : 'end year unknown'}` : `${n.y} – today`;
   const fact = (label, body, cls = '') => `<div class="card ${cls}"><dt>${label}</dt><dd>${body}</dd></div>`;
   panel.innerHTML = `
-    <button class="close" id="panelClose" aria-label="Close details">×</button>
+    <div class="pbar" style="--hero:${TC(n.fill)}"><div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span class="kind">${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
+      <button class="close" id="panelClose" aria-label="Close details">×</button></div>
     <header class="hero" style="--hero:${TC(n.fill)}">
-      <div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span class="kind">${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
       <h2>${esc(name(n))}</h2>
       ${n.lines.length > 1 ? `<p class="sub">${n.lines.slice(1).map(esc).join(' · ')}</p>` : ''}
       ${n.nm && !sameName(n.nm, [name(n), n.lines.join(' ')]) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
@@ -1841,7 +1846,7 @@ function cmpTable(a, b) {
     if (eq) { ns++; return `<tr class="same"><th scope="row">${h}</th><td colspan="2"><span class="tagsame">Same</span> ${isList ? cellList(xs, ys) : esc(xs[0])}</td></tr>`; }
     nd++;
     const cell = (mine, theirs) => !mine.length ? '<span class="dash">Not on record</span>' : isList ? cellList(mine, theirs) : esc(mine[0]);
-    return `<tr class="diff"><th scope="row">${h}<span class="sr"> (differs)</span></th><td>${cell(xs, ys)}</td><td>${cell(ys, xs)}</td></tr>`;
+    return `<tr class="diff"><th scope="row">${h}<span class="sr"> (differs)</span></th><td data-ab="A">${cell(xs, ys)}</td><td data-ab="B">${cell(ys, xs)}</td></tr>`;
   }).join('')}</tbody>`).join('');
   const link = n => { const u = wikiURL(n), w = wdURL(n); return [u && `<a href="${esc(u)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search ↗'}</a>`, w && `<a href="${esc(w)}" target="_blank" rel="noopener">Wikidata ↗</a>`, n.site && n.site.ok && `<a href="${esc(n.site.u)}" target="_blank" rel="noopener">Website ↗</a>`].filter(Boolean).join(' · ') || '–'; };
   return `<div class="cmptools"><span class="cnt"><b>${nd}</b> differ · <b>${ns}</b> same</span><button type="button" class="more" data-cmpdiff aria-pressed="${cmpDiffOnly}">Show only differences</button></div>
