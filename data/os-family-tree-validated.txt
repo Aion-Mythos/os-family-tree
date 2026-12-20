@@ -1,0 +1,29 @@
+OPERATING SYSTEM GENEALOGY - VALIDATION PASS (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-20. Owner instruction: keep the current systems, validate the existing records with Firecrawl. Record fixes are made in the records' own files; this file lists the open questions the checks answered.
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [],
+ "resolved_questions": [
+  {
+   "ids": ["hurd", "debHurd"],
+   "prefix": "Relationship hurd -[based]-> debHurd is uncertain.",
+   "why": "Wikipedia GNU Hurd (fetched 2026-12-20): the Debian project produces Hurd-based distributions; the Hurd site naming GNU as parent is the same link."
+  },
+  {
+   "ids": ["debian", "debHurd"],
+   "prefix": "Relationship debian -[based]-> debHurd is uncertain.",
+   "why": "Wikipedia GNU Hurd (fetched 2026-12-20): Debian GNU/Hurd is a Debian project distribution, releases 2015 to 2025."
+  },
+  {
+   "ids": ["slackware", "kwort"],
+   "prefix": "Relationship slackware -[based]-> kwort is uncertain.",
+   "why": "Tux Machines March 2006 review quoted by Wikipedia: Kwort was Slackware-based then; CRUX-based now (Wikipedia, DistroWatch)."
+  }
+ ]
+}
+=====

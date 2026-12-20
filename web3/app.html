@@ -29,7 +29,7 @@
   --anc:#8a5601;--des:#006c93;--path:#5c5979;--ok:#05773b;--warn:#8a5601;--bad:#ac312a;
   --ok-wash:#dbf2e0;--warn-wash:#fbe8ce;--bad-wash:#fee4e0;--info-wash:#d8effc;
   --shadow:0 16px 40px rgba(20,22,34,.16);--scrim:rgba(24,26,36,.38);--glass:rgba(250,251,253,.92)}
-:root{--bar:60px;--tl:0px;--r:14px;--hd:'Space Grotesk',Inter,system-ui,sans-serif}
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--bar:60px;--tl:0px;--r:14px;--hd:'Space Grotesk',Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
@@ -65,6 +65,26 @@ h1,h2,h3,h4{font-family:var(--hd);font-weight:500;letter-spacing:-.01em}
 #stage.drag{cursor:grabbing}
 #stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #overlay{pointer-events:none}
+/* family pill and jump list */
+.crumb{position:fixed;z-index:14;left:max(12px,env(safe-area-inset-left));top:calc(var(--bar) + env(safe-area-inset-top) + 12px);max-width:min(340px,calc(100vw - 92px));display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:14px;font-weight:600}
+.crumb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb .sw{width:10px;height:10px;border-radius:3px;flex:none;background:var(--acc)}
+.crumb .car{color:var(--mute);font-size:11px;flex:none}
+body.fam-on .crumb,body.tour-on .crumb{display:none}
+#jump{position:fixed;z-index:27;left:0;right:0;bottom:0;max-height:72vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:var(--shadow)}
+#jump[hidden]{display:none}
+@media(min-width:700px){#jump{left:max(12px,env(safe-area-inset-left));right:auto;bottom:auto;top:calc(var(--bar) + env(safe-area-inset-top) + 64px);width:340px;max-height:calc(100vh - var(--bar) - 90px);border-radius:16px}}
+#jump .jh{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 18px}
+#jump .jh b{font:600 17px var(--hd)}
+#jump .jh button{background:transparent;border-color:transparent;font-size:22px;padding:0}
+#jumpList{overflow:auto;overscroll-behavior:contain;padding:0 10px calc(14px + env(safe-area-inset-bottom))}
+#jumpList button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;border-color:transparent;background:transparent;padding:0 10px;border-radius:10px}
+#jumpList button:hover{background:var(--panel2)}
+#jumpList .sw{width:12px;height:12px;border-radius:4px;flex:none}
+#jumpList .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#jumpList .top{font-weight:600}
+#jumpList .sub{padding-left:32px;font-size:14px;color:var(--mute);min-height:40px}
+#jumpList .n{color:var(--faint);font-size:13px;font-weight:400}
 #loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--mute);font-size:16px;padding:20px}
 #loading b{display:block;color:var(--ink);font:500 30px var(--hd);margin-bottom:6px}
 
@@ -115,82 +135,149 @@ body.panel-open .zoom{display:none}
 #overview .ovsubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:10px}
 #overview .ovsubs button{min-height:40px;border-radius:999px;font-size:14px;padding:0 12px}
 #overview .ovvirt{margin:2px 0 4px;color:var(--mute);font-size:13px}
-.sheet h2{margin:0;font-size:28px;line-height:1.08;padding-right:52px}
-.sheet h3{margin:22px 0 8px;font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
-.sheet .close{position:absolute;z-index:3;top:10px;right:10px;font-size:22px;padding:0;border-radius:50%;background:transparent;border-color:transparent}
-.sub{color:var(--mute);margin:4px 0 0}
-.hero{position:relative;margin:-18px -16px 0;padding:18px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
-.hero .kick{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding-right:44px;letter-spacing:.02em}
+.sheet h2{margin:0;font-size:28px;line-height:1.1;padding-right:48px;overflow-wrap:anywhere}
+.sheet h2.ph{font-size:22px;padding-right:0;margin-top:var(--s2)}
+.sheet h3{margin:var(--s5) 0 var(--s2);font:600 12px Inter,sans-serif;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.sheet h4.sh{margin:var(--s4) 0 var(--s2);font:600 13px Inter,sans-serif;color:var(--mute)}
+.psec{margin-top:var(--s5)}.psec>h3:first-child{margin-top:0}.psec.first{margin-top:var(--s3)}
+.sheet .close{position:sticky;top:6px;float:right;z-index:6;width:44px;height:44px;margin:-10px -8px -34px var(--s2);font-size:22px;padding:0;border-radius:50%;background:var(--panel);border-color:var(--line)}
+.sub{color:var(--mute);margin:var(--s1) 0 0;overflow-wrap:anywhere}
+.pbar{position:sticky;top:-18px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:-18px -16px 0;padding:8px var(--s3) 0 var(--s4);min-height:52px;background:linear-gradient(var(--hero,var(--panel2)),var(--hero,var(--panel2))),var(--panel)}
+.pbar .kick{margin:0;padding:0}
+.pbar .close{position:static;float:none;margin:0;flex:none}
+.hero{position:relative;margin:0 -16px 0;padding:0 16px var(--s4);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero,var(--panel2)),transparent)}
+.kick{font-size:12px;color:var(--mute);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;letter-spacing:.02em}
+.pbar .kind{font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:11px;color:var(--ink);opacity:.75}
+.hero .years{margin:var(--s2) 0 0;font:500 15px var(--hd);color:var(--mute)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap;background:var(--wash);color:var(--on-wash)}
 .badge.ok{background:var(--ok-wash);color:var(--ok)}.badge.warn{background:var(--warn-wash);color:var(--warn)}.badge.bad{background:var(--bad-wash);color:var(--bad)}.badge.info{background:var(--info-wash);color:var(--des)}
 .badge.new{background:var(--acc);color:var(--on-acc)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow-wrap:anywhere}
 .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;flex:none}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;position:relative}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);position:relative;min-width:0}
 .card.wide{grid-column:1/-1}
-.card>span{display:block;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
-.card b{display:block;font-weight:600;line-height:1.25;font-size:15px}
-.card small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:3px}
-.card .big{font:500 26px/1.05 var(--hd)}
-.card.acc{background:var(--wash);border-color:transparent}.card.acc b,.card.acc .big{color:var(--on-wash)}
+.card dt{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:var(--s1)}
+.card dd{margin:0;font-weight:600;line-height:1.3;font-size:15px;overflow-wrap:anywhere}
+.card dd small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:3px}
+.card .big{display:block;font:500 26px/1.05 var(--hd)}
+.card.acc{background:var(--wash);border-color:transparent}.card.acc dd,.card.acc .big{color:var(--on-wash)}
 .meter{display:flex;gap:3px;margin-top:6px}.meter i{flex:1;height:5px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--acc)}
-.life{margin-top:12px}
+.life{margin-top:var(--s3)}
 .life svg{display:block;width:100%;height:34px}
-.counts{display:flex;gap:8px;margin-top:12px}
-.counts div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;border-left:4px solid}
+.counts{display:flex;gap:var(--s2)}
+.counts div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);border-left:4px solid}
 .counts b{display:block;font:500 28px/1.05 var(--hd)}
 .counts span{font-size:13px;color:var(--mute)}
-.sheet .seg{margin-top:10px}
+.sheet .seg{margin-top:var(--s3)}
+.sheet .row{margin-top:var(--s3)}
+.sheet .linkrow{margin-top:0}
+.clist{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.clist:not(.open) .xtra,.links:not(.open) .xtra,.grp:not(.open) .xtra,.steps:not(.open) .xtra{display:none}
+button.more{min-height:36px;padding:0 12px;font-size:13px;font-weight:500;border-radius:99px;background:transparent;border:1px dashed var(--line2);color:var(--mute)}
+button.more:hover{color:var(--ink);border-color:var(--acc)}
+.xt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.xtw.open .xt{display:block}
+.desc .xt{-webkit-line-clamp:4}
+.xtw>button.more{min-height:32px;margin-top:2px;padding:0;border:0;border-radius:6px;text-decoration:underline;text-underline-offset:3px;color:var(--mute);background:transparent}
+.xtw>button.more[hidden]{display:none}
 .links{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .links li>button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px}
-.links button .t{display:block;font-weight:600;line-height:1.25}
+.links .lt{min-width:0}
+.links button .t{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .links button .l{display:block;font-size:13px;color:var(--mute);line-height:1.3}
 .links button.dim{opacity:.45}
 .links .none{color:var(--mute);font-size:14px}
-.links details{margin:2px 0 4px 12px;font-size:13px;color:var(--mute)}
-.links summary{cursor:pointer;color:var(--faint);font-size:12px}
+.links li.moreli{display:block}.links .moreli .more{width:100%}
+.links li{min-width:0}
+.links details{margin:var(--s1) 0 var(--s2) var(--s3);font-size:13px;color:var(--mute)}
+.links summary{cursor:pointer;color:var(--faint);font-size:12px;min-height:28px;display:flex;align-items:center}
+.links .evn{margin:var(--s1) 0 var(--s2)}
 .kline{flex:none}
-.note{font-size:13px;color:var(--mute);margin:14px 0 0}
-.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin:var(--s4) 0 0;overflow-wrap:anywhere}
+.row{display:flex;gap:var(--s2);margin-top:var(--s4);flex-wrap:wrap}
 .row a.btn,a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none}
 .row a.btn:hover,a.btn:hover{border-color:var(--line2)}
 .btn.pri,button.pri{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}
 .btn.pri:hover,button.pri:hover{background:var(--acc-press);border-color:var(--acc-press)}
+.lab{display:inline-block;font:600 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-right:6px}
+.lab.ok{color:var(--ok)}
+.host{overflow-wrap:anywhere;word-break:break-all}
 .srcs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.srcs li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.4}
-.srcs a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
-.srcs .pub{color:var(--faint);font-size:12px}
-.srcs q{display:block;color:var(--mute);margin-top:3px;quotes:none}
+.srcs li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:var(--s2) var(--s3);font-size:13px;line-height:1.4;min-width:0}
+.trail .srcs li{background:var(--panel)}
+.srcs .st a,.srcs .st b{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.srcs .pub{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.srcs .sup{margin-top:6px;color:var(--mute)}.srcs .sup .lab{display:block;margin:0 0 2px}
 .cor{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.trail{margin:18px 0 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);overflow:hidden}
-.trail>header{padding:14px 16px 10px}
-.trail>header h3{margin:0 0 8px}
+a,.sheet a{overflow-wrap:anywhere}
+
+/* audit trail */
+.trail{margin:var(--s5) 0 0;border:1px solid var(--line);border-radius:16px;background:var(--panel2);overflow:hidden}
+.trail>header{padding:var(--s3) var(--s4) var(--s3)}
+.trail .th{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.trail>header h3{margin:0}
+.trail .th .more{min-height:32px}
 .trail .sum{display:flex;flex-wrap:wrap;gap:6px}
-.trail .sum span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
-.trail .sum b{color:var(--ink);font-weight:600}
-.trail details{border-top:1px solid var(--line);padding:0 16px}
-.trail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}
+.trail .cb{min-height:36px;font-size:13px;padding:0 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.trail .cb b{color:var(--ink);font-weight:600}
+.trail .cb:hover{border-color:var(--acc)}
+.trail .cb.warn{background:var(--warn-wash);border-color:transparent;color:var(--warn)}.trail .cb.warn b{color:var(--warn)}
+.trail .cb.good{background:var(--ok-wash);border-color:transparent;color:var(--ok)}.trail .cb.good b{color:var(--ok)}
+.trail details{border-top:1px solid var(--line);padding:0 var(--s4)}
+.trail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;border-radius:8px}
+.trail summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .trail summary::-webkit-details-marker{display:none}
 .trail summary i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
-.trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint)}
+.trail summary .ti{min-width:0}
+.trail summary em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--faint);text-align:right}
 .trail summary::after{content:'›';color:var(--faint);transition:transform .15s}
 .trail details[open] summary::after{transform:rotate(90deg)}
-.trail details>div{padding:0 0 14px 34px;display:grid;gap:8px;font-size:14px}
+.trail details>div{padding:0 0 var(--s4) 34px;display:grid;gap:var(--s2);font-size:14px;min-width:0}
 .trail details>div p{margin:0;color:var(--mute)}
+.trail details>div>*{min-width:0}
 .trail .fl{display:flex;flex-wrap:wrap;gap:6px}
-.trail .fl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acc-wash,var(--panel));border:1px solid var(--line)}
+.trail .fl span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.trail .fl small{color:var(--faint);font-size:11px;margin-right:3px}
+.trail .grp{display:grid;gap:6px}.trail .grp+.grp{margin-top:var(--s2)}
+.trail .grp h4{margin:0;font:600 12px Inter,sans-serif;color:var(--mute);display:flex;gap:6px;align-items:center}
+.trail .grp h4 span{font-weight:500;padding:0 7px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--faint)}
+.trail .grp>.more{justify-self:start}
+.trail .diffs,.trail .qs{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.trail .diffs li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:var(--s3)}
+.trail .dh{font:600 12px Inter,sans-serif;color:var(--mute);margin-bottom:6px}
+.trail .dd{display:flex;align-items:stretch;gap:var(--s2);flex-wrap:wrap}
+.trail .dd span.was,.trail .dd span.now{display:flex;flex-direction:column;padding:4px 10px;border-radius:8px;min-width:0}
+.trail .dd small{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.trail .dd del{text-decoration:line-through;text-decoration-thickness:1px;overflow-wrap:anywhere}.trail .dd ins{text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.trail .was{background:var(--bad-wash);color:var(--bad)}.trail .now{background:var(--ok-wash);color:var(--ok)}
+.trail .arr{align-self:center;color:var(--faint)}
+.trail .why{margin-top:var(--s2);font-size:13px;color:var(--mute)}
 .trail .rel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.trail .rel li{border-left:3px solid var(--line);background:var(--panel);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
-.trail .rel li.add{border-color:var(--ok)}.trail .rel li.chg{border-color:var(--warn)}.trail .rel li.del{border-color:var(--bad)}.trail .rel li.unc{border-color:var(--bad)}
-.trail .rel button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.trail .rel button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.trail .rel li,.trail .qs li{border-left:3px solid var(--line);background:var(--panel);border-radius:0 12px 12px 0;padding:var(--s2) var(--s3);font-size:13px;line-height:1.4;display:grid;gap:6px;min-width:0}
+.trail .rel li.add{border-color:var(--ok)}.trail .rel li.chg{border-color:var(--warn)}.trail .rel li.del{border-color:var(--bad)}.trail .rel li.unc,.trail .qs li.unc{border-color:var(--bad)}
+.trail .qs li.unc{border-color:var(--warn)}
+.trail .qs li.res{border-color:var(--ok);display:flex;gap:var(--s2);color:var(--mute)}
+.trail .qs li.res>div{display:grid;gap:4px;min-width:0}
+.trail .tick{color:var(--ok);font-weight:700}
+.trail .rl{overflow-wrap:anywhere}
+.trail .q{margin:0;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.trail .res .q{color:var(--mute)}
+.trail li .lab{margin:0}
+.trail .evid{color:var(--mute)}.trail .evid .lab{display:block;margin-bottom:2px}
+.trail .hintbox{border:1px solid var(--acc);border-left-width:4px;background:var(--wash);color:var(--on-wash);border-radius:8px;padding:var(--s2) var(--s3);display:grid;gap:4px}
+.trail .hintbox .lab{color:inherit;opacity:.8}
+.trail .hintbox a{color:inherit;font-weight:600}
+.trail a:not(.btn){text-underline-offset:3px}
+.trail button.go,.trail .anc-line button.go{justify-self:start;min-height:36px;font-size:13px;font-weight:600;padding:0 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink)}
+.trail button.go:hover{border-color:var(--acc)}
 .trail .rel small{display:block;color:var(--mute)}
 .trail .ok{color:var(--ok)}
+.trail q{quotes:none;font-style:italic;color:var(--ink)}.trail q::before{content:'“'}.trail q::after{content:'”'}
+.trail h4.sh{margin:var(--s2) 0 0}
 @media(prefers-reduced-motion:reduce){.trail summary::after{transition:none}}
-.cor li{border-left:3px solid var(--warn);background:var(--warn-wash);border-radius:0 12px 12px 0;padding:8px 12px;font-size:13px;line-height:1.4}
-.cor li b{color:var(--warn);font-weight:600}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .steps li{position:relative;padding:0 0 0 22px}
 .steps li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:2px solid var(--line2)}
@@ -198,7 +285,7 @@ body.panel-open .zoom{display:none}
 .steps .dot{position:absolute;left:0;top:16px;width:14px;height:14px;border-radius:50%;background:var(--path)}
 .steps button{width:100%;text-align:left;margin:4px 0;padding:8px 12px;border-radius:12px;display:block}
 .steps .rel{display:block;font-size:13px;color:var(--mute);padding:2px 12px 2px;line-height:1.3}
-.summary{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--wash);color:var(--on-wash);border:0}
+.summary{margin:var(--s2) 0 0;padding:10px 12px;font-weight:500;border-radius:12px;background:var(--wash);color:var(--on-wash);border:0}
 
 .toggles{display:grid;gap:6px}
 .toggles button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;border-radius:12px;width:100%}
@@ -283,13 +370,46 @@ body.panel-open #tour{display:none}
 .tours button{display:block;text-align:left;width:100%;padding:12px 14px;border-radius:16px}
 .tours b{display:block;font:500 17px var(--hd)}
 .tours span{display:block;font-size:13px;color:var(--mute)}
-.desc{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:var(--wash);color:var(--on-wash);border-radius:0 12px 12px 0;font-size:15px;line-height:1.4}
+.desc{margin:var(--s3) 0 0;padding:10px var(--s3);border-left:3px solid var(--acc);background:var(--wash);color:var(--on-wash);border-radius:0 12px 12px 0;font-size:15px;line-height:1.4}
 .desc small{display:block;font-size:12px;opacity:.7;margin-top:2px}
-.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;table-layout:fixed}
-.cmp th,.cmp td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
-.cmp th{color:var(--faint);font-weight:400;font-size:12px;width:27%}
-.cmp thead td{font:500 16px var(--hd)}
-.cmp td.same{color:var(--ok)}
+.desc .xtw>button.more{color:inherit;opacity:.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* compare */
+.cmpbar{position:sticky;top:-18px;z-index:5;display:flex;align-items:center;gap:var(--s2);margin:-18px -16px 0;padding:10px var(--s3) 10px var(--s4);background:var(--panel);border-bottom:1px solid var(--line)}
+.cmpbar .cn{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font:500 15px/1.2 var(--hd)}
+.cmpbar .cn span{overflow-wrap:anywhere}.cmpbar .cn em{font-style:normal;font-size:12px;color:var(--faint)}
+.cmpbar .close{position:static;float:none;margin:0;flex:none}
+.ab{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;font:700 11px Inter,sans-serif;font-style:normal;margin-right:6px;background:var(--anc);color:var(--bg)}
+.ab.b{background:var(--des)}
+.cmpbar .ab{margin:0}
+.pm{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px;background:var(--anc);color:var(--bg)}
+.pm.b{background:var(--des)}.pm.anc{background:var(--acc);color:var(--on-acc)}
+.anc-line{margin:var(--s2) 0 0}
+.anc-line button.go{min-height:40px;padding:0 14px;border-radius:99px;font-weight:600;background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.steps li.moreli button.more{margin:4px 0;width:100%}
+.cmptools{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s3) 0 var(--s2);flex-wrap:wrap}
+.cmptools .cnt{font-size:13px;color:var(--mute)}.cmptools .cnt b{color:var(--ink)}
+.cmptools button.more[aria-pressed=true]{background:var(--acc);border:1px solid var(--acc);color:var(--on-acc)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:var(--s2) 6px;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
+.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp tr.diff td::before{content:attr(data-ab);display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;margin-right:6px;font:700 10px Inter,sans-serif;background:var(--anc);color:var(--bg);vertical-align:1px}
+.cmp tr.diff td+td::before{background:var(--des)}
+.cmp thead th .ab{margin-right:6px;vertical-align:-3px}
+.cmp tbody th[scope=row]{position:sticky;left:0;background:var(--panel);color:var(--mute);font-weight:500;font-size:12px;width:28%;z-index:1}
+.cmp thead td,.cmp thead th:first-child{width:28%}
+.cmp tr.grp th{padding:var(--s4) 6px var(--s1);font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line2)}
+.cmp tr.same td,.cmp tr.none td{color:var(--mute)}
+.cmp tr.same th,.cmp tr.none th{font-weight:400}
+.cmp .tagsame{display:inline-block;font:600 10px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:5px;margin-right:6px;background:var(--panel2);border:1px solid var(--line);color:var(--faint);vertical-align:1px}
+.cmp tr.diff td{background:var(--warn-wash);color:var(--ink);font-weight:500}
+.cmp tr.diff td+td{border-left:1px solid var(--panel)}
+.cmp tr.diff th[scope=row]{color:var(--warn);font-weight:700;box-shadow:inset 3px 0 0 var(--warn)}
+.cmp tr.diff th[scope=row]::before{content:'≠ ';}
+.cmp .dash{color:var(--faint);font-weight:400;font-style:italic}
+.cmp .chip{font-size:12.5px}.cmp .chip.sh{background:var(--ok-wash);border-color:transparent;color:var(--ok)}.cmp .chip.un{background:var(--panel);border-color:var(--warn)}
+.cmp.diffonly tr.same,.cmp.diffonly tr.none{display:none}
+.cmp tr.lnk a{display:inline-block;padding:4px 0}
 .stat{margin-top:18px}
 .stat h3{margin:0 0 8px;font:500 16px var(--hd);color:var(--ink)}
 .stat .bars{display:grid;grid-template-columns:minmax(110px,46%) 1fr auto;gap:4px 8px;align-items:center;font-size:13px}
@@ -350,6 +470,8 @@ body.panel-open #tour{display:none}
   <button id="fit" aria-label="Show the whole tree">Fit</button>
 </div>
 
+<button class="crumb" id="crumb" aria-haspopup="dialog" aria-expanded="false" aria-controls="jump"><span class="sw" id="crumbSw" aria-hidden="true"></span><span class="t" id="crumbT">Jump to a family</span><span class="car" aria-hidden="true">▾</span></button>
+<div id="jump" hidden role="dialog" aria-label="Jump to a family"><div class="jh"><b>Jump to a family</b><button id="jumpClose" aria-label="Close the list">×</button></div><div id="jumpList"></div></div>
 <div id="yearBadge" hidden><b id="ybYear">2026</b><span id="ybCount"></span></div>
 <aside id="overview" hidden aria-labelledby="ovTitle">
   <div class="ovin">
@@ -632,18 +754,19 @@ function moveEdge(e) {
 }
 
 /* ================= WebGL renderer ================= */
+const TEXT1 = 9.5, TEXT2 = 3;   // a system's name is drawn in its box from 9.5 px high, its second line from 12.5 px (CSS pixels); smaller than that the label engine names the important ones
 function makeGL(canvas) {
   const opts = {antialias: true, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance'};
   const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
   if (!gl) return null;
-  const STR = 11;               // x y  dx dy  nx ny  dist  year end layer kind
+  const STR = 12;               // x y  dx dy  nx ny  dist  year end layer kind  tier
   const ATLAS_F = 44, SDF_R = 8;
   let stat = new Float32Array(1 << 20), nV = 0, col = null, wid = null;
   let tstat = new Float32Array(1 << 19), nT = 0, nShape = 0, maxText = 0;
-  let idx = new Uint32Array(1 << 19), nI = 0, tidx = new Uint32Array(1 << 17), nTI = 0, nIShape = 0, ibo = null, u32 = true;   // letters go in their own block so they can be skipped when too small to read
+  let iB0 = 0, iB1 = 0, idx = new Uint32Array(1 << 19), nI = 0, tidx = new Uint32Array(1 << 17), nTI = 0, nIShape = 0, ibo = null, u32 = true;   // letters go in their own block so they can be skipped when too small to read
   let recs = [], glyphs = new Map(), atlas = null, atlasW = 1024, atlasH = 1024, ascent = 0;
   let prog, L = {}, U = {}, vbo, cbo, wbo, tex, lost = false;
-  let cur = {dx: 0, dy: 0, y: 0, e: 0, layer: 0}, atlasPad = 0;
+  let cur = {dx: 0, dy: 0, y: 0, e: 0, layer: 0, tier: 0}, atlasPad = 0;
 
   /* ---- signed distance field font atlas: crisp text at every zoom ---- */
   function edt1(f, n, d, v, z) {
@@ -703,7 +826,7 @@ function makeGL(canvas) {
     if (kind === 3) { if (nT * STR + STR > tstat.length) { const a = new Float32Array(tstat.length * 2); a.set(tstat); tstat = a; } A = tstat; o = nT++ * STR; }
     else { if (nV * STR + STR > stat.length) { const a = new Float32Array(stat.length * 2); a.set(stat); stat = a; } A = stat; o = nV++ * STR; }
     A[o] = x; A[o + 1] = y; A[o + 2] = cur.dx; A[o + 3] = cur.dy; A[o + 4] = nx; A[o + 5] = ny;
-    A[o + 6] = dist; A[o + 7] = cur.y; A[o + 8] = cur.e; A[o + 9] = cur.layer; A[o + 10] = kind;
+    A[o + 6] = dist; A[o + 7] = cur.y; A[o + 8] = cur.e; A[o + 9] = cur.layer; A[o + 10] = kind; A[o + 11] = cur.tier || 0;
     return o / STR;
   }
   function tri(a, b, c, text) {
@@ -769,11 +892,12 @@ function makeGL(canvas) {
   }
   function ellipse(x, y, rx, ry) { const p = [], n = 20; for (let s = 0; s < n; s++) { const a = 2 * Math.PI * s / n; p.push(x + Math.cos(a) * rx, y + Math.sin(a) * ry); } return p; }
   const clear = c => !c || cssColor(c)[3] === 0;
-  function addRec(type, color, hw, main, o, i, start) { if (nV > start) recs.push({s: start, c: nV - start, type, hex: color, col: cssColor(TC(color)), hw, main, o, i}); }
+  const rcol = (hex, tint) => { const c = cssColor(TC(hex)); return tint ? [c[0], c[1], c[2], tint * (THEME === 'light' ? 1.5 : 1)] : c; };
+  function addRec(type, color, hw, main, o, i, start, tint) { if (nV > start) recs.push({s: start, c: nV - start, type, hex: color, tint, col: rcol(color, tint), hw, main, o, i}); }
   function emit(d, o, i, isEdge, pad) {
     let w = 1, dash = 0, stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const shape = (pts, closed, filled, main) => {
-      if (filled && fill && !clear(fill)) { const s0 = nV; fan(pts); addRec(0, fill, 0, main, o, i, s0); }
+      if (filled && fill && !clear(fill)) { const s0 = nV; fan(pts); if (o === 1 && stroke && !clear(stroke)) addRec(0, stroke, 0, main, o, i, s0, dash === 2 ? 0.045 : 0.065); else addRec(0, fill, 0, main, o, i, s0); }   // a family box is washed with its own colour, not filled with the ground
       if (stroke && !clear(stroke)) { const s0 = nV; line(pts, closed, isEdge && main && o === 2 && edges[i].x && !dash ? 1 : dash); addRec(1, stroke, w / 2, main, o, i, s0); }   // a link between families is dashed
     };
     for (const op of d.s) {
@@ -789,10 +913,13 @@ function makeGL(canvas) {
         case 'E': shape(ellipse(op[2], op[3], op[4], op[5]), true, !!op[1], !isEdge); break;
       }
     }
+    // family names and link names are drawn by the label engine (kept apart, readable at every zoom); the legend keeps its own
+    const own = o === 1 || (o === 2 && !edges[i].lg);
+    let li = 0;
     for (const op of d.t) {
       if (op[0] === 'F') size = op[1];
       else if (op[0] === 's') color = op[1];
-      else if (op[0] === 'T') text(op, size, color, o, i, pad);
+      else if (op[0] === 'T') { if (!own) { cur.tier = li++ ? TEXT2 : 0; text(op, size, color, o, i, pad); cur.tier = 0; } }
     }
   }
   function text(op, size, color, o, i, pad) {
@@ -832,7 +959,9 @@ function makeGL(canvas) {
     emit(data.graph, 0, 0, false, pad);
     data.clusters.forEach((c, i) => { cur = {dx: 0, dy: 0, y: clY[i], e: 0, layer: 1}; emit(c, 1, i, false, pad); });
     edges.forEach((e, i) => { cur = {dx: 0, dy: 0, y: edgeYear(e), e: 0, layer: 1}; emit(e.draw, 2, i, true, pad); });
+    iB0 = nI;
     edges.forEach((e, i) => { if (e.lg) return; cur = {dx: 0, dy: 0, y: edgeYear(e), e: 0, layer: 2}; edgeB(e, i); });
+    iB1 = nI;
     nodes.forEach((n, i) => {
       cur = n.legend || !n.lines.length ? {dx: 0, dy: 0, y: 0, e: 0, layer: 1}
         : {dx: cB[2 * i] - cA[2 * i], dy: cB[2 * i + 1] - cA[2 * i + 1], y: n.y || 0, e: n.e > 0 ? n.e : 0, layer: 0};
@@ -854,8 +983,8 @@ function makeGL(canvas) {
   /* ---- GPU side ---- */
   const VS = `
   precision highp float;
-  attribute vec2 aPos, aDelta, aNorm; attribute float aDist; attribute vec4 aMeta; attribute vec4 aColor; attribute float aHalf;
-  uniform vec2 uView, uSize; uniform float uScale, uT, uYear, uDead, uMinPx, uTextMin;
+  attribute vec2 aPos, aDelta, aNorm; attribute float aDist, aTier; attribute vec4 aMeta; attribute vec4 aColor; attribute float aHalf;
+  uniform vec2 uView, uSize; uniform float uScale, uT, uYear, uDead, uMinPx, uTextMin, uDpr;
   varying vec4 vColor; varying float vDist, vKind, vPx; varying vec2 vUV;
   void main(){
     float layer = aMeta.z, kind = aMeta.w;
@@ -868,7 +997,7 @@ function makeGL(canvas) {
     if (kind > 2.5) {
       float px = aDist * uScale;
       vPx = px / ${ATLAS_F.toFixed(1)};
-      a *= clamp((px - uTextMin) / 2.0, 0.0, 1.0);
+      a *= clamp((px - uTextMin - aTier * uDpr) / (1.5 * uDpr), 0.0, 1.0);
     } else if (aHalf > 0.0) {
       float wpx = 2.0 * aHalf * uScale, dw = max(wpx, uMinPx);
       a *= clamp(wpx / uMinPx, 0.5, 1.0);
@@ -906,8 +1035,8 @@ function makeGL(canvas) {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     gl.useProgram(prog);
-    for (const a of ['aPos', 'aDelta', 'aNorm', 'aDist', 'aMeta', 'aColor', 'aHalf']) L[a] = gl.getAttribLocation(prog, a);
-    for (const u of ['uView', 'uSize', 'uScale', 'uT', 'uYear', 'uDead', 'uMinPx', 'uTextMin', 'uAtlas']) U[u] = gl.getUniformLocation(prog, u);
+    for (const a of ['aPos', 'aDelta', 'aNorm', 'aDist', 'aMeta', 'aColor', 'aHalf', 'aTier']) L[a] = gl.getAttribLocation(prog, a);
+    for (const u of ['uView', 'uSize', 'uScale', 'uT', 'uYear', 'uDead', 'uMinPx', 'uTextMin', 'uDpr', 'uAtlas']) U[u] = gl.getUniformLocation(prog, u);
     u32 = gl instanceof (window.WebGL2RenderingContext || class {}) || !!gl.getExtension('OES_element_index_uint');
     ibo = gl.createBuffer();
     vbo = gl.createBuffer(); cbo = gl.createBuffer(); wbo = gl.createBuffer(); tex = gl.createTexture();
@@ -927,15 +1056,17 @@ function makeGL(canvas) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx.subarray(0, nI), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, stat.subarray(0, nV * STR), gl.STATIC_DRAW);
     const at = (name, n, off) => { gl.enableVertexAttribArray(L[name]); gl.vertexAttribPointer(L[name], n, gl.FLOAT, false, B, off * 4); };
-    at('aPos', 2, 0); at('aDelta', 2, 2); at('aNorm', 2, 4); at('aDist', 1, 6); at('aMeta', 4, 7);
+    at('aPos', 2, 0); at('aDelta', 2, 2); at('aNorm', 2, 4); at('aDist', 1, 6); at('aMeta', 4, 7); at('aTier', 1, 11);
     gl.bindBuffer(gl.ARRAY_BUFFER, cbo); gl.bufferData(gl.ARRAY_BUFFER, col, gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(L.aColor); gl.vertexAttribPointer(L.aColor, 4, gl.UNSIGNED_BYTE, true, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, wbo); gl.bufferData(gl.ARRAY_BUFFER, wid, gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(L.aHalf); gl.vertexAttribPointer(L.aHalf, 1, gl.FLOAT, false, 0, 0);
   }
-  function apply() {
+  function apply(full) {
     const hiC = {}; for (const h in HI) hiC[h] = cssColor(HI[h].c);
-    const pc = cssColor(PATHC);
+    const pc = cssColor(PATHC), runs = [], wruns = [];
+    const mark = (list, s0, e0) => { list.push([s0, e0]); };
+    const merge = list => { list.sort((x, y) => x[0] - y[0]); const out = []; for (const r of list) { const l = out[out.length - 1]; if (l && r[0] - l[1] < 4096) l[1] = Math.max(l[1], r[1]); else out.push([r[0], r[1]]); } return out; };
     for (const r of recs) {
       let a = 1, c = r.col, hw = r.hw;
       if (r.o === 1) a = clA;
@@ -948,13 +1079,18 @@ function makeGL(canvas) {
         const h = nH[r.i];
         if (h && r.type === 1 && r.main) { c = hiC[h]; hw = HI[h].w / 2; }
       }
-      const A = Math.round(255 * c[3] * a), e = r.s + r.c;
+      const e = r.s + r.c, w = r.type === 1 ? hw : 0;
+      if (r.la === a && r.lc === c && r.lw === w) continue;      // unchanged since the last apply: nothing to rewrite or upload
+      if (r.lw !== w) mark(wruns, r.s, e);
+      r.la = a; r.lc = c; r.lw = w;
+      const A = Math.round(255 * c[3] * a);
       for (let v = r.s; v < e; v++) { const o = v * 4; col[o] = c[0]; col[o + 1] = c[1]; col[o + 2] = c[2]; col[o + 3] = A; }
-      wid.fill(r.type === 1 ? hw : 0, r.s, e);
+      if (w || r.type === 1) wid.fill(w, r.s, e);
+      mark(runs, r.s, e);
     }
     if (lost) return;
-    gl.bindBuffer(gl.ARRAY_BUFFER, cbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, col);
-    gl.bindBuffer(gl.ARRAY_BUFFER, wbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, wid);
+    gl.bindBuffer(gl.ARRAY_BUFFER, cbo); for (const [s0, e0] of merge(runs)) gl.bufferSubData(gl.ARRAY_BUFFER, s0 * 4, col.subarray(s0 * 4, e0 * 4));
+    gl.bindBuffer(gl.ARRAY_BUFFER, wbo); for (const [s0, e0] of merge(wruns)) gl.bufferSubData(gl.ARRAY_BUFFER, s0 * 4, wid.subarray(s0, e0));
   }
   function draw(view) {
     if (lost) return;
@@ -965,10 +1101,13 @@ function makeGL(canvas) {
     gl.uniform2f(U.uView, view.vx, view.vy); gl.uniform2f(U.uSize, canvas.width, canvas.height);
     gl.uniform1f(U.uScale, view.s); gl.uniform1f(U.uT, view.t);
     gl.uniform1f(U.uYear, view.year); gl.uniform1f(U.uDead, view.dead ? 1 : 0);
-    gl.uniform1f(U.uMinPx, 0.8 * Math.max(1, view.dpr * 0.75)); gl.uniform1f(U.uTextMin, 4.5 * Math.max(1, view.dpr * 0.6));
+    gl.uniform1f(U.uMinPx, 0.8 * Math.max(1, view.dpr * 0.75)); gl.uniform1f(U.uTextMin, TEXT1 * view.dpr); gl.uniform1f(U.uDpr, view.dpr);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U.uAtlas, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    gl.drawElements(gl.TRIANGLES, maxText * view.s >= 4.5 ? nI : nIShape, gl.UNSIGNED_INT, 0);
+    const end = maxText * view.s >= TEXT1 * view.dpr ? nI : nIShape;   // links drawn for the other layouts are invisible in the family tree, and the tree's boxes and links are invisible in the other layouts: leave them out
+    if (view.t <= 0.001) { gl.drawElements(gl.TRIANGLES, iB0, gl.UNSIGNED_INT, 0); gl.drawElements(gl.TRIANGLES, end - iB1, gl.UNSIGNED_INT, iB1 * 4); }
+    else if (view.t >= 0.999) gl.drawElements(gl.TRIANGLES, end - iB0, gl.UNSIGNED_INT, iB0 * 4);
+    else gl.drawElements(gl.TRIANGLES, end, gl.UNSIGNED_INT, 0);
   }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
   canvas.addEventListener('webglcontextrestored', () => {
@@ -976,7 +1115,7 @@ function makeGL(canvas) {
     try { setup(); upload(); apply(); requestDraw(); } catch { location.reload(); }
   });
   try { setup(); } catch (err) { console.warn('WebGL setup failed', err); return null; }
-  function retheme() { for (const r of recs) r.col = cssColor(TC(r.hex)); apply(); }
+  function retheme() { for (const r of recs) r.col = rcol(r.hex, r.tint); apply(); }
   return {kind: 'webgl', supportsFocus: true, canvas, build, apply, retheme, draw, stats: () => ({vertices: nV, shapeVertices: nShape, indices: nI, glyphs: glyphs.size, webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext}), supportsLayout: true};
 }
 
@@ -984,13 +1123,14 @@ function makeGL(canvas) {
 function makeCanvas2D(canvas) {
   const ctx = canvas.getContext('2d', {alpha: false});
   if (!ctx) return null;
-  const FONT = 'Arimo, Helvetica, Arial, sans-serif', DASH = {dashed: [5, 2], dotted: [1, 5]}, KC = 0.12;
+  const FONT = 'Arimo, Helvetica, Arial, sans-serif', DASH = {dashed: [5, 2], dotted: [1, 5]};
+  let KC = 0.12;   // scale of the zoomed-out cache; smaller for a bigger tree so the bitmap stays under ~10 million pixels (phones refuse more)
   let GI = null, CL = [], NI = [], EI = [], cache = null, mips = [], cacheOK = false;
-  function compile(d, box, edge, cross) {
+  function compile(d, box, edge, cross, own) {
     const shapes = [], texts = [];
     let w = 1, dash = '', stroke = null, fill = null, size = 14, color = '#e8e9eb';
     const clear = c => !c || cssColor(c)[3] === 0;
-    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? fill : null, stroke: clear(stroke) ? null : stroke, w, dash: edge && main && cross && !dash ? 'dashed' : dash, main});
+    const add = (p, filled, main) => shapes.push({p, fill: filled && !clear(fill) ? (own === 'c' && !clear(stroke) ? stroke : fill) : null, fa: own === 'c' ? (dash === 'dotted' ? 0.045 : 0.065) : 0, stroke: clear(stroke) ? null : stroke, w, dash: edge && main && cross && !dash ? 'dashed' : dash, main});
     for (const op of d.s) {
       switch (op[0]) {
         case 'w': w = op[1]; break;
@@ -1019,7 +1159,7 @@ function makeCanvas2D(canvas) {
     for (const op of d.t) {
       if (op[0] === 'F') size = op[1];
       else if (op[0] === 's') color = op[1];
-      else if (op[0] === 'T') { const [, x, y, al, , t] = op; texts.push({x, y, al: al === 'l' ? 'left' : al === 'r' ? 'right' : 'center', size, c: color, t}); }
+      else if (op[0] === 'T' && !own) { const [, x, y, al, , t] = op; texts.push({x, y, al: al === 'l' ? 'left' : al === 'r' ? 'right' : 'center', size, c: color, t, li: texts.length ? TEXT2 : 0}); }
     }
     return {shapes, texts, bb: box};
   }
@@ -1028,7 +1168,7 @@ function makeCanvas2D(canvas) {
     c.globalAlpha = a;
     const minW = 0.7 / s;
     for (const sh of it.shapes) {
-      if (sh.fill) { c.fillStyle = pc || TC(sh.fill); c.fill(sh.p); }
+      if (sh.fill) { c.fillStyle = pc || TC(sh.fill); if (sh.fa) c.globalAlpha = a * sh.fa * (THEME === 'light' ? 1.5 : 1); c.fill(sh.p); if (sh.fa) c.globalAlpha = a; }
       if (!sh.stroke) continue;
       let w = sh.w, colr = pc || TC(sh.stroke);
       if (hi && sh.main) { if (hi.c) colr = hi.c; w = hi.w; }
@@ -1038,10 +1178,13 @@ function makeCanvas2D(canvas) {
       c.globalAlpha = a;
     }
     for (const t of it.texts) {
-      if (t.size * s < 4.5) continue;
+      const need = (TEXT1 + t.li) * dpr, px = t.size * s;
+      if (px < need) continue;
       const f = t.size + 'px ' + FONT;
       if (c.__f !== f) { c.font = f; c.__f = f; }
+      const fade = Math.min(1, (px - need) / (1.5 * dpr)); if (fade < 1) c.globalAlpha = a * fade;
       c.fillStyle = TC(t.c); c.textAlign = t.al; c.fillText(t.t, t.x, t.y);
+      if (fade < 1) c.globalAlpha = a;
     }
   }
   const tAlpha = (y, e) => !tlOn ? 1 : y > year + 0.5 ? 0 : e > 0 && year > e + 1 ? 0.32 : 1;
@@ -1077,10 +1220,11 @@ function makeCanvas2D(canvas) {
     c.globalAlpha = 1; c.setLineDash([]);
   }
   function build(data) {
+    KC = Math.min(0.12, Math.sqrt(1e7 / (W * H)));
     GI = compile(data.graph, [0, 0, W, H]);
-    CL = data.clusters.map(c => compile(c, c.b));
+    CL = data.clusters.map(c => compile(c, c.b, false, false, 'c'));
     NI = nodes.map((n, i) => { const it = compile(n.draw, nbA[i]); it.y = n.legend ? 0 : n.y || 0; it.e = n.e > 0 ? n.e : 0; return it; });
-    EI = edges.map(e => { const it = compile(e.draw, e.bb, true, e.x); it.y = edgeYear(e); return it; });
+    EI = edges.map(e => { const it = compile(e.draw, e.bb, true, e.x, e.lg ? '' : 't'); it.y = edgeYear(e); return it; });
   }
   function ensureCache() {
     if (cacheOK) return;
@@ -1124,6 +1268,14 @@ function measure() { cw = stage.clientWidth || 1; ch = stage.clientHeight || 1; 
 function fitK(b = bounds()) { return Math.min(cw / (b[2] - b[0]), ch / (b[3] - b[1])) * 0.97; }
 const kMin = () => Math.min(fitK(bA), fitK(bB)) * 0.6, kMax = 3.2;
 const clampK = x => Math.max(kMin(), Math.min(kMax, x));
+function zoomAnim(sx, sy, f, T = 260) {          // zoom about a screen point, easing there
+  const px = vx + sx / k, py = vy + sy / k, k0 = k, k1 = clampK(k * f);
+  cancelAnimationFrame(anim);
+  if (reduce || k1 === k0) { k = k1; vx = px - sx / k; vy = py - sy / k; requestDraw(); return; }
+  busy(); const t0 = performance.now();
+  const step = t => { const q = Math.min(1, (t - t0) / T), e = ease(q); k = Math.exp(Math.log(k0) + (Math.log(k1) - Math.log(k0)) * e); vx = px - sx / k; vy = py - sy / k; drawNow(); if (q < 1) anim = requestAnimationFrame(step); else idle(0); };
+  anim = requestAnimationFrame(step);
+}
 function zoomAt(sx, sy, f) { const px = vx + sx / k, py = vy + sy / k; k = clampK(k * f); vx = px - sx / k; vy = py - sy / k; requestDraw(); }
 function fitView(b = bounds()) { measure(); const kk = fitK(b); return {k: kk, vx: (b[0] + b[2]) / 2 - cw / kk / 2, vy: (b[1] + b[3]) / 2 - ch / kk / 2}; }
 function fit() { cancelAnimationFrame(anim); ({k, vx, vy} = fitView()); requestDraw(); }
@@ -1204,6 +1356,7 @@ function drawOverlay() {
     }
     c.globalAlpha = 1;
   }
+  drawLabels(c); updateCrumb();
   if (flash) {
     const el = performance.now() - flash.t0, b = box(flash.i);
     if (el > 2400 || !b) flash = null;
@@ -1215,6 +1368,177 @@ function drawOverlay() {
       requestDraw();
     }
   }
+}
+
+/* ================= labels: family names, system names and link names, kept readable and apart ================= */
+// The boxes' own text is drawn by the renderer once it is big enough to read (7.5 px). Everything else is drawn here, on the overlay,
+// the same way for both renderers: family and sub-family names (large when zoomed out, kept on screen while their box is), the
+// most important systems' names (inflated to a readable size while their boxes are still tiny) and link names. Every label has to
+// find free room on a coarse occupancy grid, tried in priority order, so none overlap and the busy ones simply wait for more zoom.
+const LB = {cl: [], sys: [], sw: null, ed: [], hl: [], mctx: null, crumbAt: 0, crumbKey: '', res: [], resAt: 0};
+const LBL_FONT = 'Inter, system-ui, sans-serif';
+function buildLabels(data) {
+  const cl = [];
+  data.clusters.forEach((c, i) => {
+    let size = 15, text = '', stroke = '', ink = '#e8e9eb';
+    for (const op of c.t) { if (op[0] === 'F') size = op[1]; else if (op[0] === 's') ink = op[1]; else if (op[0] === 'T') text = op[5]; }
+    for (const op of c.s) if (op[0] === 's') { stroke = op[1]; break; }
+    if (!text) return;
+    const b = c.b;
+    cl.push({i, t: text, f: size, b, col: i === 0 ? ink : stroke || ink, area: (b[2] - b[0]) * (b[3] - b[1]), dep: 0, par: -1, cw: 0, n: 0});
+  });
+  for (const a of cl) {
+    let best = null;
+    for (const p of cl) if (p !== a && p.b[0] <= a.b[0] && p.b[1] <= a.b[1] && p.b[2] >= a.b[2] && p.b[3] >= a.b[3] && p.area > a.area && (!best || p.area < best.area)) best = p;
+    if (best) a.par = best.i;
+  }
+  const byI = new Map(cl.map(c => [c.i, c]));
+  for (const a of cl) { let d = 0, p = a; while (p.par >= 0 && d < 5) { p = byI.get(p.par); d++; } a.dep = d; }
+  nodes.forEach((n, i) => { if (n.legend || !n.lines.length) return; const b = nbA[i], x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; let best = null; for (const c of cl) if (x >= c.b[0] && x <= c.b[2] && y >= c.b[1] && y <= c.b[3] && (!best || c.area < best.area)) best = c; if (best) best.n++; });
+  for (const a of cl) a.tot = a.n;
+  for (const a of cl) { let p = a.par >= 0 ? byI.get(a.par) : null; while (p) { p.tot += a.n; p = p.par >= 0 ? byI.get(p.par) : null; } }
+  cl.sort((a, b) => a.dep - b.dep || b.area - a.area);
+  LB.cl = cl; LB.byI = byI;
+  // how important is each system: roots of a family and well-connected hubs first, then active and documented ones
+  const head = new Map(), real = [], score = new Float32Array(nodes.length);
+  const deg = (n, m) => (m.get(n.id) ? m.get(n.id).length : 0);
+  nodes.forEach((n, i) => { if (n.legend || !n.lines.length) return; real.push(i); const key = n.group || n.fam, d = deg(n, inE) + deg(n, outE); if (!head.has(key) || d > head.get(key)[0]) head.set(key, [d, i]); });
+  for (const i of real) {
+    const n = nodes[i], ins = deg(n, inE), outs = deg(n, outE);
+    score[i] = ins + outs + (!ins && outs >= 2 ? 40 : 0) + (n.st === 'active_development' || n.st === 'maintained' ? 4 : 0) + (n.wk ? 2 : 0) + (n.q ? 1 : 0) + (n.sub ? 0 : 1);
+  }
+  for (const [, v] of head) score[v[1]] += 30;
+  LB.sys = real.sort((a, b) => score[b] - score[a] || a - b);
+  LB.sw = new Float32Array(nodes.length);
+  LB.ed = [];
+  edges.forEach((e, i) => { if (e.lg) return; let size = 13, text = '', x = 0, y = 0, col = '#b2b4b8'; for (const op of e.draw.t) { if (op[0] === 'F') size = op[1]; else if (op[0] === 's') col = op[1]; else if (op[0] === 'T') { text = op[5].trim(); x = op[1]; y = op[2]; } } if (text) LB.ed.push({i, t: text, x, y, f: size, col, w: 0}); });
+  LB.mctx = document.createElement('canvas').getContext('2d');
+}
+function remeasureLabels() { if (!LB.sw) return; LB.sw.fill(0); for (const c of LB.cl) c.cw = 0; for (const e of LB.ed) e.w = 0; requestDraw(); }
+const OG = {cell: 6, cols: 1, rows: 1, a: new Uint8Array(1)};
+function ogBegin() {
+  const cols = Math.ceil(cw / OG.cell) + 2, rows = Math.ceil(ch / OG.cell) + 2;
+  if (cols !== OG.cols || rows !== OG.rows) { OG.cols = cols; OG.rows = rows; OG.a = new Uint8Array(cols * rows); } else OG.a.fill(0);
+}
+function ogFree(x, y, w, h) {
+  const g = OG, c0 = Math.max(0, Math.floor((x - 2) / g.cell)), c1 = Math.min(g.cols - 1, Math.floor((x + w + 2) / g.cell)), r0 = Math.max(0, Math.floor((y - 2) / g.cell)), r1 = Math.min(g.rows - 1, Math.floor((y + h + 2) / g.cell));
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (g.a[r * g.cols + c]) return false;
+  return true;
+}
+function ogTake(x, y, w, h) {
+  const g = OG, c0 = Math.max(0, Math.floor((x - 2) / g.cell)), c1 = Math.min(g.cols - 1, Math.floor((x + w + 2) / g.cell)), r0 = Math.max(0, Math.floor((y - 2) / g.cell)), r1 = Math.min(g.rows - 1, Math.floor((y + h + 2) / g.cell));
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) g.a[r * g.cols + c] = 1;
+}
+const LH = {x: new Float32Array(600), y: new Float32Array(600), w: new Float32Array(600), h: new Float32Array(600), kind: new Uint8Array(600), id: new Int32Array(600), n: 0};   // where the labels were drawn last frame, for tapping
+function lhAdd(kind, id, x, y, w, h) { if (LH.n >= 600) return; const j = LH.n++; LH.x[j] = x; LH.y[j] = y; LH.w[j] = w; LH.h[j] = h; LH.kind[j] = kind; LH.id[j] = id; }
+function labelAt(p, pad) {   // the label under a tap: {kind: 1 system | 2 family, id}
+  let best = -1, bd = 1e9;
+  for (let j = LH.n - 1; j >= 0; j--) {
+    const dx = Math.max(LH.x[j] - pad - p.x, 0, p.x - (LH.x[j] + LH.w[j] + pad)), dy = Math.max(LH.y[j] - pad - p.y, 0, p.y - (LH.y[j] + LH.h[j] + pad)), d = Math.hypot(dx, dy);
+    if (pad === 0 ? d === 0 : d < bd) { best = j; bd = d; if (d === 0) break; }
+  }
+  return best < 0 ? null : {kind: LH.kind[best], id: LH.id[best]};
+}
+function haloText(c, text, x, y, size, weight, color, a, align) {
+  const D = dpr;
+  c.font = `${weight} ${size * D}px ${LBL_FONT}`; c.textAlign = align;
+  c.globalAlpha = a * 0.9; c.lineWidth = Math.max(2.5, size * 0.28) * D; c.strokeStyle = BG; c.strokeText(text, x * D, y * D);
+  c.globalAlpha = a; c.fillStyle = color; c.fillText(text, x * D, y * D);
+}
+function textW(text, weight) { const m = LB.mctx; m.font = `${weight} 100px ${LBL_FONT}`; return m.measureText(text).width / 100; }
+function refreshReserved() {          // screen boxes that labels keep out of (the zoom buttons, the family pill)
+  const now = performance.now(); if (now - LB.resAt < 350) return; LB.resAt = now;
+  const s = stage.getBoundingClientRect(); LB.res.length = 0;
+  for (const el of [document.querySelector('.zoom'), $('crumb')]) { if (!el || el.hidden || !el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (r.width) LB.res.push(r.left - s.left - 4, r.top - s.top - 4, r.width + 8, r.height + 8); }
+}
+function drawLabels(c) {
+  LH.n = 0;
+  if (!LB.sw || !nodes.length) return;
+  const fam0 = lt < 0.02, comp = 1 - lt;
+  ogBegin(); refreshReserved();
+  for (let j = 0; j < LB.res.length; j += 4) ogTake(LB.res[j], LB.res[j + 1], LB.res[j + 2], LB.res[j + 3]);
+  c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.setLineDash([]);
+  const base = Math.max(28, Math.min(170, cw * ch / 9000)), maxN = base + (400 - base) * Math.max(0, Math.min(1, (k - 0.2) / 0.15)), natA = Math.max(0, Math.min(1, (17 * k - TEXT1) / 1.5));
+  let placed = 0;
+  const sysAt = (i, fs, weight, a, color) => {       // a system's name, centred on its box (or just above or below it when that is taken)
+    const b = box(i); if (!b) return false;
+    const X0 = (b[0] - vx) * k, X1 = (b[2] - vx) * k, Y0 = (b[1] - vy) * k, Y1 = (b[3] - vy) * k;
+    if (X1 < -40 || X0 > cw + 40 || Y1 < -20 || Y0 > ch + 20) return false;
+    let t = name(nodes[i]);
+    if (!LB.sw[i]) LB.sw[i] = textW(t, 600);
+    let w = LB.sw[i] * fs;
+    if (w > 190) { t = t.slice(0, Math.max(4, Math.floor(t.length * 190 / w) - 1)) + '…'; w = 190; }
+    const cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2, hh = fs + 4;
+    const tries = Y1 - Y0 < 12 ? 3 : 1;   // a speck of a box may have its name just above or below it; a real box only its own
+    for (let tryN = 0; tryN < tries; tryN++) {
+      const ty = tryN === 0 ? cy + fs * 0.35 : tryN === 1 ? Y0 - 4 : Y1 + fs + 2;
+      const rx = cx - w / 2 - 2, ry = ty - fs;
+      if (rx < 2 || rx + w + 4 > cw - 2 || ry < 2 || ry + hh > ch - 2) continue;
+      if (!ogFree(rx, ry, w + 4, hh)) continue;
+      ogTake(rx, ry, w + 4, hh); lhAdd(1, i, rx, ry, w + 4, hh);
+      haloText(c, t, cx, ty, fs, weight, color, a, 'center');
+      return true;
+    }
+    return false;
+  };
+  const colorOf = i => TC(nodes[i].stroke) || OVC.lab;
+  // 1. the selected system, its ancestors and descendants (or the path), always named
+  if (natA < 1) for (let j = 0; j < LB.hl.length && placed < maxN; j++) { const i = LB.hl[j]; if (visibleNow(i) && sysAt(i, nH[i] === 'sel' ? 13 : 12, 700, 1 - natA, nH[i] === 'sel' ? OVC.flash : colorOf(i))) placed++; }
+  // 2. family and sub-family names
+  if (comp > 0.02) {
+    const aBase = Math.max(clA, 0.5) * comp;
+    for (const cr of LB.cl) {
+      const b = cr.b, x0 = (b[0] - vx) * k, x1 = (b[2] - vx) * k, y0 = (b[1] - vy) * k, y1 = (b[3] - vy) * k;
+      if (x1 < 0 || x0 > cw || y1 < 0 || y0 > ch) continue;
+      const W = x1 - x0, Hh = y1 - y0, minW = cr.dep ? 80 : 44;
+      if (W < minW || Hh < 24) continue;
+      if (tlOn && year < clY[cr.i]) continue;
+      let a = aBase * Math.min(1, (W - minW) / 26);
+      if (y0 < 4) a *= 1 - Math.max(0, Math.min(1, (cr.f * k - 12) / 8));   // a name pinned to the top of a big box fades out as the real text gets big; the family pill takes over
+      if (a < 0.03) continue;
+      if (!cr.cw) { cr.cw = textW(cr.t, 700); const sp = cr.t.lastIndexOf(' ', Math.ceil(cr.t.length / 2) + 3); if (sp > 2) { cr.l1 = cr.t.slice(0, sp); cr.l2 = cr.t.slice(sp + 1); cr.cw2 = Math.max(textW(cr.l1, 700), textW(cr.l2, 700)); } else cr.cw2 = 0; }
+      let fs = Math.max(cr.f * k, W * (cr.dep ? 0.1 : 0.15));
+      fs = Math.max(cr.dep ? 10.5 : 12, Math.min(fs, cr.dep ? 15 : 21));
+      const Wv = Math.min(W, Math.min(x1, cw) - Math.max(x0, 0));      // the part of the box on screen
+      let w = cr.cw * fs, two = false;
+      if (w > Wv - 14) {                      // too long for one line: a smaller one, or two lines
+        const f1 = (Wv - 14) / cr.cw, f2 = cr.cw2 ? Math.min(fs, (Wv - 14) / cr.cw2) : 0;
+        if (f1 >= 10.5 || (f1 >= 9 && f2 < 10.5)) { fs = f1; w = Wv - 14; } else if (f2 >= 9.5 && Hh > 2.6 * f2 + 16) { fs = f2; w = cr.cw2 * fs; two = true; } else continue;
+      }
+      const lo = Math.max(x0, 0) + w / 2 + 7, hi = Math.min(x1, cw) - w / 2 - 7;
+      const cx = lo <= hi ? Math.max(lo, Math.min(hi, (x0 + x1) / 2)) : (Math.max(x0, 0) + Math.min(x1, cw)) / 2;
+      const top = Math.max(y0, 4), ty = Math.min(top + fs + 6, y1 - 6 - (two ? fs * 1.15 : 0));
+      const rx = cx - w / 2 - 4, ry = ty - fs - 2, hh = fs + 8 + (two ? fs * 1.15 : 0);
+      if (!ogFree(rx, ry, w + 8, hh)) continue;
+      ogTake(rx, ry, w + 8, hh); lhAdd(2, cr.i, rx, ry, w + 8, hh);
+      if (two) { haloText(c, cr.l1, cx, ty, fs, 700, TC(cr.col), a, 'center'); haloText(c, cr.l2, cx, ty + fs * 1.15, fs, 700, TC(cr.col), a, 'center'); }
+      else haloText(c, cr.t, cx, ty, fs, 700, TC(cr.col), a, 'center');
+    }
+  }
+  // 3. the systems that matter most, as many as fit
+  if (natA < 1 && placed < maxN) {
+    const N = LB.sys.length, lim = Math.ceil(N * Math.max(0.012, Math.min(1, Math.pow(Math.max(0, k - 0.03) / 0.4, 1.3)))), fa = 1 - natA;
+    for (let r = 0; r < lim && placed < maxN; r++) {
+      const i = LB.sys[r]; if (nH[i] || nA[i] < 0.5 || (tlOn && !visibleNow(i))) continue;
+      if (sysAt(i, 11.5, 600, fa * nA[i], colorOf(i))) placed++;
+    }
+  }
+  // 4. link names, once zoomed in far enough that they are bigger than a speck; the selected links first
+  if (fam0 && k > 0.24) {
+    const ex = k * 13;
+    for (let pass = 0; pass < 2; pass++) for (const e of LB.ed) {
+      const i = e.i, on = eOn[i]; if ((pass === 0) !== on) continue;
+      if (eHide[i] || (!on && (ex < 8 || eA[i] < 0.3)) || (tlOn && edgeYear(edges[i]) > year + 0.5)) continue;
+      const sx = (e.x - vx) * k, sy = (e.y - vy) * k;
+      if (sx < -80 || sx > cw + 80 || sy < -10 || sy > ch + 10) continue;
+      if (!e.w) e.w = textW(e.t, 500);
+      const fs = Math.max(on ? 10 : 8, Math.min(ex, 15)), w = e.w * fs, rx = sx - w / 2 - 2, ry = sy - fs, hh = fs + 5;
+      if (rx < 2 || rx + w + 4 > cw - 2 || ry < 2 || ry + hh > ch - 2 || !ogFree(rx, ry, w + 4, hh)) continue;
+      ogTake(rx, ry, w + 4, hh);
+      haloText(c, e.t, sx, sy, fs, 500, on ? OVC.lab : TC(e.col), on ? 1 : Math.min(1, (ex - 7.5) / 2) * eA[i], 'center');
+    }
+  }
+  c.globalAlpha = 1;
 }
 
 /* ================= moving around ================= */
@@ -1259,20 +1583,61 @@ function flyToPath(ids) {
   animateView({k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}, 700);
 }
 
+async function flyToCluster(i) {          // zoom to a family or sub-family box
+  const c = LB.byI && LB.byI.get(i); if (!c) return;
+  closeJump();
+  if (famOnly || only) clearNarrow();
+  if (!panel.hidden && !sel) panel.hidden = true;
+  if (ltTarget && lay) await setLayout(0);
+  const b = c.b, fa = freeArea(), kk = clampK(Math.min(fa.w / (b[2] - b[0] + 160), fa.h / (b[3] - b[1] + 160)));
+  animateView({k: kk, vx: (b[0] + b[2]) / 2 - (fa.x + fa.w / 2) / kk, vy: (b[1] + b[3]) / 2 - (fa.y + fa.h / 2) / kk}, 700);
+}
+/* ---- the family pill: where you are, and a list to jump to any family ---- */
+const crumb = $('crumb'), jump = $('jump');
+function updateCrumb() {
+  const now = performance.now(); if (now - LB.crumbAt < 140) return; LB.crumbAt = now;
+  let text = 'Jump to a family', col = '';
+  if (lt < 0.02 && !famOnly && !only && LB.cl.length && k > fitK(bA) * 1.5) {
+    const gx = vx + cw / 2 / k, gy = vy + ch / 2 / k; let best = null;
+    for (const c of LB.cl) if (gx >= c.b[0] && gx <= c.b[2] && gy >= c.b[1] && gy <= c.b[3] && c.i && (!best || c.area < best.area)) best = c;
+    if (best) { const par = best.par >= 0 ? LB.byI.get(best.par) : null; text = par && par.i ? par.t + ' › ' + best.t : best.t; col = best.col; }
+  }
+  const key = text + col;
+  if (key === LB.crumbKey) return;
+  LB.crumbKey = key; $('crumbT').textContent = text; $('crumbSw').style.background = col ? TC(col) : '';
+}
+function openJump() {
+  if (!LB.cl.length) return;
+  {
+    const tops = LB.cl.filter(c => c.i && !c.dep && c.tot > 0).sort((a, b) => a.t.localeCompare(b.t));
+    $('jumpList').innerHTML = tops.map(c => `<button data-cl="${c.i}" class="top"><span class="sw" style="background:${esc(TC(c.col))}"></span><span class="nm">${esc(c.t)}</span><span class="n">${c.tot}</span></button>` + LB.cl.filter(s => s.par === c.i && s.n > 0).sort((a, b) => b.n - a.n).map(s => `<button data-cl="${s.i}" class="sub"><span class="nm">${esc(s.t)}</span><span class="n">${s.n}</span></button>`).join('')).join('');
+  }
+  closeMenu(); hideHint(); jump.hidden = false; crumb.setAttribute('aria-expanded', 'true');
+  $('jumpList').scrollTop = 0;
+}
+function closeJump() { if (jump.hidden) return; jump.hidden = true; crumb.setAttribute('aria-expanded', 'false'); }
+crumb.addEventListener('click', () => jump.hidden ? openJump() : closeJump());
+$('jumpClose').addEventListener('click', closeJump);
+$('jumpList').addEventListener('click', e => { const b = e.target.closest('button[data-cl]'); if (b) flyToCluster(+b.dataset.cl); });
+document.addEventListener('pointerdown', e => { if (!jump.hidden && !e.target.closest('#jump') && !e.target.closest('#crumb')) closeJump(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !jump.hidden) { closeJump(); crumb.focus(); e.stopImmediatePropagation(); } }, true);
+
 /* ================= gestures ================= */
 const ptrs = new Map();
-let start = null, moved = false, pinch = null, lastTap = 0;
+let start = null, moved = false, pinch = null, lastTap = 0, ptype = 'mouse', vel = [];
 function local(e) { const r = stage.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
 function pinchInfo() { const [a, b] = [...ptrs.values()]; return {d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2}; }
 const visibleNow = i => { const n = nodes[i]; return !(tlOn && n.y > year + 0.5); };
-function hit(p) {
-  const gx = vx + p.x / k, gy = vy + p.y / k, pad = 10 / k;
-  let best = -1, bd = Infinity;
+let hitN = 0;   // how many systems were inside the last hit() radius
+function hit(p, rad = 10) {       // the system nearest to a point, within rad screen pixels of its box
+  const gx = vx + p.x / k, gy = vy + p.y / k, pad = rad / k, vs = visSet();
+  let best = -1, bd = Infinity; hitN = 0;
   for (let i = 0; i < nodes.length; i++) {
-    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (visSet() && !visSet().has(n.id))) continue;
+    const n = nodes[i]; if (n.legend || !n.lines.length || !visibleNow(i) || (vs && !vs.has(n.id))) continue;
     const b = box(i);
+    if (b[0] - pad > gx || b[2] + pad < gx || b[1] - pad > gy || b[3] + pad < gy) continue;
     const d = Math.hypot(Math.max(b[0] - gx, 0, gx - b[2]), Math.max(b[1] - gy, 0, gy - b[3]));
-    if (d <= pad && d < bd) { bd = d; best = i; }
+    if (d <= pad) { hitN++; if (d < bd) { bd = d; best = i; } }
   }
   return best;
 }
@@ -1281,8 +1646,8 @@ function bindGestures() {
     if (e.button > 0) return;
     cancelAnimationFrame(anim); closeMenu();
     try { stage.setPointerCapture(e.pointerId); } catch {}
-    ptrs.set(e.pointerId, local(e)); busy();
-    if (ptrs.size === 1) { start = {...local(e), t: performance.now()}; moved = false; stage.classList.add('drag'); }
+    ptrs.set(e.pointerId, local(e)); busy(); ptype = e.pointerType || 'mouse';
+    if (ptrs.size === 1) { start = {...local(e), t: performance.now()}; moved = false; vel = []; stage.classList.add('drag'); }
     if (ptrs.size === 2) { pinch = pinchInfo(); moved = true; }
   });
   stage.addEventListener('pointermove', e => {
@@ -1291,7 +1656,7 @@ function bindGestures() {
     ptrs.set(e.pointerId, p);
     if (ptrs.size === 1) {
       if (!moved && Math.hypot(p.x - start.x, p.y - start.y) > 6) moved = true;
-      if (moved) { vx -= (p.x - last.x) / k; vy -= (p.y - last.y) / k; requestDraw(); }
+      if (moved) { vx -= (p.x - last.x) / k; vy -= (p.y - last.y) / k; requestDraw(); const tn = performance.now(); vel.push(tn, p.x - last.x, p.y - last.y); if (vel.length > 30) vel.splice(0, 3); }
     } else if (ptrs.size === 2 && pinch) {
       const now = pinchInfo();
       vx -= (now.x - pinch.x) / k; vy -= (now.y - pinch.y) / k;
@@ -1304,9 +1669,10 @@ function bindGestures() {
     if (ptrs.size < 2) pinch = null;
     if (ptrs.size === 1) { const [p] = ptrs.values(); start = {...p, t: 0}; }
     if (ptrs.size === 0) {
-      stage.classList.remove('drag'); idle();
+      stage.classList.remove('drag');
       if (!moved && start && e.type === 'pointerup' && performance.now() - start.t < 600) tap(local(e));
-      start = null; snap();
+      else if (moved && e.type === 'pointerup' && fling()) { start = null; return; }
+      idle(); start = null; snap();
     }
   };
   stage.addEventListener('pointerup', up);
@@ -1318,11 +1684,36 @@ function bindGestures() {
     else { vx += e.deltaX / k; vy += e.deltaY / k; requestDraw(); }
   }, {passive: false});
 }
+function fling() {      // let a quick drag glide on, slowing down
+  if (reduce) return false;
+  const tn = performance.now(); let sx = 0, sy = 0, t0 = tn;
+  for (let j = 0; j < vel.length; j += 3) if (tn - vel[j] < 150) { sx += vel[j + 1]; sy += vel[j + 2]; t0 = Math.min(t0, vel[j]); }
+  const dt = Math.max(16, tn - t0), ux = sx / dt, uy = sy / dt;       // CSS px per ms
+  if (Math.hypot(ux, uy) < 0.3 || tn - (vel[vel.length - 3] || 0) > 120) return false;
+  let vxp = ux, vyp = uy, last = tn;
+  cancelAnimationFrame(anim); busy();
+  const step = t => {
+    const d = Math.min(40, t - last); last = t;
+    vx -= vxp * d / k; vy -= vyp * d / k;
+    const f = Math.exp(-d / 320); vxp *= f; vyp *= f;
+    drawNow();
+    if (Math.hypot(vxp, vyp) > 0.03) anim = requestAnimationFrame(step); else { idle(0); snap(); }
+  };
+  anim = requestAnimationFrame(step);
+  return true;
+}
 function tap(p) {
-  const i = hit(p);
-  if (i >= 0) { choose(nodes[i].id, false); return; }
+  const touch = ptype !== 'mouse', rad = touch ? 26 : 10;
+  const lab = labelAt(p, touch ? 8 : 3);
+  if (lab && lab.kind === 2) { flyToCluster(lab.id); return; }
+  const i = hit(p, rad);
+  if (i >= 0) {
+    if (touch && hitN >= 3 && k < 0.3 && !relate) { zoomAnim(p.x, p.y, 2.6, 320); return; }   // a crowd under the finger: zoom in on it instead of guessing
+    choose(nodes[i].id, false); return;
+  }
+  if (lab && lab.kind === 1) { choose(nodes[lab.id].id, false); return; }
   const now = performance.now();
-  if (now - lastTap < 320) { zoomAt(p.x, p.y, 2); lastTap = 0; return; }
+  if (now - lastTap < 320) { zoomAnim(p.x, p.y, 2); lastTap = 0; return; }
   lastTap = now;
   if (relate) return;
   if (tour) return;
@@ -1356,6 +1747,7 @@ function paint() {
   const vs = visSet();
   const t = sel && !path ? trace(sel) : null;
   const pe = path ? new Set(path.steps) : null, pn = path ? new Set(path.ids) : null;
+  LB.hl.length = 0;
   for (let i = 0; i < nodes.length; i++) {
     const n = nodes[i];
     let a = isOff(i) ? .1 : 1, h = '';
@@ -1363,7 +1755,7 @@ function paint() {
     if (pn) { h = n.id === path.a || n.id === path.b ? 'sel' : pn.has(n.id) ? 'path' : ''; a = h ? 1 : .1; }
     if (tour && n.id === tour.ids[tour.i]) h = 'sel';
     if (vs && !n.legend && n.lines.length && !vs.has(n.id)) { a = 0; h = ''; }
-    nA[i] = a; nH[i] = h;
+    nA[i] = a; nH[i] = h; if (h) LB.hl.push(i);
   }
   edges.forEach((e, i) => {
     eOn[i] = (!!t && t.on.has(i)) || (!!pe && pe.has(i));
@@ -1383,7 +1775,7 @@ function paint() {
 const yearText = n => n.y ? String(n.y) : 'Year not on record';
 const yearTag = n => !n.y || name(n).includes(String(n.y)) ? '' : `<span style="color:var(--mute);font-size:13px">${n.y}</span>`;
 const yearSrc = n => [n.fyk ? cap(pretty(YK, n.fyk)) : '', n.ys === 1 ? 'sourced' : n.y ? 'not confirmed by a source' : ''].filter(Boolean).join(', ') || (n.q ? 'From Wikidata' : '');
-const isEnded = n => n.e === -1 || (n.e > 0 && n.e <= Y1 && n.eyk !== 'ongoing');
+const isEnded = n => n.e === -1 || (n.e > 0 && n.e <= Y1 && n.eyk !== 'ongoing') || (!(n.e > 0) && (n.st === 'discontinued' || n.st === 'superseded'));   // discontinued with no end year on record: "end year unknown", not "today"
 const statusText = n => {
   const s = ST[statusOf(n)];
   if (n.e > 0 && n.e <= Y1) return `${s.name} · ${n.e}`;
@@ -1423,21 +1815,55 @@ function lifeBar(n) {
     <line x1="${x(n.y)}" y1="12" x2="${Math.max(x(end), x(n.y) + 3)}" y2="12" stroke="${color}" stroke-width="6" stroke-linecap="round"${!n.st || n.e === -1 ? ' stroke-dasharray="4 3"' : ''}/>
     ${ticks}</svg></div>`;
 }
-function srcList(src) {
-  return (src || []).map(([t, u, pub, d, sup]) => {
-    const url = safeURL(u);
-    return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t || url)}</a>` : `<b>${esc(t)}</b>`}
-      <div class="pub">${esc([pub, d && !/^unknown/.test(d) ? d : ''].filter(Boolean).join(' · '))}</div>${sup ? `<q>${esc(sup)}</q>` : ''}</li>`;
+/* ---- long content: "show all" lists and clamped text ---- */
+const moreBtn = n => `<button type="button" class="more" data-more data-n="${n}" aria-expanded="false">Show ${n} more</button>`;
+function chipList(arr, lim = 5) {
+  const cut = arr.length > lim + 1 ? lim : arr.length;
+  return `<span class="clist">${arr.map((x, i) => `<span class="chip${i >= cut ? ' xtra' : ''}">${esc(x)}</span>`).join('')}${arr.length > cut ? moreBtn(arr.length - cut) : ''}</span>`;
+}
+// html is already escaped; the "Show more" button only appears when the text really is cut off
+const xt = (html, cls = '') => `<div class="xtw ${cls}"><div class="xt">${html}</div><button type="button" class="more" data-xtog aria-expanded="false" hidden>Show more</button></div>`;
+function toggleMore(b) {
+  if (b.hasAttribute('data-xtog')) {
+    const w = b.closest('.xtw'), open = w.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show less' : 'Show more'; return;
+  }
+  const box = b.closest('.clist,.links,.grp,.steps'), open = box.classList.toggle('open');
+  b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show fewer' : `Show ${b.dataset.n} more`;
+}
+function measureXt(root) {
+  root.querySelectorAll('.xtw:not(.open)').forEach(w => { const x = w.firstElementChild; w.lastElementChild.hidden = !(x.scrollHeight > x.clientHeight + 1); });
+}
+const urlHost = u => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const evIsUrl = s => /^https?:\/\/\S+$/.test(s || '');
+function srcItem([t, u, pub, d, sup]) {
+  const url = safeURL(u), host = url ? urlHost(url) : '';
+  const meta = [pub, d && !/^unknown/.test(d) ? d : ''].filter(Boolean).join(' · ');
+  return `<li><div class="st">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t || host)}</a>` : `<b>${esc(t)}</b>`}</div>
+    <div class="pub">${esc(meta)}${host ? `${meta ? ' · ' : ''}<span class="host">${esc(host)}</span>` : ''}</div>${sup ? `<div class="sup"><span class="lab">Supports</span>${xt(esc(sup))}</div>` : ''}</li>`;
+}
+const srcList = src => (src || []).map(srcItem).join('');
+// sources grouped by who published them, each with the claim it supports
+const SRCK = ['Official website', 'Wikipedia and Wikidata', 'DistroWatch', 'Other sources'];
+const srcKind = ([t, u, pub]) => /official website/i.test(pub || '') ? 0 : /wikipedia|wikidata/i.test((pub || '') + ' ' + (u || '')) ? 1 : /distrowatch/i.test((pub || '') + ' ' + (t || '') + ' ' + (u || '')) ? 2 : 3;
+function srcGroups(src, lim = 3) {
+  const g = SRCK.map(() => []);
+  src.forEach(s => g[srcKind(s)].push(s));
+  return g.map((l, k) => {
+    if (!l.length) return '';
+    const cut = l.length > lim + 1 ? lim : l.length;
+    return `<div class="grp"><h4>${SRCK[k]} <span>${l.length}</span></h4><ul class="srcs">${l.map((s, i) => srcItem(s).replace('<li>', i >= cut ? '<li class="xtra">' : '<li>')).join('')}</ul>${l.length > cut ? moreBtn(l.length - cut) : ''}</div>`;
   }).join('');
 }
 function linkList(list, end) {
   if (!list.length) return `<li class="none">${end === 't' ? 'No parent in this map.' : 'Nothing after it in this map.'}</li>`;
-  return list.map(i => {
+  const cut = list.length > 8 ? 6 : list.length;
+  return list.map((i, idx) => {
     const e = edges[i], o = byId.get(e[end]), kd = KIND[e.k];
     const lbl = [o.y || '', kd.name, e.l, e.cf ? (CF[e.cf] || CF.none).name.toLowerCase() + ' confidence' : ''].filter(Boolean).join(' · ');
-    const ev = e.no || (e.src && e.src.length) ? `<details><summary>Evidence${e.vd ? ' · ' + esc(pretty({}, e.vd)) : ''}</summary>${e.no ? `<p style="margin:4px 0">${esc(e.no)}</p>` : ''}${e.src && e.src.length ? `<ul class="srcs">${srcList(e.src)}</ul>` : ''}</details>` : '';
-    return `<li><button data-go="${esc(o.id)}" class="${hiddenKinds.has(e.k) ? 'dim' : ''}">${kline(kd)}<span><span class="t">${esc(name(o))}</span><span class="l">${esc(lbl)}</span></span></button>${ev}</li>`;
-  }).join('');
+    const ev = e.no || (e.src && e.src.length) ? `<details><summary>Evidence${e.vd ? ' · ' + esc(pretty({}, e.vd)) : ''}</summary>${e.no ? `<div class="evn">${xt(esc(e.no))}</div>` : ''}${e.src && e.src.length ? `<ul class="srcs">${srcList(e.src)}</ul>` : ''}</details>` : '';
+    return `<li${idx >= cut ? ' class="xtra"' : ''}><button data-go="${esc(o.id)}" class="${hiddenKinds.has(e.k) ? 'dim' : ''}">${kline(kd)}<span class="lt"><span class="t">${esc(name(o))}</span><span class="l">${esc(lbl)}</span></span></button>${ev}</li>`;
+  }).join('') + (list.length > cut ? `<li class="moreli">${moreBtn(list.length - cut)}</li>` : '');
 }
 function sourceNote(n) {
   if (n.lo) return 'Wikipedia covers this inside a wider article, so the link goes there and no Wikidata facts are shown for this box.';
@@ -1447,16 +1873,20 @@ function sourceNote(n) {
 }
 /* the audit trail: why a system is here, what was checked and what is still open */
 const FIELD = {y: 'First year', e: 'End year', lines: 'Box label', k: 'Kernel', fam: 'Family', group: 'Group', st: 'Status', name: 'Name', status: 'Status'};
+const RELQ = /Relationship (\S+) -\[(\w+)\]-> (\S+) is uncertain/;
 const VD = {new: ['Added', 'add'], corrected: ['Corrected', 'chg'], reversed: ['Direction reversed', 'chg'], uncertain: ['Uncertain', 'unc']};
 function auditTrail(n, parents, kids, removed) {
   const val = v => v === '' || v == null ? '–' : Array.isArray(v) ? v.join(' / ') : String(v);
   const other = e => byId.get(e.t === n.id ? e.h : e.t) || {id: '', lines: ['?']};
-  const relLi = (e, cls, tag, note) => { const o = other(e), dir = e.t === n.id ? 'led to' : 'came from';
-    return `<li class="${cls}"><b>${esc(tag)}</b> · ${esc(dir)} ${o.id ? `<button data-go="${esc(o.id)}">${esc(name(o))}</button>` : esc(name(o))} (${esc((KIND[e.k] || {name: e.k}).name.toLowerCase())})${note ? `<small>${esc(note)}</small>` : ''}</li>`; };
+  const goBtn = o => o.id ? `<button type="button" class="go" data-go="${esc(o.id)}" aria-label="Go to ${esc(name(o))}">Go to ${esc(name(o))} →</button>` : '';
+  const relLi = (e, cls, tag, note, go) => { const o = other(e), dir = e.t === n.id ? 'led to' : 'came from';
+    return `<li class="${cls}"><span class="rl"><span class="lab">${esc(tag)}</span> ${esc(dir)} <b>${esc(name(o))}</b> (${esc((KIND[e.k] || {name: e.k}).name.toLowerCase())})</span>${note ? xt(esc(note)) : ''}${go ? goBtn(o) : o.id ? `<button type="button" class="go" data-go="${esc(o.id)}">Open ${esc(name(o))}</button>` : ''}</li>`; };
   const all = [...parents, ...kids].map(i => edges[i]);
   const added = all.filter(e => e.vd === 'new'), changed = all.filter(e => e.vd === 'corrected' || e.vd === 'reversed');
-  const unsure = all.filter(e => e.vd === 'uncertain' || e.cf === 'low');
-  // fields the audit filled in or checked, beyond the original box
+  const open = [...(n.un || [])], sa = n.sa || [];
+  // uncertain links that an open question already describes are shown once, as the question
+  const asked = new Set(open.map(u => RELQ.exec(u[0])).filter(Boolean).map(m => m[1] + '|' + m[3]));
+  const unsure = all.filter(e => (e.vd === 'uncertain' || e.cf === 'low') && !asked.has(e.t + '|' + e.h));
   const found = [
     n.st && ['Status', ST[statusOf(n)].name],
     n.kt && ['Kernel', pretty(KT, n.kt)],
@@ -1467,33 +1897,53 @@ function auditTrail(n, parents, kids, removed) {
     n.eyk && n.eyk !== 'unknown' && ['How it ended', pretty(EK, n.eyk)],
     n.cf && ['Confidence', CF[n.cf].name]
   ].filter(Boolean);
-  const open = [...(n.un || [])];
   if (n.y && n.ys !== 1) open.push([`The first year (${n.y}) is not confirmed by a source.`, '']);
   if (n.e > 0 && n.es !== 1) open.push([`The end year (${n.e}) is not confirmed by a source.`, '']);
   if (n.au === 'unverified') open.push(['No source could confirm this system in the audit.', '']);
   if (n.cf === 'low') open.push(['The audit has low confidence in this record.', '']);
-  const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length;
+  const nOpen = open.length + unsure.length, nRel = added.length + changed.length + removed.length, nCor = n.cor ? n.cor.length : 0;
   const src = n.src || [], lsrc = all.reduce((a, e) => a + (e.src ? e.src.length : 0), 0);
   const why = n.new
     ? `Added by the December 2026 audit.`
     : `Part of this tree before the December 2026 audit. The audit marked it ${(AUDIT[n.au] || ['not audited'])[0].toLowerCase()}.`;
-  const step = (i, title, count, body, openIt) => `<details${openIt ? ' open' : ''}><summary><i>${i}</i>${title}<em>${count}</em></summary><div>${body}</div></details>`;
+  const others = [n.dw && ['DistroWatch', n.dw.u, [n.dw.st && 'lists it as ' + n.dw.st.toLowerCase(), n.dw.bo && n.dw.bo.length && 'based on ' + n.dw.bo.join(', '), n.dw.fd && 'earliest date ' + n.dw.fd], n.dw.ck],
+    n.lv && ['Lévénez Unix History', n.lv.u, [n.lv.fy && 'shows it from ' + n.lv.fy, n.lv.bo && n.lv.bo.length && 'from ' + n.lv.bo.join(', ')], n.lv.ck],
+    n.ep && ['Epocalc OS database', n.ep.u, [n.ep.fy && 'first date ' + n.ep.fy, n.ep.bo && n.ep.bo.length && 'derived from ' + n.ep.bo.join(', ')], n.ep.ck]].filter(Boolean);
+  const step = (i, title, count, body, openIt) => `<details id="trail-s${i}"${openIt ? ' open' : ''}><summary><i aria-hidden="true">${i}</i><span class="ti">${title}</span><em>${count}</em></summary><div>${body}</div></details>`;
   const none = t => `<p>${t}</p>`;
+  const jump = (i, c, one, many, cls) => `<button type="button" class="cb ${cls || ''}" data-jump="${i}" aria-controls="trail-s${i}"><b>${c}</b> ${c === 1 ? one : many}</button>`;
+  const qCard = ([q, ev, hint, hu]) => {
+    const m = RELQ.exec(q), o = m && byId.get(m[1] === n.id ? m[3] : m[1]);
+    const kind = m ? 'Uncertain link' : /not confirmed|No source|low confidence/.test(q) ? 'Unconfirmed' : 'Open question';
+    return `<li class="unc"><span class="lab">${kind}</span><p class="q">${esc(q)}</p>
+      ${ev ? `<div class="evid"><span class="lab">Evidence</span>${evIsUrl(ev) ? `<a href="${esc(ev)}" target="_blank" rel="noopener">${esc(urlHost(ev))} ↗</a>` : xt(esc(ev))}</div>` : ''}
+      ${hint ? `<div class="hintbox"><span class="lab">Lead from its website or DistroWatch</span>${xt(esc(hint))}${safeURL(hu) ? `<a href="${esc(hu)}" target="_blank" rel="noopener">Check the source ↗</a>` : ''}</div>` : ''}
+      ${o ? goBtn(o) : ''}</li>`;
+  };
+  const resolved = sa.map(([q, w, u, nt]) => `<li class="res"><span class="tick" aria-hidden="true">✓</span><div><span class="lab ok">Resolved</span><p class="q">${esc(q)}</p>${w ? xt(esc(w)) : ''}${nt ? `<small>${esc(nt)}</small>` : ''}${safeURL(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">See the evidence ↗</a>` : ''}</div></li>`).join('');
   return `<section class="trail" aria-label="Audit trail">
-    <header><h3>Audit trail</h3><div class="sum">
-      ${[[n.cor ? n.cor.length : 0, 'field corrected', 'fields corrected'], [src.length, 'source', 'sources'], [added.length, 'link added', 'links added'], [nOpen, 'open question', 'open questions']]
-        .map(([c, one, many]) => `<span><b>${c}</b> ${c === 1 ? one : many}</span>`).join('')}</div></header>
+    <header><div class="th"><h3>Audit trail</h3><button type="button" class="more" data-trailall aria-pressed="false">Expand all</button></div>
+      <div class="sum" role="group" aria-label="Jump to a step of the audit trail">
+        ${nCor ? jump(2, nCor, 'field fixed', 'fields fixed') : ''}${jump(3, src.length, 'source', 'sources')}${nRel ? jump(4, nRel, 'link changed', 'links changed') : ''}
+        ${jump(5, nOpen, 'open question', 'open questions', nOpen ? 'warn' : 'good')}${sa.length ? jump(5, sa.length, 'resolved', 'resolved', 'good') : ''}
+        ${n.site ? `<button type="button" class="cb ${n.site.ok ? 'good' : 'warn'}" data-jump="6" aria-controls="trail-s6">${n.site.ok ? 'Website checked' : 'Website not working'}</button>` : others.length ? `<button type="button" class="cb" data-jump="6" aria-controls="trail-s6">${others.length} other ${others.length === 1 ? 'database' : 'databases'}</button>` : ''}
+      </div></header>
     ${step(1, n.new ? 'Why it was added' : 'Why it is here', n.new ? 'New' : (AUDIT[n.au] || ['–'])[0],
-      `<p>${esc(why)}</p>${n.no ? `<p>${esc(n.no)}</p>` : ''}`, true)}
-    ${step(2, 'What the audit found or fixed', `${n.cor ? n.cor.length : 0} fixed · ${found.length} found`,
-      (n.cor && n.cor.length ? `<ul class="cor">${n.cor.map(([fl, o, v, w]) => `<li><b>${esc(FIELD[fl] || pretty({}, fl))}</b>: ${esc(val(o))} → ${esc(val(v))}${w ? `<br>${esc(w)}` : ''}</li>`).join('')}</ul>` : none('No field needed correcting.'))
-      + (found.length ? `<p>${n.new ? 'Everything here comes from the audit:' : 'Filled in by the audit:'}</p><div class="fl">${found.map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>` : ''), !!(n.cor && n.cor.length))}
+      `<p>${esc(why)}</p>${n.no ? xt(esc(n.no)) : ''}`, true)}
+    ${step(2, 'What the audit found or fixed', `${nCor} fixed · ${found.length} found`,
+      (nCor ? `<ul class="diffs">${n.cor.map(([fl, o, v, w]) => `<li><div class="dh">${esc(FIELD[fl] || pretty({}, fl))}</div><div class="dd"><span class="was"><small>Was</small><del>${esc(val(o))}</del></span><span class="arr" aria-hidden="true">→</span><span class="now"><small>Now</small><ins>${esc(val(v))}</ins></span></div>${w ? `<div class="why"><span class="lab">Why</span>${xt(esc(w))}</div>` : ''}</li>`).join('')}</ul>` : none('No field needed correcting.'))
+      + (found.length ? `<p>${n.new ? 'Everything here comes from the audit:' : 'Filled in by the audit:'}</p><div class="fl">${found.map(([k, v]) => `<span><small>${esc(k)}</small> ${esc(v)}</span>`).join('')}</div>` : ''), !!nCor)}
     ${step(3, 'Sources used to verify it', `${src.length}${lsrc ? ` + ${lsrc} for links` : ''}`,
-      src.length ? `<ul class="srcs">${srcList(src)}</ul>` : none('The audit cited no source for this system itself.') , false)}
+      src.length ? srcGroups(src) : none('The audit cited no source for this system itself.'), false)}
     ${step(4, 'Relationships the audit changed', nRel ? `${added.length} added · ${changed.length} changed · ${removed.length} removed` : 'None',
       nRel ? `<ul class="rel">${added.map(e => relLi(e, 'add', 'Added', e.no)).join('')}${changed.map(e => relLi(e, 'chg', VD[e.vd][0], e.no)).join('')}${removed.map(([a, b, k, w]) => relLi({t: a, h: b, k}, 'del', 'Removed', w)).join('')}</ul>` : none('Its links are as they were before the December 2026 audit.'), false)}
-    ${step(5, 'Still uncertain', nOpen ? nOpen + '' : 'Nothing',
-      nOpen ? `<ul class="rel">${open.map(([q, ev]) => `<li class="unc">${esc(q)}${ev ? `<small>${esc(ev)}</small>` : ''}</li>`).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`, nOpen > 0)}
+    ${step(5, 'Still uncertain', (nOpen ? nOpen + ' open' : 'Nothing open') + (sa.length ? ` · ${sa.length} resolved` : ''),
+      (nOpen ? `<ul class="qs">${open.map(qCard).join('')}${unsure.map(e => relLi(e, 'unc', e.vd === 'uncertain' ? 'Uncertain link' : 'Low-confidence link', e.no, true)).join('')}</ul>` : `<p class="ok">The audit left nothing open on this system.</p>`)
+      + (sa.length ? `<h4 class="sh">Answered since</h4><ul class="qs">${resolved}</ul>` : ''), nOpen > 0 || sa.length > 0)}
+    ${n.site || others.length ? step(6, n.site ? 'Checked on its own website' : 'Checked in other databases', n.site ? (n.site.ok ? 'Site is up' : 'Not working') : others.length + '',
+      (!n.site ? '' : n.site.ok ? `<p>Read <a href="${esc(n.site.u)}" target="_blank" rel="noopener">${esc(urlHost(n.site.u))}</a> on ${esc(n.site.ck)}${n.site.ly ? `. The latest year it shows is ${esc(n.site.ly)}` : ''}.</p>` : `<p>Its website (<span class="host">${esc(n.site.u)}</span>) did not work on ${esc(n.site.ck)}: ${esc(n.site.err || 'no answer')}.</p>`)
+      + (n.site && n.site.bo ? `<p>It says:</p><ul class="rel">${n.site.bo.map(([p, q]) => `<li class="add"><q>${esc(q)}</q>${byId.get(p) ? `<button type="button" class="go" data-go="${esc(p)}">Names ${esc(name(byId.get(p)))} →</button>` : ''}</li>`).join('')}</ul>` : '')
+      + (others.length ? `<ul class="rel">${others.map(([t, u, bits, ck]) => `<li class="add"><b>${esc(t)}</b> ${esc(bits.filter(Boolean).join(', ') || 'lists it')}${ck ? ` <small>checked ${esc(ck)}</small>` : ''}${safeURL(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(urlHost(u))} ↗</a>` : ''}</li>`).join('')}</ul>` : ''), false) : ''}
   </section>`;
 }
 function suggestURL(n, parents, kids) {
@@ -1518,31 +1968,35 @@ function renderPanel(t) {
   const removed = (DATA.removed || []).filter(r => r[0] === sel || r[1] === sel);
   const wl = wikiURL(n), dl = wdURL(n);
   const dev = n.dv || listText(n.dev);
+  const span = !n.y ? '' : isEnded(n) ? `${n.y} – ${n.e > 0 ? n.e : 'end year unknown'}` : `${n.y} – today`;
+  const fact = (label, body, cls = '') => `<div class="card ${cls}"><dt>${label}</dt><dd>${body}</dd></div>`;
   panel.innerHTML = `
-    <button class="close" id="panelClose" aria-label="Close details">×</button>
-    <div class="hero" style="--hero:${TC(n.fill)}">
-      <div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span>${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
+    <div class="pbar" style="--hero:${TC(n.fill)}"><div class="kick">${au ? `<span class="badge ${au[1]}">${esc(au[0])}</span>` : ''}<span class="badge ${st.b}">${esc(st.name)}</span>${n.cat ? `<span class="kind">${esc(pretty(CAT, n.cat))}</span>` : ''}</div>
+      <button class="close" id="panelClose" aria-label="Close details">×</button></div>
+    <header class="hero" style="--hero:${TC(n.fill)}">
       <h2>${esc(name(n))}</h2>
       ${n.lines.length > 1 ? `<p class="sub">${n.lines.slice(1).map(esc).join(' · ')}</p>` : ''}
       ${n.nm && !sameName(n.nm, [name(n), n.lines.join(' ')]) ? `<p class="sub">Full name: ${esc(n.nm)}</p>` : ''}
-    </div>
-    ${n.d ? `<p class="desc">${esc(cap(n.d))}<small>Wikidata description</small></p>` : ''}
-    ${wl || dl ? `<div class="row">${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}</div>` : ''}
-    <div class="cards">
-      <div class="card acc"><span>First year</span><b class="big">${esc(n.y || '–')}</b><small>${esc(yearSrc(n) || 'Year not on record')}</small></div>
-      <div class="card"><span>Status</span><b>${esc(statusText(n))}</b><small>${esc(statusSrc(n))}</small></div>
-      ${n.kt ? `<div class="card"><span>Kernel</span><b>${esc(pretty(KT, n.kt))}</b></div>` : ''}
-      ${n.cf ? `<div class="card"><span>Audit confidence</span><b>${esc(CF[n.cf].name)}</b>${meter(n.cf)}${cfNote(n) ? `<small class="cfnote">${esc(cfNote(n))}</small>` : ''}</div>` : ''}
-      ${dev ? `<div class="card wide"><span>Developer</span><b>${esc(dev)}</b>${n.dv && n.dev ? `<small>Wikidata: ${esc(listText(n.dev))}</small>` : ''}</div>` : ''}
-      ${n.al && n.al.length ? `<div class="card wide"><span>Also known as</span><b>${esc(n.al.join(' · '))}</b></div>` : ''}
-      ${n.lic ? `<div class="card wide"><span>Licence</span><b>${esc(listText(n.lic))}</b><small>Grouped as: ${esc(LT[licOf(n)].name)}</small></div>` : ''}
-      ${n.lang ? `<div class="card wide"><span>Written in</span><b>${esc(listText(n.lang))}</b></div>` : ''}
-      <div class="card"><span>Came from</span><b class="big">${parents.length}</b><small>direct parents</small></div>
-      <div class="card"><span>Led to</span><b class="big">${kids.length}</b><small>direct children</small></div>
-    </div>
+      ${span ? `<p class="years">${esc(span)}</p>` : ''}
+    </header>
+    ${n.d ? `<div class="desc">${xt(esc(cap(n.d)))}<small>Wikidata description</small></div>` : ''}
+    <section class="psec" aria-label="Key facts"><h3>Key facts</h3>
+    <dl class="cards">
+      ${fact('First year', `<span class="big">${esc(n.y || '–')}</span><small>${esc(yearSrc(n) || 'Year not on record')}</small>`, 'acc')}
+      ${fact('Status', `${esc(statusText(n))}${statusSrc(n) ? `<small>${esc(statusSrc(n))}</small>` : ''}`)}
+      ${n.kt ? fact('Kernel', esc(pretty(KT, n.kt))) : ''}
+      ${n.cf ? fact('Audit confidence', `${esc(CF[n.cf].name)}${meter(n.cf)}${cfNote(n) ? `<small class="cfnote">${esc(cfNote(n))}</small>` : ''}`) : ''}
+      ${dev ? fact('Developer', `${xt(esc(dev))}${n.dv && n.dev ? `<small>Wikidata: ${esc(listText(n.dev))}</small>` : ''}`, 'wide') : ''}
+      ${n.al && n.al.length ? fact('Also known as', chipList(n.al, 5), 'wide') : ''}
+      ${n.lic ? fact('Licence', `${chipList(n.lic, 4)}<small>Grouped as: ${esc(LT[licOf(n)].name)}</small>`, 'wide') : ''}
+      ${n.lang ? fact('Written in', chipList(n.lang, 5), 'wide') : ''}
+    </dl>
     ${lifeBar(n)}
-    <div class="tags">${tags}</div>
-    ${auditTrail(n, parents, kids, removed)}
+    <div class="tags">${tags}</div></section>
+    <section class="psec" aria-label="Links"><h3>Links</h3><div class="row linkrow">
+      ${wl ? `<a class="btn pri" href="${esc(wl)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search Wikipedia ↗'}</a>` : ''}${dl ? `<a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Wikidata ↗</a>` : ''}${n.site && n.site.ok ? `<a class="btn" href="${esc(n.site.u)}" target="_blank" rel="noopener">Official website ↗</a>` : ''}
+      <a class="btn" href="${esc(suggestURL(n, parents, kids))}" target="_blank" rel="noopener" id="suggestBtn">Suggest a correction ↗</a></div></section>
+    <section class="psec" aria-label="Relationships"><h3>Relationships</h3>
     <div class="counts">
       <div style="border-color:var(--anc)"><b>${mode === 'des' ? '–' : t.anc.size}</b><span>came before it</span></div>
       <div style="border-color:var(--des)"><b>${mode === 'anc' ? '–' : t.des.size}</b><span>came after it</span></div>
@@ -1559,14 +2013,15 @@ function renderPanel(t) {
       <button id="relateBtn">Compare with…</button>
       <button id="centerBtn">Centre on it</button>
     </div>
-    <h3>Came from (${parents.length})</h3>
+    <h4 class="sh">Came from (${parents.length})</h4>
     <ul class="links">${linkList(parents, 't')}</ul>
-    <h3>Led to (${kids.length})</h3>
-    <ul class="links">${linkList(kids, 'h')}</ul>
-    <div class="row"><a class="btn" href="${esc(suggestURL(n, parents, kids))}" target="_blank" rel="noopener" id="suggestBtn">Suggest a correction ↗</a></div>
+    <h4 class="sh">Led to (${kids.length})</h4>
+    <ul class="links">${linkList(kids, 'h')}</ul></section>
+    ${auditTrail(n, parents, kids, removed)}
     <p class="note">${esc(sourceNote(n))} Systems, links and families come from this database, checked against the sources above in the December 2026 audit. Amber outlines came before it and blue outlines came after it.</p>`;
   panel.hidden = false;
   document.body.classList.add('panel-open');
+  measureXt(panel);
 }
 function choose(id, fly) {
   if (relate) { finishRelate(id); return; }
@@ -1594,6 +2049,10 @@ panel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) { $('q').value = ''; choose(b.dataset.go, true); }
   else if (b.dataset.mode) { mode = b.dataset.mode; select(sel, false, true); }
+  else if (b.hasAttribute('data-more') || b.hasAttribute('data-xtog')) toggleMore(b);
+  else if (b.dataset.jump) jumpTrail(+b.dataset.jump);
+  else if (b.hasAttribute('data-trailall')) trailAll(b);
+  else if (b.hasAttribute('data-cmpdiff')) { cmpDiffOnly = !cmpDiffOnly; panel.querySelector('.cmp').classList.toggle('diffonly', cmpDiffOnly); b.setAttribute('aria-pressed', cmpDiffOnly); }
   else if (b.id === 'panelClose') clearSel();
   else if (b.id === 'centerBtn') flyTo(sel);
   else if (b.id === 'onlySubBtn') setOnly({kind: 'sub', v: byId.get(sel).sub});
@@ -1603,6 +2062,21 @@ panel.addEventListener('click', e => {
   else if (b.id === 'pathFit') flyToPath(path.ids);
   else if (b.id === 'pathSwap') startRelate(path.a);
 });
+
+function jumpTrail(i) {
+  const d = panel.querySelector('#trail-s' + i); if (!d) return;
+  d.open = true; measureXt(d);
+  d.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  d.querySelector('summary').focus({preventScroll: true});
+}
+function trailAll(b) {
+  const open = b.getAttribute('aria-pressed') !== 'true';
+  panel.querySelectorAll('.trail details').forEach(d => { d.open = open; });
+  b.setAttribute('aria-pressed', open); b.textContent = open ? 'Collapse all' : 'Expand all';
+  if (open) measureXt(panel);
+}
+// text inside a closed step has no size to measure until the step opens
+panel.addEventListener('toggle', e => { if (e.target.open) measureXt(e.target); }, true);
 
 /* ================= how two systems are related ================= */
 function startRelate(a) {
@@ -1622,31 +2096,69 @@ async function finishRelate(id) {
   const steps = await work({type: 'path', a, b: id, hidden: [...hiddenKinds]});
   showPath(a, id, steps);
 }
+let cmpDiffOnly = false;
+const KEYOF = x => String(x).toLowerCase().trim();
 function cmpTable(a, b) {
   const A = byId.get(a), B = byId.get(b);
-  const rows = [
-    ['Year', n => yearText(n)],
-    ['Status', n => statusText(n)],
-    ['Developer', n => listText(n.dev) || '–'],
-    ['Licence', n => n.lic ? LT[licOf(n)].name : '–'],
-    ['Written in', n => listText(n.lang) || '–'],
-    ['Family', n => FAM[n.fam].name],
-    ['Group in this tree', n => n.group || '–'],
-    ['Links in this tree', n => `${(inE.get(n.id) || []).length} parents, ${(outE.get(n.id) || []).length} children`]
+  const years = n => n.y ? (isEnded(n) ? (n.e > 0 ? n.e - n.y : null) : Y1 - n.y) : null;
+  const L = x => (Array.isArray(x) ? x : x ? [x] : []);
+  // each field gives text, or a list of values (lists show which values are shared)
+  const groups = [
+    ['Identity', [
+      ['Full name', n => n.nm || name(n)],
+      ['Kind', n => n.cat ? pretty(CAT, n.cat) : ''],
+      ['Family', n => FAM[n.fam].name],
+      ['Group in this tree', n => [n.group, n.sub].filter(Boolean).join(' › ')]]],
+    ['Dates', [
+      ['First year', n => n.y ? String(n.y) : ''],
+      ['Status', n => ST[statusOf(n)].name],
+      ['End year', n => n.e > 0 ? String(n.e) : isEnded(n) ? 'Ended, year unknown' : ''],
+      ['Years in existence', n => { const y = years(n); return y == null ? '' : y + (y === 1 ? ' year' : ' years'); }]]],
+    ['Technical', [
+      ['Kernel', n => n.kt ? pretty(KT, n.kt) : ''],
+      ['Developer', n => n.dev && n.dev.length ? n.dev : n.dv || '', 1],
+      ['Licence', n => n.lic || [], 1],
+      ['Licence group', n => n.lic ? LT[licOf(n)].name : ''],
+      ['Written in', n => n.lang || [], 1]]],
+    ['Provenance and confidence', [
+      ['Audit result', n => (AUDIT[n.au] || [''])[0]],
+      ['Confidence', n => n.cf ? CF[n.cf].name : ''],
+      ['First year sourced', n => n.y ? (n.ys === 1 ? 'Yes' : 'No') : ''],
+      ['Sources', n => String((n.src || []).length)],
+      ['Open questions', n => String((n.un || []).length)],
+      ['Official website', n => n.site ? (n.site.ok ? 'Working' : 'Not working') : 'Not checked'],
+      ['Links in this tree', n => `${(inE.get(n.id) || []).length} parents, ${(outE.get(n.id) || []).length} children`]]]
   ];
-  const link = n => { const u = wikiURL(n); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search ↗'}</a>` : '–'; };
-  return `<table class="cmp"><thead><tr><th></th><td>${esc(name(A))}</td><td>${esc(name(B))}</td></tr></thead><tbody>
-    ${rows.map(([h, f]) => { const x = f(A), y = f(B), same = x === y && x !== '–' && h !== 'Links in this tree'; return `<tr><th>${h}</th><td class="${same ? 'same' : ''}">${esc(x)}</td><td class="${same ? 'same' : ''}">${esc(y)}</td></tr>`; }).join('')}
-    <tr><th>Article</th><td>${link(A)}</td><td>${link(B)}</td></tr></tbody></table>`;
+  let nd = 0, ns = 0;
+  const cellList = (mine, theirs) => `<span class="clist">${mine.map(v => `<span class="chip ${theirs.some(t => KEYOF(t) === KEYOF(v)) ? 'sh' : 'un'}">${esc(v)}</span>`).join('')}</span>`;
+  const body = groups.map(([g, rows], gi) => `<tbody><tr class="grp"><th colspan="3" scope="colgroup">${g}</th></tr>${rows.map(([h, f, isList]) => {
+    const x = f(A), y = f(B), xs = L(x), ys = L(y);
+    const eq = xs.length === ys.length && xs.every(v => ys.some(w => KEYOF(w) === KEYOF(v)));
+    if (!xs.length && !ys.length) return `<tr class="none"><th scope="row">${h}</th><td colspan="2"><span class="tagsame">No data</span> Not on record for either</td></tr>`;
+    if (eq) { ns++; return `<tr class="same"><th scope="row">${h}</th><td colspan="2"><span class="tagsame">Same</span> ${isList ? cellList(xs, ys) : esc(xs[0])}</td></tr>`; }
+    nd++;
+    const cell = (mine, theirs) => !mine.length ? '<span class="dash">Not on record</span>' : isList ? cellList(mine, theirs) : esc(mine[0]);
+    return `<tr class="diff"><th scope="row">${h}<span class="sr"> (differs)</span></th><td data-ab="A">${cell(xs, ys)}</td><td data-ab="B">${cell(ys, xs)}</td></tr>`;
+  }).join('')}</tbody>`).join('');
+  const link = n => { const u = wikiURL(n), w = wdURL(n); return [u && `<a href="${esc(u)}" target="_blank" rel="noopener">${n.wk ? 'Wikipedia ↗' : 'Search ↗'}</a>`, w && `<a href="${esc(w)}" target="_blank" rel="noopener">Wikidata ↗</a>`, n.site && n.site.ok && `<a href="${esc(n.site.u)}" target="_blank" rel="noopener">Website ↗</a>`].filter(Boolean).join(' · ') || '–'; };
+  return `<div class="cmptools"><span class="cnt"><b>${nd}</b> differ · <b>${ns}</b> same</span><button type="button" class="more" data-cmpdiff aria-pressed="${cmpDiffOnly}">Show only differences</button></div>
+    <table class="cmp${cmpDiffOnly ? ' diffonly' : ''}"><caption class="sr">Facts for ${esc(name(A))} and ${esc(name(B))}</caption>
+    <thead><tr><td></td><th scope="col"><i class="ab a" aria-hidden="true">A</i>${esc(name(A))}</th><th scope="col"><i class="ab b" aria-hidden="true">B</i>${esc(name(B))}</th></tr></thead>
+    ${body}<tbody><tr class="grp"><th colspan="3" scope="colgroup">Read more</th></tr><tr class="lnk"><th scope="row">Links</th><td>${link(A)}</td><td>${link(B)}</td></tr></tbody></table>`;
+}
+function cmpBar(a, b) {
+  return `<div class="cmpbar"><div class="cn"><i class="ab a" aria-hidden="true">A</i><span>${esc(name(byId.get(a)))}</span><em>vs</em><i class="ab b" aria-hidden="true">B</i><span>${esc(name(byId.get(b)))}</span></div>
+    <button class="close" id="panelClose" aria-label="Close comparison">×</button></div>`;
 }
 function showPath(a, b, steps) {
   sel = null;
+  const A = name(byId.get(a)), B = name(byId.get(b));
   if (!steps) {
     path = null; paint();
-    panel.innerHTML = `<button class="close" id="panelClose" aria-label="Close">×</button><h2>${esc(name(byId.get(a)))} and ${esc(name(byId.get(b)))}</h2>
+    panel.innerHTML = `${cmpBar(a, b)}<h2 class="ph">${esc(A)} and ${esc(B)}</h2>
       <p class="summary">They aren't connected in this map${hiddenKinds.size ? ' with the link kinds that are on in Filters' : ''}.</p>
       ${cmpTable(a, b)}
-      <div class="row"><button id="pathSwap" style="display:none"></button><button data-go="${esc(a)}">Open ${esc(name(byId.get(a)))}</button><button data-go="${esc(b)}">Open ${esc(name(byId.get(b)))}</button></div>`;
+      <div class="row"><button id="pathSwap" style="display:none"></button><button data-go="${esc(a)}">Open ${esc(A)}</button><button data-go="${esc(b)}">Open ${esc(B)}</button></div>`;
     panel.hidden = false; document.body.classList.add('panel-open'); return;
   }
   const ids = [a];
@@ -1656,29 +2168,39 @@ function showPath(a, b, steps) {
   // describe each step, and find the shared ancestor when the path goes up and then down
   let html = '', ups = 0, downs = 0, top = null, shape = '';
   steps.forEach((i, s) => {
-    const e = edges[i], from = ids[s], to = ids[s + 1], kd = KIND[e.k];
-    const down = e.t === from;           // following the arrow: "to" came from "from"
+    const e = edges[i], from = ids[s], to = ids[s + 1];
+    const down = e.t === from;
     if (down) { downs++; if (!shape.endsWith('d')) shape += 'd'; } else { ups++; if (!shape.endsWith('u')) shape += 'u'; }
     if (!down) top = to;
-    const rel = down ? `${name(byId.get(to))} came from ${name(byId.get(from))}` : `${name(byId.get(from))} came from ${name(byId.get(to))}`;
-    html += `<li><span class="rel">${kline(kd, PATHC)} ${esc(rel)} · ${esc(kd.name)}${e.l ? ' (' + esc(e.l) + ')' : ''}</span></li>`;
-    html += `<li><span class="dot"></span><button data-go="${esc(to)}"><b>${esc(name(byId.get(to)))}</b> ${yearTag(byId.get(to))}</button></li>`;
   });
-  const A = name(byId.get(a)), B = name(byId.get(b));
+  const ancestor = shape === 'ud' && top ? top : shape === 'd' ? a : shape === 'u' ? b : null;
+  const mark = id => id === a ? '<span class="pm a">A</span>' : id === b ? '<span class="pm b">B</span>' : '';
+  const tagFor = id => id === ancestor ? `<span class="pm anc">${shape === 'ud' ? 'Common ancestor' : 'Ancestor'}</span>` : id === a || id === b ? '' : '';
+  const items = [];
+  steps.forEach((i, s) => {
+    const e = edges[i], from = ids[s], to = ids[s + 1], kd = KIND[e.k], down = e.t === from;
+    const rel = down ? `${name(byId.get(to))} came from ${name(byId.get(from))}` : `${name(byId.get(from))} came from ${name(byId.get(to))}`;
+    items.push(`<span class="rel">${kline(kd, PATHC)} ${esc(rel)} · ${esc(kd.name)}${e.l ? ' (' + esc(e.l) + ')' : ''}</span>`);
+    items.push(`<span class="dot"></span><button data-go="${esc(to)}"><b>${esc(name(byId.get(to)))}</b> ${yearTag(byId.get(to))}${mark(to)}${tagFor(to)}</button>`);
+  });
+  const cut = items.length > 10 ? 4 : items.length;   // very long paths: first and last steps, the middle behind "show"
+  const tail = items.length - 4;
+  html = items.map((x, k) => `${k === tail && cut < tail ? `<li class="moreli">${moreBtn(Math.floor((tail - cut) / 2))}</li>` : ''}<li${k >= cut && k < tail ? ' class="xtra"' : ''}>${x}</li>`).join('');
   let sum;
   if (shape === 'd') sum = `${B} descends from ${A}, ${steps.length} step${steps.length > 1 ? 's' : ''} down the tree.`;
   else if (shape === 'u') sum = `${A} descends from ${B}, ${steps.length} step${steps.length > 1 ? 's' : ''} up the tree.`;
   else if (shape === 'ud' && top) sum = `Both come from ${name(byId.get(top))}: ${A} is ${ups} step${ups > 1 ? 's' : ''} below it and ${B} is ${downs} below it.`;
   else sum = `They're linked through ${steps.length} steps that go up and down the tree.`;
-  panel.innerHTML = `<button class="close" id="panelClose" aria-label="Close">×</button>
-    <h2>${esc(A)} and ${esc(B)}</h2>
+  panel.innerHTML = `${cmpBar(a, b)}
+    <section class="psec first" aria-label="How they are related"><h3>How they're related</h3>
     <p class="summary">${esc(sum)}</p>
-    ${cmpTable(a, b)}
-    <p class="note">Green values are the same for both. Facts from Wikidata (CC0).</p>
-    <h3>How they're related</h3>
-    <ol class="steps"><li><span class="dot"></span><button data-go="${esc(a)}"><b>${esc(A)}</b> ${yearTag(byId.get(a))}</button></li>${html}</ol>
+    ${ancestor ? `<p class="anc-line"><span class="lab">${shape === 'ud' ? 'Common ancestor' : 'Ancestor'}</span> <button type="button" class="go" data-go="${esc(ancestor)}">${esc(name(byId.get(ancestor)))}</button></p>` : ''}
+    <ol class="steps"><li><span class="dot"></span><button data-go="${esc(a)}"><b>${esc(A)}</b> ${yearTag(byId.get(a))}${mark(a)}</button></li>${html}</ol>
     <div class="row"><button id="pathFit">Show the whole path</button><button id="pathSwap">Compare ${esc(A)} with another</button></div>
-    <p class="note">The shortest route through the links that are on in Filters. Code links (based on, same product) count as closer than looser links like inspired or ecosystem.</p>`;
+    <p class="note">The shortest route through the links that are on in Filters. Code links (based on, same product) count as closer than looser links like inspired or ecosystem.</p></section>
+    <section class="psec" aria-label="Facts side by side"><h3>Side by side</h3>
+    ${cmpTable(a, b)}
+    <p class="note">Same values are merged into one cell and muted. Different values are highlighted; in lists, a green chip is shared. Facts from Wikidata (CC0) and the December 2026 audit.</p></section>`;
   panel.hidden = false; document.body.classList.add('panel-open');
   setHash(''); flyToPath(ids); snap();
 }
@@ -2510,15 +3032,15 @@ const HINT_KEY = 'osft.hintClosed';
 try { if (localStorage.getItem(HINT_KEY)) { hintGone = true; $('hint').hidden = true; } } catch {}
 $('hintClose').addEventListener('click', () => { hideHint(); try { localStorage.setItem(HINT_KEY, '1'); } catch {} });
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.go, true); });
-$('zin').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1.6));
-$('zout').addEventListener('click', () => zoomAt(cw / 2, ch / 2, 1 / 1.6));
+$('zin').addEventListener('click', () => zoomAnim(cw / 2, ch / 2, 1.6));
+$('zout').addEventListener('click', () => zoomAnim(cw / 2, ch / 2, 1 / 1.6));
 $('fit').addEventListener('click', fit);
 addEventListener('keydown', e => {
   if (e.target === q || e.target === yrIn) return;
   if (!modal.hidden) { if (e.key === 'Escape') closeModal(); return; }
   if (e.key === '/') { e.preventDefault(); q.focus(); }
-  else if (e.key === '+' || e.key === '=') zoomAt(cw / 2, ch / 2, 1.4);
-  else if (e.key === '-') zoomAt(cw / 2, ch / 2, 1 / 1.4);
+  else if (e.key === '+' || e.key === '=') zoomAnim(cw / 2, ch / 2, 1.4);
+  else if (e.key === '-') zoomAnim(cw / 2, ch / 2, 1 / 1.4);
   else if (e.key === '0') fit();
   else if (e.key === 't') setTimeline(!tlOn);
   else if (e.key === 'l') setLayout(ltTarget ? 0 : lay);
@@ -2604,7 +3126,9 @@ async function boot(saved) {
   nodes.forEach((n, i) => { byId.set(n.id, n); ix.set(n.id, i); fromHash.set(toHash(n.id), n.id); });
   const boxOf = n => n.group || (n.sub && SUBP.get(n.sub)) || n.fam;      // the group box a system sits in
   for (const e of data.edges) if (!e.lg) e.x = boxOf(byId.get(e.t)) !== boxOf(byId.get(e.h));
-  $('q').placeholder = `Search ${nodes.filter(n => !n.legend && n.lines.length).length.toLocaleString('en-US')} systems, aliases or a year`;
+  { const nSys = nodes.filter(n => !n.legend && n.lines.length).length.toLocaleString('en-US');
+    const setPh = () => { $('q').placeholder = innerWidth < 600 ? 'Search' : `Search ${nSys} systems, aliases or a year`; };
+    setPh(); addEventListener('resize', setPh); }
   edges.forEach((e, i) => { (outE.get(e.t) || outE.set(e.t, []).get(e.t)).push(i); (inE.get(e.h) || inE.set(e.h, []).get(e.h)).push(i); e.bb = itemBox(e.draw); });
   nA = new Float32Array(nodes.length).fill(1); nH = new Array(nodes.length).fill('');
   eA = new Float32Array(edges.length).fill(1); eOn = new Array(edges.length).fill(false); eHide = new Array(edges.length).fill(false); eCol = new Array(edges.length).fill(false);
@@ -2616,6 +3140,8 @@ async function boot(saved) {
   });
   nbA = nodes.map(n => itemBox(n.draw));
   cA = new Float32Array(nodes.length * 2); nbA.forEach((b, i) => { cA[2 * i] = (b[0] + b[2]) / 2; cA[2 * i + 1] = (b[1] + b[3]) / 2; });
+  buildLabels(data);
+  document.fonts?.load?.('700 14px Inter').then(remeasureLabels, () => {});
 
   // worker: search index, links, and the by-year layout
   const S = nodes.filter(n => !n.legend && n.lines.length).map(n => {
@@ -2681,7 +3207,7 @@ async function boot(saved) {
   focusSync(true);
   buildTours();
   if (PHONE.matches && !hashId && !saved.sel && !saved.fam && !saved.only && !saved.path) showOverview(true);   // a phone opens on the families, not on 1,100 tiny boxes
-  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p)};
+  window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p), go: (x, y, kk) => { cancelAnimationFrame(anim); k = clampK(kk); vx = x - cw / k / 2; vy = y - ch / k / 2; drawNow(); }, get labels() { return {n: LH.n, cl: LB.cl.length}; }};
 }
 const hot = window.claude?.hot;
 if (hot?.ready) hot.ready(d => boot(d || {})); else boot(hot?.data ?? {});

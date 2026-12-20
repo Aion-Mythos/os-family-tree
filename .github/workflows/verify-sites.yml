@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reads each system's official website, DistroWatch, Lévénez's Unix History and the Epocalc OS database, then proposes the results as a pull request.
+# Runs here because it needs open internet access. Nothing is merged without a person.
+# A push to a claude/** branch only runs the readers whose results are not saved yet,
+# or all of them when data/recheck exists (the run deletes it).
+name: Check official websites, DistroWatch, Levenez and Epocalc
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What to check"
+        type: choice
+        options: [both, websites, distrowatch, levenez, epocalc]
+        default: both
+  schedule:
+    - cron: "23 4 1 * *"   # 04:23 UTC on the 1st of each month
+  push:
+    branches: ["claude/**"]
+    paths: ["data/recheck", "tools/verify_sites.py", "tools/distrowatch.py", "tools/levenez.py", "tools/epocalc.py", ".github/workflows/verify-sites.yml"]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: verify-sites, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Read DistroWatch
+        if: (github.event_name == 'push' && (hashFiles('data/recheck') != '' || hashFiles('data/distrowatch.json') == '')) || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'distrowatch'))
+        continue-on-error: true
+        run: python3 tools/distrowatch.py
+      - name: Read Levenez's Unix History
+        if: (github.event_name == 'push' && (hashFiles('data/recheck') != '' || hashFiles('data/levenez.json') == '')) || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'levenez'))
+        continue-on-error: true
+        run: python3 tools/levenez.py
+      - name: Read the Epocalc OS database
+        if: (github.event_name == 'push' && (hashFiles('data/recheck') != '' || hashFiles('data/epocalc.json') == '')) || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'epocalc'))
+        continue-on-error: true
+        run: python3 tools/epocalc.py
+      - name: Read the official websites
+        if: (github.event_name == 'push' && (hashFiles('data/recheck') != '' || hashFiles('data/site-checks.json') == '')) || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.what == 'both' || inputs.what == 'websites'))
+        continue-on-error: true
+        run: python3 tools/verify_sites.py
+      - name: Show the results on the cards (no Graphviz needed)
+        run: |
+          python3 tools/site_checks.py
+          python3 build_offline3.py
+      - name: Keep a copy of the raw results
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks
+          path: |
+            data/site-checks.json
+            data/distrowatch.json
+            data/levenez.json
+            data/epocalc.json
+            reports/
+          if-no-files-found: warn
+      - name: Summary
+        run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save the results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch data/recheck
+          for f in data/site-checks.json data/distrowatch.json data/levenez.json data/epocalc.json reports web3; do [ -e "$f" ] && git add "$f"; done
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            git commit -m "Website and DistroWatch check $(date -u +%F)"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            exit 0
+          fi
+          B="site-checks-$(date -u +%Y%m%d-%H%M)"
+          git checkout -b "$B"
+          git commit -m "Website and DistroWatch check $(date -u +%F)"
+          git push -u origin "$B"
+          cat reports/*.md > /tmp/body.md
+          gh pr create --base main --head "$B" --title "Website and DistroWatch check $(date -u +%F)" --body-file /tmp/body.md \
+            || echo "::warning::The results are on branch $B. Open a pull request from it (or allow Actions to create pull requests in Settings → Actions → General)."

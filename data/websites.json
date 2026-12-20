@@ -1,0 +1,2086 @@
+{
+ "how": "tools/find_sites.py",
+ "checked": "2026-12-20",
+ "sites": {
+  "absolute": {
+   "web": "http://www.absolutelinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'absolutelinux.org' equals the OS name; cited in sources by 'Official website' (http://www.absolutelinux.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "alithings": {
+   "web": "",
+   "code": "https://github.com/alibaba/AliOS-Things",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (Alibaba (GitHub)): repo 'alibaba/AliOS-Things' named like the OS and cited by the project's own source; 4631 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "alma": {
+   "web": "https://almalinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'almalinux.org' equals the OS name; cited in sources by 'AlmaLinux OS Foundation' (https://almalinux.org/blog/live-launch-of-the-first-almalinux-os-stable-release/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "alpine": {
+   "web": "https://www.alpinelinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'alpinelinux.org' equals the OS name; cited in sources by 'Official website' (https://www.alpinelinux.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "alt": {
+   "web": "https://www.altlinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'altlinux.org' equals the OS name; cited in sources by 'Official website' (https://www.altlinux.org/%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "amigaos": {
+   "web": "https://www.amigaos.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'amigaos.net' equals the OS name; cited in sources by 'Official website' (https://www.amigaos.net)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "anbox": {
+   "web": "https://anbox.io",
+   "code": "https://github.com/anbox/anbox",
+   "from": "source",
+   "evidence": "web: homepage field of anbox/anbox; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): owner 'anbox' and repo 'anbox' match the OS name; 9006 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "android": {
+   "web": "https://www.android.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'android.com' equals the OS name; cited in sources by 'Official website' (https://www.android.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "androidx86": {
+   "web": "https://www.android-x86.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'android-x86.org' equals the OS name; cited in sources by 'Official website' (https://www.android-x86.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "aranym": {
+   "web": "https://aranym.github.io",
+   "code": "https://github.com/aranym/aranym",
+   "from": "source",
+   "evidence": "web: homepage field of aranym/aranym; code: cited as the project's repo in its sources (GitHub (search result / Alexandria)): owner 'aranym' and repo 'aranym' match the OS name; 148 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "arch": {
+   "web": "https://archlinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'archlinux.org' equals the OS name; cited in sources by 'archlinux.org (retro page)' (https://archlinux.org/retro/2002/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "archbang": {
+   "web": "https://archbang.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'archbang.org' equals the OS name; cited in sources by 'Official website' (https://archbang.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "armbian": {
+   "web": "https://armbian.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'armbian.com' equals the OS name; cited in sources by 'Official website' (https://armbian.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "aros": {
+   "web": "https://aros.sourceforge.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: project site on sourceforge.io pages cited in its sources (AROS project)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "artix": {
+   "web": "https://artixlinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'artixlinux.org' equals the OS name; cited in sources by 'Official website' (https://artixlinux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "asteroid": {
+   "web": "https://asteroidos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'asteroidos.org' equals the OS name; cited in sources by 'Official website' (https://asteroidos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "backtrack": {
+   "web": "https://www.backtrack-linux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'backtrack-linux.org' equals the OS name; cited in sources by 'BackTrack Linux / Offensive Security' (https://www.backtrack-linux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "barrelfish": {
+   "web": "https://barrelfish.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'barrelfish.org' equals the OS name; cited in sources by 'Official website' (https://barrelfish.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "batocera": {
+   "web": "https://batocera.org",
+   "code": "https://github.com/batocera-linux/batocera.linux",
+   "from": "source",
+   "evidence": "web: homepage field of batocera-linux/batocera.linux; code: cited as the project's repo in its sources (GitHub (batocera-linux)): owner 'batocera-linux' and repo 'batocera.linux' match the OS name; 3351 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "bazzite": {
+   "web": "https://bazzite.gg",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'bazzite.gg' equals the OS name; cited in sources by 'Official website' (https://bazzite.gg)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "bedrock": {
+   "web": "https://bedrocklinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'bedrocklinux.org' equals the OS name; cited in sources by 'Bedrock Linux project' (https://bedrocklinux.org/1.0alpha2/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "bhyve": {
+   "web": "https://bhyve.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'bhyve.org' equals the OS name; cited in sources by 'Official website' (https://bhyve.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "bitrig": {
+   "web": "http://www.bitrig.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'bitrig.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.bitrig.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "blackarch": {
+   "web": "https://www.blackarch.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'blackarch.org' equals the OS name; cited in sources by 'Official website' (https://www.blackarch.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "blink": {
+   "web": "",
+   "code": "https://github.com/jart/blink",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'jart/blink' named like the OS and cited by the project's own source; 7628 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "bluefin": {
+   "web": "https://projectbluefin.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'projectbluefin.io' equals the OS name; cited in sources by 'Project Bluefin' (https://docs.projectbluefin.io/blog/four-years-of-universal-blue/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "bodhi": {
+   "web": "https://www.bodhilinux.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'bodhilinux.com' equals the OS name; cited in sources by 'Official website' (https://www.bodhilinux.com)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "box86": {
+   "web": "https://box86.org",
+   "code": "https://github.com/ptitSeb/box64",
+   "from": "source",
+   "evidence": "web: homepage field of ptitSeb/box86; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): repo 'ptitSeb/box64' named like the OS and cited by the project's own source; 5753 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "cachy": {
+   "web": "https://cachyos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'cachyos.org' equals the OS name; cited in sources by 'Official website' (https://cachyos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "calculate": {
+   "web": "https://calculate-linux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'calculate-linux.org' equals the OS name; cited in sources by 'Calculate Linux' (https://wiki.calculate-linux.org/history)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "calyx": {
+   "web": "https://calyxos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'calyxos.org' equals the OS name; cited in sources by 'Official website' (https://calyxos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "capros": {
+   "web": "https://www.capros.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'capros.org' equals the OS name; cited in sources by 'CapROS project' (https://www.capros.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "centos": {
+   "web": "https://centos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'centos.org' equals the OS name; cited in sources by 'Official website' (https://centos.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "chibios": {
+   "web": "http://www.chibios.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'chibios.org' equals the OS name; cited in sources by 'Official website' (http://www.chibios.org/dokuwiki/doku.php?id=start)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "chimera": {
+   "web": "https://chimera-linux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'chimera-linux.org' equals the OS name; cited in sources by 'Chimera Linux' (https://chimera-linux.org/news/2024/12/entering-beta.html)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "chromeos": {
+   "web": "https://chromeos.google",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'chromeos.google' equals the OS name; cited in sources by 'Official website' (https://chromeos.google)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "chromiumos": {
+   "web": "https://www.chromium.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'chromium.org' equals the OS name; cited in sources by 'The Chromium Projects' (https://www.chromium.org/chromium-os/developer-library/guides/development/developer-guide/)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "clonos": {
+   "web": "https://clonos.tekroutine.com",
+   "code": "https://github.com/clonos/control-pane",
+   "from": "source",
+   "evidence": "web: homepage field of clonos/control-pane; code: cited as the project's repo in its sources (GitHub): owner 'clonos' and repo 'control-pane' match the OS name; 173 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "contiking": {
+   "web": "https://www.contiki-ng.org",
+   "code": "https://github.com/contiki-ng/contiki-ng",
+   "from": "source",
+   "evidence": "web: homepage field of contiki-ng/contiki-ng; code: cited as the project's repo in its sources (Contiki-NG project (GitHub)): owner 'contiki-ng' and repo 'contiki-ng' match the OS name; 1552 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "copperhead": {
+   "web": "https://copperhead.co",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'copperhead.co' equals the OS name; cited in sources by 'Official website' (https://copperhead.co/android)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "cosmo": {
+   "web": "",
+   "code": "https://github.com/jart/cosmopolitan",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): repo 'jart/cosmopolitan' named like the OS and cited by the project's own source; 22028 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "crux": {
+   "web": "https://crux.nu",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'crux.nu' equals the OS name; cited in sources by 'CRUX project' (https://crux.nu/Main/Handbook3-1-Intro)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "darling": {
+   "web": "http://www.darlinghq.org",
+   "code": "https://github.com/darlinghq/darling",
+   "from": "source",
+   "evidence": "web: homepage field of darlinghq/darling; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): repo 'darlinghq/darling' named like the OS and cited by the project's own source; 14061 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "darwin": {
+   "web": "https://darwin-on-arm.github.io/xnu/",
+   "code": "https://github.com/darwin-on-arm/xnu",
+   "from": "github",
+   "evidence": "web: GitHub Pages enabled on darwin-on-arm/xnu; code: repo name matches (605 stars), owner 'darwin-on-arm' is not an org of the same name; 605 stars; 'Porting the Darwin kernel to the AArch64/ARMv7/ARMv6-A architectures.'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "ddwrt": {
+   "web": "https://dd-wrt.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'dd-wrt.com' equals the OS name; cited in sources by 'Official website' (https://dd-wrt.com)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "debian": {
+   "web": "https://www.debian.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'debian.org' equals the OS name; cited in sources by 'Official website' (https://www.debian.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "deepin": {
+   "web": "https://www.deepin.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'deepin.org' equals the OS name; cited in sources by 'Official website' (https://www.deepin.org/index/en)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "desktopbsd": {
+   "web": "http://www.desktopbsd.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'desktopbsd.net' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.desktopbsd.net/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "dietpi": {
+   "web": "https://dietpi.com",
+   "code": "https://github.com/MichaIng/DietPi",
+   "from": "source",
+   "evidence": "web: homepage field of MichaIng/DietPi; code: cited as the project's repo in its sources (DietPi project (GitHub)): repo 'MichaIng/DietPi' named like the OS and cited by the project's own source; 6513 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "dragonfly": {
+   "web": "https://www.dragonflybsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'dragonflybsd.org' equals the OS name; cited in sources by 'Official website' (https://www.dragonflybsd.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "drdos": {
+   "web": "http://www.drdos.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'drdos.com' equals the OS name; cited in sources by 'Official website' (http://www.drdos.com)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "dsl": {
+   "web": "https://damnsmalllinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'damnsmalllinux.org' equals the OS name; cited in sources by 'Official website' (https://damnsmalllinux.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "edubuntu": {
+   "web": "https://www.edubuntu.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'edubuntu.org' equals the OS name; cited in sources by 'Official website' (https://www.edubuntu.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "elementary": {
+   "web": "https://elementary.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'elementary.io' equals the OS name; cited in sources by 'Official website' (https://elementary.io/)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "elive": {
+   "web": "https://www.elivecd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'elivecd.org' equals the OS name; cited in sources by 'elivecd.org' (https://www.elivecd.org/history/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "emutos": {
+   "web": "https://emutos.sourceforge.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: project site on sourceforge.io pages cited in its sources (Official website)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "enarx": {
+   "web": "https://enarx.dev",
+   "code": "https://github.com/enarx/enarx",
+   "from": "source",
+   "evidence": "web: homepage field of enarx/enarx; code: cited as the project's repo in its sources (Enarx project (GitHub)): owner 'enarx' and repo 'enarx' match the OS name; 1430 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "endeavour": {
+   "web": "https://endeavouros.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'endeavouros.com' equals the OS name; cited in sources by 'Official website' (https://endeavouros.com)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "evox": {
+   "web": "https://evolution-x.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'evolution-x.org' equals the OS name; cited in sources by 'Evolution X project' (https://evolution-x.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "exherbo": {
+   "web": "https://exherbo.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'exherbo.org' equals the OS name; cited in sources by 'Exherbo project' (https://exherbo.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "freebsd": {
+   "web": "https://freebsd.org",
+   "code": "https://github.com/freebsd/freebsd-src",
+   "from": "source",
+   "evidence": "web: domain 'freebsd.org' equals the OS name; cited in sources by 'The FreeBSD Project' (https://docs-archive.freebsd.org/doc/2.1.7.1-RELEASE/usr/share/doc/handbook/handbook3.html); code: cited as the project's repo in its sources (The FreeBSD Project (maintained by Wolfram Schneider)): owner 'freebsd' and repo 'freebsd-src' match the OS name; 9542 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "freedos": {
+   "web": "https://freedos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'freedos.org' equals the OS name; cited in sources by 'Official website' (https://freedos.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "freemint": {
+   "web": "https://freemint.github.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: project site on github pages cited in its sources (Official website)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "freertos": {
+   "web": "https://www.freertos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'freertos.org' equals the OS name; cited in sources by 'Official website' (https://www.freertos.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "freespire": {
+   "web": "https://www.freespire.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'freespire.net' equals the OS name; cited in sources by 'Official website' (https://www.freespire.net/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "fuchsia": {
+   "web": "https://fuchsia.dev",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'fuchsia.dev' equals the OS name; cited in sources by 'Official website' (https://fuchsia.dev/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "funtoo": {
+   "web": "https://www.funtoo.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'funtoo.org' equals the OS name; cited in sources by 'Official website' (https://www.funtoo.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "fydeos": {
+   "web": "https://fydeos.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'fydeos.io' equals the OS name; cited in sources by 'FydeOS community' (https://community.fydeos.io/t/topic/26058)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "gecko": {
+   "web": "https://geckolinux.github.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: project site on github pages cited in its sources (Official website)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "genode": {
+   "web": "https://genode.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'genode.org' equals the OS name; cited in sources by 'Genode Labs' (https://genode.org/news/genode-labs-founded)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "gentoo": {
+   "web": "https://www.gentoo.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'gentoo.org' equals the OS name; cited in sources by 'Official website' (https://www.gentoo.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ghostbsd": {
+   "web": "https://www.ghostbsd.org",
+   "code": "https://github.com/ghostbsd/ghostbsd-src",
+   "from": "source",
+   "evidence": "web: domain 'ghostbsd.org' equals the OS name; cited in sources by 'Official website' (https://www.ghostbsd.org/); code: owner 'ghostbsd' matches the OS name; repo 'ghostbsd-src' is its main repository; 159 stars; 'GhostBSD Core Operating System Repo '",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "gnu": {
+   "web": "http://www.gnu.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'gnu.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.gnu.org/software/hurd/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "gobolinux": {
+   "web": "https://gobolinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'gobolinux.org' equals the OS name; cited in sources by 'Official website' (https://gobolinux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "grapheneos": {
+   "web": "https://grapheneos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'grapheneos.org' equals the OS name; cited in sources by 'GrapheneOS project' (https://grapheneos.org/history)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "halvm": {
+   "web": "",
+   "code": "https://github.com/GaloisInc/HaLVM",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (Galois): repo 'GaloisInc/HaLVM' named like the OS and cited by the project's own source; 1069 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "hardenedbsd": {
+   "web": "https://hardenedbsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'hardenedbsd.org' equals the OS name; cited in sources by 'HardenedBSD' (https://hardenedbsd.org/node/2)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "harmony": {
+   "web": "https://www.harmonyos.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'harmonyos.com' equals the OS name; cited in sources by 'Official website' (https://www.harmonyos.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "harvester": {
+   "web": "https://harvesterhci.io",
+   "code": "https://github.com/harvester/harvester",
+   "from": "source",
+   "evidence": "web: homepage field of harvester/harvester; code: cited as the project's repo in its sources (Harvester project (GitHub)): owner 'harvester' and repo 'harvester' match the OS name; 5268 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "harvey": {
+   "web": "https://harvey-os.org",
+   "code": "https://github.com/Harvey-OS/harvey",
+   "from": "source",
+   "evidence": "web: homepage field of Harvey-OS/harvey; code: cited as the project's repo in its sources (Harvey OS team (GitHub)): owner 'Harvey-OS' and repo 'harvey' match the OS name; 1452 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "helenos": {
+   "web": "https://www.helenos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'helenos.org' equals the OS name; cited in sources by 'HelenOS project' (https://www.helenos.org/wiki/FAQ?version=46)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "hermit": {
+   "web": "https://hermit-os.org",
+   "code": "https://github.com/hermit-os/kernel",
+   "from": "source",
+   "evidence": "web: homepage field of hermit-os/kernel; code: cited as the project's repo in its sources (Hermit project (GitHub)): owner 'hermit-os' and repo 'kernel' match the OS name; 1529 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "hyperbola": {
+   "web": "https://www.hyperbola.info",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'hyperbola.info' equals the OS name; cited in sources by 'Official website' (https://www.hyperbola.info/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "icaros": {
+   "web": "http://www.icarosdesktop.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'icarosdesktop.org' equals the OS name; cited in sources by 'domain holder' (http://www.icarosdesktop.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "illumos": {
+   "web": "https://illumos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'illumos.org' equals the OS name; cited in sources by 'Official website' (https://illumos.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "includeos": {
+   "web": "https://includeos.github.io",
+   "code": "https://github.com/includeos/IncludeOS",
+   "from": "source",
+   "evidence": "web: homepage field of includeos/IncludeOS; code: cited as the project's repo in its sources (IncludeOS project (GitHub)): owner 'includeos' and repo 'IncludeOS' match the OS name; 5258 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "iode": {
+   "web": "https://iode.tech",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'iode.tech' equals the OS name; cited in sources by 'Official website' (https://iode.tech/)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "jehanne": {
+   "web": "http://jehanne.h--k.it",
+   "code": "https://github.com/JehanneOS/jehanne",
+   "from": "source",
+   "evidence": "web: homepage field of JehanneOS/jehanne; code: cited as the project's repo in its sources (Giacomo Tesio): owner 'JehanneOS' and repo 'jehanne' match the OS name; 291 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "k0s": {
+   "web": "https://docs.k0sproject.io",
+   "code": "https://github.com/k0sproject/k0s",
+   "from": "source",
+   "evidence": "web: homepage field of k0sproject/k0s; code: cited as the project's repo in its sources (GitHub): repo 'k0sproject/k0s' named like the OS and cited by the project's own source; 6648 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "k3s": {
+   "web": "https://k3s.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'k3s.io' equals the OS name; cited in sources by 'k3s.io (search result)' (https://k3s.io/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "kali": {
+   "web": "https://www.kali.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'kali.org' equals the OS name; cited in sources by 'Kali Linux / OffSec' (https://www.kali.org/blog/10-years/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "kodachi": {
+   "web": "https://kodachi.cloud",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'kodachi.cloud' equals the OS name; cited in sources by 'Official website' (https://kodachi.cloud/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "kubernetes": {
+   "web": "https://kubernetes.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'kubernetes.io' equals the OS name; cited in sources by 'Official website' (https://kubernetes.io)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "kubuntu": {
+   "web": "https://kubuntu.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'kubuntu.org' equals the OS name; cited in sources by 'Official website' (https://kubuntu.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "lakka": {
+   "web": "https://www.lakka.tv",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'lakka.tv' equals the OS name; cited in sources by 'Official website' (https://www.lakka.tv/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "lfs": {
+   "web": "https://www.linuxfromscratch.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'linuxfromscratch.org' equals the OS name; cited in sources by 'Linux From Scratch project' (https://www.linuxfromscratch.org/museum/lfs-museum/2.4.2/LFS-BOOK-PPC-2.4.2-HTML/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "libreelec": {
+   "web": "https://libreelec.tv",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'libreelec.tv' equals the OS name; cited in sources by 'Official website' (https://libreelec.tv/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "lineage": {
+   "web": "https://lineageos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'lineageos.org' equals the OS name; cited in sources by 'Official website' (https://lineageos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "linux": {
+   "web": "http://www.linux.org",
+   "code": "https://github.com/torvalds/linux",
+   "from": "source",
+   "evidence": "web: domain 'linux.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.linux.org/); code: repo name matches (257341 stars), owner 'torvalds' is not an org of the same name; 257341 stars; 'Linux kernel source tree'; most-starred of 2 name matches",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "liteos": {
+   "web": "",
+   "code": "https://github.com/LiteOS/LiteOS",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (Huawei LiteOS (GitHub)): owner 'LiteOS' and repo 'LiteOS' match the OS name; 4896 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "lynxos": {
+   "web": "https://www.lynx.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'lynx.com' equals the OS name; cited in sources by 'Official website' (https://www.lynx.com/products/lynxos-178-do-178c-certified-posix-rtos)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "macos": {
+   "web": "",
+   "code": "https://github.com/macoslinux/nopPlugin",
+   "from": "github",
+   "evidence": "code: owner 'macoslinux' matches the OS name; repo 'nopPlugin' is its main repository; 0 stars; 'Easy way to create a nopCommerce plugin, tested on archlinux'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "maemo": {
+   "web": "https://maemo.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'maemo.org' equals the OS name; cited in sources by 'maemo.org wiki' (https://wiki.maemo.org/Codenames)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "mageia": {
+   "web": "https://www.mageia.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'mageia.org' equals the OS name; cited in sources by 'Official website' (https://www.mageia.org/en/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "manjaro": {
+   "web": "https://manjaro.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'manjaro.org' equals the OS name; cited in sources by 'Official website' (https://manjaro.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "menuetos": {
+   "web": "https://menuetos.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'menuetos.net' equals the OS name; cited in sources by 'Official website' (https://menuetos.net/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "mezzano": {
+   "web": "",
+   "code": "https://github.com/froggey/Mezzano",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'froggey/Mezzano' named like the OS and cited by the project's own source; 3925 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "microk8s": {
+   "web": "https://microk8s.io",
+   "code": "https://github.com/canonical/microk8s",
+   "from": "source",
+   "evidence": "web: homepage field of canonical/microk8s; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): repo 'canonical/microk8s' named like the OS and cited by the project's own source; 9392 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "midnight": {
+   "web": "https://www.midnightbsd.org",
+   "code": "https://github.com/MidnightBSD/src",
+   "from": "github",
+   "evidence": "web: homepage field of MidnightBSD/src; code: owner 'MidnightBSD' and repo 'src' match the OS name; 116 stars; 'MidnightBSD OS source code'; most-starred of 3 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "minix": {
+   "web": "http://www.minix3.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'minix3.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.minix3.org/)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "minix3": {
+   "web": "https://minix3.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'minix3.org' equals the OS name; cited in sources by 'MINIX 3 blog' (https://blog.minix3.org/2012/02/29/3-2-0-now-released/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "mint": {
+   "web": "https://www.linuxmint.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'linuxmint.com' equals the OS name; cited in sources by 'Official website' (https://www.linuxmint.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "mirage": {
+   "web": "https://mirageos.org",
+   "code": "https://github.com/mirage/mirage",
+   "from": "source",
+   "evidence": "web: homepage field of mirage/mirage; code: cited as the project's repo in its sources (MirageOS project (GitHub)): owner 'mirage' and repo 'mirage' match the OS name; 3052 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "mirbsd": {
+   "web": "http://mirbsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'mirbsd.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://mirbsd.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "miui": {
+   "web": "https://home.miui.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'miui.com' equals the OS name; cited in sources by 'Official website' (https://home.miui.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n64os": {
+   "web": "https://ultra64.ca",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ultra64.ca' equals the OS name; cited in sources by 'Nintendo (archived manual at ultra64.ca)' (https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro06/index.html)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "n_fex": {
+   "web": "https://fex-emu.com",
+   "code": "https://github.com/FEX-Emu/FEX",
+   "from": "source",
+   "evidence": "web: homepage field of FEX-Emu/FEX; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): owner 'FEX-Emu' and repo 'FEX' match the OS name; 8551 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_iACIAHLinux": {
+   "web": "",
+   "code": "https://github.com/Aciah-Linux/Aciah-Linux",
+   "from": "github",
+   "evidence": "code: owner 'Aciah-Linux' and repo 'Aciah-Linux' match the OS name; 1 stars; 'Config files for my GitHub profile.'; most-starred of 2 candidates in that account",
+   "sure": "high",
+   "from_code": "github"
+  },
+  "n_iATZLinux": {
+   "web": "",
+   "code": "https://github.com/atzlinux/debian-cn",
+   "from": "github",
+   "evidence": "code: owner 'atzlinux' matches the OS name; repo 'debian-cn' is its main repository; 18 stars; 'Debian 是一款非常优秀的 Linux 操作系统，但默认安装缺少中国人常用的软件。本项目的目的是收集这些常用软件，利用自动化脚本在 De'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iAndroid": {
+   "web": "http://www.android.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'android.com' equals the OS name; cited in sources by 'Éric Lévénez, Unix History' (http://www.android.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_iAnduinOS": {
+   "web": "https://www.anduinos.com",
+   "code": "https://github.com/Anduin2017/AnduinOS",
+   "from": "github",
+   "evidence": "web: homepage field of Anduin2017/AnduinOS; code: repo name matches (1346 stars), owner 'Anduin2017' is not an org of the same name; 1346 stars; 'AnduinOS is a custom Ubuntu-based Linux distribution that offers a fam'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iAnkoraLinux": {
+   "web": "https://ankora-linux.github.io",
+   "code": "https://github.com/Ankora-Linux/Ankora",
+   "from": "github",
+   "evidence": "web: homepage field of Ankora-Linux/Ankora; code: owner 'Ankora-Linux' and repo 'Ankora' match the OS name; 11 stars; 'Ankora Linux'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iAnuBitux": {
+   "web": "",
+   "code": "https://github.com/AnuBitux/build",
+   "from": "github",
+   "evidence": "code: owner 'AnuBitux' matches the OS name; repo 'build' is its main repository; 2 stars; 'How we build AnuBitux and how to build it by yourself '; most-starred of 2 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iBasaltLinux": {
+   "web": "",
+   "code": "https://github.com/Basalt-Linux/sutoon",
+   "from": "github",
+   "evidence": "code: owner 'Basalt-Linux' matches the OS name; repo 'sutoon' is its main repository; 0 stars; 'Sutoon desktop environment for Basalt Linux'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iBashCore": {
+   "web": "",
+   "code": "https://github.com/bashcore/bashcorev",
+   "from": "github",
+   "evidence": "code: owner 'bashcore' matches the OS name; repo 'bashcorev' is its main repository; 1 stars; 'BashCoreV is a minimal Buildroot-based Linux distribution designed to '; most-starred of 2 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iBcalcOS": {
+   "web": "https://www.bcalcos.org",
+   "code": "https://github.com/briancalc/bcalcos",
+   "from": "github",
+   "evidence": "web: homepage field of briancalc/bcalcos; code: repo name matches (0 stars), owner 'briancalc' is not an org of the same name; 0 stars; 'BcalcOS Linux.'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iBladeOS": {
+   "web": "",
+   "code": "https://github.com/Blade-OS/os",
+   "from": "github",
+   "evidence": "code: owner 'Blade-OS' and repo 'os' match the OS name; 5 stars; 'Source code for Blade OS'; most-starred of 4 candidates in that account",
+   "sure": "high",
+   "from_code": "github"
+  },
+  "n_iBlankOn": {
+   "web": "http://manokwari.blankonlinux.or.id",
+   "code": "https://github.com/BlankOn/manokwari",
+   "from": "github",
+   "evidence": "web: homepage field of BlankOn/manokwari; code: owner 'BlankOn' matches the OS name; repo 'manokwari' is its main repository; 121 stars; 'Manokwari desktop shell for GNOME 3'; most-starred of 3 name matches",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iCaramOS": {
+   "web": "https://caramos.vietnamlinuxfamily.net",
+   "code": "https://github.com/VN-Linux-Family/CaramOS",
+   "from": "github",
+   "evidence": "web: homepage field of VN-Linux-Family/CaramOS; code: repo name matches (388 stars), owner 'VN-Linux-Family' is not an org of the same name; 388 stars; 'Linux cho người Việt. Free Linux for Vietnamese users, based on Linux '",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iCarotOS": {
+   "web": "https://carotos.org",
+   "code": "https://github.com/MiracLight/CarotOS",
+   "from": "github",
+   "evidence": "web: homepage field of MiracLight/CarotOS; code: repo name matches (9 stars), owner 'MiracLight' is not an org of the same name; 9 stars; 'Siber güvenlik eğitimi için hazırlanmış Debian tabanlı Linux dağıtımı'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iCommodoreOSVision": {
+   "web": "",
+   "code": "https://github.com/Commodore-OS-Vision/.github",
+   "from": "github",
+   "evidence": "code: owner 'Commodore-OS-Vision' matches the OS name; repo '.github' is its main repository; 0 stars; 'Commodore OS Vision brings classic computing experience to modern hard'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iCuerdOS": {
+   "web": "",
+   "code": "https://github.com/CuerdOS/kernel-patches",
+   "from": "github",
+   "evidence": "code: owner 'CuerdOS' matches the OS name; repo 'kernel-patches' is its main repository; 3 stars; 'Recopilation of kernel-patches, this is an AIO patch'; most-starred of 5 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iCutefish": {
+   "web": "https://cutefish.org",
+   "code": "https://github.com/cutefishos/cutefish",
+   "from": "github",
+   "evidence": "web: homepage field of cutefishos/cutefish; code: owner 'cutefishos' and repo 'cutefish' match the OS name; 356 stars; 'A Linux distribution designed with Mac users in mind. Desktop written '",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iDATLinux": {
+   "web": "",
+   "code": "https://github.com/dat-linux/community",
+   "from": "github",
+   "evidence": "code: owner 'dat-linux' matches the OS name; repo 'community' is its main repository; 13 stars; 'DAT LInux community discussions'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iDeblinux": {
+   "web": "",
+   "code": "https://github.com/Deblinux/Marine-aquarium",
+   "from": "github",
+   "evidence": "code: owner 'Deblinux' matches the OS name; repo 'Marine-aquarium' is its main repository; 0 stars; 'Native animated Marine Aquarium screensaver and configuration tool for'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iDragonOS": {
+   "web": "https://dragonos.org",
+   "code": "https://github.com/DragonOS-Community/DragonOS",
+   "from": "github",
+   "evidence": "web: homepage field of DragonOS-Community/DragonOS; code: repo name matches (1245 stars), owner 'DragonOS-Community' is not an org of the same name; 1245 stars; 'Lightweight Rust OS Kernel for the Agent Native Era, with Linux ABI co'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iElizaLinux": {
+   "web": "",
+   "code": "https://github.com/Eliza-linux/Eliza",
+   "from": "github",
+   "evidence": "code: owner 'Eliza-linux' and repo 'Eliza' match the OS name; 0 stars; 'Eliza Linux'",
+   "sure": "high",
+   "from_code": "github"
+  },
+  "n_iEscuelasLinux": {
+   "web": "",
+   "code": "https://github.com/escuelaslinux/VIsual-Identity",
+   "from": "github",
+   "evidence": "code: owner 'escuelaslinux' matches the OS name; repo 'VIsual-Identity' is its main repository; 0 stars; 'Identidad visual de proyecto escuelas linux'; most-starred of 2 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iExtrox": {
+   "web": "",
+   "code": "https://github.com/EXTROX/Color_Picker_Program_using_React.js",
+   "from": "github",
+   "evidence": "code: owner 'EXTROX' matches the OS name; repo 'Color_Picker_Program_using_React.js' is its main repository; 0 stars; ' The ColorPicker React component allows users to pick colors interacti'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iFreeMiNT": {
+   "web": "http://freemint.de",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'freemint.de' equals the OS name; cited in sources by 'Éric Lévénez, Unix History' (http://freemint.de/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_iGnuppix": {
+   "web": "http://gnuppix.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'gnuppix.org' equals the OS name; cited in sources by 'Éric Lévénez, Unix History' (http://gnuppix.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_iMinixVMD": {
+   "web": "http://www.minix-vmd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'minix-vmd.org' equals the OS name; cited in sources by 'Éric Lévénez, Unix History' (http://www.minix-vmd.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_iMkLinux": {
+   "web": "http://www.mklinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'mklinux.org' equals the OS name; cited in sources by 'Éric Lévénez, Unix History' (http://www.mklinux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_iPorteuX": {
+   "web": "https://buymeacoffee.com/porteux",
+   "code": "https://github.com/porteux/porteux",
+   "from": "github",
+   "evidence": "web: homepage field of porteux/porteux; code: owner 'porteux' and repo 'porteux' match the OS name; 332 stars; 'High-performance, modular, minimalist Linux distro'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iSlint": {
+   "web": "https://slint.dev",
+   "code": "https://github.com/slint-ui/slint",
+   "from": "github",
+   "evidence": "web: homepage field of slint-ui/slint; code: repo name matches (25060 stars), owner 'slint-ui' is not an org of the same name; 25060 stars; 'Slint is an open-source declarative GUI toolkit to build native user i'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_iUZIX": {
+   "web": "https://uzix.sourceforge.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: project site on sourceforge.net pages cited in its sources (Éric Lévénez, Unix History)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_littlekernel": {
+   "web": "",
+   "code": "https://github.com/littlekernel/lk",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (littlekernel project (GitHub)): owner 'littlekernel' and repo 'lk' match the OS name; 3723 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "n_maemoLeste": {
+   "web": "",
+   "code": "https://github.com/maemo-leste/droid4-linux",
+   "from": "github",
+   "evidence": "code: owner 'maemo-leste' matches the OS name; repo 'droid4-linux' is its main repository; 13 stars; 'Linux sources for the Droid4'; most-starred of 3 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_nyarch": {
+   "web": "https://nyarchlinux.moe",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'nyarchlinux.moe' equals the OS name; cited in sources by 'Project / press' (https://nyarchlinux.moe)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_ubuntucinnamon": {
+   "web": "",
+   "code": "https://github.com/ubuntucinnamonremix/ubuntucinnamon-layout",
+   "from": "github",
+   "evidence": "code: owner 'ubuntucinnamonremix' matches the OS name; repo 'ubuntucinnamon-layout' is its main repository; 1 stars; 'Layout tool for Ubuntu Cinnamon-code by Rik Shaw or Wasta Linux.'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_unraid": {
+   "web": "",
+   "code": "https://github.com/unraid/docker-templates",
+   "from": "github",
+   "evidence": "code: owner 'unraid' matches the OS name; repo 'docker-templates' is its main repository; 46 stars; 'a repository of Lime Technology, Inc. maintained unRAID Server OS 6 Do'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "n_xAero": {
+   "web": "https://andypy.dev/aero",
+   "code": "https://github.com/Andy-Python-Programmer/aero",
+   "from": "source",
+   "evidence": "web: homepage field of Andy-Python-Programmer/aero; code: cited as the project's repo in its sources (GitHub): repo 'Andy-Python-Programmer/aero' named like the OS and cited by the project's own source; 1254 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xBSDRP": {
+   "web": "https://bsdrp.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'bsdrp.net' equals the OS name; cited in sources by 'Project website' (https://bsdrp.net/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xCollapseOS": {
+   "web": "https://collapseos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'collapseos.org' equals the OS name; cited in sources by 'Project website' (https://collapseos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xDuskOS": {
+   "web": "https://duskos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'duskos.org' equals the OS name; cited in sources by 'Project website' (https://duskos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xEmbox": {
+   "web": "http://embox.github.io",
+   "code": "https://github.com/embox/embox",
+   "from": "source",
+   "evidence": "web: homepage field of embox/embox; code: cited as the project's repo in its sources (GitHub): owner 'embox' and repo 'embox' match the OS name; 1607 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xEspressoBSD": {
+   "web": "https://espressobsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'espressobsd.org' equals the OS name; cited in sources by 'Project website' (https://espressobsd.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xEssence": {
+   "web": "",
+   "code": "https://github.com/nakst/essence",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'nakst/essence' named like the OS and cited by the project's own source; 184 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xFiwix": {
+   "web": "https://www.fiwix.org",
+   "code": "https://github.com/mikaku/Fiwix",
+   "from": "source",
+   "evidence": "web: homepage field of mikaku/Fiwix; code: cited as the project's repo in its sources (GitHub): repo 'mikaku/Fiwix' named like the OS and cited by the project's own source; 711 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xFuguIta": {
+   "web": "https://fuguita.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'fuguita.org' equals the OS name; cited in sources by 'Project website' (https://fuguita.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xGNUDarwin": {
+   "web": "http://www.gnu-darwin.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'gnu-darwin.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.gnu-darwin.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xKerla": {
+   "web": "",
+   "code": "https://github.com/nuta/kerla",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'nuta/kerla' named like the OS and cited by the project's own source; 3473 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xMaestro": {
+   "web": "https://blog.lenot.re",
+   "code": "https://github.com/maestro-os/maestro",
+   "from": "source",
+   "evidence": "web: homepage field of maestro-os/maestro; code: cited as the project's repo in its sources (GitHub): owner 'maestro-os' and repo 'maestro' match the OS name; 3350 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xManagarm": {
+   "web": "",
+   "code": "https://github.com/managarm/managarm",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): owner 'managarm' and repo 'managarm' match the OS name; 2014 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "n_xNanvix": {
+   "web": "",
+   "code": "https://github.com/nanvix/nanvix",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): owner 'nanvix' and repo 'nanvix' match the OS name; 324 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "n_xPacBSD": {
+   "web": "https://pacbsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'pacbsd.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (https://pacbsd.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xRetroBSD": {
+   "web": "http://retrobsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'retrobsd.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://retrobsd.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "n_xShrine": {
+   "web": "",
+   "code": "https://github.com/minexew/Shrine",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'minexew/Shrine' named like the OS and cited by the project's own source; 1602 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xTilck": {
+   "web": "",
+   "code": "https://github.com/vvaltchev/tilck",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'vvaltchev/tilck' named like the OS and cited by the project's own source; 3152 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "n_xWindows93": {
+   "web": "https://www.windows93.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'windows93.net' equals the OS name; cited in sources by 'Project website' (https://www.windows93.net/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "nanos": {
+   "web": "https://nanos.org",
+   "code": "https://github.com/nanovms/nanos",
+   "from": "source",
+   "evidence": "web: homepage field of nanovms/nanos; code: cited as the project's repo in its sources (NanoVMs (GitHub)): repo 'nanovms/nanos' named like the OS and cited by the project's own source; 3244 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "nemo": {
+   "web": "https://nemomobile.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'nemomobile.net' equals the OS name; cited in sources by 'nemomobile.net' (https://nemomobile.net/pages/begining-with-nemomobile/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "netbsd": {
+   "web": "https://netbsd.org",
+   "code": "https://github.com/NetBSD/lld-standalone",
+   "from": "source",
+   "evidence": "web: domain 'netbsd.org' equals the OS name; cited in sources by 'The NetBSD Foundation' (https://netbsd.org/about); code: owner 'NetBSD' matches the OS name; repo 'lld-standalone' is its main repository; 4 stars; 'The missing GNU ld replacement from LLVM'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "nixos": {
+   "web": "https://nixos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'nixos.org' equals the OS name; cited in sources by 'NixOS project' (https://wiki.nixos.org/wiki/NixOS)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "nomadbsd": {
+   "web": "https://www.nomadbsd.org",
+   "code": "https://github.com/nomadbsd/NomadBSD",
+   "from": "source",
+   "evidence": "web: domain 'nomadbsd.org' equals the OS name; cited in sources by 'NomadBSD project' (https://www.nomadbsd.org/); code: cited as the project's repo in its sources (GitHub / NomadBSD project): owner 'nomadbsd' and repo 'NomadBSD' match the OS name; 429 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "occlum": {
+   "web": "https://occlum.io",
+   "code": "https://github.com/occlum/occlum",
+   "from": "source",
+   "evidence": "web: homepage field of occlum/occlum; code: cited as the project's repo in its sources (Occlum project (GitHub)): owner 'occlum' and repo 'occlum' match the OS name; 1531 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "openIndiana": {
+   "web": "http://openindiana.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'openindiana.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://openindiana.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "openbsd": {
+   "web": "https://www.openbsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'openbsd.org' equals the OS name; cited in sources by 'Official website' (https://www.openbsd.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "openmandriva": {
+   "web": "https://www.openmandriva.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'openmandriva.org' equals the OS name; cited in sources by 'Official website' (https://www.openmandriva.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "openssi": {
+   "web": "https://openssi.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'openssi.org' equals the OS name; cited in sources by 'Official website' (https://openssi.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "opensuse": {
+   "web": "https://www.opensuse.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'opensuse.org' equals the OS name; cited in sources by 'Official website' (https://www.opensuse.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "openwrt": {
+   "web": "https://openwrt.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'openwrt.org' equals the OS name; cited in sources by 'Official website' (https://openwrt.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "opnsense": {
+   "web": "https://opnsense.org",
+   "code": "https://github.com/opnsense/core",
+   "from": "github",
+   "evidence": "web: homepage field of opnsense/core; code: owner 'opnsense' matches the OS name; repo 'core' is its main repository; 4923 stars; 'OPNsense GUI, API and systems backend'; most-starred of 2 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "parabola": {
+   "web": "https://www.parabola.nu",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'parabola.nu' equals the OS name; cited in sources by 'Official website' (https://www.parabola.nu)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "pardus": {
+   "web": "https://pardus.org.tr",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'pardus.org.tr' equals the OS name; cited in sources by 'Official website' (https://pardus.org.tr/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "parrot": {
+   "web": "https://parrotsec.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'parrotsec.org' equals the OS name; cited in sources by 'Parrot Security' (https://docs.parrotsec.org/docs/introduction/what-is-parrot)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "pentoo": {
+   "web": "https://pentoo.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'pentoo.org' equals the OS name; cited in sources by 'Official website' (https://pentoo.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "peppermint": {
+   "web": "https://peppermintos.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'peppermintos.com' equals the OS name; cited in sources by 'Official website' (https://peppermintos.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "pfsense": {
+   "web": "https://www.pfsense.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'pfsense.org' equals the OS name; cited in sources by 'Official website' (https://www.pfsense.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "plasmamobile": {
+   "web": "https://plasma-mobile.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'plasma-mobile.org' equals the OS name; cited in sources by 'Official website' (https://plasma-mobile.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "porteus": {
+   "web": "https://porteus.org",
+   "code": "https://github.com/Sitwon/Porteus",
+   "from": "source",
+   "evidence": "web: domain 'porteus.org' equals the OS name; cited in sources by 'Official website' (https://porteus.org); code: repo name matches (17 stars), owner 'Sitwon' is not an org of the same name; 17 stars; 'Porteus - Portable Linux'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "prodos": {
+   "web": "https://prodos8.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'prodos8.com' equals the OS name; cited in sources by 'prodos8.com' (https://prodos8.com/about/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "proton": {
+   "web": "",
+   "code": "https://github.com/ValveSoftware/Proton",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): repo 'ValveSoftware/Proton' named like the OS and cited by the project's own source; 33543 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "pureDarwin": {
+   "web": "https://www.puredarwin.org/handbook/_Handbook.html",
+   "code": "https://github.com/PureDarwin/PureDarwin",
+   "from": "github",
+   "evidence": "web: homepage field of PureDarwin/PureDarwin; code: owner 'PureDarwin' and repo 'PureDarwin' match the OS name; 3445 stars; 'Darwin is the Open Source core of macOS, and PureDarwin is a community'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "pureos": {
+   "web": "https://pureos.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'pureos.net' equals the OS name; cited in sources by 'Official website' (https://pureos.net/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "q4os": {
+   "web": "https://q4os.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'q4os.org' equals the OS name; cited in sources by 'Official website' (https://q4os.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "qnx": {
+   "web": "https://qnx.software",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'qnx.software' equals the OS name; cited in sources by 'Official website' (https://qnx.software/en)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "qubes": {
+   "web": "https://www.qubes-os.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'qubes-os.org' equals the OS name; cited in sources by 'Official website' (https://www.qubes-os.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "rancher": {
+   "web": "http://rancher.com",
+   "code": "https://github.com/rancher/rancher",
+   "from": "source",
+   "evidence": "web: homepage field of rancher/rancher; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): owner 'rancher' and repo 'rancher' match the OS name; 26460 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "raspbian": {
+   "web": "https://www.raspbian.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'raspbian.org' equals the OS name; cited in sources by 'raspbian.org' (https://www.raspbian.org/RaspbianAbout)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "reactos": {
+   "web": "https://reactos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'reactos.org' equals the OS name; cited in sources by 'Official website' (https://reactos.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "redhat": {
+   "web": "https://www.redhat.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'redhat.com' equals the OS name; cited in sources by 'Official website' (https://www.redhat.com/en)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "redox": {
+   "web": "https://www.redox-os.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'redox-os.org' equals the OS name; cited in sources by 'Official website' (https://www.redox-os.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "regolith": {
+   "web": "https://regolith-desktop.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'regolith-desktop.com' equals the OS name; cited in sources by 'Regolith project site' (https://regolith-desktop.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "replicant": {
+   "web": "https://replicant.us",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'replicant.us' equals the OS name; cited in sources by 'Replicant project' (https://replicant.us/about.php)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "rhino": {
+   "web": "https://rhinolinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'rhinolinux.org' equals the OS name; cited in sources by 'Rhino Linux official site' (https://rhinolinux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "riot": {
+   "web": "https://www.riot-os.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'riot-os.org' equals the OS name; cited in sources by 'Official website' (https://www.riot-os.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "rocky": {
+   "web": "https://rockylinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'rockylinux.org' equals the OS name; cited in sources by 'Rocky Enterprise Software Foundation' (https://rockylinux.org/news/rocky-linux-8-4-ga-release)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "rosa": {
+   "web": "https://rosa.ru",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'rosa.ru' equals the OS name; cited in sources by 'Official website' (https://rosa.ru/)",
+   "sure": "medium",
+   "from_code": ""
+  },
+  "rtems": {
+   "web": "https://rtems.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'rtems.org' equals the OS name; cited in sources by 'RTEMS Project' (https://docs.rtems.org/docs/4.5.0/html/FAQ/FAQ00007.html)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "rtthread": {
+   "web": "https://www.rt-thread.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'rt-thread.org' equals the OS name; cited in sources by 'Official website' (https://www.rt-thread.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sailfish": {
+   "web": "https://sailfishos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'sailfishos.org' equals the OS name; cited in sources by 'Official website' (https://sailfishos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "salix": {
+   "web": "https://www.salixos.org",
+   "code": "https://github.com/Salix-OS/LiveClone",
+   "from": "source",
+   "evidence": "web: domain 'salixos.org' equals the OS name; cited in sources by 'Official website' (https://www.salixos.org/); code: owner 'Salix-OS' matches the OS name; repo 'LiveClone' is its main repository; 3 stars; '(Obsolete) LiveClone - A simple GUI to clone Salix Live systems. LiveC'; most-starred of 8 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "scientific": {
+   "web": "https://scientificlinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'scientificlinux.org' equals the OS name; cited in sources by 'scientificlinux.org (Fermilab)' (https://scientificlinux.org/category/uncategorized/scientific-linux-end-of-life/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sciopta": {
+   "web": "https://sciopta.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'sciopta.com' equals the OS name; cited in sources by 'SCIOPTA Systems' (https://sciopta.com/history)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sel4": {
+   "web": "https://sel4.systems",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'sel4.systems' equals the OS name; cited in sources by 'seL4 Foundation' (https://sel4.systems/About/history.html)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "serenity": {
+   "web": "https://serenityos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'serenityos.org' equals the OS name; cited in sources by 'SerenityOS project' (https://serenityos.org/happy/5th/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sgxlkl": {
+   "web": "",
+   "code": "https://github.com/lsds/sgx-lkl",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (SGX-LKL project (GitHub)): repo 'lsds/sgx-lkl' named like the OS and cited by the project's own source; 273 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "slackware": {
+   "web": "https://slackware-linux.github.io",
+   "code": "https://github.com/slackware-linux/slackware-linux.github.io",
+   "from": "github",
+   "evidence": "web: slackware-linux/slackware-linux.github.io is the owner's GitHub Pages repo; code: owner 'slackware-linux' matches the OS name; repo 'slackware-linux.github.io' is its main repository; 0 stars; 'Slackware Linux'",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "slax": {
+   "web": "https://www.slax.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'slax.org' equals the OS name; cited in sources by 'Official website' (https://www.slax.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "slitaz": {
+   "web": "https://www.slitaz.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'slitaz.org' equals the OS name; cited in sources by 'SliTaz project' (https://www.slitaz.org/ru/doc/releases/1.0/relnotes.en.txt)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sortix": {
+   "web": "https://sortix.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'sortix.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (https://sortix.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sourcemage": {
+   "web": "https://sourcemage.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'sourcemage.org' equals the OS name; cited in sources by 'Source Mage' (https://sourcemage.org/SPL)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "sparky": {
+   "web": "https://sparkylinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'sparkylinux.org' equals the OS name; cited in sources by 'Official website' (https://sparkylinux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "syllable": {
+   "web": "https://syllable.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'syllable.org' equals the OS name; cited in sources by 'Official website' (https://syllable.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "symbian": {
+   "web": "https://licensing.symbian.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'symbian.org' equals the OS name; cited in sources by 'Official website' (https://licensing.symbian.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "symbos": {
+   "web": "http://symbos.de",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'symbos.de' equals the OS name; cited in sources by 'Official website' (http://symbos.de/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "tails": {
+   "web": "https://tails.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'tails.net' equals the OS name; cited in sources by 'Tails' (https://tails.net/news/celebrating_10_years/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "templeos": {
+   "web": "https://templeos.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'templeos.org' equals the OS name; cited in sources by 'Official website' (https://templeos.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "theseus": {
+   "web": "https://www.theseus-os.com",
+   "code": "https://github.com/theseus-os/Theseus",
+   "from": "source",
+   "evidence": "web: homepage field of theseus-os/Theseus; code: cited as the project's repo in its sources (ecosyste.ms): owner 'theseus-os' and repo 'Theseus' match the OS name; 3238 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "threadx": {
+   "web": "https://threadx.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'threadx.io' equals the OS name; cited in sources by 'Official website' (https://threadx.io)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "tinycore": {
+   "web": "https://tinycorelinux.net",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'tinycorelinux.net' equals the OS name; cited in sources by 'Tiny Core forum' (https://forum.tinycorelinux.net/index.php?topic=23282.0)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "toaruos": {
+   "web": "https://toaruos.org",
+   "code": "https://github.com/klange/toaruos",
+   "from": "source",
+   "evidence": "web: homepage field of klange/toaruos; code: cited as the project's repo in its sources (ToaruOS project (GitHub)): repo 'klange/toaruos' named like the OS and cited by the project's own source; 6864 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "trampoline": {
+   "web": "",
+   "code": "https://github.com/TrampolineRTOS/trampoline",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): owner 'TrampolineRTOS' and repo 'trampoline' match the OS name; 766 stars",
+   "sure": "high",
+   "from_code": "source"
+  },
+  "tribblix": {
+   "web": "http://www.tribblix.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'tribblix.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.tribblix.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "trisquel": {
+   "web": "https://trisquel.info",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'trisquel.info' equals the OS name; cited in sources by 'Official website' (https://trisquel.info)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "trueos": {
+   "web": "http://www.pcbsd.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'pcbsd.org' equals the OS name; cited in sources by 'Lévénez Unix History check' (http://www.pcbsd.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "turbolinux": {
+   "web": "http://www.turbolinux.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'turbolinux.com' equals the OS name; cited in sources by 'Official website' (http://www.turbolinux.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ubtouch": {
+   "web": "https://www.ubuntu-touch.io",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ubuntu-touch.io' equals the OS name; cited in sources by 'Official website' (https://www.ubuntu-touch.io/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ubuntu": {
+   "web": "https://ubuntu.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ubuntu.com' equals the OS name; cited in sources by 'Official website' (https://ubuntu.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ubuntubudgie": {
+   "web": "https://ubuntubudgie.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ubuntubudgie.org' equals the OS name; cited in sources by 'Official website' (https://ubuntubudgie.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ubuntukylin": {
+   "web": "https://www.ubuntukylin.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ubuntukylin.com' equals the OS name; cited in sources by 'Official website' (https://www.ubuntukylin.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ubuntumate": {
+   "web": "https://ubuntu-mate.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ubuntu-mate.org' equals the OS name; cited in sources by 'Official website' (https://ubuntu-mate.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "ubuntustudio": {
+   "web": "https://www.ubuntustudio.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'ubuntustudio.org' equals the OS name; cited in sources by 'Official website' (https://www.ubuntustudio.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "vbox": {
+   "web": "https://www.virtualbox.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'virtualbox.org' equals the OS name; cited in sources by 'Official website' (https://www.virtualbox.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "vector": {
+   "web": "https://vectorlinux.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'vectorlinux.com' equals the OS name; cited in sources by 'Official website' (https://vectorlinux.com/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "void": {
+   "web": "https://voidlinux.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'voidlinux.org' equals the OS name; cited in sources by 'Official website' (https://voidlinux.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "wasi": {
+   "web": "https://wasmtime.dev",
+   "code": "https://github.com/bytecodealliance/wasmtime",
+   "from": "source",
+   "evidence": "web: homepage field of bytecodealliance/wasmtime; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): repo 'bytecodealliance/wasmtime' named like the OS and cited by the project's own source; 19017 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "wayblue": {
+   "web": "",
+   "code": "https://github.com/wayblueorg/wayblue",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (GitHub): repo 'wayblueorg/wayblue' named like the OS and cited by the project's own source; 361 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "waydroid": {
+   "web": "https://waydro.id",
+   "code": "https://github.com/waydroid/waydroid",
+   "from": "source",
+   "evidence": "web: homepage field of waydroid/waydroid; code: cited as the project's repo in its sources (GitHub (via Firecrawl Alexandria)): owner 'waydroid' and repo 'waydroid' match the OS name; 12716 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "whonix": {
+   "web": "https://www.whonix.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'whonix.org' equals the OS name; cited in sources by 'Official website' (https://www.whonix.org/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "wsa": {
+   "web": "",
+   "code": "https://github.com/microsoft/WSA",
+   "from": "source",
+   "evidence": "code: cited as the project's repo in its sources (Microsoft (GitHub discussion)): repo 'microsoft/WSA' named like the OS and cited by the project's own source; 1858 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "xcpng": {
+   "web": "https://xcp-ng.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'xcp-ng.org' equals the OS name; cited in sources by 'XCP-ng project' (https://xcp-ng.org/blog/2018/03/31/first-xcp-ng-release/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "xen": {
+   "web": "https://xenproject.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'xenproject.org' equals the OS name; cited in sources by 'Xen Project' (https://xenproject.org/blog/10-years-of-xen-transforming-a-dinosaurinto-a-bird-or-winged-panda/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "xigmanas": {
+   "web": "https://xigmanas.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'xigmanas.com' equals the OS name; cited in sources by 'Official website' (https://xigmanas.com/xnaswp/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "xubuntu": {
+   "web": "https://xubuntu.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'xubuntu.org' equals the OS name; cited in sources by 'xubuntu.org' (https://xubuntu.org/release/)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "xv6": {
+   "web": "http://pdos.csail.mit.edu/6.828/",
+   "code": "https://github.com/mit-pdos/xv6-riscv",
+   "from": "source",
+   "evidence": "web: homepage field of mit-pdos/xv6-public; code: cited as the project's repo in its sources (GitHub / MIT PDOS): repo 'mit-pdos/xv6-riscv' named like the OS and cited by the project's own source; 10991 stars",
+   "sure": "medium",
+   "from_code": "source"
+  },
+  "zenwalk": {
+   "web": "",
+   "code": "https://github.com/zenwalk/android-rastermap-lzx",
+   "from": "github",
+   "evidence": "code: owner 'zenwalk' matches the OS name; repo 'android-rastermap-lzx' is its main repository; 2 stars; 'Automatically exported from code.google.com/p/android-rastermap-lzx'; most-starred of 2 candidates in that account",
+   "sure": "medium",
+   "from_code": "github"
+  },
+  "zephyr": {
+   "web": "https://www.zephyrproject.org",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'zephyrproject.org' equals the OS name; cited in sources by 'Official website' (https://www.zephyrproject.org)",
+   "sure": "high",
+   "from_code": ""
+  },
+  "zorin": {
+   "web": "https://zorin.com",
+   "code": "",
+   "from": "source",
+   "evidence": "web: domain 'zorin.com' equals the OS name; cited in sources by 'Official website' (https://zorin.com/os/)",
+   "sure": "medium",
+   "from_code": ""
+  }
+ }
+}
