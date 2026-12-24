@@ -25,7 +25,7 @@ Colours are chosen in OKLCH in the Carbon theme (from the Leix design system). F
 
 ## Suggest a correction
 
-Every system card ends with a "Suggest a correction" link. It opens a new GitHub issue prefilled with the system id, name and current facts. The repository is the `REPO` constant at the top of the script in `web3/app.html`. The repository is private for now, so the link only works for people who have access to it until the repository is made public.
+Every system card ends with a "Suggest a correction" link. It opens a new GitHub issue prefilled with the system id, name and current facts. The repository is the `REPO` constant at the top of the script in `web3/app.html`.
 
 ## Phone
 
@@ -101,3 +101,8 @@ or by hand from the Actions tab, and opens a pull request with what it found. No
 - Operating system names and trademarks belong to their owners and are used only to say which system each box is.
 - Theme: Carbon, from the Leix design system.
 - Fonts: Space Grotesk, Inter and Arimo, under the SIL Open Font License 1.1. See `web3/fonts/OFL-SpaceGrotesk.txt`, `web3/fonts/OFL-Inter.txt` and `web3/fonts/OFL-Arimo.txt`.
+
+## License
+
+- **Code:** `AGPL-3.0-or-later` — see [LICENSE](LICENSE).
+- **Data (`data/` and `web3/data.json`):** `CC BY-SA 4.0` — see [data/LICENSE](data/LICENSE).
