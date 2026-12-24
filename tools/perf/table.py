@@ -1,5 +1,5 @@
 import json,sys,glob,os
-SC='/tmp/claude-0/s/604653066988/scratchpad/ui-graph'
+SC=os.environ.get('OUT_DIR', '/tmp/os-family-tree/perf')
 tags=sys.argv[1:]
 print('%-34s %7s %6s | %-22s %-22s %-22s | %-8s %-9s %-9s' % ('run','load ms','heap','frame fit mean/p95','mid','in','search','burst','filter'))
 for tag in tags:

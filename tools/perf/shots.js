@@ -1,7 +1,7 @@
 // Screenshots: node shots.js <file> <tag> [--data real|3x]
 // Writes <scratch>/<tag>-<device>-<theme>-<renderer>-<zoom>.png for fit / mid / in around the Debian family.
 const {chromium} = require('playwright');
-const SC = '/tmp/claude-0/s/604653066988/scratchpad/ui-graph';
+const SC = process.env.OUT_DIR || '/tmp/os-family-tree/perf';
 const file = process.argv[2], tag = process.argv[3];
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
 (async () => {
