@@ -7,7 +7,7 @@
 <title>OS family tree, with Wikipedia facts</title>
 <meta name="theme-color" content="#08090c">
 <script>(function(){var t;try{t=localStorage.getItem("osft-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
-<meta name="claude:search" content="A WebGL family tree of more than 800 operating systems with audited, sourced links, a light and dark Carbon theme, A0 posters, a Wikipedia link on every system and facts from Wikidata: start year, status, developer, licence and programming language. Guided tours along the tree's own links, four layouts (family tree, by year, radial, groups), stats, a family-only view, side-by-side compare, a timeline slider, pictures, data downloads and offline use.">
+<meta name="description" content="A WebGL family tree of more than 3,300 operating systems with audited, sourced links, a light and dark Carbon theme, A0 posters, a Wikipedia link on every system and facts from Wikidata: start year, status, developer, licence and programming language. Guided tours along the tree's own links, four layouts (family tree, by year, radial, groups), stats, a family-only view, side-by-side compare, a timeline slider, pictures, data downloads and offline use.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -2890,36 +2890,19 @@ function viewPNG() {
   x.fillStyle = CV('--ink'); x.textBaseline = 'middle'; x.fillText(label, pad, c.height - pad - fs / 2);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
-/* Saving files: inside the Claude app the page asks the app to save (it may show a confirmation);
-   elsewhere, a normal browser download. */
-const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
-let dlP = null;
-function getDownloads() {
-  if (!dlP) dlP = IN_CLAUDE ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
-  return dlP;
-}
-getDownloads();
+/* Saving files: normal browser download. */
 function anchorSave(name, blob) {
   const u = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
-async function saveFile(name, getBlob, msg, openHref) {
+async function saveFile(name, getBlob, msg) {
   const say = (t, cls) => { if (msg) { msg.className = 'dlmsg ' + (cls || ''); msg.textContent = t; } };
   say('Getting the file ready…');
   let blob;
   try { blob = await getBlob(); } catch { say('The file couldn\'t be loaded. Check your connection and try again.', 'warn'); return; }
-  if (!IN_CLAUDE) { anchorSave(name, blob); say('Saved to your downloads.', 'ok'); return; }
-  const dl = await Promise.race([getDownloads(), new Promise(r => setTimeout(() => r(undefined), 3000))]);
-  if (!dl) {
-    say(openHref ? 'Saving isn\'t available in this view. Use "Open it" and save it from the browser.' : 'Saving isn\'t available in this view. Press and hold the picture to save it.', 'warn');
-    return;
-  }
-  try {
-    try { await dl.save({filename: name, data: blob}); }
-    catch (e) { if (e && e.name === 'TypeError') await dl.save({filename: name, data: new Uint8Array(await blob.arrayBuffer())}); else throw e; }
-    say('Saved.', 'ok');
-  } catch { say('The file wasn\'t saved. You can try again.', 'warn'); }
+  anchorSave(name, blob);
+  say('Saved to your downloads.', 'ok');
 }
 let shotURL = null;
 async function openSave() {
@@ -2950,7 +2933,7 @@ async function openSave() {
     if (shotURL) URL.revokeObjectURL(shotURL);
     shotURL = URL.createObjectURL(blob);
     const file = new File([blob], 'os-family-tree.png', {type: 'image/png'});
-    const canShare = !IN_CLAUDE && !!(navigator.canShare && navigator.canShare({files: [file]}));
+    const canShare = !!(navigator.canShare && navigator.canShare({files: [file]}));
     out.innerHTML = `<img src="${shotURL}" alt="Picture of the current view of the tree">
       <p><button class="btn" id="dlShot">Download PNG</button>${canShare ? '<button id="shareShot">Share or save…</button>' : ''}</p>
       <div class="dlmsg" id="dlShotMsg"></div>
@@ -3076,20 +3059,7 @@ $('mTheme').addEventListener('click', () => { setTheme(THEME === 'light' ? 'dark
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', e => { let t = null; try { t = localStorage.getItem('osft-theme'); } catch {} if (!t) setTheme(e.matches ? 'light' : 'dark', true); });
 
 /* ================= keep state across a refresh ================= */
-function snap() {
-  window.claude?.hot?.snapshot?.(() => ({sel, mode, view: [vx, vy, k], hk: [...hiddenKinds], off: Object.fromEntries(Object.entries(off).map(([a, s]) => [a, [...s]])), lt: ltTarget, lay, tl: tlOn, year, fam: famOnly && famOnly.id, only, compact: compactOn, hc: hideCross, path: !tour && path && [path.a, path.b]}));
-}
-
-/* ================= export ================= */
-addEventListener('claude:export', e => e.detail.setRows('#stage', nodes.filter(n => !n.legend && n.lines.length).map(n => ({
-  'System': n.lines.join(' · '),
-  'Year': n.y || '', 'Year is': yearSrc(n),
-  'Status': statusText(n), 'Kernel': n.kt ? pretty(KT, n.kt) : '', 'Audit': n.au ? AUDIT[n.au][0] : '', 'Confidence': n.cf || '', 'Also known as': (n.al || []).join('; '), 'Developer': listText(n.dev), 'Licence': listText(n.lic), 'Licence group': LT[licOf(n)].name, 'Written in': listText(n.lang),
-  'Wikipedia': wikiURL(n), 'Wikidata': n.q || '',
-  'Family': FAM[n.fam].name, 'Group': n.group, 'Sub-family': n.sub || '',
-  'Came from': (inE.get(n.id) || []).map(i => `${name(byId.get(edges[i].t))} (${KIND[edges[i].k].name})`).join('; '),
-  'Led to': (outE.get(n.id) || []).map(i => `${name(byId.get(edges[i].h))} (${KIND[edges[i].k].name})`).join('; ')
-}))));
+function snap() {}
 
 /* ================= boot ================= */
 async function getData() {
@@ -3210,8 +3180,7 @@ async function boot(saved) {
   if (PHONE.matches && !hashId && !saved.sel && !saved.fam && !saved.only && !saved.path) showOverview(true);   // a phone opens on the families, not on 1,100 tiny boxes
   window.__tree = {get R() { return R; }, stats: R.stats(), setFamOnly, startTour, openStats, openData, openTours, get TOURS() { return TOURS; }, get famOnly() { return famOnly; }, get lay() { return lay; }, useLayout, focusSync, get only() { return only; }, setOnly, nodes: nodes.length, edges: edges.length, setYear: y => { year = y; afterYear(); }, setTimeline, setLayout, select, startRelate, finishRelate, viewPNG, get view() { return {vx, vy, k, lt, lay}; }, hit: p => hit(p), go: (x, y, kk) => { cancelAnimationFrame(anim); k = clampK(kk); vx = x - cw / k / 2; vy = y - ch / k / 2; drawNow(); }, get labels() { return {n: LH.n, cl: LB.cl.length}; }};
 }
-const hot = window.claude?.hot;
-if (hot?.ready) hot.ready(d => boot(d || {})); else boot(hot?.data ?? {});
+boot({});
 }
 </script>
 <script type="text/plain" id="oflArimo">

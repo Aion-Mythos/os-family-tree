@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Reads each system's official website, DistroWatch, Lévénez's Unix History and the Epocalc OS database, then proposes the results as a pull request.
 # Runs here because it needs open internet access. Nothing is merged without a person.
-# A push to a claude/** branch only runs the readers whose results are not saved yet,
-# or all of them when data/recheck exists (the run deletes it).
 name: Check official websites, DistroWatch, Levenez and Epocalc
 on:
   workflow_dispatch:
@@ -14,9 +12,6 @@ on:
         default: both
   schedule:
     - cron: "23 4 1 * *"   # 04:23 UTC on the 1st of each month
-  push:
-    branches: ["claude/**"]
-    paths: ["data/recheck", "tools/verify_sites.py", "tools/distrowatch.py", "tools/levenez.py", "tools/epocalc.py", ".github/workflows/verify-sites.yml"]
 permissions:
   contents: write
   pull-requests: write

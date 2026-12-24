@@ -6,7 +6,7 @@ const {chromium} = require('playwright');
 const fs = require('fs');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const data = arg('data', 'real'), rend = arg('renderer', 'gl'), dev = arg('device', 'desktop'), file = arg('file', 'app.html');
-const synth = arg('synth', '/tmp/claude-0/s/604653066988/scratchpad/ui-graph/data3x.json');
+const synth = arg('synth', '/tmp/os-family-tree/perf/data3x.json');
 const base = arg('base', 'http://localhost:8771/');
 const out = arg('json', '');
 const stats = a => { const s = [...a].sort((x, y) => x - y); const n = s.length; return n ? {n, mean: +(s.reduce((x, y) => x + y, 0) / n).toFixed(1), p50: +s[n >> 1].toFixed(1), p95: +s[Math.min(n - 1, Math.floor(n * .95))].toFixed(1), max: +s[n - 1].toFixed(1)} : {n: 0}; };
