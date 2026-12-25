@@ -51,6 +51,13 @@ A-E. COMPLETE DATASET (JSON).
    ],
    "prefix": "Are the first year",
    "why": "Siemens publicly announced the Jailhouse partitioning hypervisor in November 2013. Jailhouse is a Linux-based partitioning hypervisor."
+  },
+  {
+   "ids": [
+    "n_xOneFS"
+   ],
+   "prefix": "Are the first year",
+   "why": "OneFS 1.0 was introduced in 2003, based on FreeBSD. OneFS 9.10 is a distributed operating system based on FreeBSD."
   }
  ],
  "owner_overrides": [
@@ -954,6 +961,459 @@ A-E. COMPLETE DATASET (JSON).
      "publisher": "Wikipedia",
      "date": "2026-12-25 (search result text)",
      "supports": "NIX is a fork of Plan 9 aimed at multicore systems and cloud computing."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xONTAP",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/ONTAP",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Data ONTAP GX boots from FreeBSD."
+    },
+    {
+     "title": "NetApp",
+     "url": "https://kb.netapp.com/on-prem/ontap/Ontap_OS/OS-KBs/Does_ONTAP_use_FreeBSD",
+     "publisher": "NetApp",
+     "date": "2026-12-25 (search result text)",
+     "supports": "ONTAP uses a customized derivative of FreeBSD for some tasks."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xOS3",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/UNIVAC",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "OS/3 originated on the Univac 90/30, introduced in about 1975."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xOS4000",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/GEC_4000_series",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "GEC 4000 minicomputers were produced from the 1970s to the early 1990s."
+    },
+    {
+     "title": "Scorpion Engineering",
+     "url": "https://www.scorpion-engineering.co.uk/computing_history/gec-4000.html",
+     "publisher": "Scorpion Engineering",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The GEC 4000 series ran the OS4000 multi-user operating system."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xOSES",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/ES_EVM",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "OS ES was a modified version of OS/360."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xOneFS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/OneFS_distributed_file_system",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "OneFS 1.0 was introduced in 2003, based on FreeBSD."
+    },
+    {
+     "title": "Dell",
+     "url": "https://www.dell.com/support/manuals/en-us/isilon-onefs/ifs-pub-91000-administration-guide-cli/the-onefs-operating-system?guid=guid-ae4449a7-b18a-44bf-b6bb-f668a321eb70&lang=en-us",
+     "publisher": "Dell",
+     "date": "2026-12-25 (search result text)",
+     "supports": "OneFS 9.10 is a distributed operating system based on FreeBSD."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xPCMOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/PC-MOS/386",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Announced in November 1986 for release in February 1987."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xPacBSD",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GitHub (PacBSD)",
+     "url": "https://github.com/pacbsd",
+     "publisher": "GitHub (PacBSD)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "PacBSD, formerly ArchBSD, is a FreeBSD distribution using Arch's pacman."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xPedigree",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OSDev.org",
+     "url": "https://forum.osdev.org/viewtopic.php?t=23267",
+     "publisher": "OSDev.org",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Pedigree is a hobby operating system primarily designed by James Molloy."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xPhantom",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Phantom_OS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Phantom OS was founded by Dmitry Zavalishin."
+    },
+    {
+     "title": "GitHub (dzavalishin)",
+     "url": "https://github.com/dzavalishin/phantomuserland",
+     "publisher": "GitHub (dzavalishin)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Phantom is a persistent operating system."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xPhoenixRTOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Phoenix-RTOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Phoenix-RTOS succeeds the Phoenix system developed from 1999 to 2001 by Pawel Pisarczyk."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xRDOS",
+   "set": {
+    "y": 1970,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Data_General_RDOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Data General RDOS is a real-time operating system released in 1970."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xRTE",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Hewlett-Packard Journal, 1977",
+     "url": "https://hparchive.com/Journals/HPJ-1977-03.pdf",
+     "publisher": "Hewlett-Packard Journal, 1977",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The HP 1000 ran an enhanced Real-Time Executive."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xRTU",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ACM (Furht, 1989)",
+     "url": "https://dl.acm.org/doi/pdf/10.1145/70730.70738",
+     "publisher": "ACM (Furht, 1989)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Compares real-time Unix performance with the Masscomp RTU system."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xRegulus",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "UNIX Variant List",
+     "url": "https://plover.net/~agarvin/UNIX-list.html",
+     "publisher": "UNIX Variant List",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Lists Alcyon Regulus as a real-time Unix operating system."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xShrine",
+   "set": {
+    "y": 2018,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GitHub (minexew)",
+     "url": "https://github.com/minexew/Shrine",
+     "publisher": "GitHub (minexew)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Shrine is a TempleOS distribution; the repository has commits from September 2018."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xSidewinder",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Secure_Computing_Corporation",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Sidewinder's SecureOS derived from BSD/OS and was later based on FreeBSD."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xSintran",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sintran_III",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Used with Norsk Data minicomputers from 1974."
+    },
+    {
+     "title": "Computer History Wiki",
+     "url": "https://gunkies.org/wiki/SINTRAN_III",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "A real-time, multi-user system used on Norsk Data computers from 1974."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xSkiftOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "skiftOS",
+     "url": "https://skiftos.org/",
+     "publisher": "skiftOS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "skiftOS is a hobby operating system built from scratch in C and C++."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xSolo5",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MirageOS",
+     "url": "https://mirage.io/blog/introducing-solo5",
+     "publisher": "MirageOS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Solo5 is a kernel library that forms a base for unikernels."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xSynthesis",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "USENIX Computing Systems, 1988",
+     "url": "https://www.usenix.org/publications/compsystems/1988/win_pu.pdf",
+     "publisher": "USENIX Computing Systems, 1988",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Describes the Synthesis kernel and its run-time code generation."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xTRDOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/TR-DOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Developed by Technology Research Ltd in 1984 for the ZX Spectrum."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xTaos",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tao_Group_(software)",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Tao Group was founded in 1992 and released its virtual machine system that year."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xThoth",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ACM",
+     "url": "https://dl.acm.org/doi/10.1145/1067625.806560",
+     "publisher": "ACM",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Thoth is a portable real-time system from Waterloo, running since May 1976."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xTinkerOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GitHub (tinkeros)",
+     "url": "https://github.com/tinkeros/tinkeros",
+     "publisher": "GitHub (tinkeros)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "TinkerOS is a fork of TempleOS."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUNOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/UNOS_(operating_system)",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UNOS is a discontinued Unix-like real-time system from Charles River Data Systems."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUTX32",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Systems_Engineering_Laboratories",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UTX-32 was Gould's dual-universe Unix, drawing on BSD 4.2."
     }
    ],
    "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
