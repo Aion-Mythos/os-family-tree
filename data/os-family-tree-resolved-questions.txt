@@ -1,0 +1,175 @@
+OPERATING SYSTEM GENEALOGY - RESOLVED REBASE QUESTIONS (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-25. Verified 10 rebase/lineage open questions via Firecrawl, naturally promoting the affected systems from medium to high confidence under build4.py's rules (no owner_high overrides).
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [],
+ "removed_edges": [],
+ "resolved_questions": [
+  {
+   "ids": ["xenix", "sysv"],
+   "prefix": "xenix (1980) is drawn as based on sysv (1983)",
+   "why": "Verified: Xenix started on Unix V7 (1980), then rebased onto System V as SCO Xenix System V in the mid-1980s."
+  },
+  {
+   "ids": ["scoOS", "unixware"],
+   "prefix": "scoOS (1989) is drawn as based on unixware (1992)",
+   "why": "Verified: SCO OpenServer 6 (2005) adopted the UnixWare 7 SVR5 kernel while preserving OpenServer compatibility."
+  },
+  {
+   "ids": ["sunos", "bsd42"],
+   "prefix": "sunos (1982) is drawn as based on bsd42 (1983)",
+   "why": "Verified: SunOS 1.0 was based on 4.1BSD, then rebased onto 4.2BSD starting with SunOS 2.0 (May 1985)."
+  },
+  {
+   "ids": ["netbsd", "lite"],
+   "prefix": "netbsd (1993) is drawn as based on lite (1994)",
+   "why": "Verified: NetBSD 0.8 (1993) started from 386BSD, then rebased onto 4.4BSD-Lite with NetBSD 1.0 (1994)."
+  },
+  {
+   "ids": ["antix", "dsl"],
+   "prefix": "dsl (2003) is drawn as based on antix (2007)",
+   "why": "Verified: Damn Small Linux returned in 2024 rebased on Debian and antiX."
+  },
+  {
+   "ids": ["peppermint", "devuan"],
+   "prefix": "peppermint (2010) is drawn as based on devuan (2016)",
+   "why": "Verified: Peppermint OS maintains an official Devuan-based release."
+  },
+  {
+   "ids": ["centosStream", "rhel"],
+   "prefix": "rhel (2002) is drawn as based on centosStream (2019)",
+   "why": "Verified: starting with RHEL 9 (2022), CentOS Stream serves as the upstream source for RHEL minor releases."
+  },
+  {
+   "ids": ["divestos", "lineage"],
+   "prefix": "divestos (2014) is drawn as based on lineage (2016)",
+   "why": "Verified: DivestOS began on CyanogenMod in 2014 and transitioned to LineageOS after CyanogenMod ended."
+  },
+  {
+   "ids": ["sles", "slemicro"],
+   "prefix": "Relationship sles -[based]-> slemicro is uncertain.",
+   "why": "Verified: SUSE documentation describes SLE Micro as derived from the SUSE Linux Enterprise platform."
+  },
+  {
+   "ids": ["illumos", "n_martux"],
+   "prefix": "n_martux (2006) is drawn as based on illumos (2010)",
+   "why": "Verified: MartUX started in 2006 on OpenSolaris SPARC and later moved to an OpenIndiana/illumos base."
+  }
+ ],
+ "owner_overrides": [
+  {
+   "id": "xenix",
+   "add_sources": [
+    {
+     "title": "SCO Xenix System V promotional brochure (Feb 1988)",
+     "url": "https://www.computinghistory.org.uk/det/29434/SCO-Xenix-System-V/",
+     "publisher": "Centre for Computing History",
+     "date": "1988-02 (checked 2026-12-25)",
+     "supports": "Confirms SCO Xenix System V as a System V-based branch of Xenix."
+    }
+   ]
+  },
+  {
+   "id": "scoOS",
+   "add_sources": [
+    {
+     "title": "SCO OpenServer 6 Sales Guide",
+     "url": "https://www.sco.com/products/openserver6/sales_guide1.html",
+     "publisher": "Xinuos / SCO",
+     "date": "checked 2026-12-25",
+     "supports": "Official SCO documentation confirming OpenServer 6 incorporates UnixWare 7 capabilities."
+    }
+   ]
+  },
+  {
+   "id": "sunos",
+   "add_sources": [
+    {
+     "title": "SunOS",
+     "url": "https://gunkies.org/wiki/SunOS",
+     "publisher": "Computer History Wiki (gunkies.org)",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms SunOS 2.0 (May 1985) moved to the 4.2BSD code base (introducing VFS and NFS)."
+    }
+   ]
+  },
+  {
+   "id": "antix",
+   "add_sources": [
+    {
+     "title": "Damn Small Linux returns after a 12-year break",
+     "url": "https://www.yahoo.com/tech/damn-small-linux-returns-12-153625724.html",
+     "publisher": "Yahoo Tech",
+     "date": "2024 (checked 2026-12-25)",
+     "supports": "Confirms the 2024 relaunch of Damn Small Linux is based on Debian and antiX."
+    }
+   ]
+  },
+  {
+   "id": "peppermint",
+   "add_sources": [
+    {
+     "title": "PeppermintOS Devuan Release (Excalibur)",
+     "url": "https://peppermintos.com/tag/media-server/",
+     "publisher": "Peppermint OS official site",
+     "date": "2026-06-12 (checked 2026-12-25)",
+     "supports": "Official Peppermint OS site referencing the PeppermintOS Devuan release."
+    }
+   ]
+  },
+  {
+   "id": "centosStream",
+   "add_sources": [
+    {
+     "title": "What is CentOS Stream? Ecosystem, Uses, and Licensing",
+     "url": "https://www.zenarmor.com/docs/linux-tutorials/what-is-centos-stream",
+     "publisher": "Zenarmor",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms CentOS Stream 8 and 9 serve as the upstream for RHEL 8 and RHEL 9 minor releases."
+    }
+   ]
+  },
+  {
+   "id": "divestos",
+   "add_sources": [
+    {
+     "title": "Revive older devices with DivestOS",
+     "url": "https://en.todoandroid.es/Revive-old-terminals-with-various-lightness-and-extra-security-features./",
+     "publisher": "TodoAndroid",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms DivestOS started public releases on 31 Dec 2014 from CyanogenMod and moved to LineageOS."
+    }
+   ]
+  },
+  {
+   "id": "sles",
+   "add_sources": [
+    {
+     "title": "Deployment Guide – SLE Micro 5.4",
+     "url": "https://documentation.suse.com/sle-micro/5.4/html/SLE-Micro-all/cha-install.html",
+     "publisher": "SUSE Documentation",
+     "date": "checked 2026-12-25",
+     "supports": "Official SUSE documentation for SLE Micro 5.4 and its relationship to SUSE Linux Enterprise Server."
+    }
+   ]
+  },
+  {
+   "id": "illumos",
+   "add_sources": [
+    {
+     "title": "MartUX: OpenIndiana Reviving Sun SPARC Hardware",
+     "url": "https://www.phoronix.com/news/MTE5NDY",
+     "publisher": "Phoronix",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms MartUX moved onto an OpenIndiana/illumos base for SPARC hardware."
+    }
+   ]
+  }
+ ]
+}
+=====
