@@ -17,7 +17,7 @@ An interactive family tree of operating systems by Aion: 3,344 systems, 2,481 li
 
 ## Confidence rule
 
-The audit's confidence is shown as "High" only with 2 or more sources and no open questions. `build4.py` enforces this when it builds `web3/data.json`: a system or link the audit rated high but that has fewer than 2 sources, or (for systems) any open question, is shown as medium. For links an open question counts when it names both ends. The audit's own value is kept (`cf0`) with the reasons (`cfw`), and the card says "Lowered from high: only 1 source · 2 open questions" under the confidence meter. The current build lowers 181 systems and 369 links. Fixing the data (a second source, closing a question) raises them again on the next build.
+The audit's confidence is shown as "High" only with 2 or more sources and no open questions. `build4.py` enforces this when it builds `web3/data.json`: a system or link the audit rated high but that has fewer than 2 sources, or (for systems) any open question, is shown as medium. For links an open question counts when it names both ends. The audit's own value is kept (`cf0`) with the reasons (`cfw`), and the card says "Lowered from high: only 1 source · 2 open questions" under the confidence meter. The current build lowers 101 systems and 369 links. Fixing the data (a second source, closing a question) raises them again on the next build.
 
 ## Colours
 
