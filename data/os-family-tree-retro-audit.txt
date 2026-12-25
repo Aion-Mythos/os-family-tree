@@ -1417,6 +1417,308 @@ A-E. COMPLETE DATASET (JSON).
     }
    ],
    "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUTek",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "TekWiki",
+     "url": "https://w140.com/tekwiki/wiki/UTek",
+     "publisher": "TekWiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UTek was based on 4.2BSD and shipped with Tektronix workstations."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xbridgeOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/BridgeOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "bridgeOS is Apple's embedded system for T-series chips, based on watchOS."
+    },
+    {
+     "title": "TidBITS",
+     "url": "https://tidbits.com/2019/04/05/what-does-the-t2-chip-mean-for-mac-usage/",
+     "publisher": "TidBITS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Apple introduced the T1, running bridgeOS, in late 2016."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xZFSguru",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "DistroWatch",
+     "url": "https://distrowatch.com/weekly.php?issue=20140818",
+     "publisher": "DistroWatch",
+     "date": "2026-12-25 (search result text)",
+     "supports": "ZFSguru is a FreeBSD distribution with a web interface for ZFS."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xXinuos10",
+   "set": {
+    "y": 2015,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/OpenServer",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Xinuos announced OpenServer 10, based on FreeBSD 10, in June 2015."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xekkoBSD",
+   "set": {
+    "e": 2004,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ArchiveOS",
+     "url": "https://archiveos.org/ekkobsd/",
+     "publisher": "ArchiveOS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The project's end was announced on its home page on 18 July 2004."
+    },
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_BSD_operating_systems",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "ekkoBSD was based on OpenBSD 3.3."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xadJ",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Pasos de Jesús",
+     "url": "https://aprendiendo.pasosdejesus.org/",
+     "publisher": "Pasos de Jesús",
+     "date": "2026-12-25 (search result text)",
+     "supports": "adJ is a distribution of OpenBSD in Spanish."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUniFLEX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Roug",
+     "url": "https://www.roug.org/retrocomputing/os/uniflex",
+     "publisher": "Roug",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UniFLEX is a Unix-like system by Technical Systems Consultants for the 6809."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUniPlus",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/UniSoft",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UniPlus+ was a commercial Unix System III and V for the 68000 in the 1980s."
+    },
+    {
+     "title": "UniSoft",
+     "url": "http://www.unisoft.com/history.html",
+     "publisher": "UniSoft",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UniSoft was founded in 1981 as a Unix porting company."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xZEUS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zilog_Z8000",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "ZEUS was Zilog's port of Unix Version 7, shipping in 1981."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUXP",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/UXP/DS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "UXP/DS is based on System V Release 4 and targets Fujitsu computers."
+    },
+    {
+     "title": "IPSJ Computer Museum",
+     "url": "http://museum.ipsj.or.jp/en/computer/unix/0001.html",
+     "publisher": "IPSJ Computer Museum",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Fujitsu developed UXP/DS on System V Release 4."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xVela",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Xiaomi",
+     "url": "https://iot.mi.com/vela?language=en",
+     "publisher": "Xiaomi",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Xiaomi Vela is an IoT software platform based on NuttX."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xVOS3",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IPSJ Computer Museum",
+     "url": "http://museum.ipsj.or.jp/en/computer/os/hitachi/0007.html",
+     "publisher": "IPSJ Computer Museum",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Hitachi announced VOS3 in May 1975 and shipped it from April 1977."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xWangVS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Datapro",
+     "url": "https://bitsavers.trailing-edge.com/pdf/datapro/datapro_reports_70s-90s/Wang/M11-908-20_8009_Wang_VS.pdf",
+     "publisher": "Datapro",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The Wang VS systems originated in October 1977."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xVRP",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Huawei",
+     "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100334532/bea98f6e/introduction",
+     "publisher": "Huawei",
+     "date": "2026-12-25 (search result text)",
+     "supports": "VRP is Huawei's Versatile Routing Platform."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xUnununium",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "python-announce",
+     "url": "https://mail.python.org/pipermail/python-announce-list/2004-July/003220.html",
+     "publisher": "python-announce",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Unununium OS 0.1-rc2, written primarily in Python, was released in July 2004."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xZealOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GitHub (ZealOS)",
+     "url": "https://github.com/Zeal-Operating-System/ZealOS",
+     "publisher": "GitHub (ZealOS)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "ZealOS is a fork of TempleOS that grew from ZenithOS, forked around November 2019."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xWindows93",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Windows_93",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Windows 93 is a parody web desktop by jankenpopp and Zombectro."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
   }
  ]
 }
