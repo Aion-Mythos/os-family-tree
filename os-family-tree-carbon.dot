@@ -3594,7 +3594,7 @@ digraph UnixFamilyTree {
   n_funtouch -> n_originos [color="#b896b2", arrowhead=onormal, penwidth=1.6, label=" succeeded by OriginOS", fontsize=13, fontcolor="#b2b4b8"];
   emui -> n_magicos [color="#8f9ca4", label=" Magic UI was the EMUI variant for Honor; independent after 2020", fontsize=13, fontcolor="#b2b4b8"];
   coloros -> n_realmeui [color="#8f9ca4", label=" based on ColorOS", fontsize=13, fontcolor="#b2b4b8"];
-  bsd42 -> sunos [color="#8f9ca4", label=" SunOS 1.0 derived from 4.2BSD", fontsize=13, fontcolor="#b2b4b8"];
+  bsd42 -> sunos [color="#8f9ca4", label=" SunOS 2.0 (1985) on 4.2BSD", fontsize=13, fontcolor="#b2b4b8"];
   sys3 -> hpux [color="#8f9ca4", label=" HP-UX 1.0 System III based", fontsize=13, fontcolor="#b2b4b8"];
   sysv -> scoOS [color="#8f9ca4", label=" SCO UNIX = SVR3.2 base", fontsize=13, fontcolor="#b2b4b8"];
   unixware -> scoOS [color="#8f9ca4", label=" OpenServer 6 uses UnixWare 7 SVR5 kernel", fontsize=13, fontcolor="#b2b4b8"];

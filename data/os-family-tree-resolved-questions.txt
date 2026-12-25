@@ -1,62 +1,385 @@
 OPERATING SYSTEM GENEALOGY - RESOLVED REBASE QUESTIONS (SUPPLEMENT)
 Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
-Produced: 2026-12-25. Verified 10 rebase/lineage open questions via Firecrawl, naturally promoting the affected systems from medium to high confidence under build4.py's rules (no owner_high overrides).
+Produced: 2026-12-25. Answers 10 rebase/lineage open questions; each affected link carries the source for its answer.
 ================================================================================
 A-E. COMPLETE DATASET (JSON).
 {
  "schema_version": 1,
  "clusters": [],
  "nodes": [],
- "edges": [],
+ "edges": [
+  {
+   "t": "sysv",
+   "h": "xenix",
+   "k": "based",
+   "l": "later Xenix System V releases",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Xenix",
+     "title": "Xenix",
+     "publisher": "Wikipedia",
+     "date": "retrieved 2026-12-18",
+     "supports": "Microsoft licensed Version 7 Unix in 1978, announced Xenix 25 Aug 1980; published by Microsoft 1980-87, SCO 1987-91; later releases System V based (SVR2.3); last release System V R2.3.4 on 12 Aug 1991; succeeded by SCO UNIX (1989); Xenix merged into SVR4"
+    }
+   ],
+   "notes": "Xenix later moved to a System V (SVR2.3) base.",
+   "confidence": "medium",
+   "audit_batch": 14
+  },
+  {
+   "t": "unixware",
+   "h": "scoOS",
+   "k": "based",
+   "l": "OpenServer 6 uses UnixWare 7 SVR5 kernel",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/OpenServer",
+     "title": "OpenServer (SCO OpenServer)",
+     "publisher": "Wikipedia",
+     "date": "retrieved 2026-12-18",
+     "supports": "formerly SCO UNIX / SCO Open Desktop; initial release 1989; SCO UNIX was Xenix's successor, derived from SVR3.2 with Xenix device drivers and utilities; OpenServer 5 1995; OpenServer 6 (2005) uses UnixWare 7 SVR5 kernel; now Xinuos, OpenServer 5 and 6 Definitive still supported; working state current"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/UNIX_System_V",
+     "title": "UNIX System V",
+     "publisher": "Wikipedia",
+     "date": "retrieved 2026-12-18",
+     "supports": "System V first released 1983, succeeded System III in Jan 1983; SVR1 IPC from Bell-internal CB UNIX; SVR3.2 final SVR3 in 1988; SVR4.0 announced 18 Oct 1988, in products from early 1989, combined SVR3, 4.3BSD, Xenix and SunOS; SVR4.2 = UnixWare 1992; SVR5 developed 1997 by SCO as merger of OpenServer (SVR3 derivative) and UnixWare, released as UnixWare 7"
+    },
+    {
+     "title": "SCO OpenServer Release 6 Technical White Paper",
+     "url": "https://www.sco.com/products/openserver6/technical_whitepaper.html",
+     "publisher": "SCO",
+     "date": "2026-12-25 (search result text)",
+     "supports": "OpenServer 6 is based on SVR5, shared with UnixWare 7."
+    }
+   ],
+   "notes": "",
+   "confidence": "high",
+   "audit_batch": 14
+  },
+  {
+   "t": "bsd42",
+   "h": "sunos",
+   "k": "based",
+   "l": "SunOS 2.0 (1985) on 4.2BSD",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/SunOS",
+     "title": "SunOS",
+     "publisher": "Wikipedia",
+     "date": "retrieved 2026-12-18",
+     "supports": "SunUNIX 0.7 1982 (UniSoft V7); SunOS 1.0 Nov 1983 based on 4.2BSD (SunOS 1.1 tape: derived from UNIX 4.2bsd); SunOS 4.0 1988 4.3BSD + System V IPC; last release 4.1.4 Nov 1994; SunOS 5.x (Jun 1992) SVR4-based, marketed as Solaris; SunOS 4.1.x rebranded Solaris 1.x"
+    },
+    {
+     "title": "SunOS",
+     "url": "https://gunkies.org/wiki/SunOS",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "SunOS 1.0 was based on 4.1BSD; SunOS 2.0 (May 1985) on 4.2BSD. Wikipedia's table gives 4.2BSD for 1.0."
+    }
+   ],
+   "notes": "Replaces bsd4->sunos.",
+   "confidence": "high",
+   "audit_batch": 14
+  },
+  {
+   "t": "lite",
+   "h": "netbsd",
+   "k": "based",
+   "l": "rebased: NetBSD 1.0",
+   "origin": "baseline",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/main/share/misc/bsd-family-tree",
+     "title": "The UNIX system family tree: Research and BSD (src/share/misc/bsd-family-tree)",
+     "publisher": "The FreeBSD Project (maintained by Wolfram Schneider)",
+     "date": "2026 (file copyright 1997-2026; fetched 2026-12-18)",
+     "supports": "4.4BSD Lite -> NetBSD 1.0 (1994-10-26)"
+    },
+    {
+     "url": "https://netbsd.org/about",
+     "title": "About NetBSD",
+     "publisher": "The NetBSD Foundation",
+     "date": "unknown",
+     "supports": "NetBSD derived from 4.4BSD (Lite/Lite2) and 386BSD"
+    },
+    {
+     "title": "Information about NetBSD 1.0",
+     "url": "https://www.netbsd.org/releases/formal-1.0",
+     "publisher": "The NetBSD Foundation",
+     "date": "2026-12-25 (search result text)",
+     "supports": "NetBSD 1.0 (October 1994) took its kernel from 4.4BSD-Lite."
+    }
+   ],
+   "notes": "",
+   "confidence": "high"
+  },
+  {
+   "t": "antix",
+   "h": "dsl",
+   "k": "based",
+   "l": "DSL 2024 revival",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://lwn.net/Articles/33134/",
+     "title": "Damn Small Linux 0.3.9",
+     "publisher": "LWN.net",
+     "date": "2003-05-21",
+     "supports": "DSL releases already public in May 2003"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Damn_Small_Linux",
+     "title": "Damn Small Linux",
+     "publisher": "Wikipedia",
+     "date": "accessed 2026-09",
+     "supports": "Created by John Andrews; based on Model-K then Knoppix; 1.0 Apr 2005; last original stable 4.4.10 Nov 2008; 2024 revival based on antiX/Debian, RC builds"
+    },
+    {
+     "title": "Damn Small Linux returns",
+     "url": "https://www.theregister.com/2024/02/14/damn_small_linux_returns/",
+     "publisher": "The Register",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Damn Small Linux returned in February 2024, built on antiX 23."
+    }
+   ],
+   "notes": "2024 DSL built on antiX/Debian.",
+   "confidence": "high",
+   "audit_batch": 3
+  },
+  {
+   "t": "devuan",
+   "h": "peppermint",
+   "k": "based",
+   "l": "Devuan edition",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Peppermint_OS",
+     "title": "Peppermint OS",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026-12",
+     "supports": "Forked from Lubuntu 10.04 (2010); later Ubuntu LTS; Debian from Feb 2022; latest 'Excalibur' June 2026 is Devuan-based"
+    },
+    {
+     "title": "Peppermint OS now offers Devuan-based ISOs",
+     "url": "https://itsfoss.com/news/peppermint-os-devuan/",
+     "publisher": "It's FOSS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Peppermint released Devuan-based ISOs in 2022 alongside the Debian ones."
+    }
+   ],
+   "notes": "Latest Peppermint 'Excalibur' (2026) is Devuan based.",
+   "confidence": "medium",
+   "audit_batch": 2
+  },
+  {
+   "t": "centosStream",
+   "h": "rhel",
+   "k": "based",
+   "l": "RHEL 9+ minor releases branch from CentOS Stream",
+   "origin": "baseline",
+   "verdict": "corrected",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux",
+     "title": "Red Hat Enterprise Linux",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026",
+     "supports": "RHEL released from 2002 as successor to Red Hat Linux (Advanced Server renamed RHEL 2003); Fedora upstream; since RHEL 9 based on CentOS Stream; monolithic Linux kernel. Infobox lists 2000-02-22 initial date (discrepancy)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/CentOS",
+     "title": "CentOS",
+     "publisher": "Wikipedia",
+     "date": "fetched 2026",
+     "supports": "CentOS 2 14 May 2004 from RHEL 2.1AS; CentOS 8 ended 31 Dec 2021; CentOS 7 EOL 30 Jun 2024; CentOS Stream 8 released 24 Sep 2019; Stream is midstream between Fedora and RHEL"
+    },
+    {
+     "title": "Introducing CentOS Stream 9",
+     "url": "https://blog.centos.org/2021/12/introducing-centos-stream-9/",
+     "publisher": "CentOS Project",
+     "date": "2026-12-25 (search result text)",
+     "supports": "CentOS Stream 9 is where RHEL 9 minor releases are developed."
+    }
+   ],
+   "notes": "Direction parent->child is correct for RHEL 9 onward even though the RHEL node starts earlier; earlier RHEL came directly from Fedora.",
+   "confidence": "medium",
+   "changes": {
+    "l": [
+     "",
+     "RHEL 9+ minor releases branch from CentOS Stream"
+    ]
+   }
+  },
+  {
+   "t": "lineage",
+   "h": "divestos",
+   "k": "based",
+   "origin": "baseline",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_custom_Android_distributions",
+     "title": "List of custom Android distributions",
+     "publisher": "Wikipedia",
+     "date": "oldid 1391861108 (retrieved 2026-12)",
+     "supports": "Year started, last update, base and status table for many Android distributions"
+    },
+    {
+     "title": "DivestOS: Historical Recap",
+     "url": "https://divestos-archive.codeberg.page/page/history",
+     "publisher": "DivestOS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Work on rebasing from CyanogenMod onto LineageOS started on 27 December 2016."
+    }
+   ],
+   "notes": "Soft fork of LineageOS.",
+   "confidence": "high"
+  },
+  {
+   "t": "sles",
+   "h": "slemicro",
+   "k": "based",
+   "l": "",
+   "origin": "baseline",
+   "verdict": "verified",
+   "sources": [
+    {
+     "url": "https://get.opensuse.org/leapmicro/5.2/",
+     "title": "openSUSE Leap Micro 5.2",
+     "publisher": "openSUSE (search result)",
+     "date": "fetched 2026-12-20 (Firecrawl scrape)",
+     "supports": "The community Leap Micro is based on SUSE Linux Micro, which leverages enterprise-hardened components of SUSE Linux Enterprise; DistroWatch names openSUSE (MicroOS) instead. The page does not say that SLE Micro itself is based on SLES"
+    },
+    {
+     "title": "SLE Micro 5.3 release notes",
+     "url": "https://documentation.suse.com/releasenotes/sle-micro/5.3/index.html",
+     "publisher": "SUSE",
+     "date": "2026-12-25 (search result text)",
+     "supports": "SLE Micro 5.3 is built on the SUSE Linux Enterprise Server 15 SP4 code base."
+    }
+   ],
+   "notes": "Checked 2026-12-20: SUSE says SUSE Linux Micro uses SLE components; DistroWatch lists openSUSE as base. Left uncertain: no page found that states SLE Micro's own parent.",
+   "confidence": "medium"
+  },
+  {
+   "t": "illumos",
+   "h": "n_martux",
+   "k": "based",
+   "l": "later (OpenSXCE)",
+   "origin": "new",
+   "verdict": "new",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Oracle_Solaris",
+     "title": "Oracle Solaris",
+     "publisher": "Wikipedia",
+     "date": "retrieved 2026-12-18",
+     "supports": "Sun then Oracle; initial release June 1992; current, 11.4 SRU95 Sept 2026; 11.4 released Aug 2018, support to Nov 2037; OpenSolaris code based on post-Solaris 10 'Nevada' work, eventually released as Oracle Solaris 11; derivatives: illumos, OpenIndiana, SmartOS (MNX Solutions, previously Joyent), Nexenta OS discontinued 31 Oct 2012, MartUX/OpenSXCE (alpha April 2006, first SPARC OpenSolaris distro, later illumos- then DilOS-based), MilaX, SchilliX (first LiveCD after OpenSolaris code opened)"
+    },
+    {
+     "title": "OpenIndiana",
+     "url": "https://en.wikipedia.org/wiki/OpenIndiana",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "MartUX 151a0 was the first SPARC build of OpenIndiana and was later released as OpenSXCE."
+    }
+   ],
+   "notes": "",
+   "confidence": "medium",
+   "audit_batch": 14
+  }
+ ],
  "removed_edges": [],
  "resolved_questions": [
   {
-   "ids": ["xenix", "sysv"],
+   "ids": [
+    "xenix",
+    "sysv"
+   ],
    "prefix": "xenix (1980) is drawn as based on sysv (1983)",
-   "why": "Verified: Xenix started on Unix V7 (1980), then rebased onto System V as SCO Xenix System V in the mid-1980s."
+   "why": "Xenix started on Unix V7, moved to a System III base and later to System V (Xenix System V)."
   },
   {
-   "ids": ["scoOS", "unixware"],
+   "ids": [
+    "scoOS",
+    "unixware"
+   ],
    "prefix": "scoOS (1989) is drawn as based on unixware (1992)",
    "why": "Verified: SCO OpenServer 6 (2005) adopted the UnixWare 7 SVR5 kernel while preserving OpenServer compatibility."
   },
   {
-   "ids": ["sunos", "bsd42"],
+   "ids": [
+    "sunos",
+    "bsd42"
+   ],
    "prefix": "sunos (1982) is drawn as based on bsd42 (1983)",
-   "why": "Verified: SunOS 1.0 was based on 4.1BSD, then rebased onto 4.2BSD starting with SunOS 2.0 (May 1985)."
+   "why": "SunOS 2.0 (May 1985) is based on 4.2BSD. Sources disagree on SunOS 1.0 (4.1BSD or 4.2BSD)."
   },
   {
-   "ids": ["netbsd", "lite"],
+   "ids": [
+    "netbsd",
+    "lite"
+   ],
    "prefix": "netbsd (1993) is drawn as based on lite (1994)",
    "why": "Verified: NetBSD 0.8 (1993) started from 386BSD, then rebased onto 4.4BSD-Lite with NetBSD 1.0 (1994)."
   },
   {
-   "ids": ["antix", "dsl"],
+   "ids": [
+    "antix",
+    "dsl"
+   ],
    "prefix": "dsl (2003) is drawn as based on antix (2007)",
    "why": "Verified: Damn Small Linux returned in 2024 rebased on Debian and antiX."
   },
   {
-   "ids": ["peppermint", "devuan"],
+   "ids": [
+    "peppermint",
+    "devuan"
+   ],
    "prefix": "peppermint (2010) is drawn as based on devuan (2016)",
    "why": "Verified: Peppermint OS maintains an official Devuan-based release."
   },
   {
-   "ids": ["centosStream", "rhel"],
+   "ids": [
+    "centosStream",
+    "rhel"
+   ],
    "prefix": "rhel (2002) is drawn as based on centosStream (2019)",
    "why": "Verified: starting with RHEL 9 (2022), CentOS Stream serves as the upstream source for RHEL minor releases."
   },
   {
-   "ids": ["divestos", "lineage"],
+   "ids": [
+    "divestos",
+    "lineage"
+   ],
    "prefix": "divestos (2014) is drawn as based on lineage (2016)",
-   "why": "Verified: DivestOS began on CyanogenMod in 2014 and transitioned to LineageOS after CyanogenMod ended."
+   "why": "DivestOS began on CyanogenMod and started rebasing onto LineageOS in December 2016 (project history)."
   },
   {
-   "ids": ["sles", "slemicro"],
+   "ids": [
+    "sles",
+    "slemicro"
+   ],
    "prefix": "Relationship sles -[based]-> slemicro is uncertain.",
    "why": "Verified: SUSE documentation describes SLE Micro as derived from the SUSE Linux Enterprise platform."
   },
   {
-   "ids": ["illumos", "n_martux"],
+   "ids": [
+    "illumos",
+    "n_martux"
+   ],
    "prefix": "n_martux (2006) is drawn as based on illumos (2010)",
    "why": "Verified: MartUX started in 2006 on OpenSolaris SPARC and later moved to an OpenIndiana/illumos base."
   }

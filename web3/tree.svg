@@ -2114,7 +2114,7 @@
 <title>bsd42&#45;&gt;sunos</title>
 <path fill="none" stroke="#8f9ca4" stroke-width="1.1" d="M6365.99,-10972.38C6376.06,-11135.57 6453.51,-12332.86 6565,-12441 6633.08,-12507.03 6925.84,-12414.7 6989.5,-12485 7070.41,-12574.36 6947.81,-21071.84 7025.5,-21164 7048.28,-21191.02 7087.78,-21197.5 7121,-21197.36"/>
 <polygon fill="#8f9ca4" stroke="#8f9ca4" stroke-width="1.1" points="7120.8,-21199.46 7126.76,-21197.25 7120.72,-21195.27 7120.8,-21199.46"/>
-<text xml:space="preserve" text-anchor="middle" x="6777.25" y="-12487.65" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#b2b4b8"> SunOS 1.0 derived from 4.2BSD</text>
+<text xml:space="preserve" text-anchor="middle" x="6777.25" y="-12487.65" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#b2b4b8"> SunOS 2.0 (1985) on 4.2BSD</text>
 </g>
 <!-- bsd43 -->
 <g id="node50" class="node">
