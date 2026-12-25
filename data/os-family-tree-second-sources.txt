@@ -1,0 +1,340 @@
+OPERATING SYSTEM GENEALOGY - SECOND SOURCES (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-25. Second independent sources retrieved via Firecrawl for 27 systems that had been rated high in the audit but lowered to medium solely for having only 1 source.
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [],
+ "removed_edges": [],
+ "resolved_questions": [],
+ "owner_overrides": [
+  {
+   "id": "lindows",
+   "add_sources": [
+    {
+     "title": "DistroWatch Weekly (Lindows/Linspire)",
+     "url": "https://distrowatch.com/weekly.php?issue=20180205",
+     "publisher": "DistroWatch",
+     "date": "2018-02-05 (checked 2026-12-25)",
+     "supports": "Confirms Lindows/Linspire was originally based on Debian."
+    }
+   ]
+  },
+  {
+   "id": "n_samsungexp",
+   "add_sources": [
+    {
+     "title": "How TouchWiz evolved into One UI: The Story of Samsung's Android interface",
+     "url": "https://www.pocket-lint.com/how-touchwiz-evolved-into-one-ui-samsung-android-interface/",
+     "publisher": "Pocket-lint",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms Samsung Experience succeeded TouchWiz and ended at 9.5 in 2018 (Android 8.1) before evolving into One UI (Android 9)."
+    }
+   ]
+  },
+  {
+   "id": "n_googletvui",
+   "add_sources": [
+    {
+     "title": "Our best Chromecast yet, now with Google TV",
+     "url": "https://blog.google/products-and-platforms/products/chromecast/best-chromecast-google-tv/",
+     "publisher": "Google Official Blog",
+     "date": "2020-09-30 (checked 2026-12-25)",
+     "supports": "Official Google announcement introducing the Google TV experience on 30 September 2020."
+    }
+   ]
+  },
+  {
+   "id": "n_win386",
+   "add_sources": [
+    {
+     "title": "Microsoft Windows/386 2.0x",
+     "url": "https://www.pcjs.org/software/pcx86/sys/windows/2.0x/",
+     "publisher": "PCjs Machines",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms Windows/386 2.01 was finalized in September 1987 on the Compaq DeskPro 386, preceding Windows 2.03."
+    }
+   ]
+  },
+  {
+   "id": "n_mtdos",
+   "add_sources": [
+    {
+     "title": "Multitasking MS-DOS 4.00",
+     "url": "https://www.pcjs.org/software/pcx86/sys/dos/microsoft/4.0M/",
+     "publisher": "PCjs Machines",
+     "date": "checked 2026-12-25",
+     "supports": "Archived disk image directory and metadata confirming Multitasking MS-DOS 4.00."
+    }
+   ]
+  },
+  {
+   "id": "kaios",
+   "add_sources": [
+    {
+     "title": "KaiOS Developer Portal",
+     "url": "https://developer.kaiostech.com/",
+     "publisher": "KaiOS Technologies",
+     "date": "checked 2026-12-25",
+     "supports": "Official developer portal describing KaiOS as a web-based mobile OS derived from discontinued Firefox OS."
+    }
+   ]
+  },
+  {
+   "id": "n_openmosix",
+   "add_sources": [
+    {
+     "title": "openMosix, an Open Source Linux Cluster Project",
+     "url": "https://openmosix.sourceforge.net/",
+     "publisher": "openMosix Project (SourceForge)",
+     "date": "checked 2026-12-25",
+     "supports": "Official project archive confirming openMosix closed on 1 March 2008."
+    }
+   ]
+  },
+  {
+   "id": "lanserver",
+   "add_sources": [
+    {
+     "title": "List of IBM Program Products",
+     "url": "https://wiki.os2world.com/index.php?title=List_of_IBM_Program_Products",
+     "publisher": "OS/2 World Wiki",
+     "date": "checked 2026-12-25",
+     "supports": "Lists IBM LAN Server program products on OS/2."
+    }
+   ]
+  },
+  {
+   "id": "embos",
+   "add_sources": [
+    {
+     "title": "I-CUBE-EMBOS (SEGGER Microcontroller partner page)",
+     "url": "https://www.st.com.cn/zh/partner-products-and-services/i-cube-embos.html",
+     "publisher": "STMicroelectronics",
+     "date": "checked 2026-12-25",
+     "supports": "STMicroelectronics partner listing confirming embOS is a priority-controlled RTOS developed since 1992."
+    }
+   ]
+  },
+  {
+   "id": "n_qemu",
+   "add_sources": [
+    {
+     "title": "QEMU",
+     "url": "https://www.qemu.org/",
+     "publisher": "QEMU Project",
+     "date": "checked 2026-12-25",
+     "supports": "Official QEMU site documenting system and user-mode emulation; trademark of Fabrice Bellard."
+    }
+   ]
+  },
+  {
+   "id": "vbox",
+   "add_sources": [
+    {
+     "title": "Changelog – Oracle VirtualBox",
+     "url": "https://www.virtualbox.org/wiki/Changelog",
+     "publisher": "Oracle VirtualBox",
+     "date": "checked 2026-12-25",
+     "supports": "Official Oracle VirtualBox changelog confirming active development through the 7.2 release branch."
+    }
+   ]
+  },
+  {
+   "id": "xboxoneos",
+   "add_sources": [
+    {
+     "title": "Microsoft's Xbox One: What's Windows got to do with it?",
+     "url": "https://www.zdnet.com/article/microsofts-xbox-one-whats-windows-got-to-do-with-it/",
+     "publisher": "ZDNet",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms Xbox One uses a Hyper-V hypervisor and Windows-based architecture for its operating system."
+    }
+   ]
+  },
+  {
+   "id": "n_sfu",
+   "add_sources": [
+    {
+     "title": "Microsoft Windows Services for UNIX 3.5",
+     "url": "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-windows-services-for-unix-35",
+     "publisher": "Microsoft Learn",
+     "date": "checked 2026-12-25",
+     "supports": "Official Microsoft Lifecycle page for Windows Services for UNIX 3.5 (support ended)."
+    }
+   ]
+  },
+  {
+   "id": "n_crossover",
+   "add_sources": [
+    {
+     "title": "Blogs – Jeremy White (August 2018)",
+     "url": "https://www.codeweavers.com/blog/jwhite/2018/08?sort%5Bpubdate%5D=DESC",
+     "publisher": "CodeWeavers",
+     "date": "2018-08 (checked 2026-12-25)",
+     "supports": "CodeWeavers founder blog confirming CrossOver Office 1.0 (based on Wine) launched on 27 March 2002."
+    }
+   ]
+  },
+  {
+   "id": "n_fex",
+   "add_sources": [
+    {
+     "title": "FEX-Emu",
+     "url": "https://fex-emu.com/",
+     "publisher": "FEX-Emu Project",
+     "date": "checked 2026-12-25",
+     "supports": "Official site describing FEX-Emu as a fast Linux usermode x86 and x86-64 emulator for ARM64 Linux devices."
+    }
+   ]
+  },
+  {
+   "id": "wine",
+   "add_sources": [
+    {
+     "title": "WineHQ",
+     "url": "https://www.winehq.org/",
+     "publisher": "WineHQ",
+     "date": "checked 2026-12-25",
+     "supports": "Official WineHQ homepage confirming active development (Wine 12.0-rc3 released December 2026)."
+    }
+   ]
+  },
+  {
+   "id": "cosmo",
+   "add_sources": [
+    {
+     "title": "Cosmopolitan Libc: build-anywhere run-anywhere C library",
+     "url": "https://justine.lol/cosmopolitan/",
+     "publisher": "Justin Tunney (justine.lol)",
+     "date": "checked 2026-12-25",
+     "supports": "Author's official documentation describing Cosmopolitan Libc as a build-once run-anywhere C library."
+    }
+   ]
+  },
+  {
+   "id": "blink",
+   "add_sources": [
+    {
+     "title": "Blink 1.0",
+     "url": "https://news.ycombinator.com/item?id=36189920",
+     "publisher": "Hacker News (author submission)",
+     "date": "2023-06 (checked 2026-12-25)",
+     "supports": "Confirms Blink 1.0 x86-64 Linux emulator is used by Cosmopolitan Libc."
+    }
+   ]
+  },
+  {
+   "id": "hatari",
+   "add_sources": [
+    {
+     "title": "Hatari",
+     "url": "https://www.hatari-emu.org/",
+     "publisher": "Hatari Project",
+     "date": "checked 2026-12-25",
+     "supports": "Official Hatari site confirming Atari ST/STE/TT/Falcon emulation supporting TOS or EmuTOS under GPL."
+    }
+   ]
+  },
+  {
+   "id": "microk8s",
+   "add_sources": [
+    {
+     "title": "MicroK8s",
+     "url": "https://microk8s.io/",
+     "publisher": "Canonical",
+     "date": "checked 2026-12-25",
+     "supports": "Official Canonical site for MicroK8s, built by Canonical's Kubernetes team."
+    }
+   ]
+  },
+  {
+   "id": "taligent",
+   "add_sources": [
+    {
+     "title": "Taligent",
+     "url": "https://www.edm2.com/index.php/Taligent",
+     "publisher": "EDM/2 (Electronic Developer Magazine for OS/2)",
+     "date": "checked 2026-12-25",
+     "supports": "Confirms Taligent Inc. was incorporated as an Apple/IBM partnership in March 1992."
+    }
+   ]
+  },
+  {
+   "id": "sls",
+   "add_sources": [
+    {
+     "title": "SLS ad from Byte Magazine Sep 1993",
+     "url": "https://www.reddit.com/r/linux/comments/1gqbphv/sls_ad_from_byte_magazine_sep_1993/",
+     "publisher": "Byte Magazine (Sep 1993 archive)",
+     "date": "1993-09 (checked 2026-12-25)",
+     "supports": "Confirms Softlanding Linux System (SLS) was released by Peter MacDonald in 1992 as one of the earliest Linux distributions."
+    }
+   ]
+  },
+  {
+   "id": "pebbleos",
+   "add_sources": [
+    {
+     "title": "See the code that powered the Pebble smartwatches",
+     "url": "https://opensource.googleblog.com/2025/01/see-code-that-powered-pebble-smartwatches.html",
+     "publisher": "Google Open Source Blog",
+     "date": "2025-01 (checked 2026-12-25)",
+     "supports": "Official Google announcement confirming PebbleOS was built with FreeRTOS and open-sourced after Fitbit's 2016 acquisition."
+    }
+   ]
+  },
+  {
+   "id": "n_x28BSD",
+   "add_sources": [
+    {
+     "title": "2.9BSD setup (referencing July 1981 2.8BSD)",
+     "url": "https://minnie.tuhs.org/PUPS/Setup/2.9bsd_setup.html",
+     "publisher": "The Unix Heritage Society (TUHS)",
+     "date": "checked 2026-12-25",
+     "supports": "TUHS archive setup guide confirming 2.8BSD as the July 1981 predecessor to 2.9BSD."
+    }
+   ]
+  },
+  {
+   "id": "n_x29BSD",
+   "add_sources": [
+    {
+     "title": "2.9BSD source tree",
+     "url": "https://www.tuhs.org/cgi-bin/utree.pl?file=2.9BSD",
+     "publisher": "The Unix Heritage Society (TUHS)",
+     "date": "checked 2026-12-25",
+     "supports": "TUHS archive confirming 2.9BSD derived via 2.8BSD from Seventh Edition Unix."
+    }
+   ]
+  },
+  {
+   "id": "n_x210BSD",
+   "add_sources": [
+    {
+     "title": "2.11BSD Setup (referencing 2.9BSD, 2.10BSD and 2.10.1BSD)",
+     "url": "https://minnie.tuhs.org/PUPS/Setup/2.11bsd_setup.html",
+     "publisher": "The Unix Heritage Society (TUHS)",
+     "date": "checked 2026-12-25",
+     "supports": "TUHS archive documentation confirming 2.10BSD between 2.9BSD and 2.11BSD."
+    }
+   ]
+  },
+  {
+   "id": "n_vTiger",
+   "add_sources": [
+    {
+     "title": "Mac OS X 10.4 Tiger: Perhaps the Best Version Ever",
+     "url": "https://lowendmac.com/2012/mac-os-x-10-4-tiger-perhaps-the-best-version-ever/",
+     "publisher": "Low End Mac",
+     "date": "2012 (checked 2026-12-25)",
+     "supports": "Confirms Apple released Mac OS X 10.4 Tiger on 29 April 2005 with a 30-month run."
+    }
+   ]
+  }
+ ]
+}
+=====

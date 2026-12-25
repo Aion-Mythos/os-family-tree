@@ -1,0 +1,2979 @@
+OPERATING SYSTEM GENEALOGY - DISTINCT-DOMAIN CONFIDENCE UPGRADE (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-25. Promotes a record only when 2 or more distinct domains have a source that was read and states something about the system (0 open questions).
+  - medium -> high: 252 systems
+  - low -> medium: 171 systems. Not counted: failed or unread lookups, bare listings, and website checks that only say the site is up.
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [],
+ "removed_edges": [],
+ "resolved_questions": [],
+ "owner_overrides": [
+  {
+   "id": "acornmos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "alpine",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (bitwizemusic.com, distrowatch.com, ssdnodes.com)."
+  },
+  {
+   "id": "archbang",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (asokaplus.wordpress.com, distrowatch.com, en.wikipedia.org, opennet.ru)."
+  },
+  {
+   "id": "archlabs",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "asianux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "audioos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (macrumors.com, theapplewiki.com, wikipedia.org)."
+  },
+  {
+   "id": "aurora_ru",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.thebell.io, osnews.com)."
+  },
+  {
+   "id": "batocera",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, fr.wikipedia.org, github.com)."
+  },
+  {
+   "id": "blendos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, itsfoss.com, linux-magazine.com)."
+  },
+  {
+   "id": "boss",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "bottlerocket",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (habr.com, itmedia.co.jp)."
+  },
+  {
+   "id": "bsd386",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, oreilly.com, raw.githubusercontent.com)."
+  },
+  {
+   "id": "chibios",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "chicago",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (facebook.com, ru.wikipedia.org, windows95.fandom.com)."
+  },
+  {
+   "id": "chromeos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (artoonsolutions.com, clive.tries.fed.wiki, epocalc.net)."
+  },
+  {
+   "id": "clonos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, github.com, lists.freebsd.org)."
+  },
+  {
+   "id": "crux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (crux.nu, distrowatch.com, en.linuxadictos.com)."
+  },
+  {
+   "id": "domain",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "dragonfly",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, dragonflybsd.org, epocalc.net, raw.githubusercontent.com)."
+  },
+  {
+   "id": "dsl",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, lwn.net, theregister.com)."
+  },
+  {
+   "id": "dynix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "ecospro",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "eos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (e.foundation, en.wikipedia.org, numerama.com, pro-linux.de)."
+  },
+  {
+   "id": "erika",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "exherbo",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, exherbo.org, linux.slashdot.org, lwn.net)."
+  },
+  {
+   "id": "feren",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, ferenos.weebly.com)."
+  },
+  {
+   "id": "fireos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "funtoo",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (alternativeto.net, distrowatch.com, edivaldobrito.com.br, linuxiac.com)."
+  },
+  {
+   "id": "furybsd",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, forums.freebsd.org, itsfoss.com, reviews-dev.freebsd.org)."
+  },
+  {
+   "id": "gcos8",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "gecko",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "gecos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "ghostbsd",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net, ghostbsd.org)."
+  },
+  {
+   "id": "hellosys",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, epocalc.net, freebsd.org, medium.com)."
+  },
+  {
+   "id": "integrity178",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, ghs.com)."
+  },
+  {
+   "id": "iode",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, iode.tech)."
+  },
+  {
+   "id": "kallisti",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (epocalc.net, github.com, kos-docs.dreamcast.wiki)."
+  },
+  {
+   "id": "kodachi",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, kodachi.cloud)."
+  },
+  {
+   "id": "kwort",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, kwort.org, tuxmachines.org)."
+  },
+  {
+   "id": "lanman",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "libranet",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "lubuntu",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "lynxos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "m3",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (github.com, vodafone-chair.org)."
+  },
+  {
+   "id": "mbed",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "microos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, epocalc.net, microos.opensuse.org, news.opensuse.org)."
+  },
+  {
+   "id": "midnight",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net, itsfoss.com)."
+  },
+  {
+   "id": "muen",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (adacore.com, github.com)."
+  },
+  {
+   "id": "n64os",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, moria.us, ultra64.ca)."
+  },
+  {
+   "id": "n_accent",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_acp",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_alp",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_anolis",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, openanolis.cn)."
+  },
+  {
+   "id": "n_aptosid",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_archcraft",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (archcraft.io, distrowatch.com)."
+  },
+  {
+   "id": "n_archlinuxarm",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, grokipedia.com)."
+  },
+  {
+   "id": "n_austrumi",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_backbox",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_blag",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_bsd211",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, oreilly.com, raw.githubusercontent.com)."
+  },
+  {
+   "id": "n_bunsenlabs",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (bunsenlabs.org, distrowatch.com)."
+  },
+  {
+   "id": "n_caine",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (caine-live.net, distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_canaima",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_clearos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_clonezilla",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_cloudlinux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_cpf",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_cpm86plus",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (abortretry.fail, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_crunchbang",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_dragora",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_dynixptx",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_emmabuntus",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, emmabuntus.org)."
+  },
+  {
+   "id": "n_enoch",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (bitwizemusic.com, blog.desdelinux.net, es.scribd.com)."
+  },
+  {
+   "id": "n_exokernel",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_finnix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_foresight",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_fuduntu",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_gcos7",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_gnoppix",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, gnoppix.org)."
+  },
+  {
+   "id": "n_gnosis",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_gos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_goslinux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, habr.com)."
+  },
+  {
+   "id": "n_grml",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, grml.org)."
+  },
+  {
+   "id": "n_guadalinex",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_huayra",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_iABCenix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (abc80.net, epocalc.net)."
+  },
+  {
+   "id": "n_iAI2",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, github.com)."
+  },
+  {
+   "id": "n_iAIX370",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iAIXESA",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iAUROS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iAbeirOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iAccessibleCoconut",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, zendalona.com)."
+  },
+  {
+   "id": "n_iAfagOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iAgarimOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iAlienOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iAnduinOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (anduinos.com, distrowatch.com)."
+  },
+  {
+   "id": "n_iAntomicGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iAnuBitux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (anubitux.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iArcOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iArchEZ",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, github.com)."
+  },
+  {
+   "id": "n_iArchmanLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (archman.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iArgentLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (argentlinux.io, distrowatch.com)."
+  },
+  {
+   "id": "n_iAsahiLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (asahilinux.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iAsmiLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, teejeetech.com)."
+  },
+  {
+   "id": "n_iAstrOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (astros-linux.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iBKUNIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_iBRGVOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, github.com)."
+  },
+  {
+   "id": "n_iBasaltLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (basaltlinux.gitlab.io, distrowatch.com)."
+  },
+  {
+   "id": "n_iBashCore",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (bashcore.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iBcalcOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (bcalcos.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iBesgnulinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (besgnulinux.blogspot.com, distrowatch.com)."
+  },
+  {
+   "id": "n_iBitKey",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (bitkey.io, distrowatch.com)."
+  },
+  {
+   "id": "n_iBlankOn",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (blankonlinux.id, distrowatch.com)."
+  },
+  {
+   "id": "n_iBlueOnyx",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (blueonyx.it, distrowatch.com)."
+  },
+  {
+   "id": "n_iBluestarLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iBridgeLinux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iButterbian",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (butterbian.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iCBUnix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iCExecutive",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iCROWZ",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iCalamArchInstaller",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iCatOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iCatbirdLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (catbirdlinux.com, distrowatch.com)."
+  },
+  {
+   "id": "n_iCerberixLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (cerberix.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iCluLinuxLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iCoyoteLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (coyotelinux.com, distrowatch.com)."
+  },
+  {
+   "id": "n_iD77voidGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (d77void.sourceforge.io, distrowatch.com)."
+  },
+  {
+   "id": "n_iDATLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (datlinux.com, distrowatch.com)."
+  },
+  {
+   "id": "n_iDESERTOSLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sites.google.com)."
+  },
+  {
+   "id": "n_iDISTRIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iDNIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_iDRMSystem",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iDraugerOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, draugeros.org)."
+  },
+  {
+   "id": "n_iDynebolic",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, dyne.org)."
+  },
+  {
+   "id": "n_iEPIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iEZeY",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iEssoraEos",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, essora.org)."
+  },
+  {
+   "id": "n_iExTiX",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, extix.se)."
+  },
+  {
+   "id": "n_iExeGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, exegnulinux.net)."
+  },
+  {
+   "id": "n_iExpirionLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iExtonLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, exton.se)."
+  },
+  {
+   "id": "n_iEzarcher",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iEznixOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iFLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, flinux-distro.sourceforge.io)."
+  },
+  {
+   "id": "n_iFUSS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, fuss.bz.it)."
+  },
+  {
+   "id": "n_iFatdog64Linux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distro.ibiblio.org, distrowatch.com)."
+  },
+  {
+   "id": "n_iFlickOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, flickos.org)."
+  },
+  {
+   "id": "n_iFloraLinuxLibre",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iFreedows",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iFrenzy",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iFunOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, epocalc.net, funos.org)."
+  },
+  {
+   "id": "n_iGENIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iGNUSlashLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, gnuslashlinux.com)."
+  },
+  {
+   "id": "n_iGPartedLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, gparted.org)."
+  },
+  {
+   "id": "n_iGenesiOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, genesios.org)."
+  },
+  {
+   "id": "n_iGenuen",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, genuen.org)."
+  },
+  {
+   "id": "n_iGing",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iHeliumOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, heliumos.org)."
+  },
+  {
+   "id": "n_iHybridD77",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, hybrid-d77.sourceforge.io)."
+  },
+  {
+   "id": "n_iIBox",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iIDMSLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, wiki.idms-linux.org)."
+  },
+  {
+   "id": "n_iINOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iInstantOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, instantos.io)."
+  },
+  {
+   "id": "n_iJRescue",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iJaceOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, okjace.github.io)."
+  },
+  {
+   "id": "n_iJibbed",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iJulex",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iKibaOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, kibaos.com)."
+  },
+  {
+   "id": "n_iKicksecure",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, kicksecure.com)."
+  },
+  {
+   "id": "n_iKumaOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, getkumaos.com)."
+  },
+  {
+   "id": "n_iLCOSLundukeComputerOperating",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, github.com)."
+  },
+  {
+   "id": "n_iLMGOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, mineswordteam.github.io)."
+  },
+  {
+   "id": "n_iLajtLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iLastOSLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iLazyLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, lazylinuxos.github.io)."
+  },
+  {
+   "id": "n_iLiFELinuxForEducation",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iLilidog",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iLingmoOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, lingmo.org)."
+  },
+  {
+   "id": "n_iLinuxMangaka",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (animesoft.wordpress.com, distrowatch.com)."
+  },
+  {
+   "id": "n_iLinuxQ83",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iLiquidLemurLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, liquidlemurlinux.com)."
+  },
+  {
+   "id": "n_iLiveRaizo",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iLudora",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, ludora.org)."
+  },
+  {
+   "id": "n_iLuxOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, luxos.lux-ai.cz)."
+  },
+  {
+   "id": "n_iLxPup",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, lx-pup.weebly.com)."
+  },
+  {
+   "id": "n_iMERT",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_iMIPSRISCOs",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iMODICIAOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, modiciaos.cloud)."
+  },
+  {
+   "id": "n_iMacaroniOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, macaronios.org)."
+  },
+  {
+   "id": "n_iMach",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (cs.cmu.edu, epocalc.net)."
+  },
+  {
+   "id": "n_iMachTen",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, tenon.com)."
+  },
+  {
+   "id": "n_iMakowiecOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, gorczynskimarcel.wixsite.com)."
+  },
+  {
+   "id": "n_iMapleLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, maplelinux.ca)."
+  },
+  {
+   "id": "n_iMauiLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, mauilinux.org)."
+  },
+  {
+   "id": "n_iMazeLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, mazelinux.com.tr)."
+  },
+  {
+   "id": "n_iMiniOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, minios.dev)."
+  },
+  {
+   "id": "n_iMiyoLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iMurixLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iNanolinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iNawaOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, nawaos.com)."
+  },
+  {
+   "id": "n_iNebulaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, nebula-linux-os.github.io)."
+  },
+  {
+   "id": "n_iNoidLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iOASIS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iONIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iOliveBSD",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iOnixOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iOpenmambaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, openmamba.org)."
+  },
+  {
+   "id": "n_iOpenwallGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, openwall.com)."
+  },
+  {
+   "id": "n_iOphcrackLiveCD",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, ophcrack.sourceforge.io)."
+  },
+  {
+   "id": "n_iOreon",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, oreonhq.com)."
+  },
+  {
+   "id": "n_iPCUNIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iPantherXOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, pantherx.org)."
+  },
+  {
+   "id": "n_iPimersusOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iPlanB",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iPorteuX",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, github.com)."
+  },
+  {
+   "id": "n_iPorteusKiosk",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, porteus-kiosk.org)."
+  },
+  {
+   "id": "n_iPoseidonLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sites.google.com)."
+  },
+  {
+   "id": "n_iPredatorOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, predator-os.ir)."
+  },
+  {
+   "id": "n_iProxmox",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, proxmox.com)."
+  },
+  {
+   "id": "n_iRTEMT",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iRTUX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iRUNTLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, runt.mybox.org)."
+  },
+  {
+   "id": "n_iRakuOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, rakuos.org)."
+  },
+  {
+   "id": "n_iRasPlex",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, rasplex.com)."
+  },
+  {
+   "id": "n_iRebeccaBlackOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iRefracta",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, refracta.org)."
+  },
+  {
+   "id": "n_iRefreshOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, refreshos.org)."
+  },
+  {
+   "id": "n_iRengeOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, rengeos.github.io)."
+  },
+  {
+   "id": "n_iRescatux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, supergrubdisk.org)."
+  },
+  {
+   "id": "n_iRisiOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iRockstor",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, rockstor.com)."
+  },
+  {
+   "id": "n_iRoshanOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, esite.pk)."
+  },
+  {
+   "id": "n_iRuscaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, ruscalinux.org)."
+  },
+  {
+   "id": "n_iSUNIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iSecureblue",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, secureblue.dev)."
+  },
+  {
+   "id": "n_iSeptor",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, septor.sourceforge.io)."
+  },
+  {
+   "id": "n_iShadowfetchLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, shadowfetch.com)."
+  },
+  {
+   "id": "n_iSimpleOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, freakysneaky787.github.io)."
+  },
+  {
+   "id": "n_iSkywaveLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, skywavelinux.com)."
+  },
+  {
+   "id": "n_iSlackel",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, slackel.ddnsfree.com)."
+  },
+  {
+   "id": "n_iSlimbookOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, slimbook.com)."
+  },
+  {
+   "id": "n_iSlint",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, slint-ng.org)."
+  },
+  {
+   "id": "n_iSlothOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sloth-os-linux.github.io)."
+  },
+  {
+   "id": "n_iSlyOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, minaucro.fr)."
+  },
+  {
+   "id": "n_iSnalLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, jeremywakeman.net)."
+  },
+  {
+   "id": "n_iSpiritOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, spirit-os.sourceforge.io)."
+  },
+  {
+   "id": "n_iStar",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iStella",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iStillOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, stillhq.io)."
+  },
+  {
+   "id": "n_iStormOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, epocalc.net, techcafe757.wixsite.com)."
+  },
+  {
+   "id": "n_iSuperGrub2Disk",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, supergrubdisk.org)."
+  },
+  {
+   "id": "n_iSuperbMiniServer",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sms.it-ccs.com)."
+  },
+  {
+   "id": "n_iSwiftLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, swiftlinux.org)."
+  },
+  {
+   "id": "n_iSysLinuxOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, syslinuxos.com)."
+  },
+  {
+   "id": "n_iT4nOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, t4nos.t4nlabs.web.id)."
+  },
+  {
+   "id": "n_iTROMjaro",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, tromjaro.com)."
+  },
+  {
+   "id": "n_iTTOSLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, ttoslinux.org)."
+  },
+  {
+   "id": "n_iTUNIS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, portal.acm.org)."
+  },
+  {
+   "id": "n_iTaoLinux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iThix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iThorOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, yggdrasilai.org)."
+  },
+  {
+   "id": "n_iTitalcruiseOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, titalcruise.wixsite.com)."
+  },
+  {
+   "id": "n_iTrustedSolaris",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iTurnKeyLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, turnkeylinux.org)."
+  },
+  {
+   "id": "n_iUBports",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, ubports.com)."
+  },
+  {
+   "id": "n_iUCLASecureUNIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iUNIXTimeSharingSystem",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (cs.berkeley.edu, epocalc.net)."
+  },
+  {
+   "id": "n_iUniq",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_iVASTVIPERAssessmentSecurityT",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, vipervast.sourceforge.net)."
+  },
+  {
+   "id": "n_iVeloxLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, velox-linux.xyz)."
+  },
+  {
+   "id": "n_iVeltOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, veltos.ahmetfurkandemir.com)."
+  },
+  {
+   "id": "n_iVenenuX",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iVolnOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, volnos.org)."
+  },
+  {
+   "id": "n_iVuuDo",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, sourceforge.net)."
+  },
+  {
+   "id": "n_iVyOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, vyos.io)."
+  },
+  {
+   "id": "n_iWindowMakerLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, wmlive.sourceforge.net)."
+  },
+  {
+   "id": "n_iXebian",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, xebian.org)."
+  },
+  {
+   "id": "n_iXeroLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, xerolinux.xyz)."
+  },
+  {
+   "id": "n_iXrayOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, xray-os.github.io)."
+  },
+  {
+   "id": "n_iZENIXGNULinux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_iZenLakeOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, teejeetech.com)."
+  },
+  {
+   "id": "n_iZeroshell",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_ias",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_ibm4690os",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_ipfire",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_jurix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (de.wikipedia.org, linux.atspace.org, linux.mathematik.tu-darmstadt.de)."
+  },
+  {
+   "id": "n_k42",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_kaisen",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, kaisenlinux.org)."
+  },
+  {
+   "id": "n_kanotix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_korora",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_kurumin",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_l3",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, os.inf.tu-dresden.de)."
+  },
+  {
+   "id": "n_librecmc",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_lliurex",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_maemoLeste",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, maemo-leste.github.io)."
+  },
+  {
+   "id": "n_magiccap",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_mts",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_musix",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, musixdistro.wordpress.com)."
+  },
+  {
+   "id": "n_mythbuntu",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_net1",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (oreilly.com, raw.githubusercontent.com)."
+  },
+  {
+   "id": "n_netrunner",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, netrunner.com)."
+  },
+  {
+   "id": "n_newos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (developers.slashdot.org, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_oberonv4",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, wiki.pingponghomelab.duckdns.org)."
+  },
+  {
+   "id": "n_oes",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_omv",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, openmediavault.org)."
+  },
+  {
+   "id": "n_osek",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_pcix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, levenez.com)."
+  },
+  {
+   "id": "n_pdp6monitor",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, opost.com)."
+  },
+  {
+   "id": "n_penpoint",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_pisi",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_pos",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_projectoberon2013",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, wiki.pingponghomelab.duckdns.org)."
+  },
+  {
+   "id": "n_realmeui",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, newsbricks.com)."
+  },
+  {
+   "id": "n_rocks",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_rsx15",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_sabily",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_securityonion",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_smoothwall",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_spring",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_steamos1",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, pcworld.com)."
+  },
+  {
+   "id": "n_subgraph",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_sunjds",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_systemrescue",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, system-rescue.org)."
+  },
+  {
+   "id": "n_tpf",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_trustedXenix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, levenez.com)."
+  },
+  {
+   "id": "n_tuxedoos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_ubuntuChristian",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, linux.com)."
+  },
+  {
+   "id": "n_ubuntuSatanic",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (linux.com, wiki.ubuntu.com)."
+  },
+  {
+   "id": "n_ucs",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net, univention.com)."
+  },
+  {
+   "id": "n_ultimateEdition",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, epocalc.net, sourceforge.net)."
+  },
+  {
+   "id": "n_unitylinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, epocalc.net)."
+  },
+  {
+   "id": "n_unraid",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_ututo",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, ututo.org)."
+  },
+  {
+   "id": "n_vOSXPB",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_vWP8",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_vXPx64",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_velosity",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, ghs.com)."
+  },
+  {
+   "id": "n_vine",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_vmwareesx",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (wikiwand.com, williamlam.com)."
+  },
+  {
+   "id": "n_vrtx",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_vsen",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (21cs.com, en.wikipedia.org, vmworkshop.org)."
+  },
+  {
+   "id": "n_wolvix",
+   "set": {
+    "confidence": "medium"
+   },
+   "why": "Promoted to medium: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "n_xAmigaUnix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xAtariDOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xBSDRP",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (bsdrp.net, distrowatch.com)."
+  },
+  {
+   "id": "n_xCOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xCPMPlus",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xDESQview",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xFreeSBIE",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xIOSXR",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xITRON",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xIdris",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xLites",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xMPE",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xMSXDOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xOS8",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xOS9",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xOSx",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xPicoBSD",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xQDOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xROMDOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xSCOUNIX",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xSPIN",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xSpartaDOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xTKernel",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xTRSDOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xTrustedBSD",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xUCSDp",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xVAXELN",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xVME",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xVOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xVSystem",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xVenix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xVisiOn",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_xWorkplaceOS",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "n_zentyal",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, zentyal.com)."
+  },
+  {
+   "id": "nas4free",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net, xigmanas.com)."
+  },
+  {
+   "id": "nemo",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, launchpad.net, nemomobile.net)."
+  },
+  {
+   "id": "neptune",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 6 source domains that were read and state something about the system (betanews.com, betawiki.net, cnn.com, distrowatch.com, microsoft.fandom.com, neptuneos.com)."
+  },
+  {
+   "id": "nextbsd",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, opensourceforu.com)."
+  },
+  {
+   "id": "nextstep",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "nitrux",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distroware.gitlab.io, distrowatch.com, itsfoss.com, linux.slashdot.org)."
+  },
+  {
+   "id": "nomadbsd",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, github.com, nomadbsd.org)."
+  },
+  {
+   "id": "nuttx",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, news.apache.org)."
+  },
+  {
+   "id": "odyssey",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (betanews.com, cnn.com, microsoft.fandom.com)."
+  },
+  {
+   "id": "openbsd",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, epocalc.net, oreilly.com, raw.githubusercontent.com)."
+  },
+  {
+   "id": "openkylin",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (blackslate.io, blog.desdelinux.net, distrowatch.com)."
+  },
+  {
+   "id": "osv",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "pcdos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "pearos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (archiveos.org, distrowatch.com, pearos.xyz, ubuntuhandbook.org)."
+  },
+  {
+   "id": "photon",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, linux.softpedia.com, virtualizationreview.com)."
+  },
+  {
+   "id": "pick",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, reality.necsws.com)."
+  },
+  {
+   "id": "pink",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "ptsdos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "pureDarwin",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (epocalc.net, jamieweb.net, phoronix.com, puredarwin.org)."
+  },
+  {
+   "id": "pwb",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, tuhs.org)."
+  },
+  {
+   "id": "recalbox",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, fr.wikipedia.org)."
+  },
+  {
+   "id": "redstone",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (auslogics.com, borncity.com, mspoweruser.com, winbuzzer.com)."
+  },
+  {
+   "id": "rhapsody",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "rosa",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org)."
+  },
+  {
+   "id": "rsx11",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "rt11",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "rtems",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (docs.rtems.org, en.wikipedia.org, epocalc.net, rtems.org)."
+  },
+  {
+   "id": "rtthread",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "sabayon",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (distrowatch.com, itsfoss.com)."
+  },
+  {
+   "id": "salix",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, salixos.org)."
+  },
+  {
+   "id": "sprite",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (discmaster.textfiles.com, epocalc.net, www2.eecs.berkeley.edu)."
+  },
+  {
+   "id": "svr4",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, unix.org)."
+  },
+  {
+   "id": "sysbios",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (e2e.ti.com, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "tinyos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "tops10",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (bitsavers.informatik.uni-stuttgart.de, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "trampoline",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, etr2021.ensma.fr, github.com)."
+  },
+  {
+   "id": "trisquel",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, handwiki.org, linux-magazine.com, trisquel.info)."
+  },
+  {
+   "id": "tvos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (apple.com, epocalc.net, github.com, macrumors.com)."
+  },
+  {
+   "id": "ubtouch",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "unix32v",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, tuhs.org, usenix.org)."
+  },
+  {
+   "id": "uos",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (distrowatch.com, en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "void",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 4 source domains that were read and state something about the system (distrowatch.com, es.ifixit.com, es.scribd.com, opennet.ru)."
+  },
+  {
+   "id": "vse",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net)."
+  },
+  {
+   "id": "vx653",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (adacore.com, epocalc.net, windriver.com)."
+  },
+  {
+   "id": "waits",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, sky-visions.com)."
+  },
+  {
+   "id": "win2000",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 2 source domains that were read and state something about the system (epocalc.net, learn.microsoft.com)."
+  },
+  {
+   "id": "win95",
+   "set": {
+    "confidence": "high"
+   },
+   "why": "Promoted to high: 0 open questions and 3 source domains that were read and state something about the system (en.wikipedia.org, epocalc.net, learn.microsoft.com)."
+  }
+ ]
+}
+=====
