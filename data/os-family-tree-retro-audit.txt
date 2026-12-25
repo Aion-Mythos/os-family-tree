@@ -44,6 +44,13 @@ A-E. COMPLETE DATASET (JSON).
    ],
    "prefix": "Are the first year",
    "why": "Bill Hayden adapted AtheOS code to Linux and released the first version in 2002, as an open-source BeOS clone. Bill Hayden resumed development after a 17-year hiatus."
+  },
+  {
+   "ids": [
+    "n_xJailhouse"
+   ],
+   "prefix": "Are the first year",
+   "why": "Siemens publicly announced the Jailhouse partitioning hypervisor in November 2013. Jailhouse is a Linux-based partitioning hypervisor."
   }
  ],
  "owner_overrides": [
@@ -483,6 +490,470 @@ A-E. COMPLETE DATASET (JSON).
      "publisher": "deramp.com",
      "date": "2026-12-25 (search result text)",
      "supports": "Technical Systems Consultants developed FLEX for SWTPC's 6800 disk systems."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xCollapseOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "sr.ht (Virgil Dupras)",
+     "url": "https://git.sr.ht/~vdupras/collapseos",
+     "publisher": "sr.ht (Virgil Dupras)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Collapse OS began in 2019 in Z80 assembler and was rewritten in Forth in 2020."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xAero",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OS Gallery",
+     "url": "https://osgallery.mrunix.me/project/22",
+     "publisher": "OS Gallery",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Aero is an experimental Unix-like operating system with a monolithic kernel."
+    },
+    {
+     "title": "Rust Careers",
+     "url": "https://blog.rust.careers/post/andy-python-interview/",
+     "publisher": "Rust Careers",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Interview with Andy-Python-Programmer about AERO, written in Rust."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xDuskOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "sr.ht (Virgil Dupras)",
+     "url": "https://git.sr.ht/~vdupras/duskos",
+     "publisher": "sr.ht (Virgil Dupras)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Dusk OS is a 32-bit Forth system and big brother to Collapse OS."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xFuguIta",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "FuguIta",
+     "url": "https://fuguita.org/?FuguItaGuide",
+     "publisher": "FuguIta",
+     "date": "2026-12-25 (search result text)",
+     "supports": "FuguIta, by Yoshihiro Kawamata, is a live system based on OpenBSD."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xGNUDarwin",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darwin_(operating_system)",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "GNU-Darwin ported free software packages to Darwin and shipped images like a Linux distribution."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xGeekOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Semantic Scholar",
+     "url": "https://www.semanticscholar.org/paper/GeekOS%3A-An-Instructional-Operating-System-for-Real-Hovemeyer/15718d37e332da7fc37b27a6b3fe6e09d3c5a990",
+     "publisher": "Semantic Scholar",
+     "date": "2026-12-25 (search result text)",
+     "supports": "David Hovemeyer's 2001 paper describes the GeekOS teaching system."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xGeorge",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/GEORGE_(operating_system)",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "ICT set up a branch in December 1964 to develop the GEORGE operating systems for the 1900 series."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xHDOS",
+   "set": {
+    "y": 1978,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/HDOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "HDOS was written for the 1977 Heathkit H8; initial release 1978."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xHiStar",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "USENIX OSDI 2006",
+     "url": "https://www.usenix.org/event/osdi06/tech/full_papers/zeldovich/zeldovich.pdf",
+     "publisher": "USENIX OSDI 2006",
+     "date": "2026-12-25 (search result text)",
+     "supports": "HiStar is an operating system providing strict information flow control."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xHydra",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hydra_(operating_system)",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Hydra was created in 1971 as part of the C.mmp project at Carnegie Mellon."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xInterlispD",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Interlisp",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Interlisp-D implementations ran on Xerox Lisp machines."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xJOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MIT PDOS",
+     "url": "https://pdos.csail.mit.edu/6.828/2018/xv6.html",
+     "publisher": "MIT PDOS",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Jos is an exokernel-style teaching operating system for x86 used in MIT 6.828."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xJailhouse",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "LWN",
+     "url": "https://lwn.net/Articles/578295/",
+     "publisher": "LWN",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Siemens publicly announced the Jailhouse partitioning hypervisor in November 2013."
+    },
+    {
+     "title": "GitHub (siemens)",
+     "url": "https://github.com/siemens/jailhouse",
+     "publisher": "GitHub (siemens)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Jailhouse is a Linux-based partitioning hypervisor."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xKeilRTX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Arm",
+     "url": "https://arm-software.github.io/CMSIS-RTX/",
+     "publisher": "Arm",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Keil RTX5 is an RTOS for Arm Cortex-M and Cortex-A devices."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xKerla",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GitHub (nuta)",
+     "url": "https://github.com/nuta/kerla",
+     "publisher": "GitHub (nuta)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Kerla is a monolithic kernel in Rust aiming at Linux ABI compatibility."
+    },
+    {
+     "title": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=28986229",
+     "publisher": "Hacker News",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Kerla was discussed with its author in October 2021."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xLANtastic",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/LANtastic",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Peer-to-peer network operating system developed by Artisoft in Tucson."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xLDOS",
+   "set": {
+    "y": 1981,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "TRS-80.com",
+     "url": "https://www.trs-80.com/sub-reference-dos-ldos-main.htm",
+     "publisher": "TRS-80.com",
+     "date": "2026-12-25 (search result text)",
+     "supports": "LDOS was developed in 1980-81 from VTOS 4.0 and sold from 1981."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xLemonOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GitHub (LemonOSProject)",
+     "url": "https://github.com/LemonOSProject/LemonOS",
+     "publisher": "GitHub (LemonOSProject)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Lemon OS is a Unix-like 64-bit operating system written in C++."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xMaestro",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "LWN",
+     "url": "https://lwn.net/Articles/956699/",
+     "publisher": "LWN",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Maestro is Luc Lenôtre's Unix-like kernel and operating system written in Rust."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xMicroBSD",
+   "set": {
+    "y": 2002,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_BSD_operating_systems",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "MicroBSD was a fork of OpenBSD 3.0 begun in July 2002."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xMicroport",
+   "set": {
+    "y": 1986,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Microport_Systems",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "In 1986 Microport was first to put System V Unix on the IBM 386."
+    },
+    {
+     "title": "Computer History Wiki",
+     "url": "https://gunkies.org/wiki/Microport_System_V",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "A port of System V Release 2 to the 80286."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xMiniOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Xen Project",
+     "url": "https://xenproject.org/blog/tinyvmi-porting-libvmi-to-mini-os-on-xen-project-hypervisor/",
+     "publisher": "Xen Project",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Mini-OS is a tiny demonstration operating system distributed with the Xen source."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xMiosix",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Miosix",
+     "url": "https://miosix.org/doxygen/doxygen_k2.01/index.html",
+     "publisher": "Miosix",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Miosix is a kernel for embedded systems by Federico Terraneo."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xNanvix",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "HAL (Penna, 2017)",
+     "url": "https://hal.science/hal-01495741/document",
+     "publisher": "HAL (Penna, 2017)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Nanvix is a teaching operating system written from scratch by Pedro H. Penna."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xNemesis",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "University of Cambridge",
+     "url": "https://www.cl.cam.ac.uk/research/srg/netos/projects/archive/nemesis/",
+     "publisher": "University of Cambridge",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Nemesis is an operating system designed for time-sensitive applications."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xNetScaler",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "NetScaler Docs",
+     "url": "https://docs.netscaler.com/us/en/preview/netscaler-15-1/netscaler-vpx-15-1/migration-to-15-1-linux.html",
+     "publisher": "NetScaler Docs",
+     "date": "2026-12-25 (search result text)",
+     "supports": "NetScaler VPX was FreeBSD-based up to release 14.1; 15.1 moves to Linux."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xNix",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Plan_9_from_Bell_Labs",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "NIX is a fork of Plan 9 aimed at multicore systems and cloud computing."
     }
    ],
    "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
