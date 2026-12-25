@@ -1,0 +1,492 @@
+OPERATING SYSTEM GENEALOGY - UNIX-LIKE, RETRO AND HOBBY AUDIT (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-25. Records from os-family-tree-bsd-other-more.txt checked with one web search each (Firecrawl).
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [],
+ "removed_edges": [],
+ "resolved_questions": [
+  {
+   "ids": [
+    "n_xAnonymOS"
+   ],
+   "prefix": "Are the first year",
+   "why": "Live CD based on OpenBSD 3.8 by kaos.theory; discontinued after Beta 4 (2006). Unveiled at ShmooCon in January 2006, based on OpenBSD and using Tor."
+  },
+  {
+   "ids": [
+    "n_xFree95"
+   ],
+   "prefix": "Are the first year",
+   "why": "Started around 1996 as FreeWin95, a clone of Windows 95. Development began in 1996 as a Windows 95 clone and continued as ReactOS in 1998."
+  },
+  {
+   "ids": [
+    "n_xAmsDOS"
+   ],
+   "prefix": "Are the first year",
+   "why": "AMSDOS first appeared in 1984 on the CPC 464. The Amstrad CPC was produced between 1984 and 1990."
+  },
+  {
+   "ids": [
+    "n_xBlueOS"
+   ],
+   "prefix": "Are the first year",
+   "why": "Introduced by vivo in November 2023, written in Rust. vivo released the BlueOS kernel, written in Rust, as open source."
+  },
+  {
+   "ids": [
+    "n_xCosmoe"
+   ],
+   "prefix": "Are the first year",
+   "why": "Bill Hayden adapted AtheOS code to Linux and released the first version in 2002, as an open-source BeOS clone. Bill Hayden resumed development after a 17-year hiatus."
+  }
+ ],
+ "owner_overrides": [
+  {
+   "id": "n_xAnonymOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Anonym.OS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Live CD based on OpenBSD 3.8 by kaos.theory; discontinued after Beta 4 (2006)."
+    },
+    {
+     "title": "WIRED (tor-talk archive)",
+     "url": "https://archives.seul.org/tor/talk/Jan-2006/msg00039.html",
+     "publisher": "WIRED (tor-talk archive)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Unveiled at ShmooCon in January 2006, based on OpenBSD and using Tor."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xFree95",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/ReactOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Started around 1996 as FreeWin95, a clone of Windows 95."
+    },
+    {
+     "title": "ReactOS Forum",
+     "url": "https://reactos.org/forum/viewtopic.php?t=16957",
+     "publisher": "ReactOS Forum",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Development began in 1996 as a Windows 95 clone and continued as ReactOS in 1998."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xAmsDOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/AMSDOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "AMSDOS first appeared in 1984 on the CPC 464."
+    },
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Amstrad_CPC",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The Amstrad CPC was produced between 1984 and 1990."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xBlueOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/BlueOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Introduced by vivo in November 2023, written in Rust."
+    },
+    {
+     "title": "SecurityOnline",
+     "url": "https://securityonline.info/vivo-unveils-blueos-a-lightweight-open-source-os-kernel-built-with-rust/",
+     "publisher": "SecurityOnline",
+     "date": "2026-12-25 (search result text)",
+     "supports": "vivo released the BlueOS kernel, written in Rust, as open source."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xCosmoe",
+   "set": {
+    "y": 2002,
+    "e": 0,
+    "status": "active_development",
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Cosmoe",
+     "url": "https://cosmoe.org/history.html",
+     "publisher": "Cosmoe",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Bill Hayden adapted AtheOS code to Linux and released the first version in 2002, as an open-source BeOS clone."
+    },
+    {
+     "title": "Haiku Community",
+     "url": "https://discuss.haiku-os.org/t/cosmoe-development-is-active-again/16888",
+     "publisher": "Haiku Community",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Bill Hayden resumed development after a 17-year hiatus."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xCromix",
+   "set": {
+    "y": 1979,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cromemco",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "CROMIX, Cromemco's multi-user Unix-like system, was released in 1979."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xDEMOS",
+   "set": {
+    "y": 1982,
+    "e": 1991,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/DEMOS",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Initial release 1982, final release 2.x in 1991."
+    },
+    {
+     "title": "Computer History Wiki",
+     "url": "https://gunkies.org/wiki/DEMOS",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "A Soviet version of Unix that included portions of AT&T Unix and BSD."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xBSDanywhere",
+   "set": {
+    "y": 2008,
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OpenBSD Journal",
+     "url": "https://www.undeadly.org/cgi?action=article;sid=20080629134031",
+     "publisher": "OpenBSD Journal",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The first beta of the OpenBSD-based BSDanywhere live CD was released in June 2008."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xACOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IPSJ Computer Museum",
+     "url": "http://museum.ipsj.or.jp/en/computer/os/nec/0008.html",
+     "publisher": "IPSJ Computer Museum",
+     "date": "2026-12-25 (search result text)",
+     "supports": "NEC announced ACOS-4 in May 1974 and shipped it from October 1975."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xDeskMate",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "BetaWiki",
+     "url": "https://betawiki.net/wiki/Tandy_DeskMate",
+     "publisher": "BetaWiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "The first release of Tandy DeskMate was in 1984."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xAmithlon",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "amiga-news.de",
+     "url": "https://www.amiga-news.de/en/news/AN-2001-09-00163-EN.html",
+     "publisher": "amiga-news.de",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Haage & Partner offered Amithlon for x86 in September 2001."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xAsyncOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Cisco",
+     "url": "https://www.cisco.com/c/dam/en/us/td/docs/security/esa/esa15-0/open_source/Open_Source_Used_in_AsyncOS_15-0_for_Cisco_Secure_Email_Gateway.pdf",
+     "publisher": "Cisco",
+     "date": "2026-12-25 (search result text)",
+     "supports": "AsyncOS 15.0 includes FreeBSD 13.0."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xMiniUNIX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Computer History Wiki",
+     "url": "https://gunkies.org/wiki/MINI-UNIX",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "A limited variant of V6 Unix for PDP-11 models without memory management."
+    },
+    {
+     "title": "The Unix Heritage Society",
+     "url": "https://minnie.tuhs.org/PUPS/pupsfaq.html",
+     "publisher": "The Unix Heritage Society",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Mini-UNIX is a cut-down 6th Edition for PDP-11s without memory management."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xFTX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Computer Dictionary of Information Technology",
+     "url": "https://www.computer-dictionary-online.org/definitions-f/fault-tolerant-unix",
+     "publisher": "Computer Dictionary of Information Technology",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Stratus's own Unix System V Release 4 system; supported in 2016 but no longer developed."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xCDRTOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "retrostuff",
+     "url": "https://retrostuff.org/2019/07/21/first-steps-in-os-9-on-philips-cdi605t/",
+     "publisher": "retrostuff",
+     "date": "2026-12-25 (search result text)",
+     "supports": "CD-i players run CD-RTOS, based on Microware OS-9/68K."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xCLIX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Clipper_architecture",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Intergraph adopted CLIX for its Clipper systems and later discontinued the Clipper line."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xEDX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Event_Driven_Executive",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "IBM's Event Driven Executive ran on the Series/1, announced in 1976."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xDPPX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IEEE Xplore (Kiely, 1979)",
+     "url": "https://ieeexplore.ieee.org/document/5387971/",
+     "publisher": "IEEE Xplore (Kiely, 1979)",
+     "date": "2026-12-25 (search result text)",
+     "supports": "DPPX is the operating system of the IBM 8100."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xBOS360",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Computer History Wiki",
+     "url": "https://gunkies.org/wiki/OS/360",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "A stop-gap system IBM provided for System/360 while OS/360 was delayed."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xTOS360",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Computer History Wiki",
+     "url": "https://gunkies.org/wiki/OS/360",
+     "publisher": "Computer History Wiki",
+     "date": "2026-12-25 (search result text)",
+     "supports": "A stop-gap system IBM provided for System/360 while OS/360 was delayed."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xLTSS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Livermore_Time_Sharing_System",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Operating system developed by Lawrence Livermore Laboratory for its CDC 7600 machines."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xCNK",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/CNK_operating_system",
+     "publisher": "Wikipedia",
+     "date": "2026-12-25 (search result text)",
+     "supports": "CNK is the lightweight kernel of IBM Blue Gene compute nodes."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xBiscuit",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "USENIX OSDI 2018",
+     "url": "https://www.usenix.org/conference/osdi18/presentation/cutler",
+     "publisher": "USENIX OSDI 2018",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Biscuit is a research kernel written in Go, presented in 2018."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  },
+  {
+   "id": "n_xFLEX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "deramp.com",
+     "url": "https://deramp.com/downloads/swtpc/software/FDOS%20and%20FLEX%20Timeline.pdf",
+     "publisher": "deramp.com",
+     "date": "2026-12-25 (search result text)",
+     "supports": "Technical Systems Consultants developed FLEX for SWTPC's 6800 disk systems."
+    }
+   ],
+   "why": "Checked against search result text on 2026-12-25; rated no higher than medium because full pages were not read."
+  }
+ ]
+}
+================================================================================
