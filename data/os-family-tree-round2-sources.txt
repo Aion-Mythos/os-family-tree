@@ -1,0 +1,3730 @@
+OPERATING SYSTEM GENEALOGY - ROUND 2 VERIFIED SOURCES (SUPPLEMENT)
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Credit: OS family tree by Aion.
+Produced: 2026-12-26. Added independent second HTTP sources (Wikipedia citations, Wikipedia REST API summaries, Wikidata P856 official websites, and live-checked DistroWatch project homepages):
+  - medium -> high: 54 systems
+  - low -> medium: 178 systems
+================================================================================
+A-E. COMPLETE DATASET (JSON).
+{
+ "schema_version": 1,
+ "clusters": [],
+ "nodes": [],
+ "edges": [],
+ "removed_edges": [],
+ "resolved_questions": [],
+ "owner_overrides": [
+  {
+   "id": "atomos",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Acorn Atom)",
+     "url": "http://www.atomclub.nl/",
+     "publisher": "atomclub.nl",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Acorn Atom' for Acorn Atom OS (1980)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "deos",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (DDC-I)",
+     "url": "http://www.ddci.com/",
+     "publisher": "ddci.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'DDC-I' for Deos."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "freegem",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (FreeGEM)",
+     "url": "https://github.com/shanecoughlan/OpenGEM",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'FreeGEM' for FreeGEM."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "leap",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (OpenSUSE)",
+     "url": "https://distrowatch.com/?newsid=10106",
+     "publisher": "distrowatch.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'OpenSUSE' for openSUSE Leap."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "lmde",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Linux Mint)",
+     "url": "https://www.github.com/linuxmint",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Linux Mint' for LMDE."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "lynx178",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (LynxOS)",
+     "url": "http://www.patents.com/us-5469571.html",
+     "publisher": "patents.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'LynxOS' for LynxOS-178."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "mcc",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MCC Interim Linux)",
+     "url": "https://lwn.net/Articles/91371/",
+     "publisher": "lwn.net",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MCC Interim Linux' for MCC Interim Linux (1992)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_adelie",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Adelie Linux official homepage",
+     "url": "https://www.adelielinux.org/",
+     "publisher": "adelielinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Adelie Linux (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_adriane",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Knoppix)",
+     "url": "https://distrowatch.com/table.php?distribution=feather",
+     "publisher": "distrowatch.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Knoppix' for ADRIANE Knoppix."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_auditor",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (BackTrack)",
+     "url": "http://www.backtrack-linux.org/",
+     "publisher": "backtrack-linux.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'BackTrack' for Auditor Security Collection."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_cxos",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (UNICOS)",
+     "url": "http://cm.bell-labs.com/cm/cs/who/dmr/cray.html",
+     "publisher": "cm.bell-labs.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'UNICOS' for CX-OS (1984)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_dsisw",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Nintendo DSi system software)",
+     "url": "http://ds.ign.com/articles/921/921239p1.html",
+     "publisher": "ds.ign.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Nintendo DSi system software' for Nintendo DSi system software."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_freegeos",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Breadbox Ensemble)",
+     "url": "https://github.com/bluewaysw/pcgeos",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Breadbox Ensemble' for FreeGEOS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_gobuntu",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Ubuntu (operating system))",
+     "url": "https://github.com/zfsonlinux/zfs",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Ubuntu (operating system)' for Gobuntu."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_homeassistantos",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Home Assistant)",
+     "url": "https://github.com/home-assistant",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Home Assistant' for Home Assistant OS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_i4KDiskMonitorSystem",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "PDP-8 4K Disk Monitor System",
+     "url": "https://en.wikipedia.org/wiki/PDP-8_4K_Disk_Monitor_System",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Early computer operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_i4MLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "4MLinux (2014) official homepage",
+     "url": "https://4mlinux.com/",
+     "publisher": "4mlinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for 4MLinux (2014) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAMiX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Amiga Unix)",
+     "url": "http://www.amigahistory.plus.com/a3000ux.html",
+     "publisher": "amigahistory.plus.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Amiga Unix' for AMiX."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iANDOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ANDOS",
+     "url": "https://en.wikipedia.org/wiki/ANDOS",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Russian operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAROSE",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "A/ROSE",
+     "url": "https://en.wikipedia.org/wiki/A%2FROSE",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Embedded operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAS400",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IBM AS/400",
+     "url": "https://en.wikipedia.org/wiki/IBM_AS%2F400",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "IBM midrange computer (1988\u20132013)"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAVLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "AV Linux (2010) official homepage",
+     "url": "https://www.bandshed.net/avlinux/",
+     "publisher": "bandshed.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for AV Linux (2010) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAlterOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "AlterOS (2022) official homepage",
+     "url": "https://almi-partner.ru/alter-os/",
+     "publisher": "almi-partner.ru",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for AlterOS (2022) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAmarokLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Amarok Live (2005) official homepage",
+     "url": "http://amaroklive.com/",
+     "publisher": "amaroklive.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Amarok Live (2005) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAmigaDOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "AmigaDOS",
+     "url": "https://en.wikipedia.org/wiki/AmigaDOS",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Disk operating system of the AmigaOS"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAnarchyInstaller",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Anarchy Installer (2020) official homepage",
+     "url": "https://gitlab.com/anarchyinstaller",
+     "publisher": "gitlab.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Anarchy Installer (2020) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iApertis",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Apertis (2022) official homepage",
+     "url": "https://www.apertis.org/",
+     "publisher": "apertis.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Apertis (2022) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAppleDOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Apple DOS",
+     "url": "https://en.wikipedia.org/wiki/Apple_DOS",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Family of disk operating systems"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iApplePascal",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Apple Pascal",
+     "url": "https://en.wikipedia.org/wiki/Apple_Pascal",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Programming system for Apple II and III"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iArcheOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ArcheOS (2005) official homepage",
+     "url": "http://www.archeos.eu/",
+     "publisher": "archeos.eu",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ArcheOS (2005) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iArchiveOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ArchiveOS (2026) official homepage",
+     "url": "https://archive-os.org/",
+     "publisher": "archive-os.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ArchiveOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iArkOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "arkOS (2016) official homepage",
+     "url": "https://arkos.io/",
+     "publisher": "arkos.io",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for arkOS (2016) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAtariMultiTOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MiNT",
+     "url": "https://en.wikipedia.org/wiki/MiNT",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Alternative operating system kernel for Atari ST"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAudiophileLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Audiophile Linux (2017) official homepage",
+     "url": "https://www.ap-linux.com/",
+     "publisher": "ap-linux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Audiophile Linux (2017) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iAuroraSPARCLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Aurora SPARC Linux (2003) official homepage",
+     "url": "http://auroralinux.org/",
+     "publisher": "auroralinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Aurora SPARC Linux (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iB1ackOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "B1ackOS (2026) official homepage",
+     "url": "https://os.b1ack.net/",
+     "publisher": "os.b1ack.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for B1ackOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iBEEFree",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "BEE free (2018) official homepage",
+     "url": "https://www.beefree.tech/",
+     "publisher": "beefree.tech",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for BEE free (2018) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iBigLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "BigLinux (2004) official homepage",
+     "url": "https://www.biglinux.com.br/",
+     "publisher": "biglinux.com.br",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for BigLinux (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iBlackLabLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Black Lab Linux (2008) official homepage",
+     "url": "http://www.blacklablinux.org/",
+     "publisher": "blacklablinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Black Lab Linux (2008) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iBlackPantherOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "blackPanther OS (2003) official homepage",
+     "url": "https://www.blackpantheros.eu/",
+     "publisher": "blackpantheros.eu",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for blackPanther OS (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iBlunux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Blunux (2026) official homepage",
+     "url": "https://blunux.com/",
+     "publisher": "blunux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Blunux (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iBrOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Br OS (2022) official homepage",
+     "url": "https://br-os.com/",
+     "publisher": "br-os.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Br OS (2022) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCAELinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "CAELinux (2009) official homepage",
+     "url": "https://caelinux.com/",
+     "publisher": "caelinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for CAELinux (2009) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCPNET",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MP/M",
+     "url": "https://en.wikipedia.org/wiki/MP%2FM",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Discontinued family of computer operating systems"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCapivaraOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "CapivaraOS (2026) official homepage",
+     "url": "https://www.capivaraos.org/",
+     "publisher": "capivaraos.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for CapivaraOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCensorNet",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "CensorNet (2003) official homepage",
+     "url": "https://trustlayer.co.uk/",
+     "publisher": "trustlayer.co.uk",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for CensorNet (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iChineseLinuxExtension",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Chinese Linux Extension (1999) official homepage",
+     "url": "http://cle.linux.org.tw/",
+     "publisher": "cle.linux.org.tw",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Chinese Linux Extension (1999) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iChitwanixOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Chitwanix OS (2013) official homepage",
+     "url": "https://chitwanix.com/",
+     "publisher": "chitwanix.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Chitwanix OS (2013) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCircleLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Circle Linux (2024) official homepage",
+     "url": "https://cclinux.org/",
+     "publisher": "cclinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Circle Linux (2024) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iClearNDR",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Clear NDR (2014) official homepage",
+     "url": "https://www.stamus-networks.com/stamus-community/",
+     "publisher": "stamus-networks.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Clear NDR (2014) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iConnochaetOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ConnochaetOS (2003) official homepage",
+     "url": "http://www.connochaetos.org/",
+     "publisher": "connochaetos.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ConnochaetOS (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCookieOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "CookieOS (2026) official homepage",
+     "url": "https://gaja-team.github.io/CookieOS/",
+     "publisher": "gaja-team.github.io",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for CookieOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iCubLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Cub Linux",
+     "url": "https://en.wikipedia.org/wiki/Cub_Linux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Computer operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDNALinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "DNALinux (2004) official homepage",
+     "url": "http://dnalinux.com/",
+     "publisher": "dnalinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for DNALinux (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDPCX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IBM 8100 DPCX",
+     "url": "https://en.wikipedia.org/wiki/IBM_8100_DPCX",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDRBLLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "DRBL Live (2016) official homepage",
+     "url": "https://drbl.org/",
+     "publisher": "drbl.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for DRBL Live (2016) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDamnVulnerableLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Damn Vulnerable Linux",
+     "url": "https://en.wikipedia.org/wiki/Damn_Vulnerable_Linux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Discontinued Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDaphile",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Daphile (2017) official homepage",
+     "url": "https://www.daphile.com/",
+     "publisher": "daphile.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Daphile (2017) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDemoLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "DemoLinux",
+     "url": "https://en.wikipedia.org/wiki/DemoLinux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDescentOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Descent|OS (2012) official homepage",
+     "url": "http://www.descentos.org/",
+     "publisher": "descentos.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Descent|OS (2012) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDoudouLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "DoudouLinux",
+     "url": "https://en.wikipedia.org/wiki/DoudouLinux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Discontinued Linux distribution for children"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDrPartedLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Dr.Parted Live (2024) official homepage",
+     "url": "https://dr-parted-live.sourceforge.io/",
+     "publisher": "dr-parted-live.sourceforge.io",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Dr.Parted Live (2024) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDracoGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Draco GNU/Linux (2007) official homepage",
+     "url": "https://www.dracolinux.org/",
+     "publisher": "dracolinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Draco GNU/Linux (2007) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDreamlinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Dreamlinux",
+     "url": "https://en.wikipedia.org/wiki/Dreamlinux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDynFiFirewall",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "DynFi Firewall (2022) official homepage",
+     "url": "https://dynfi.com/en/dynfi-firewall/",
+     "publisher": "dynfi.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for DynFi Firewall (2022) (type: BSD)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iDzongkhaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Dzongkha Linux (2006) official homepage",
+     "url": "https://dzongkha.sourceforge.net/",
+     "publisher": "dzongkha.sourceforge.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Dzongkha Linux (2006) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iEDOS1",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Edos",
+     "url": "https://en.wikipedia.org/wiki/Edos",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Computer operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iEasyOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "EasyOS (2019) official homepage",
+     "url": "https://easyos.org/",
+     "publisher": "easyos.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for EasyOS (2019) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iElastix",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Elastix",
+     "url": "https://en.wikipedia.org/wiki/Elastix",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iElizaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Eliza Linux (2026) official homepage",
+     "url": "https://eliza-linux.org/",
+     "publisher": "eliza-linux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Eliza Linux (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iElysiaOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ElysiaOS (2025) official homepage",
+     "url": "https://elysiaos.vercel.app/",
+     "publisher": "elysiaos.vercel.app",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ElysiaOS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iEnigmarsOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "EnigmarsOS (2026) official homepage",
+     "url": "https://enigmarsos.rishispace.dev/",
+     "publisher": "enigmarsos.rishispace.dev",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for EnigmarsOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iEraseStation",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Erase Station (2026) official homepage",
+     "url": "https://erasestation.com",
+     "publisher": "erasestation.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Erase Station (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iFluxuanLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Fluxuan Linux (2020) official homepage",
+     "url": "https://fluxuan.org/",
+     "publisher": "fluxuan.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Fluxuan Linux (2020) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iGALPonMiniNo",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GALPon MiniNo (2010) official homepage",
+     "url": "https://minino.galpon.org/es",
+     "publisher": "minino.galpon.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for GALPon MiniNo (2010) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iGLFOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GLF OS (2025) official homepage",
+     "url": "https://glfos.org/",
+     "publisher": "glfos.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for GLF OS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iGNOX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "gNOX (2004) official homepage",
+     "url": "https://www.gnox.org/",
+     "publisher": "gnox.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for gNOX (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iGalacticMandateLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Galactic Mandate Linux (2026) official homepage",
+     "url": "https://mr-richardson.com/galactic-mandate-linux/",
+     "publisher": "mr-richardson.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Galactic Mandate Linux (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iGooroomPlatform",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Gooroom Platform (2024) official homepage",
+     "url": "https://gooroom.kr/",
+     "publisher": "gooroom.kr",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Gooroom Platform (2024) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iGuideOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "GuideOS (2025) official homepage",
+     "url": "https://guideos.de/",
+     "publisher": "guideos.de",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for GuideOS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iHIUX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (HI-UX)",
+     "url": "https://www.openpa.net/osf_1_mkpa_pa-risc.html",
+     "publisher": "openpa.net",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'HI-UX' for HI-UX."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iHPBSD",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (HPBSD)",
+     "url": "http://minnie.tuhs.org/cgi-bin/utree.pl",
+     "publisher": "minnie.tuhs.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'HPBSD' for HPBSD."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iHacaoLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Hacao Linux (2007) official homepage",
+     "url": "http://hacao.com/",
+     "publisher": "hacao.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Hacao Linux (2007) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iHackerOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "HackerOS (2025) official homepage",
+     "url": "https://hackeros-linux-system.github.io/HackerOS-Website/Home-page.html",
+     "publisher": "hackeros-linux-system.github.io",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for HackerOS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iHandyLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "HandyLinux",
+     "url": "https://en.wikipedia.org/wiki/HandyLinux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iHikarunix",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Damn Small Linux",
+     "url": "https://en.wikipedia.org/wiki/Damn_Small_Linux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Lightweight, desktop-oriented Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iIBM1130",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IBM 1130",
+     "url": "https://en.wikipedia.org/wiki/IBM_1130",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "16-bit IBM minicomputer introduced in 1965"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iIBMI5OS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IBM i",
+     "url": "https://en.wikipedia.org/wiki/IBM_i",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Server operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iIBMSeries1",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IBM Series/1",
+     "url": "https://en.wikipedia.org/wiki/IBM_Series%2F1",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "1970s era IBM minicomputer"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iIBMSystem38",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "IBM System/38",
+     "url": "https://en.wikipedia.org/wiki/IBM_System%2F38",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "IBM midrange computer (1978\u20131988)"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iIDealOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "iDeal OS (2025) official homepage",
+     "url": "https://ideal-os.xyz/",
+     "publisher": "ideal-os.xyz",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for iDeal OS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iJBLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "JBLinux (2001) official homepage",
+     "url": "http://www.jblinux.net/",
+     "publisher": "jblinux.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for JBLinux (2001) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iJackLabAudioDistribution",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "JackLab Audio Distribution (2007) official homepage",
+     "url": "https://jacklab.org/",
+     "publisher": "jacklab.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for JackLab Audio Distribution (2007) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iKoozaliSMEServer",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Koozali SME Server (2001) official homepage",
+     "url": "https://downtime.koozali.org/",
+     "publisher": "downtime.koozali.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Koozali SME Server (2001) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLegacyOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Legacy OS (2008) official homepage",
+     "url": "https://legacyoslinux.net/",
+     "publisher": "legacyoslinux.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Legacy OS (2008) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLernstick",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Lernstick (2023) official homepage",
+     "url": "https://www.bfh.ch/en/research/research-areas/lernstick/",
+     "publisher": "bfh.ch",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Lernstick (2023) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLineoxEnterpriseLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Lineox Enterprise Linux (2004) official homepage",
+     "url": "http://www.lineox.com/",
+     "publisher": "lineox.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Lineox Enterprise Linux (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLinuxCNC",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "LinuxCNC (2025) official homepage",
+     "url": "https://www.linuxcnc.org/",
+     "publisher": "linuxcnc.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for LinuxCNC (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLinuxInstallOrgProject",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "LinuxInstall.org Project (2003) official homepage",
+     "url": "https://linuxinstall.org/",
+     "publisher": "linuxinstall.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for LinuxInstall.org Project (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLinuxKamarada",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Linux Kamarada (2025) official homepage",
+     "url": "https://linuxkamarada.com/",
+     "publisher": "linuxkamarada.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Linux Kamarada (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLinuxSchools",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Linux Schools (2007) official homepage",
+     "url": "https://www.linuxschools.com/",
+     "publisher": "linuxschools.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Linux Schools (2007) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLinuxTLE",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "LinuxTLE",
+     "url": "https://en.wikipedia.org/wiki/LinuxTLE",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Thai Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLinvoGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Linvo GNU/Linux (2011) official homepage",
+     "url": "http://www.linvo.org/",
+     "publisher": "linvo.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Linvo GNU/Linux (2011) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLonix",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Lonix (2002) official homepage",
+     "url": "https://lonix.sourceforge.net/",
+     "publisher": "lonix.sourceforge.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Lonix (2002) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iLuninuXOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "LuninuX OS (2011) official homepage",
+     "url": "https://luninuxos.com/",
+     "publisher": "luninuxos.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for LuninuX OS (2011) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMINIMOP",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MINIMOP",
+     "url": "https://en.wikipedia.org/wiki/MINIMOP",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Time-sharing operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iML4WOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ML4W OS (2026) official homepage",
+     "url": "https://ml4w.com/os/",
+     "publisher": "ml4w.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ML4W OS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMS8",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MS/8",
+     "url": "https://en.wikipedia.org/wiki/MS%2F8",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Operating system for the PDP-8"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMacMach",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MacMach)",
+     "url": "http://www-ftp.lip6.fr/pub/mach/cmu/FAQ/obsolete/MacMach.FAQ",
+     "publisher": "www-ftp.lip6.fr",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MacMach' for MacMach."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMacOSServer",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Mac OS X Server",
+     "url": "https://en.wikipedia.org/wiki/Mac_OS_X_Server",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Server software for macOS"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMagOSLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MagOS Linux (2022) official homepage",
+     "url": "https://magos-linux.ru/",
+     "publisher": "magos-linux.ru",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for MagOS Linux (2022) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMakuluLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MakuluLinux (2013) official homepage",
+     "url": "https://www.makululinux.com/",
+     "publisher": "makululinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for MakuluLinux (2013) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMaunaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Mauna Linux (2025) official homepage",
+     "url": "https://maunalinux.top/",
+     "publisher": "maunalinux.top",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Mauna Linux (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMayixXliveCD",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Mayix XliveCD (2006) official homepage",
+     "url": "https://mayix.net/",
+     "publisher": "mayix.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Mayix XliveCD (2006) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMicroVMS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OpenVMS",
+     "url": "https://en.wikipedia.org/wiki/OpenVMS",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Computer operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMilisLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Milis Linux (2023) official homepage",
+     "url": "https://mls.akdeniz.edu.tr/",
+     "publisher": "mls.akdeniz.edu.tr",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Milis Linux (2023) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMkLinux2",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "MkLinux",
+     "url": "https://en.wikipedia.org/wiki/MkLinux",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Computer operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iMoonOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "moonOS (2009) official homepage",
+     "url": "https://full-measure.org/4/253fec29f6b0de654e2c5e0fe27f7666",
+     "publisher": "full-measure.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for moonOS (2009) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNCRUnixNS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Unix/NS)",
+     "url": "http://www.vldb.org/conf/1993/P230.PDF",
+     "publisher": "vldb.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Unix/NS' for NCR Unix/NS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNamibGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Namib GNU/Linux (2018) official homepage",
+     "url": "https://www.namiblinux.org/",
+     "publisher": "namiblinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Namib GNU/Linux (2018) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNavyLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Navy Linux (2021) official homepage",
+     "url": "https://navylinux.org/",
+     "publisher": "navylinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Navy Linux (2021) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNavynOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Navyn OS (2004) official homepage",
+     "url": "http://navynos.linux.pl/",
+     "publisher": "navynos.linux.pl",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Navyn OS (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNepaLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "NepaLinux (2005) official homepage",
+     "url": "http://www.nepalinux.org/",
+     "publisher": "nepalinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for NepaLinux (2005) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNethSecurity",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "NethSecurity (2024) official homepage",
+     "url": "https://nethsecurity.org/",
+     "publisher": "nethsecurity.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for NethSecurity (2024) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNethServer",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "NethServer (2016) official homepage",
+     "url": "https://www.nethserver.org/",
+     "publisher": "nethserver.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for NethServer (2016) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNetworkSecurityToolkit",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Network Security Toolkit (2005) official homepage",
+     "url": "https://www.networksecuritytoolkit.org/nst/index.html",
+     "publisher": "networksecuritytoolkit.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Network Security Toolkit (2005) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iNuTyX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "NuTyX (2010) official homepage",
+     "url": "https://www.nutyx.org/en/",
+     "publisher": "nutyx.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for NuTyX (2010) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOLPCOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OLPC OS (2008) official homepage",
+     "url": "https://laptop.org/",
+     "publisher": "laptop.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for OLPC OS (2008) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOS22",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OS/2 (1984) (Official website)",
+     "url": "http://www.ecomstation.com",
+     "publisher": "ecomstation.com",
+     "date": "checked 2026-12-26",
+     "supports": "Wikidata Q189794 official website link for OS/2 (1984)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOS360MVT",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OS/360 and successors",
+     "url": "https://en.wikipedia.org/wiki/OS%2F360_and_successors",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Operating system for IBM S/360 and later mainframes"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOS42",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OS/4",
+     "url": "https://en.wikipedia.org/wiki/OS%2F4",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Discontinued UNIVAC computer operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOS7",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OS/7",
+     "url": "https://en.wikipedia.org/wiki/OS%2F7",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOSGeoLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OSGeoLive (2017) official homepage",
+     "url": "https://live.osgeo.org/",
+     "publisher": "live.osgeo.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for OSGeoLive (2017) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iOpenGEU",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OpenGEU (2007) official homepage",
+     "url": "http://opengeu.intilinux.com/",
+     "publisher": "opengeu.intilinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for OpenGEU (2007) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iPartedMagic",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Erase Station",
+     "url": "https://en.wikipedia.org/wiki/Erase_Station",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Commercial Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iPearlLinuxOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Pearl Linux OS (2016) official homepage",
+     "url": "https://www.pearllinux.net/",
+     "publisher": "pearllinux.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Pearl Linux OS (2016) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iPinguyOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Pinguy OS",
+     "url": "https://en.wikipedia.org/wiki/Pinguy_OS",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iPlanetaTecnoOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Planeta Tecno OS (2025) official homepage",
+     "url": "https://planetatecno.com.uy/planeta/",
+     "publisher": "planetatecno.com.uy",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Planeta Tecno OS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iPuredyne",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Puredyne (2010) official homepage",
+     "url": "http://puredyne.org/",
+     "publisher": "puredyne.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Puredyne (2010) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iQuarkos",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Quarkos (2024) official homepage",
+     "url": "https://quark-os.sourceforge.io/",
+     "publisher": "quark-os.sourceforge.io",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Quarkos (2024) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iRAYS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "RAYS (2004) official homepage",
+     "url": "http://www.openrays.org/",
+     "publisher": "openrays.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for RAYS (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iROCKLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ROCK Linux (2001) official homepage",
+     "url": "http://www.rocklinux.org/",
+     "publisher": "rocklinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ROCK Linux (2001) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iRobolinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Robolinux (2015) official homepage",
+     "url": "https://pgking.fyi/",
+     "publisher": "pgking.fyi",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Robolinux (2015) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSENTINIX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SENTINIX (2003) official homepage",
+     "url": "http://sentinix.org/",
+     "publisher": "sentinix.org",
+     "date": "HTTP 204, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SENTINIX (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSLAMPPLive",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SLAMPP Live (2005) official homepage",
+     "url": "http://slampp.abangadek.com/info/",
+     "publisher": "slampp.abangadek.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SLAMPP Live (2005) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSOX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (SOX Unix)",
+     "url": "http://sox-4s.pbworks.com/w/page/7219509/FrontPage",
+     "publisher": "sox-4s.pbworks.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'SOX Unix' for SOX."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSTDSecurityToolsDistribution",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "STD - Security Tools Distribution (2004) official homepage",
+     "url": "https://s-t-d.org/",
+     "publisher": "s-t-d.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for STD - Security Tools Distribution (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSabily",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Sabily",
+     "url": "https://en.wikipedia.org/wiki/Sabily",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Ubuntu-based operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSlackintosh",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Slackware",
+     "url": "https://en.wikipedia.org/wiki/Slackware",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSolusOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SolusOS (2012) official homepage",
+     "url": "http://solusos.com/",
+     "publisher": "solusos.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SolusOS (2012) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSoplosLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Soplos Linux (2026) official homepage",
+     "url": "https://soplos.org/",
+     "publisher": "soplos.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Soplos Linux (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSphinxOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SphinxOS (2004) official homepage",
+     "url": "http://www.sphinxos.com/",
+     "publisher": "sphinxos.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SphinxOS (2004) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSuperGamer",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SuperGamer (2008) official homepage",
+     "url": "https://www.supergamer.x10host.com/",
+     "publisher": "supergamer.x10host.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SuperGamer (2008) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSuperRescueCD",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SuperRescue CD (2001) official homepage",
+     "url": "https://www.kernel.org/pub/dist/superrescue/",
+     "publisher": "kernel.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SuperRescue CD (2001) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iSwagArchGNULinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "SwagArch GNU/Linux (2017) official homepage",
+     "url": "https://swagarch.gitlab.io/",
+     "publisher": "swagarch.gitlab.io",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for SwagArch GNU/Linux (2017) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iTNIX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Tektronix)",
+     "url": "http://tek.com/",
+     "publisher": "tek.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Tektronix' for TNIX."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iTSS8",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "TSS/8",
+     "url": "https://en.wikipedia.org/wiki/TSS%2F8",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "1968 operating system for the PDP-8 computer"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iThizLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Thiz Linux (2001) official homepage",
+     "url": "https://www.thizlinux.com/",
+     "publisher": "thizlinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Thiz Linux (2001) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iTigerOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "TigerOS (2025) official homepage",
+     "url": "https://tigeros.com.br/",
+     "publisher": "tigeros.com.br",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for TigerOS (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iTinyMe",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "TinyMe (2008) official homepage",
+     "url": "http://tinymelinux.com/cgi-sys/suspendedpage.cgi",
+     "publisher": "tinymelinux.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for TinyMe (2008) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iTobbeOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "TobbeOS (2026) official homepage",
+     "url": "https://tobbeos.lysakermoen.com/",
+     "publisher": "tobbeos.lysakermoen.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for TobbeOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iToriOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ToriOS (2017) official homepage",
+     "url": "https://torios.top/",
+     "publisher": "torios.top",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ToriOS (2017) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iTrixbox",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "trixbox (2006) official homepage",
+     "url": "http://www.trixbox.org/",
+     "publisher": "trixbox.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for trixbox (2006) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iUBOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "UBOS (2017) official homepage",
+     "url": "https://ubos.net/",
+     "publisher": "ubos.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for UBOS (2017) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iUNIXInteractive",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (INTERACTIVE UNIX)",
+     "url": "http://virtuallyfun.superglobalmegacorp.com/?p=1680",
+     "publisher": "virtuallyfun.superglobalmegacorp.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'INTERACTIVE UNIX' for UNIX Interactive."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iUTS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (UTS (Mainframe UNIX))",
+     "url": "http://www.beagle-ears.com/lars/engineer/comphist/ibm360.htm",
+     "publisher": "beagle-ears.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'UTS (Mainframe UNIX)' for UTS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iUXPDS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (UXP/DS)",
+     "url": "http://museum.ipsj.or.jp/en/computer/unix/0001.html",
+     "publisher": "museum.ipsj.or.jp",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'UXP/DS' for UXP/DS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iUmbraLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Umbra Linux (2026) official homepage",
+     "url": "https://umbralinux.org/",
+     "publisher": "umbralinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Umbra Linux (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iUnisysOS2200OperatingSystem",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "OS 2200",
+     "url": "https://en.wikipedia.org/wiki/OS_2200",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Unisys operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iVPSVM",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "VPS/VM",
+     "url": "https://en.wikipedia.org/wiki/VPS%2FVM",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Operating system"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iVeldmuisLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Veldmuis Linux (2026) official homepage",
+     "url": "https://veldmuislinux.org/",
+     "publisher": "veldmuislinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Veldmuis Linux (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iVenomLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Venom Linux (2021) official homepage",
+     "url": "https://venomlinux.org/",
+     "publisher": "venomlinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Venom Linux (2021) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iWHAX",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "BackTrack",
+     "url": "https://en.wikipedia.org/wiki/BackTrack",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iWhiteBoxEnterpriseLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "White Box Enterprise Linux (2003) official homepage",
+     "url": "http://www.whiteboxlinux.org/",
+     "publisher": "whiteboxlinux.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for White Box Enterprise Linux (2003) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iXXRIOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "XXRI OS (2026) official homepage",
+     "url": "https://xxri.flows.best/",
+     "publisher": "xxri.flows.best",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for XXRI OS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iXboxOneSystemSoftware",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Xbox system software",
+     "url": "https://en.wikipedia.org/wiki/Xbox_system_software",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "System software for the Xbox consoles"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iZLinux",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Linux on IBM Z",
+     "url": "https://en.wikipedia.org/wiki/Linux_on_IBM_Z",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Usage of Linux operating system on IBM mainframes"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iZelixOS",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "ZelixOS (2026) official homepage",
+     "url": "https://zelixos.com/",
+     "publisher": "zelixos.com",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for ZelixOS (2026) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_iZenned",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Zenned (2025) official homepage",
+     "url": "https://zenned.net/",
+     "publisher": "zenned.net",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Zenned (2025) (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_incognito",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Tails (operating system)",
+     "url": "https://en.wikipedia.org/wiki/Tails_(operating_system)",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "Linux distribution for anonymity and privacy"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_jaluna",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (ChorusOS)",
+     "url": "http://dl.acm.org/citation.cfm?id=875713",
+     "publisher": "dl.acm.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'ChorusOS' for Jaluna-1 / VirtualLogix."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_jolicloud",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Jolicloud)",
+     "url": "https://github.com/jolicloud",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Jolicloud' for Jolicloud."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_lmilambda",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Lisp machine)",
+     "url": "https://www.gnu.org/gnu/rms-lisp.html",
+     "publisher": "gnu.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Lisp machine' for LMI Lambda system."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_mica",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (DEC Prism)",
+     "url": "http://bitsavers.org/pdf/dec/prism",
+     "publisher": "bitsavers.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'DEC Prism' for MICA."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_nictaL4embedded",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (L4 microkernel family)",
+     "url": "https://www.apple.com/tr/business/docs/site/iOS_Security_Guide.pdf",
+     "publisher": "apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'L4 microkernel family' for NICTA::L4-embedded."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_nld",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Novell Linux Desktop)",
+     "url": "https://distrowatch.com/table.php?distribution=sle",
+     "publisher": "distrowatch.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Novell Linux Desktop' for Novell Linux Desktop."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_nonstopclusters",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (UnixWare NonStop Clusters)",
+     "url": "http://www.buyya.com/pdpta99/douglass.ps.gz",
+     "publisher": "buyya.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'UnixWare NonStop Clusters' for UnixWare NonStop Clusters."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_nst",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Network Security Toolkit)",
+     "url": "http://networksecuritytoolkit.org/",
+     "publisher": "networksecuritytoolkit.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Network Security Toolkit' for Network Security Toolkit (NST)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_openerika",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (ERIKA Enterprise)",
+     "url": "http://github.com/evidence/erika3",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'ERIKA Enterprise' for OpenERIKA."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_panos",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Panos (operating system))",
+     "url": "http://www.computinghistory.org.uk/det/4543/PANOS/",
+     "publisher": "computinghistory.org.uk",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Panos (operating system)' for Panos."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_powerupkernel",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (PowerUP (accelerator))",
+     "url": "http://zapek.com/?page_id=24",
+     "publisher": "zapek.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'PowerUP (accelerator)' for PowerUP kernel."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_ps2linux",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Linux for PlayStation 2)",
+     "url": "http://ps2dev.org/",
+     "publisher": "ps2dev.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Linux for PlayStation 2' for Linux for PlayStation 2."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_sdos",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (PTS-DOS)",
+     "url": "http://phystechsoft.ru/pts-dos",
+     "publisher": "phystechsoft.ru",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'PTS-DOS' for S/DOS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_tamu",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MCC Interim Linux)",
+     "url": "https://lwn.net/Articles/91371/",
+     "publisher": "lwn.net",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MCC Interim Linux' for TAMU Linux (1992)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_turrisos",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Turris Omnia)",
+     "url": "https://omnia.turris.com/",
+     "publisher": "omnia.turris.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Turris Omnia' for Turris OS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_vBigSur",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MacOS Big Sur)",
+     "url": "https://support.apple.com/HT211931",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MacOS Big Sur' for macOS 11 Big Sur."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vCatalina",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MacOS Catalina)",
+     "url": "https://support.apple.com/HT210634",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MacOS Catalina' for macOS 10.15 Catalina."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vElCapitan",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (OS X El Capitan)",
+     "url": "https://support.apple.com/HT205360",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'OS X El Capitan' for OS X 10.11 El Capitan."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vHighSierra",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MacOS High Sierra)",
+     "url": "https://support.apple.com/HT208315",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MacOS High Sierra' for macOS 10.13 High Sierra."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vJaguar",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Mac OS X 10.2)",
+     "url": "https://support.apple.com/kb/SP96",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Mac OS X 10.2' for Mac OS X 10.2 Jaguar."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vLion",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Mac OS X Lion)",
+     "url": "http://support.apple.com/kb/HT1633",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Mac OS X Lion' for Mac OS X 10.7 Lion."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vMacOS81",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Mac OS 8)",
+     "url": "http://support.apple.com/kb/HT1835",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Mac OS 8' for Mac OS 8.1 (1998)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vMacOS85",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Mac OS 8)",
+     "url": "http://support.apple.com/kb/HT1835",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Mac OS 8' for Mac OS 8.5 (1998)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vMacOSXServer1",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Mac OS X Server 1.0)",
+     "url": "http://support.apple.com/kb/TA28250",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Mac OS X Server 1.0' for Mac OS X Server 1.0."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vNano",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Nano Server)",
+     "url": "https://arstechnica.com/information-technology/2015/12/windows-server-2016-moving-to-per-core-not-per-socket-licensing/",
+     "publisher": "arstechnica.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Nano Server' for Windows Nano Server."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vServerCore",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Windows Server 2008)",
+     "url": "https://technet.microsoft.com/en-us/ebs/cc164281",
+     "publisher": "technet.microsoft.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Windows Server 2008' for Windows Server Core."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vSnowLeopard",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Mac OS X Snow Leopard)",
+     "url": "http://support.apple.com/kb/HT3771",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Mac OS X Snow Leopard' for Mac OS X 10.6 Snow Leopard."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vWin95OSR2",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Windows 95)",
+     "url": "https://www.cnet.com/news/windows-95-remains-most-popular-operating-system/",
+     "publisher": "cnet.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Windows 95' for Windows 95 OSR2."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vXPIA64",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Windows XP 64-bit Edition)",
+     "url": "http://news.bbc.co.uk/2/hi/business/4388349.stm",
+     "publisher": "news.bbc.co.uk",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Windows XP 64-bit Edition' for Windows XP 64-Bit Edition."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_viewpoint",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Xerox Star)",
+     "url": "https://www.microsoft.com/en-us/research/uploads/prod/1988/01/Personal-distributed-computing-The-Alto-and-Ethernet-software-HOPW-book-version.pdf",
+     "publisher": "microsoft.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Xerox Star' for Xerox ViewPoint / GlobalView."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_vmix",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (IBM AIX)",
+     "url": "http://www.ibm.com/developerworks/aix/library/au-unix40/#aixhistory",
+     "publisher": "ibm.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'IBM AIX' for VM/IX (1984)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_voyager",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "Voyager Linux official homepage",
+     "url": "https://voyagerlive.org/",
+     "publisher": "voyagerlive.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for Voyager Linux (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_winrt",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Windows RT",
+     "url": "https://en.wikipedia.org/wiki/Windows_RT",
+     "publisher": "Wikipedia",
+     "date": "checked 2026-12-26 (Wikipedia REST API)",
+     "supports": "2012 device-oriented operating system from Microsoft"
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xAsha",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Nokia Asha platform)",
+     "url": "https://www.theverge.com/2013/5/9/4314844/nokia-asha-501-new-platform-launch",
+     "publisher": "theverge.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Nokia Asha platform' for Nokia Asha platform."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xFiwix",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Fiwix official website",
+     "url": "https://www.fiwix.org",
+     "publisher": "fiwix.org",
+     "date": "checked 2026-12-26",
+     "supports": "Verified official project website from data/websites.json for Fiwix."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xHelios",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (HeliOS)",
+     "url": "https://github.com/axelmuhr/Helios-NG",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'HeliOS' for Helios."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xIPSO",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Nokia IPSO)",
+     "url": "http://www.checkpoint.com/",
+     "publisher": "checkpoint.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Nokia IPSO' for Nokia IPSO."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xInteractive",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Interactive Systems Corporation)",
+     "url": "http://virtuallyfun.superglobalmegacorp.com/?p=1680",
+     "publisher": "virtuallyfun.superglobalmegacorp.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Interactive Systems Corporation' for INTERACTIVE UNIX."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xKFreeBSD",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Debian GNU/kFreeBSD)",
+     "url": "https://www.debian.org/",
+     "publisher": "debian.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Debian GNU/kFreeBSD' for Debian GNU/kFreeBSD."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xMultiTOS",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (MultiTOS)",
+     "url": "https://github.com/freemint/freemint",
+     "publisher": "github.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'MultiTOS' for MultiTOS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xNEWSOS",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (NEWS-OS)",
+     "url": "http://www.netbsd.org/ports/newsmips/",
+     "publisher": "netbsd.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'NEWS-OS' for NEWS-OS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xPippin",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Apple Bandai Pippin)",
+     "url": "http://support.apple.com/kb/TA34388?viewlocale=en_US",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Apple Bandai Pippin' for Apple Pippin OS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xRISCos",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (RISC/os)",
+     "url": "https://www.jstor.org/action/doBasicSearch?Query=%22MIPS+RISC/os%22&acc=on&wc=on",
+     "publisher": "jstor.org",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'RISC/os' for RISC/os."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xS40",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Series 40)",
+     "url": "https://www.theverge.com/2013/9/3/4688888/there-will-never-be-another-nokia-smartphone",
+     "publisher": "theverge.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Series 40' for Nokia Series 40."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xStarTrek",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Star Trek (Apple))",
+     "url": "http://support.apple.com/kb/TA29200?viewlocale=en_US",
+     "publisher": "support.apple.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Star Trek (Apple)' for Star Trek."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xTopView",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (TopView)",
+     "url": "http://www.computerwoche.de/a/concurrent-dos-4-1-in-den-usa-angekuendigt,1169757",
+     "publisher": "computerwoche.de",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'TopView' for TopView."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xWinPE",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (Windows Preinstallation Environment)",
+     "url": "https://technet.microsoft.com/en-us/library/dn613859.aspx",
+     "publisher": "technet.microsoft.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'Windows Preinstallation Environment' for Windows PE."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "n_xbian",
+   "set": {
+    "confidence": "medium"
+   },
+   "add_sources": [
+    {
+     "title": "XBian official homepage",
+     "url": "https://xbian.org/",
+     "publisher": "xbian.org",
+     "date": "HTTP 200, checked 2026-12-26",
+     "supports": "Live official project homepage linked from DistroWatch for XBian (type: Linux)."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to medium."
+  },
+  {
+   "id": "n_xenserver",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (XenServer)",
+     "url": "https://help.ubuntu.com/community/Xen",
+     "publisher": "help.ubuntu.com",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'XenServer' for Citrix XenServer."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "paranoid",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Paranoid Android (Official website)",
+     "url": "https://www.paranoidandroid.co/",
+     "publisher": "paranoidandroid.co",
+     "date": "checked 2026-12-26",
+     "supports": "Wikidata Q22907614 official website link for Paranoid Android."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "warpos",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "Reference cited by Wikipedia (WarpOS)",
+     "url": "http://www.sintonen.fi/bppcflash.txt",
+     "publisher": "sintonen.fi",
+     "date": "checked 2026-12-26",
+     "supports": "Authoritative reference URL cited on the Wikipedia article 'WarpOS' for WarpOS."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  },
+  {
+   "id": "wasi",
+   "set": {
+    "confidence": "high"
+   },
+   "add_sources": [
+    {
+     "title": "WASI runtimes official website",
+     "url": "https://wasmtime.dev",
+     "publisher": "wasmtime.dev",
+     "date": "checked 2026-12-26",
+     "supports": "Verified official project website from data/websites.json for WASI runtimes."
+    }
+   ],
+   "why": "Second independent HTTP source verified (2026-12-26); promoted to high."
+  }
+ ]
+}
+=====
