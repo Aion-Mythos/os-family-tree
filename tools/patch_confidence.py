@@ -15,7 +15,9 @@ g = {"__file__": str(HERE / "build4.py")}
 exec(compile(top, "build4.py(top)", "exec"), g)          # loads AN, OPENQ, OWNER_HIGH exactly as build4.py does
 AN, OPENQ, OWNER_HIGH, load_audited = g["AN"], g["OPENQ"], g["OWNER_HIGH"], g["load_audited"]
 ids = set()
-for f in sys.argv[1:]: ids |= {n["id"] for n in load_audited(f)["nodes"]}
+for f in sys.argv[1:]:
+    d = load_audited(f)
+    ids |= {n["id"] for n in d["nodes"]} | {o["id"] for o in d.get("owner_overrides", [])}
 D = json.loads((HERE / "web3" / "data.json").read_text())
 changed = lowered = 0
 for n in D["nodes"]:
