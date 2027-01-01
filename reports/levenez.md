@@ -1,4 +1,4 @@
-## Lévénez Unix History check, 2026-12-20
+## Lévénez Unix History check, 2027-01-01
 
 - Source: https://www.levenez.com/unix/ (tools/levenez.py (lists + 0 text strings from redirect_indexunix_a4_pdf.html))
 - Systems listed: 286 (in his chart: 166) · in the tree: 282 · missing: 4

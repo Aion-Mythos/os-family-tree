@@ -1,163 +1,163 @@
-## Epocalc check, 2026-12-20
+## Epocalc check, 2027-01-01
 
 - Source: http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC
-- Rows read: 2676 (systems 1607, versions 1069) · systems in the tree: 451 · missing: 1156
+- Rows read: 2676 (systems 1607, versions 1069) · systems in the tree: 1438 · missing: 169
 
-### Missing systems (1156), by first year
+### Missing systems (169), by first year
 
-- 1950? [SAGE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM AN/FSQ7
-- 1954 [Open Shop](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 701
-- 1955 [General Motors Operating System (GM OS)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — General Motors, USA; IBM 701
-- 1955 [MIT's Tape Director operating system](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — MIT, USA; WHIRLWIND I, UNIVAC 1103
-- 1956? [Input Output System](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — General Motors and North American Aviation, USA; IBM 704
-- 1958? [FMS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — North American Aviation, USA; IBM 709
-- 1958 [UMES](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 704, 709, and 7090
 - 1959 [SOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — SHARE user group, USA; IBM 704, 709
 - 1960? [AMS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — DEC, USA; DEC PDP-9 & PDP-15
-- 1960? [B1](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NCR, USA; NCR Century
-- 1960? [B2](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NCR, USA; NCR Century
-- 1960? [B3](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NCR, USA; NCR Century
-- 1960? [B4](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NCR, USA; NCR Century
-- 1960? [Basic Executive System](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1710
-- 1960? [BPS/360](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM System/360
-- 1960? [BTM](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Xerox XDS Sigma 5/7
-- 1960? [CAL](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; CDC 6400
 - 1960? [CPS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; DEC minicomputers
-- 1960? [DAPS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Bull-General Electric, USA; General Electric GE-400
 - 1960? [DMS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1130
 - 1960? [DOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; RCA Spectra 70 series
-- 1960? [Executive II](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; IBM 1710
-- 1960? [HITAC 8400 OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Hitachi, Japan; Hitachi HITAC 8400 (RCA Spectra 70/45)
-- 1960? [IJMON](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1400 and IBM 1800
-- 1960? [IOCS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 7090
 - 1960? [J](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ICL, UK; ICL System 4 series mainframes
-- 1960? [JOSS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Rand, USA; JOHNNIAC
-- 1960? [MACE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Control Data, USA; platform ?
-- 1960? [Manager](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Russia; Minsk-23
 - 1960? [MOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Varian minicomputers
-- 1960? [MOS ES](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Russia; ES EVM (ES-1021), SM EVM
-- 1960? [MultiJob](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — International Computers Limited, UK; ICL System 4 series mainframes
-- 1960? [OS 10 ES](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Russia; ES-1010
-- 1960? [PCP](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM System/360; based on OS/360
-- 1960? [PECOS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Control Data, USA; platform ?
-- 1960? [RTMOS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — General Electric, USA; General Electric computers
-- 1960? [SABRE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 7090
 - 1961 [CTSS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — MIT, USA; IBM 7094
-- 1961 [Executive Monitor](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Honeywell, USA; Honeywell H800
-- 1962 [BKS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Philco, USA; Philco 2000
-- 1962 [BRIDGE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — General Electric, USA; GE-215/225/235
-- 1962 [CO-OP](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Control Data, USA; CDC-1604
 - 1962 [EXEC](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — UNIVAC, Unisys, USA; UNIVAC 1107
 - 1962 [EXECUTIVE (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Bendix, USA; Bendix G-20
 - 1962 [MCP (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Burroughs, USA; Burroughs B5000
-- 1962 [SYS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Philco, USA; Philco 2000
-- 1963 [ADMIRAL](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Honeywell, USA; Honeywell 800/1800
-- 1963 [CSIRONET](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — CSIRO, Australia; platform ?
 - 1963 [MCP (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Burroughs, USA; Burroughs mainframes (B5000)
-- 1963 [TITAN Supervisor](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Queen's University of Belfast, UK; Atlas 2
-- 1964 [B5000 Master Control Program](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Burroughs, USA; Burrough B5000
 - 1964 [COS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — General Electric, USA; GE 625/635
-- 1964 [HES](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Honeywell, USA; Honeywell 800
-- 1964 [IBM 1410/1710](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1410, 1710
-- 1964 [MOD](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NEC, Honeywell, Japan; NEC NEAC-series 2200
-- 1964 [MONARCH](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Scientific Data Systems, USA; SDS 9000
-- 1964 [Realcom system](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — RCA, USA; RCA 3301
 - 1964 [SCP (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — GEC Computers, USA; DEC PDP-6
-- 1964 [TSM](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 7090
 - 1964 [TSS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; AN/FSQ-32
-- 1965? [Chippewa](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Control Data, USA; CDC 6600
-- 1965 [COS/MT](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Toshiba, Japan; Toshiba TOSBAC-5100/10
-- 1965 [IBM 1130](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1130
-- 1965? [Input Output Selector](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Computer Control Company, USA; Computer Control Company DDP-116
 - 1965 [MCP (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu FACOM 230
-- 1965? [RCA OSs POS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Hitachi, Japan; Hitachi HITAC 8000
-- 1965? [SIGMA 7 OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; SDS Sigma 7
-- 1965 [SIPROS 66](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Control Data, USA; CDC 6600
-- 1965? [TDOS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; Hitachi HITAC 8000, RCA Spectra 70
 - 1965? [TOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Hitachi, Japan; Hitachi HITAC 8000
 - 1965? [TOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; RCA Spectra 70
-- 1965 [TSOS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — RCA, USA; RCA mainframes
-- 1966? [DOS-2314](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM mainframes
-- 1966 [EGDON](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — English Electric, UK; English Electric KDF9
-- 1966 [GEORGE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ICL, UK; ICL 1900 series mainframes
 - 1966 [HP-1000/RTE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Hewlett-Packard, USA; HP-1000
-- 1966 [MARK-I](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsubishi MELCOM 3100
-- 1966 [Model 10PT](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsusbishi MELCOM-3100 series
-- 1966 [Model 10T](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsusbishi MELCOM-3100 series
-- 1966 [Model 30T](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsusbishi MELCOM-3100 series
-- 1966 [MONITOR II](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu FACOM 230-50; based on a magnetic tape
-- 1966 [MS/8](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Richard F. Lary, USA; DEC PDP-8
-- 1966 [OS/PCP](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM System/360; based on IBM OS/360
-- 1967 [4K Disk Monitor System](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — DEC, USA; DEC PDP-8
-- 1967 [CMS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; platform ?
-- 1967 [COS/DS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Toshiba, Japan; Toshiba TOSBAC-5100/20
-- 1967? [MARK-II](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsubishi MELCOM 3100
 - 1967? [MOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; UNIVAC 9200, 9300
-- 1967? [MPX](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1800
 - 1967 [MTS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM System/360 Model 67, System/370 series
 - 1967 [Multipop](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Robin Popplestone, USA; platform ?; based on concurrently developed implemenation of POP-2
-- 1967 [ORVYL](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Stanford University, USA; IBM System/360
-- 1967 [OS/360 MVT](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM System/360
-- 1967 [Titan File System](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Cambridge University, UK; platform ?
-- 1967? [TSX](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM 1800
-- 1967 [Unisys OS 2200 operating system](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Unisys, USA; Unisys ClearPath Dorado
-- 1967 [WYLBUR](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Stanford University, USA; IBM System/360
-- 1968? [BOSS-2](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Regnecentralen, Denmark; Regnecentralen RC-4000
-- 1968? [CMAS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — University of Cambridge, UK; platform ?
-- 1968 [COOL](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitusbishi MELCOM 81
-- 1968 [COS/30](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Toshiba, Japan; Toshiba TOSBAC-5100/30
-- 1968 [D-68](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ITMiVT RAS, Russia; BESM-6
-- 1968 [ESOPE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IRIA, France; CII 10070
-- 1968? [Foreground/Background/8](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; DEC PDP-8
 - 1968? [IBM 360/30 OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; IBM System/360-30
-- 1968? [IDA, IDASYS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Institute for Defense Analyses, USA; CDC 6600; based on concept of a supervisory computer
-- 1968 [MARK-III](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsubishi MELCOM 3100
-- 1968? [MASTER](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Control Data 3300/3500
-- 1968? [MINIMOP](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; platform ?
-- 1968 [MJCS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Toshiba, Japan; Toshiba TOSBAC-5100
-- 1968? [MOD4](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Honeywell Series 200
-- 1968 [MONITOR III](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu FACOM; based on a magnetic drum unit
-- 1968 [MONITOR V](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu FACOM 230-60
 - 1968? [MOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; NCR Century 300
-- 1968? [OS/200](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Honeywell Series 200 family
-- 1968? [OS/4](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; UNIVAC 9700
-- 1968? [OS/7](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; UNIVAC 9700
-- 1968? [PDP-10/50 Swapping Monitor](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; DEC PDP-10
-- 1968? [Pitt Time Sharing System](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — University of Pittsburgh, USA; IBM System/360
 - 1968? [POS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — RCA, USA; RCA Spectra 70, Hitachi HITAC 8000
-- 1968? [SEL 810A/810B OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; SEL 810A/810B
-- 1968? [SUE](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; IBM System/360
-- 1968? [T.H.E.](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Technische Hoogeschoo, Netherlands; platform ?
-- 1968 [TOSBAC-1100E OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Toshiba, Japan; Toshiba TOSBAC-1100E
-- 1968 [TSS-8](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — DEC, USA; DEC PDP-8
-- 1968? [VMOS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — RCA, USA; RCA Spectra 70
-- 1968? [VS/9](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Sperry UNIVAC, USA; UNIVAC Series 90 mainframes; based on RCA TSOS
-- 1969 [BCM](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Scientific Data Systems, USA; Xerox 530, SDS Sigma
 - 1969 [BOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu FACOM 230 and 235
-- 1969 [DIPS-0 BASIC](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NTT, Japan; Hitachi HITAC 8400
 - 1969 [EDOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Hitachi, Japan; Hitachi HITAC 8000; based on DOS
-- 1969? [ELDON 2](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Leeds University, USA; English Electric KDF9
-- 1969 [IBM System/3](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM System/3
 - 1969 [KOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Kent University, UK; ICL 4100
-- 1969 [RBM](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Xerox, Mitsubishi, Japan; Mitsubishi MELCOM-7000, Xerox Data Systems minicomputers
-- 1969 [RC 4000 Multiprogramming System (RC)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Regnecentralen, Denmark; Regnecentralen RC 4000
 - 1969 [ROS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu FACOM 230 and 235
-- 1969? [RTOS/360](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; NASA custom IBM System/360-75s
-- 1970? [Arachne](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — University of Wisconsin, USA; platform ?
-- 1970 [ARPA](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Lawrence Roberts, B. Wessler, USA; platform ?
-- 1970? [Basic Realtime Monitor](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Phillips P855 and P860
-- 1970 [Batch-11/DOS-11](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — DEC, USA; DEC PDP-11
-- 1970? [Berkeley UNIX](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — U.C. Berkeley, USA; DEC VAX; based on UNIX
-- 1970? [BKY](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Lawrence Berkeley Laboratories, USA; CDC 6600
-- 1970? [BLIS/COBOL](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Data General, USA; Data General Nova and Data General Eclipse 16-bit minicomputers
 - 1970? [BOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Honeywell, USA; Honeywell System 700
 - 1970? [BOS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Billings computers
-- 1970 [BPM](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitsubishi, Japan; Mitsubishi MELCOM-7000
-- 1970? [Chios](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Case Western Reserve, USA; UNIVAC 1108
-- 1970? [CiMOS-22](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Cincinnati Milacron CIP/2200
-- … and 1006 more in data/epocalc.json
+- 1970? [CP](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; IBM System/370
+- 1970? [DEMOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Los Alamos, USA; Cray-1
+- 1970? [DOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; platform ?
+- 1970? [DOS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — DataPoint, USA; i808x/i80x86
+- 1970? [DOS (5)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — GEC Computers, UK; GEC 4000 series
+- 1970? [OS2000 (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Honeywell 200/2000
+- 1970 [XOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Xerox Data Systems SIGMA
+- 1971 [UTS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Xerox, USA; Xerox SIGMA
+- 1972 [COS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; DEC PDP-8, PDP-11
+- 1972 [CTOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Datapoint, USA; Datapoint 1100, 2200, 5500
+- 1972 [DOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Interdata, Lockheed computers, HP-2100; Datapoint 1100, 2200, 5500, DEC PDP-11; Prime 100,200,300, Four-Phase System IV, GEC Computers, Computer Automation computers
+- 1972 [Edos (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — The Computer Software Company (TCSC), USA; IBM System/360 and System/370; based on IBM's DOS/360
+- 1972 [MTOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Datapoint, USA; Datapoint 1100, 2200, 5500
+- 1972 [RDOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Data General, USA; Data General Nova
+- 1973 [ARGOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Argonne National Laboratory, USA; Xerox Sigma 5
+- 1973 [BEST (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — NEC, Japan; NEC NEAC System 100
+- 1973 [BEST (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Qantel, USA; Qantel Minicomputers
+- 1973? [DNOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Texas Instruments, USA; TI-990
+- 1973 [Elbrus-1](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Lebedev Institute of Precision Mechanics and Computer Engineering, Russia; Elbrus computers
+- 1973? [Executive (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ICL, UK; ICL 290x series; based on Executive was also used as part of GEORGE 3
+- 1973 [VOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Michigan Terminal System
+- 1974 [AOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mitusbishi, Japan; Mitsubishi MELCOM 80
+- 1974? [AOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Data General, USA; Data General Eclipse
+- 1974 [BEST (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Varian minicomputers
+- 1974 [BOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Interdata, USA; Interdata computers
+- 1974 [COS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Computer Automation Alpha LSI and Naked Mini LSI
+- 1974 [COS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; UNIVAC 9200, 9300
+- 1974 [COS (5)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; GEC Computers
+- 1974 [DMS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; General Automation System 18/30
+- 1974 [MTS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; HP-2100
+- 1974 [NCOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; UNIVAC 9200 & 9300
+- 1974 [RTOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Interdata Minicomputers
+- 1974 [RTOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Data General Nova
+- 1974 [RTOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Prime 100, 200, 300
+- 1974 [SOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Data General Nova & Supernova
+- 1974 [TOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Microdata 1600 & 3200
+- 1974 [TSS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; General Automation System 18/30
+- 1976? [CPS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; IBM Series/1
+- 1976 [FLEX (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Technical Systems Consultants (TSC), USA; Motorola 6800, 6809
+- 1976 [NOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Control Data, USA; CDC CYBER, CDC 6000; based on KRONOS
+- 1978? [COS (6)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Cray-1
+- 1978? [p](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; platform ?
+- 1978? [PSOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; platform ?
+- 1978 [Research Unix](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Bell Labs, USA; DEC PDP-7, PDP-11, VAX, Interdata 7/32 and 8/32
+- 1980? [AMS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ITC, Romania; DEC PDP, DEC VAX
+- 1980? [AOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, USA; platform ?
+- 1980? [CTOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Convergent Technologies, USA; i8086
+- 1980? [CTSS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Lawrence Livermore Labs, USA; Cray-1; based on LTSS
+- 1980? [DNOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; NCR computers
+- 1980? [MINOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ITC, Romania; DEC PDP, DEC VAX
+- 1980? [MOS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Volition Systems, USA; Z80, i8080, i8086, 68000
+- 1980? [MSP (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Hemenway, USA; 68000 and Z8000
+- 1980? [QDOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Tim Patterson/Seattle Computer Products, USA; platform ?; based on CP/M
+- 1980? [QDOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Sinclair QL
+- 1980? [ROS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Telesoft, USA; i8086, 68000
+- 1980? [SOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Apple III
+- 1980? [TOS (5)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Teradata, USA; Teradata DBC/1012
+- 1980? [VOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Stratus Technologies, USA; i860, x86, PA-RISC, 68000
+- 1981 [Lisa Workshop](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Apple, USA; Apple Lisa
+- 1981 [MERLIN (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Silicon Valley Software, USA; 68000, Corvus Concept
+- 1981 [UTS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Amdahl, USA; Amdahl 599x, Fujitsu Global Server, IBM ES/9000 series, IBM G4, G5 and G6
+- 1981 [XOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — University of California at Berkelely, USA; platform ?
+- 1982 [DEMOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Kurchatov Institute of Atomic Energy, DEMOS Co-operative, Russia; SM-4, Elektronika-1082, BESM, ES EVM, SM-1700, IBM PC compatibles
+- 1982 [Gemini (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Wordplex, USA; Wordplex
+- 1982 [MTOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Industrial Programming, USA; 8086 and 68000
+- 1982 [pSOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Alfred Chao, SCG, ISI, Wind River Systems, USA; 68000
+- 1984 [Mac OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Apple, USA; Apple Macintosh
+- 1984 [MacWorks](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Apple, USA; Apple Lisa
+- 1984 [OS/2 (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Mohawk, USA; MDS Series 21
+- 1984 [VOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Harris 600, 700, 800
+- 1984 [Xenix 286](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — SCO Group, USA; i286
+- 1985? [EMBOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Elxsi, USA; Elxsi mini-supercomputers
+- 1985 [GEM (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Digital Research, USA; CP/M, DOS, and Atari TOS
+- 1985? [GEM (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Ohio State University, USA; platform ?
+- 1985? [MOS (5)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; DEC PDP-11; based on MOSIX
+- 1985 [TOS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; Atari 520ST and 1040ST; based on Concurrent 68K
+- 1985 [Windows](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Microsoft, USA; IBM PC compatibles
+- 1985 [Z](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Echelon, Inc., USA; Z80, Z800, HD62801, HD64180
+- 1986 [DMS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — AT&T, USA; platform ?
+- 1986 [EOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ETA System, USA; ETA-10
+- 1987 [OS/2 (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — IBM, Microsoft, USA; IBM PC compatibles
+- 1987 [Xenix 386](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — SCO Group, USA; i386
+- 1988 [HELIOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Romania; Felix C-256, C-512/1024
+- 1988 [HeliOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Perihelion Software, UK; Transputer based systems
+- 1988 [OEM DR-DOS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — USA; platform ?; based on DR-DOS
+- 1989 [MSP (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fujitsu, Japan; Fujitsu mainframes; based on OS-IV
+- 1989? [SOS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — INRIA, France; platform ?
+- 1990? [ENOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Esnet, USA; platform ?
+- 1990? [Merlin (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Jecel Mattos de Assumpcao Jr, Brazil; platform ?
+- 1990? [ML/OS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Olin Shivers, USA; platform ?
+- 1990? [MZScheme](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Rice University, USA; platform ?
+- 1990? [NCOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Acorn Computers, UK; Oracle Network computers
+- 1992 [386BSD 0.1](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — William Jolitz, Lynne Jolitz, USA; x86
+- 1992 [Windows for Workgroups](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Microsoft, USA; IBM PC compatibles
+- 1993 [Windows 3.11](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Microsoft, USA; IBM PC compatibles; based on Windows 3
+- 1993 [Windows 3.2](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Microsoft, USA; IBM PC compatibles
+- 1993 [Windows NT](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Microsoft, USA; IBM PC compatibles
+- 1994 [XTS-300](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — BAE Systems, UK; x86
+- 1996? [EOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; platform ?
+- 1998? [Fox](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Carnegie-Mellon University, USA; platform ?
+- 1998 [KOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Dimitri Ara, Thomas Petazzoni, France; x86
+- 1998 [POS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; platform ?
+- 2000? [ARTOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Locamation, Netherlands; x86
+- 2000? [ARTOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; ARM9+
+- 2000? [chaOS (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Henrik Hallin and Per Lundberg, Sweden; platform ?; based on a microkernel
+- 2000? [ChaOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Fixa, Poland; platform ?
+- 2000? [COS (7)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — GEC Computers, UK; GEC 4000 series
+- 2000? [Cosmos (1)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; platform ?
+- 2000? [Cosmos (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; platform ?
+- 2000? [embOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — SEGGER Microcontroller, Germany; ARM7/9/11, ARM Cortex-A/R/M, AVR, AVR32, C16x, CR16C, ColdFire, H8, HCS12, M16C, M32C, MSP430, NIOS2, PIC18/24/32, R32C, R8C, RISC-V, RL78, RH850, RX100/200/600/700, RZ, SH2A, STM8, ST7, V850, 78K0, 8051
+- 2000? [ENOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Lenovo, China; Lenovo and IBM switches
+- 2000? [Kithara RTS](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Kithara Software, Germany; Windows extension, x86, x86-64, Windows XP-10
+- 2000? [KOS (3)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — ?; platform ?
+- 2000? [Microsoft Invisible Computing (MMLite)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Microsoft, USA; ARM7-9, i386, h8, MIPS, Trimedia, eCog1
+- 2000? [nOS (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Jim Tremblay, Canada; AVR, MSP430, Cortex-M0-M3-M4, M16C, RX600, PIC24, Win32, POSIX, STM8
+- 2000? [OS2000 (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Russian Academy of Sciences, Russia; MIPS (Baget-MIPS variant), KOMDIV-32, KOMDIV-64, Intel BSPs (x86); based on Baget RTOS
+- 2000? [QP](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Quantum Leaps, USA; ARM7/9, ARM Cortex-M3-M0, MSP430, TMS320C28x, AVR, AVRXmega, ColdFire, 68HC08, M16C/R8C, H8, 8051, 80251, PIC18, PIC24/dsPIC33, Nios II, PSoC1
+- 2000? [rdos (2)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Leif Ekblad, Sweden; platform ?
+- 2000? [RTOS (4)](http://www.epocalc.net/php/liste_os2.php?cat=&texte=&look=All+fields&tri=Name&sens=ASC) — Force10 Networks, USA; platform ?
+- … and 19 more in data/epocalc.json
 
-### First year differs from the tree (179)
+### First year differs from the tree (183)
 
 - 1BSD / 2BSD: tree 1977, Epocalc 1978
 - NEC ACOS: tree 1974, Epocalc 1975
